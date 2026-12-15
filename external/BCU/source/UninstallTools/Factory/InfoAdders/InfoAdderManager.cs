@@ -73,6 +73,19 @@ namespace UninstallTools.Factory.InfoAdders
         /// <summary>
         /// Fill in information using all detected IMissingInfoAdder classes
         /// </summary>
+        /// <summary>
+        /// Total time per info adder (Stopwatch ticks, summed over all threads); written to Trace by <see cref="TraceTimings"/>.
+        /// </summary>
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, long> AdderTimings = new();
+
+        public static void TraceTimings(string stage)
+        {
+            foreach (var (name, ticks) in AdderTimings.OrderByDescending(x => x.Value).Take(8))
+                System.Diagnostics.Trace.WriteLine($"[Performance] {stage}: {name} {ticks * 1000 / System.Diagnostics.Stopwatch.Frequency} ms (sum of threads)");
+
+            AdderTimings.Clear();
+        }
+
         public void AddMissingInformation(ApplicationUninstallerEntry target, bool skipRunLast = false)
         {
             var adders = InfoAdders.Where(x => !skipRunLast || x.Priority > InfoAdderPriority.RunLast).ToList();
@@ -120,7 +133,9 @@ namespace UninstallTools.Factory.InfoAdders
                 if (!infoAdder.AlwaysRun && !infoAdder.CanProduceValueNames.Any(IsValueDefault))
                     continue;
 
+                var adderTimer = System.Diagnostics.Stopwatch.StartNew();
                 infoAdder.AddMissingInformation(target);
+                AdderTimings.AddOrUpdate(infoAdder.GetType().Name, adderTimer.ElapsedTicks, (_, total) => total + adderTimer.ElapsedTicks);
 
                 adders.Remove(infoAdder);
 

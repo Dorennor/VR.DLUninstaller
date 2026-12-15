@@ -75,6 +75,7 @@ namespace UninstallTools.Factory
                         installLocAddProgress.Inner = report;
                         callback(installLocAddProgress);
                     });
+                    InfoAdderManager.TraceTimings("Registry info");
                 }
                 else
                 {
@@ -140,6 +141,7 @@ namespace UninstallTools.Factory
                     infoAddProgress.Inner = report;
                     callback(infoAddProgress);
                 });
+                InfoAdderManager.TraceTimings("Merged info");
 
                 // Cache missing information to speed up future scans
                 if (UninstallToolsGlobalConfig.UninstallerFactoryCache != null)
