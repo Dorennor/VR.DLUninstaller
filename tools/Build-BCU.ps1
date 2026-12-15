@@ -73,6 +73,6 @@ if ($LASTEXITCODE -ne 0) {
 Copy-Item -LiteralPath (Join-Path $root 'external\BCU\Licence.txt') -Destination (Join-Path $target 'BCU-Licence.txt')
 Copy-Item -LiteralPath (Join-Path $root 'external\BCU\NOTICE') -Destination (Join-Path $target 'BCU-NOTICE.txt')
 
-$commit = (& git -C (Join-Path $root 'external\BCU') rev-parse --short HEAD)
-Set-Content -LiteralPath (Join-Path $target 'BCU-version.txt') -Value "BCU commit $commit, built for $targetFramework" -Encoding utf8
+$commit = (& git -C $root rev-parse --short HEAD)
+Set-Content -LiteralPath (Join-Path $target 'BCU-version.txt') -Value "BCU upstream 30da6093 (v6.3) + our core changes, repo commit $commit, built for $targetFramework" -Encoding utf8
 Write-Host "BCU core built into $target (commit $commit)."

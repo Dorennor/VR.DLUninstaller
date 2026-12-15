@@ -1,7 +1,43 @@
 # VR.BulkUninstaller — context
 
 Own bulk uninstaller on .NET WPF + WPF UI, built on the core of Bulk Crap Uninstaller (БЦУ = BCU).
-Status: idea / analysis stage (2026-12-15). Name is a working title.
+Repo: private `Dorennor/VR.BulkUninstaller` (pushed). Name "Bulk Uninstaller" is a working title.
+
+## Current status and next steps (paused 2026-12-15, resume here)
+
+Done (see PLAN.md checkboxes): WPF app on the BCU core; graphite design approved by the user ("норм UI вийшов", more polish
+later); icons, column chooser, persisted layout/sort; search bar above the list; filters incl. size range slider and date
+From/To; details pane; uninstall wizard + leftover review (NOT yet tested by the user on a real uninstall); protected paths
+with Vortex markers; English/Ukrainian localization (English default, restart to switch; BCU core follows the app language);
+defaults: theme "Like Windows" + Windows accent. 69 tests pass, analyzers clean.
+
+User rules for this project:
+- No caches that can show stale data — every scan shows the real installed state (BCU InfoCache stays off).
+- Everything lives in our private repo for now; public fork + upstream PRs later. Keep BCU core changes in separate
+  commits touching only `external/BCU` (see external/BCU-UPSTREAM.md).
+- Do not uninstall/delete anything on the user's PC while developing; the user tests real uninstalls.
+
+Scan speed work (in progress). Measured on the user's PC (24 cores, 657 entries), `Logs\scan.log` next to the exe has
+per-step `[Timing]` and per-info-adder `[Performance]` lines:
+- launch → list ≈ 7.9 s (was 9–10 s). BCU scan ≈ 6.9 s: registry 1.8, info for registry entries 1.8, drives 0.3,
+  merge 1.5, info for merged 1.2, startup 0.3.
+- Done: Windows updates (KB) load separately and join the list later (WinUpdateHelper once took 27.6 s and blocked the
+  list — looked like a hang); MSI component lookup from Installer registry data (3–3.8 s → 1.4 s, identical result on
+  68 243 components; commit 9df476b); MaxThreadsPerDrive 2 → 8 (set by reflection in BcuAppCatalog).
+- NEXT: `MsiInfoAdder` (≈6.5 s summed over threads, ≈1.8 s wall in "info for registry entries"): it calls
+  MsiGetComponentPath per component (GetInstalledComponentPaths) — the paths are the value data of the same
+  Installer\UserData\<SID>\Components keys we now read; verify equality vs the API like the lookup (temporary explicit
+  test comparing both, then delete it), plus MsiGetProductInfo/IsInstalled calls.
+- Then: duplicate merge (1.5 s, ApplicationUninstallerFactory.MergeResults — compares each entry with each);
+  `UninstallerTypeAdder` (1.7 s summed) and `FastSizeGenerator` (0.8 s summed) in the second info pass.
+- After speed: Settings page (port all of BCU's top settings panel, extend), then the rest of PLAN.md stage 2/3
+  (Steam module is high priority: start Steam, wait for login, uninstall reliably).
+
+Small known issues: "Оновлення Windows" is cut in the filter pane (Ukrainian); size units stay MB/GB in Ukrainian.
+
+Working notes: strings live in VR.BulkUninstaller/Resources/Strings(.uk).resx (XAML `{helpers:Tr Key}`, code
+`Loc.Get/Format`); column layout keys = attached `helpers:ColumnLayout.Key`. Screenshots for checks: PrintWindow with
+SetProcessDPIAware (script was in the session scratchpad; rewrite if needed). Close only the app instance you started.
 
 ## Build & layout (stage 1 done 2026-12-15)
 

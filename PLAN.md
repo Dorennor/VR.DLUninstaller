@@ -40,29 +40,29 @@ Installer installs the folder; app requires admin (BCU manifest is requireAdmini
 - [~] Verify: list matches BCU's on this PC (count, Steam games, Store apps), no WinForms window appears.
 
 ## Stage 2 — MVP (replaces БЦУ for daily use)
-Main window (WPF-UI FluentWindow, Mica, light/dark/system theme + accent):
-- [ ] App list: DataGrid with virtualization; checkbox bound to `IsChecked` on the item view model (fixes problem 1);
+Main window (WPF-UI FluentWindow, own solid "graphite" palette instead of Mica, light/dark/system theme + accent presets):
+- [x] App list: DataGrid with virtualization; checkbox bound to `IsChecked` on the item view model (fixes problem 1);
       columns: icon, name, publisher, version, install date, size, source, startup, 64-bit; column chooser, remembered widths/order/sort.
-- [ ] Search box (name, publisher, path) with instant filter.
-- [ ] Filter panel as chips/toggles (problem 5): source (Registry / MSI / Steam / Store / Chocolatey / Scoop / Windows feature/update / orphan),
+- [x] Search box (name, publisher, path) with instant filter.
+- [~] Filter panel as chips/toggles (done: sources, size chips + range slider, date chips + From/To, system/updates/protected; todo: hide Microsoft, publisher, startup, presets) (problem 5): source (Registry / MSI / Steam / Store / Chocolatey / Scoop / Windows feature/update / orphan),
       hide Microsoft, hide system components, protected, size range, install date range, publisher, has startup entry,
       "not used for N days" (later), saved filter presets.
 - [ ] Grouping (none / date / publisher / source) — optional, off by default.
-- [ ] Details pane for the selected app (paths, uninstall strings, registry key, certificate) + "open folder / open regedit".
-- [ ] Uninstall flow: confirm dialog → queue (sequential, quiet where possible) → progress page → leftovers page.
-- [ ] Leftovers page: tree grouped by app and category (Program / Settings / Game saves / Cache / Registry / Shortcuts / Startup / Tasks),
+- [x] Details pane for the selected app (certificate still todo) (paths, uninstall strings, registry key, certificate) + "open folder / open regedit".
+- [~] Uninstall flow (built, NOT tested by the user with a real uninstall): confirm dialog → queue (sequential, quiet where possible) → progress page → leftovers page.
+- [~] Leftovers page (flat list grouped by app, confidence pill, reasons, preselect Good+; categories/game saves todo): tree grouped by app and category (Program / Settings / Game saves / Cache / Registry / Shortcuts / Startup / Tasks),
       confidence + "why" for each item, preselect Good+, game saves never preselected.
-- [ ] **Leftover search runs for every selected app whose files/registry are gone, regardless of task status** (fixes the Ixion case).
-- [ ] Backups before deleting: registry → .reg export, files → zip (or Recycle Bin, setting); history page with restore.
-- [ ] Protected paths (problem 2): global list, never shown and never deleted; built-in presets
+- [x] **Leftover search runs for every selected app whose files/registry are gone, regardless of task status** (fixes the Ixion case).
+- [~] Backups before deleting (done: .reg export + Recycle Bin; todo: zip mode, history/restore): registry → .reg export, files → zip (or Recycle Bin, setting); history page with restore.
+- [~] Protected paths (problem 2) (done: built-ins + user list + Vortex markers, enforced at delete; todo: UI, Steam/Epic/GOG libraries, "never suggest"): global list, never shown and never deleted; built-in presets
       (Vortex staging + AppData, MO2, Steam/Epic/GOG libraries, Ludusavi backups, OneDrive/Google Drive roots), user entries;
       enforced again at delete time. "Never suggest this" action on any leftover item.
 - [~] Install date sanity (problem 7): reject future / pre-1995 dates → fall back to file times; show date source in details; sort by DateTime.
-- [ ] Window state (problem 8): save RestoreBounds + last non-minimized state on close; restore maximized correctly; multi-monitor safe.
-- [ ] User requests 2026-12-15: app icons next to names (like BCU); fully customizable table (show/hide/reorder columns,
+- [x] Window state (problem 8): save RestoreBounds + last non-minimized state on close; restore maximized correctly; multi-monitor safe.
+- [x] User requests 2026-12-15: app icons next to names (like BCU); fully customizable table (show/hide/reorder columns,
       remembered widths/sort); search bar right above the table (browser-like, Ctrl+F); richer look beyond plain "Win11 cosplay":
       own accent colors, stat cards, colored source badges, size bars, selection action bar, subtle animations — no gimmicks.
-- [ ] Settings page: theme, scan sources, quiet uninstall, backup location/mode, protected paths, junk confidence default.
+- [ ] Settings page (NEXT after scan speed; port everything from BCU's top settings panel and extend): theme, scan sources, quiet uninstall, backup location/mode, protected paths, junk confidence default.
 - [ ] App data backup + Export/Import (same pattern as Universal Backup Tool / Games Progress Tracker).
 - [ ] Inno installer + Deploy.ps1; version 0.1.0.
 
@@ -104,6 +104,6 @@ Main window (WPF-UI FluentWindow, Mica, light/dark/system theme + accent):
 
 - [x] Theme "Like Windows" + Windows accent by default.
 - [x] Size range slider (min/max) and install date From/To filters next to the preset chips.
-- [ ] Localization: resource-based UI strings, English default, Ukrainian, switch in Appearance (restart to apply); the BCU core follows the app language (its progress texts came in the Windows language).
+- [x] Localization: resource-based UI strings, English default, Ukrainian, switch in Appearance (restart to apply); the BCU core follows the app language (its progress texts came in the Windows language).
 - [ ] Settings: port everything from BCU's top settings panel and extend it with more options.
-- [ ] Fork BCU (private) to speed up the core: parallel MSI component lookup, faster duplicate merge (now each entry vs each entry). Measured scan ~8 s: registry 1.9, missing info 3.0 (waits on MSI lookup ~3), merge 1.2, info for merged 1.3; Windows updates 4.8 now run in parallel. Candidates for upstream PRs.
+- [~] Speed up the BCU core (source bundled in our private repo instead of a fork, 2026-12-15): parallel MSI component lookup, faster duplicate merge (now each entry vs each entry). Measured scan ~8 s: registry 1.9, missing info 3.0 (waits on MSI lookup ~3), merge 1.2, info for merged 1.3; Windows updates 4.8 now run in parallel. Candidates for upstream PRs.
