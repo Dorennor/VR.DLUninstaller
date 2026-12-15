@@ -1,0 +1,15 @@
+# Build output
+bin/
+obj/
+*.user
+.vs/
+
+# BCU core built by tools\Build-BCU.ps1
+build/
+
+# Personal runtime data written next to the .exe
+Settings.json
+Backups/
+
+# Installer output
+dist/

@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>VR.BulkUninstaller.Core</RootNamespace>
+    <!--  UninstallTools is built against the Windows Desktop framework (it has a few WinForms helpers).  -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!--  WinForms implicit usings would clash with WPF names in consumers; we don't use WinForms here.  -->
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.BulkUninstaller.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="UninstallTools">
+      <HintPath>$(BcuBinDir)UninstallTools.dll</HintPath>
+    </Reference>
+    <Reference Include="KlocTools">
+      <HintPath>$(BcuBinDir)KlocTools.dll</HintPath>
+    </Reference>
+    <Reference Include="ObjectListView">
+      <HintPath>$(BcuBinDir)ObjectListView.dll</HintPath>
+    </Reference>
+    <Reference Include="Interop.Scripting">
+      <HintPath>$(BcuBinDir)Interop.Scripting.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <!--
+    UninstallTools' own package dependencies (see build\bcu\win-x64\UninstallTools.deps.json). They must be listed here so they
+    end up in our app's deps.json; a dll that is only copied next to the exe is not loadable. Keep versions in step with BCU.
+  -->
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="8.0.0" />
+    <PackageReference Include="TaskScheduler" Version="2.12.2" />
+  </ItemGroup>
+
+  <Target Name="CheckBcuBuilt" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(BcuBinDir)UninstallTools.dll')">
+    <Error Text="BCU core is not built. Run: powershell -ExecutionPolicy Bypass -File tools\Build-BCU.ps1" />
+  </Target>
+
+</Project>

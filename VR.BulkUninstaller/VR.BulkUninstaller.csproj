@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>VR.BulkUninstaller</RootNamespace>
+    <AssemblyName>Bulk Uninstaller</AssemblyName>
+    <!--
+      Always self-contained win-x64: the BCU helper exes copied next to ours are self-contained too and share these runtime files.
+      Not single-file: BCU looks for its helpers in the folder of UninstallTools.dll.
+    -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+  </PropertyGroup>
+
+  <!--  Uninstalling and leftover removal (HKLM, Program Files) need admin rights, like BCU. Debug runs without, for UI work.  -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.BulkUninstaller.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VR.BulkUninstaller.Core\VR.BulkUninstaller.Core.csproj" />
+  </ItemGroup>
+
+  <!--  BCU helper exes (SteamHelper, StoreAppHelper, ...) with their files go next to our exe, for build and publish.  -->
+  <Target Name="CopyBcuRuntimeOnBuild" AfterTargets="Build">
+    <ItemGroup>
+      <BcuRuntimeFile Include="$(BcuBinDir)**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(BcuRuntimeFile)" DestinationFiles="@(BcuRuntimeFile->'$(OutDir)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="CopyBcuRuntimeOnPublish" AfterTargets="Publish">
+    <ItemGroup>
+      <BcuPublishFile Include="$(BcuBinDir)**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(BcuPublishFile)" DestinationFiles="@(BcuPublishFile->'$(PublishDir)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

@@ -1,0 +1,3 @@
+[submodule "external/BCU"]
+	path = external/BCU
+	url = https://github.com/BCUninstaller/Bulk-Crap-Uninstaller.git
