@@ -24,6 +24,11 @@ namespace VR.BulkUninstaller.ViewModels
         private readonly IUninstallDialogService uninstallDialogService;
         private readonly TimeProvider timeProvider;
         private bool isRestoringFilters;
+        private bool isApplyingRange;
+
+        // Selected when the user drags the slider or picks dates; not shown as a chip.
+        private readonly ChoiceOption<SizeFilter> customSizeOption = new(SizeFilter.Custom, "Custom");
+        private readonly ChoiceOption<DateFilter> customDateOption = new(DateFilter.Custom, "Custom");
 
         [ObservableProperty]
         private bool isLoading;
@@ -69,6 +74,24 @@ namespace VR.BulkUninstaller.ViewModels
 
         [ObservableProperty]
         private bool showProtected;
+
+        /// <summary>
+        /// Size slider thumbs, in <see cref="SizeScale"/> positions.
+        /// </summary>
+        [ObservableProperty]
+        private double sizeLowerPosition;
+
+        [ObservableProperty]
+        private double sizeUpperPosition = SizeScale.MaxPosition;
+
+        [ObservableProperty]
+        private string sizeRangeText = string.Empty;
+
+        [ObservableProperty]
+        private DateTime? dateFrom;
+
+        [ObservableProperty]
+        private DateTime? dateTo;
 
         [ObservableProperty]
         private ChoiceOption<SizeFilter> selectedSizeFilter;
@@ -117,9 +140,12 @@ namespace VR.BulkUninstaller.ViewModels
             this.selectedTheme = this.ThemeOptions[0];
             this.selectedAccent = this.AccentOptions[0];
             this.RestoreFromSettings();
+            this.UpdateSizeRangeText();
         }
 
         public string ApplicationTitle => "Bulk Uninstaller";
+
+        public double SizeSliderMaximum => SizeScale.MaxPosition;
 
         public AppSettings Settings { get; }
 
@@ -294,12 +320,157 @@ namespace VR.BulkUninstaller.ViewModels
 
         partial void OnSelectedSizeFilterChanged(ChoiceOption<SizeFilter> value)
         {
+            // A preset chip moves the slider to match; "Custom" keeps the slider where the user put it.
+            if (value.Value != SizeFilter.Custom)
+                this.SetSizeRange(GetSizePresetMin(value.Value), null);
+
             this.OnFilterChanged();
         }
 
         partial void OnSelectedDateFilterChanged(ChoiceOption<DateFilter> value)
         {
+            if (value.Value != DateFilter.Custom)
+            {
+                var (from, to) = this.GetDatePreset(value.Value);
+                this.SetDateRange(from, to);
+            }
+
             this.OnFilterChanged();
+        }
+
+        partial void OnSizeLowerPositionChanged(double value)
+        {
+            this.OnSizeRangeEdited();
+        }
+
+        partial void OnSizeUpperPositionChanged(double value)
+        {
+            this.OnSizeRangeEdited();
+        }
+
+        partial void OnDateFromChanged(DateTime? value)
+        {
+            this.OnDateRangeEdited();
+        }
+
+        partial void OnDateToChanged(DateTime? value)
+        {
+            this.OnDateRangeEdited();
+        }
+
+        private static long? GetSizePresetMin(SizeFilter preset)
+        {
+            const long mb = 1024L * 1024;
+
+            switch (preset)
+            {
+                case SizeFilter.Over100Mb:
+                    return 100 * mb;
+
+                case SizeFilter.Over1Gb:
+                    return 1024 * mb;
+
+                case SizeFilter.Over10Gb:
+                    return 10 * 1024 * mb;
+
+                default:
+                    return null;
+            }
+        }
+
+        private (DateTime? From, DateTime? To) GetDatePreset(DateFilter preset)
+        {
+            var today = this.timeProvider.GetLocalNow().Date;
+
+            switch (preset)
+            {
+                case DateFilter.Last7Days:
+                    return (today.AddDays(-7), null);
+
+                case DateFilter.Last30Days:
+                    return (today.AddDays(-30), null);
+
+                case DateFilter.LastYear:
+                    return (today.AddYears(-1), null);
+
+                case DateFilter.OlderThanYear:
+                    return (null, today.AddYears(-1).AddDays(-1));
+
+                default:
+                    return (null, null);
+            }
+        }
+
+        private void SetSizeRange(long? min, long? max)
+        {
+            this.isApplyingRange = true;
+
+            try
+            {
+                this.SizeUpperPosition = SizeScale.ToPosition(max, SizeScale.MaxPosition);
+                this.SizeLowerPosition = SizeScale.ToPosition(min, 0);
+            }
+            finally
+            {
+                this.isApplyingRange = false;
+            }
+
+            this.UpdateSizeRangeText();
+        }
+
+        private void SetDateRange(DateTime? from, DateTime? to)
+        {
+            this.isApplyingRange = true;
+
+            try
+            {
+                this.DateFrom = from;
+                this.DateTo = to;
+            }
+            finally
+            {
+                this.isApplyingRange = false;
+            }
+        }
+
+        /// <summary>
+        /// The user moved a slider thumb: the filter becomes a custom range.
+        /// </summary>
+        private void OnSizeRangeEdited()
+        {
+            this.UpdateSizeRangeText();
+
+            if (this.isApplyingRange)
+                return;
+
+            if (this.SelectedSizeFilter.Value == SizeFilter.Custom)
+                this.OnFilterChanged();
+            else
+                this.SelectedSizeFilter = this.customSizeOption;
+        }
+
+        private void OnDateRangeEdited()
+        {
+            if (this.isApplyingRange)
+                return;
+
+            if (this.SelectedDateFilter.Value == DateFilter.Custom)
+                this.OnFilterChanged();
+            else
+                this.SelectedDateFilter = this.customDateOption;
+        }
+
+        private void UpdateSizeRangeText()
+        {
+            var min = SizeScale.ToMinBytes(this.SizeLowerPosition);
+            var max = SizeScale.ToMaxBytes(this.SizeUpperPosition);
+            var from = SizeFormatter.Format(min ?? 0);
+            var to = "no limit";
+
+            if (max is { } upper)
+                to = SizeFormatter.Format(upper);
+
+            this.SizeRangeText = $"{from} – {to}";
         }
 
         partial void OnSelectedThemeChanged(ChoiceOption<AppTheme> value)
@@ -339,6 +510,19 @@ namespace VR.BulkUninstaller.ViewModels
                 this.ShowProtected = filters.ShowProtected;
                 this.SelectedSizeFilter = this.SizeFilterOptions.FirstOrDefault(o => o.Value == filters.Size) ?? this.SizeFilterOptions[0];
                 this.SelectedDateFilter = this.DateFilterOptions.FirstOrDefault(o => o.Value == filters.InstallDate) ?? this.DateFilterOptions[0];
+
+                if (filters.Size == SizeFilter.Custom)
+                {
+                    this.SelectedSizeFilter = this.customSizeOption;
+                    this.SetSizeRange(filters.SizeMinBytes, filters.SizeMaxBytes);
+                }
+
+                if (filters.InstallDate == DateFilter.Custom)
+                {
+                    this.SelectedDateFilter = this.customDateOption;
+                    this.SetDateRange(filters.DateFrom, filters.DateTo);
+                }
+
                 this.SelectedTheme = this.ThemeOptions.FirstOrDefault(o => o.Value == this.Settings.Theme) ?? this.ThemeOptions[0];
                 this.SelectedAccent = this.AccentOptions.FirstOrDefault(o => o.Value == this.Settings.Accent) ?? this.AccentOptions[0];
                 this.ShowFilterPane = this.Settings.ShowFilterPane;
@@ -371,6 +555,10 @@ namespace VR.BulkUninstaller.ViewModels
             filters.ShowProtected = this.ShowProtected;
             filters.Size = this.SelectedSizeFilter.Value;
             filters.InstallDate = this.SelectedDateFilter.Value;
+            filters.SizeMinBytes = SizeScale.ToMinBytes(this.SizeLowerPosition);
+            filters.SizeMaxBytes = SizeScale.ToMaxBytes(this.SizeUpperPosition);
+            filters.DateFrom = this.DateFrom;
+            filters.DateTo = this.DateTo;
             filters.HiddenSources = [.. this.SourceFilters.Where(f => !f.IsChecked).Select(f => f.Source)];
         }
 

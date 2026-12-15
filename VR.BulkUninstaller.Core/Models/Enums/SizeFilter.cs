@@ -7,5 +7,10 @@ namespace VR.BulkUninstaller.Core.Models.Enums
         Over1Gb,
         Over10Gb,
         Unknown,
+
+        /// <summary>
+        /// Own range: <see cref="Settings.FilterSettings.SizeMinBytes"/> to <see cref="Settings.FilterSettings.SizeMaxBytes"/>.
+        /// </summary>
+        Custom,
     }
 }

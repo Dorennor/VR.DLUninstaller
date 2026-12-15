@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="clr-namespace:VR.BulkUninstaller.Controls"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:vm="clr-namespace:VR.BulkUninstaller.ViewModels"
     Title="{Binding ApplicationTitle}"
@@ -219,6 +220,19 @@
                             SelectedItem="{Binding SelectedSizeFilter}"
                             Style="{StaticResource ChipList}" />
 
+                        <DockPanel Margin="6,6,4,0">
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                Text="{Binding SizeRangeText}" />
+                        </DockPanel>
+                        <controls:RangeSlider
+                            Margin="0,6,0,0"
+                            LowerValue="{Binding SizeLowerPosition}"
+                            Maximum="{Binding SizeSliderMaximum}"
+                            Minimum="0"
+                            UpperValue="{Binding SizeUpperPosition}" />
+
                         <TextBlock
                             Margin="6,16,0,8"
                             Style="{StaticResource PaneHeader}"
@@ -229,6 +243,38 @@
                             ItemsSource="{Binding DateFilterOptions}"
                             SelectedItem="{Binding SelectedDateFilter}"
                             Style="{StaticResource ChipList}" />
+
+                        <Grid Margin="6,6,4,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock
+                                Margin="0,0,10,0"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                Text="From" />
+                            <DatePicker
+                                Grid.Column="1"
+                                Margin="0,0,0,6"
+                                SelectedDate="{Binding DateFrom}" />
+                            <TextBlock
+                                Grid.Row="1"
+                                Margin="0,0,10,0"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                Text="To" />
+                            <DatePicker
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                SelectedDate="{Binding DateTo}" />
+                        </Grid>
 
                         <TextBlock
                             Margin="6,16,0,6"

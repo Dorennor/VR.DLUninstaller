@@ -9,7 +9,7 @@ namespace VR.BulkUninstaller.Core.Models.Settings
     {
         public AppTheme Theme { get; set; } = AppTheme.System;
 
-        public AccentPreset Accent { get; set; } = AccentPreset.Teal;
+        public AccentPreset Accent { get; set; } = AccentPreset.Windows;
 
         /// <summary>
         /// App list columns: visibility, width and order. Columns missing here use their defaults.

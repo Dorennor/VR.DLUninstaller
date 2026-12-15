@@ -25,10 +25,10 @@ namespace VR.BulkUninstaller.Core.Helpers
             if (filters.HiddenSources.Contains(app.Source))
                 return false;
 
-            if (!MatchesSize(app.SizeBytes, filters.Size))
+            if (!MatchesSize(app.SizeBytes, filters))
                 return false;
 
-            if (!MatchesDate(app.InstallDate, filters.InstallDate, today))
+            if (!MatchesDate(app.InstallDate, filters, today))
                 return false;
 
             return MatchesSearch(app, search);
@@ -46,10 +46,13 @@ namespace VR.BulkUninstaller.Core.Helpers
                 || app.InstallLocation.Contains(text, StringComparison.CurrentCultureIgnoreCase);
         }
 
-        private static bool MatchesSize(long? size, SizeFilter filter)
+        private static bool MatchesSize(long? size, FilterSettings filters)
         {
-            switch (filter)
+            switch (filters.Size)
             {
+                case SizeFilter.Custom:
+                    return InRange(size, filters.SizeMinBytes, filters.SizeMaxBytes);
+
                 case SizeFilter.Over100Mb:
                     return size >= 100 * Mb;
 
@@ -67,10 +70,13 @@ namespace VR.BulkUninstaller.Core.Helpers
             }
         }
 
-        private static bool MatchesDate(DateTime? date, DateFilter filter, DateTime today)
+        private static bool MatchesDate(DateTime? date, FilterSettings filters, DateTime today)
         {
-            switch (filter)
+            switch (filters.InstallDate)
             {
+                case DateFilter.Custom:
+                    return InRange(date?.Date, filters.DateFrom?.Date, filters.DateTo?.Date);
+
                 case DateFilter.Last7Days:
                     return date >= today.AddDays(-7);
 
@@ -89,6 +95,24 @@ namespace VR.BulkUninstaller.Core.Helpers
                 default:
                     return true;
             }
+        }
+
+        /// <summary>
+        /// Inclusive range; an unknown value only passes when there are no bounds at all.
+        /// </summary>
+        private static bool InRange<T>(T? value, T? min, T? max)
+            where T : struct, IComparable<T>
+        {
+            if (min is null && max is null)
+                return true;
+
+            if (value is not { } known)
+                return false;
+
+            if (min is { } low && known.CompareTo(low) < 0)
+                return false;
+
+            return max is not { } high || known.CompareTo(high) <= 0;
         }
     }
 }

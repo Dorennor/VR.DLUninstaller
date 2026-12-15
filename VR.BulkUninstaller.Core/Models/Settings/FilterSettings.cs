@@ -15,5 +15,25 @@ namespace VR.BulkUninstaller.Core.Models.Settings
         public SizeFilter Size { get; set; }
 
         public DateFilter InstallDate { get; set; }
+
+        /// <summary>
+        /// Lower bound for <see cref="SizeFilter.Custom"/>; null = none.
+        /// </summary>
+        public long? SizeMinBytes { get; set; }
+
+        /// <summary>
+        /// Upper bound for <see cref="SizeFilter.Custom"/>; null = none.
+        /// </summary>
+        public long? SizeMaxBytes { get; set; }
+
+        /// <summary>
+        /// First day for <see cref="DateFilter.Custom"/>; null = none.
+        /// </summary>
+        public DateTime? DateFrom { get; set; }
+
+        /// <summary>
+        /// Last day (inclusive) for <see cref="DateFilter.Custom"/>; null = none.
+        /// </summary>
+        public DateTime? DateTo { get; set; }
     }
 }

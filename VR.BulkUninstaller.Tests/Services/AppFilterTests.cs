@@ -73,6 +73,47 @@ namespace VR.BulkUninstaller.Tests.Services
             return AppFilter.Matches(CreateApp(), new(), search, Today);
         }
 
+        [TestCase(100L, null, 150L, ExpectedResult = true)]
+        [TestCase(100L, 200L, 200L, ExpectedResult = true)]
+        [TestCase(100L, 200L, 99L, ExpectedResult = false)]
+        [TestCase(null, 200L, 201L, ExpectedResult = false)]
+        [TestCase(100L, null, null, ExpectedResult = false)]
+        [TestCase(null, null, null, ExpectedResult = true)]
+        public bool FiltersByCustomSizeRange(long? min, long? max, long? size)
+        {
+            var filters = new FilterSettings { Size = SizeFilter.Custom, SizeMinBytes = min, SizeMaxBytes = max };
+
+            return AppFilter.Matches(CreateApp(size: size), filters, null, Today);
+        }
+
+        [TestCase("2026-01-01", "2026-03-31", "2026-03-31", ExpectedResult = true)]
+        [TestCase("2026-01-01", "2026-03-31", "2026-04-01", ExpectedResult = false)]
+        [TestCase("2026-01-01", null, "2025-12-31", ExpectedResult = false)]
+        [TestCase(null, "2026-03-31", "2020-05-05", ExpectedResult = true)]
+        [TestCase("2026-01-01", null, null, ExpectedResult = false)]
+        public bool FiltersByCustomDateRange(string? from, string? to, string? date)
+        {
+            var filters = new FilterSettings
+            {
+                InstallDate = DateFilter.Custom,
+                DateFrom = ParseDate(from),
+                DateTo = ParseDate(to),
+            };
+
+            // The time of day must not matter for the inclusive last day.
+            var installDate = ParseDate(date)?.AddHours(23);
+
+            return AppFilter.Matches(CreateApp(installDate: installDate), filters, null, Today);
+        }
+
+        private static DateTime? ParseDate(string? text)
+        {
+            if (text is null)
+                return null;
+
+            return DateTime.Parse(text, System.Globalization.CultureInfo.InvariantCulture);
+        }
+
         private static InstalledApp CreateApp(
             AppSource source = AppSource.Registry,
             bool isSystemComponent = false,

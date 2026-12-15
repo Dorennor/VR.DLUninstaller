@@ -8,5 +8,10 @@ namespace VR.BulkUninstaller.Core.Models.Enums
         LastYear,
         OlderThanYear,
         Unknown,
+
+        /// <summary>
+        /// Own range: <see cref="Settings.FilterSettings.DateFrom"/> to <see cref="Settings.FilterSettings.DateTo"/>.
+        /// </summary>
+        Custom,
     }
 }
