@@ -25,10 +25,11 @@ namespace VR.BulkUninstaller.ViewModels
         private readonly TimeProvider timeProvider;
         private bool isRestoringFilters;
         private bool isApplyingRange;
+        private readonly AppLanguage startupLanguage;
 
         // Selected when the user drags the slider or picks dates; not shown as a chip.
-        private readonly ChoiceOption<SizeFilter> customSizeOption = new(SizeFilter.Custom, "Custom");
-        private readonly ChoiceOption<DateFilter> customDateOption = new(DateFilter.Custom, "Custom");
+        private readonly ChoiceOption<SizeFilter> customSizeOption = new(SizeFilter.Custom, Loc.Get("Custom"));
+        private readonly ChoiceOption<DateFilter> customDateOption = new(DateFilter.Custom, Loc.Get("Custom"));
 
         [ObservableProperty]
         private bool isLoading;
@@ -106,6 +107,10 @@ namespace VR.BulkUninstaller.ViewModels
         private ChoiceOption<AccentPreset> selectedAccent;
 
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsRestartNeeded))]
+        private ChoiceOption<AppLanguage> selectedLanguage;
+
+        [ObservableProperty]
         private bool showFilterPane;
 
         [ObservableProperty]
@@ -139,6 +144,8 @@ namespace VR.BulkUninstaller.ViewModels
             this.selectedDateFilter = this.DateFilterOptions[0];
             this.selectedTheme = this.ThemeOptions[0];
             this.selectedAccent = this.AccentOptions[0];
+            this.selectedLanguage = this.LanguageOptions[0];
+            this.startupLanguage = settings.Language;
             this.RestoreFromSettings();
             this.UpdateSizeRangeText();
         }
@@ -162,38 +169,52 @@ namespace VR.BulkUninstaller.ViewModels
 
         public IReadOnlyList<ChoiceOption<SizeFilter>> SizeFilterOptions { get; } =
         [
-            new(SizeFilter.Any, "Any size"),
-            new(SizeFilter.Over100Mb, "Over 100 MB"),
-            new(SizeFilter.Over1Gb, "Over 1 GB"),
-            new(SizeFilter.Over10Gb, "Over 10 GB"),
-            new(SizeFilter.Unknown, "Unknown size"),
+            new(SizeFilter.Any, Loc.Get("Size_Any")),
+            new(SizeFilter.Over100Mb, Loc.Get("Size_Over100Mb")),
+            new(SizeFilter.Over1Gb, Loc.Get("Size_Over1Gb")),
+            new(SizeFilter.Over10Gb, Loc.Get("Size_Over10Gb")),
+            new(SizeFilter.Unknown, Loc.Get("Size_Unknown")),
         ];
 
         public IReadOnlyList<ChoiceOption<DateFilter>> DateFilterOptions { get; } =
         [
-            new(DateFilter.Any, "Any time"),
-            new(DateFilter.Last7Days, "Last 7 days"),
-            new(DateFilter.Last30Days, "Last 30 days"),
-            new(DateFilter.LastYear, "Last year"),
-            new(DateFilter.OlderThanYear, "Older than a year"),
-            new(DateFilter.Unknown, "Unknown date"),
+            new(DateFilter.Any, Loc.Get("Date_Any")),
+            new(DateFilter.Last7Days, Loc.Get("Date_Last7Days")),
+            new(DateFilter.Last30Days, Loc.Get("Date_Last30Days")),
+            new(DateFilter.LastYear, Loc.Get("Date_LastYear")),
+            new(DateFilter.OlderThanYear, Loc.Get("Date_OlderThanYear")),
+            new(DateFilter.Unknown, Loc.Get("Date_Unknown")),
         ];
 
         public IReadOnlyList<ChoiceOption<AppTheme>> ThemeOptions { get; } =
         [
-            new(AppTheme.System, "Like Windows"),
-            new(AppTheme.Dark, "Dark"),
-            new(AppTheme.Light, "Light"),
+            new(AppTheme.System, Loc.Get("Theme_System")),
+            new(AppTheme.Dark, Loc.Get("Theme_Dark")),
+            new(AppTheme.Light, Loc.Get("Theme_Light")),
         ];
+
+        /// <summary>
+        /// Each language in its own name, so it can be found whatever language is on.
+        /// </summary>
+        public IReadOnlyList<ChoiceOption<AppLanguage>> LanguageOptions { get; } =
+        [
+            new(AppLanguage.English, "English"),
+            new(AppLanguage.Ukrainian, "Українська"),
+        ];
+
+        /// <summary>
+        /// The language changes at the next start; the appearance flyout offers a restart meanwhile.
+        /// </summary>
+        public bool IsRestartNeeded => this.SelectedLanguage.Value != this.startupLanguage;
 
         public IReadOnlyList<ChoiceOption<AccentPreset>> AccentOptions { get; } =
         [
-            new(AccentPreset.Teal, "Teal"),
-            new(AccentPreset.Violet, "Violet"),
-            new(AccentPreset.Coral, "Coral"),
-            new(AccentPreset.Blue, "Blue"),
-            new(AccentPreset.Amber, "Amber"),
-            new(AccentPreset.Windows, "Windows accent"),
+            new(AccentPreset.Teal, Loc.Get("Accent_Teal")),
+            new(AccentPreset.Violet, Loc.Get("Accent_Violet")),
+            new(AccentPreset.Coral, Loc.Get("Accent_Coral")),
+            new(AccentPreset.Blue, Loc.Get("Accent_Blue")),
+            new(AccentPreset.Amber, Loc.Get("Accent_Amber")),
+            new(AccentPreset.Windows, Loc.Get("Accent_Windows")),
         ];
 
         public void SaveSettings()
@@ -209,7 +230,7 @@ namespace VR.BulkUninstaller.ViewModels
 
             this.IsLoading = true;
             this.IsProgressIndeterminate = true;
-            this.ProgressText = "Looking for installed apps...";
+            this.ProgressText = Loc.Get("Loading");
             this.ProgressDetail = string.Empty;
 
             try
@@ -465,7 +486,7 @@ namespace VR.BulkUninstaller.ViewModels
             var min = SizeScale.ToMinBytes(this.SizeLowerPosition);
             var max = SizeScale.ToMaxBytes(this.SizeUpperPosition);
             var from = SizeFormatter.Format(min ?? 0);
-            var to = "no limit";
+            var to = Loc.Get("NoLimit");
 
             if (max is { } upper)
                 to = SizeFormatter.Format(upper);
@@ -481,6 +502,11 @@ namespace VR.BulkUninstaller.ViewModels
         partial void OnSelectedAccentChanged(ChoiceOption<AccentPreset> value)
         {
             this.Settings.Accent = value.Value;
+        }
+
+        partial void OnSelectedLanguageChanged(ChoiceOption<AppLanguage> value)
+        {
+            this.Settings.Language = value.Value;
         }
 
         partial void OnShowFilterPaneChanged(bool value)
@@ -525,6 +551,7 @@ namespace VR.BulkUninstaller.ViewModels
 
                 this.SelectedTheme = this.ThemeOptions.FirstOrDefault(o => o.Value == this.Settings.Theme) ?? this.ThemeOptions[0];
                 this.SelectedAccent = this.AccentOptions.FirstOrDefault(o => o.Value == this.Settings.Accent) ?? this.AccentOptions[0];
+                this.SelectedLanguage = this.LanguageOptions.FirstOrDefault(o => o.Value == this.Settings.Language) ?? this.LanguageOptions[0];
                 this.ShowFilterPane = this.Settings.ShowFilterPane;
                 this.ShowDetailsPane = this.Settings.ShowDetailsPane;
                 this.PreferQuietUninstall = this.Settings.PreferQuietUninstall;

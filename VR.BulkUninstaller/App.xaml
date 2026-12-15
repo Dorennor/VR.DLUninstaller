@@ -18,6 +18,7 @@
             <converters:NullToVisibilityConverter x:Key="NullToCollapsed" />
             <converters:RatioToWidthConverter x:Key="RatioToWidth" />
             <converters:EmptyToCollapsedConverter x:Key="EmptyToCollapsed" />
+            <converters:LocFormatConverter x:Key="Format" />
             <converters:EmptyToCollapsedConverter x:Key="EmptyToVisible" IsInverted="True" />
 
             <!--

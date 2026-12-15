@@ -17,32 +17,7 @@ namespace VR.BulkUninstaller.Helpers
 
         public static string GetText(UninstallState state)
         {
-            switch (state)
-            {
-                case UninstallState.Uninstalling:
-                    return "Uninstalling...";
-
-                case UninstallState.Completed:
-                    return "Done";
-
-                case UninstallState.Failed:
-                    return "Failed";
-
-                case UninstallState.Skipped:
-                    return "Skipped";
-
-                case UninstallState.Protected:
-                    return "Protected, skipped";
-
-                case UninstallState.Invalid:
-                    return "Already gone";
-
-                case UninstallState.Paused:
-                    return "Paused";
-
-                default:
-                    return "Waiting";
-            }
+            return Loc.Get("State_" + state);
         }
 
         public static Brush GetBrush(UninstallState state)
@@ -71,20 +46,7 @@ namespace VR.BulkUninstaller.Helpers
 
         public static string GetText(LeftoverConfidence confidence)
         {
-            switch (confidence)
-            {
-                case LeftoverConfidence.VeryGood:
-                    return "Very sure";
-
-                case LeftoverConfidence.Good:
-                    return "Sure";
-
-                case LeftoverConfidence.Questionable:
-                    return "Unsure";
-
-                default:
-                    return "Unlikely";
-            }
+            return Loc.Get("Confidence_" + confidence);
         }
 
         public static Brush GetBrush(LeftoverConfidence confidence)

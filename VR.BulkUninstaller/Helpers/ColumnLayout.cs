@@ -11,13 +11,24 @@ namespace VR.BulkUninstaller.Helpers
     /// </summary>
     public static class ColumnLayout
     {
-        private static readonly HashSet<string> HiddenByDefault = ["Install folder", "Uninstall command", "Registry key"];
+        /// <summary>
+        /// Stable column id for the saved layout (headers are translated, so they can't be the key).
+        /// </summary>
+        public static readonly DependencyProperty KeyProperty =
+            DependencyProperty.RegisterAttached("Key", typeof(string), typeof(ColumnLayout), new PropertyMetadata(null));
+
+        private static readonly HashSet<string> HiddenByDefault = ["InstallFolder", "UninstallCommand", "RegistryKey"];
 
         private static readonly HashSet<string> AlwaysVisible = ["Name"];
 
-        public static string? GetKey(DataGridColumn column)
+        public static string? GetKey(DependencyObject column)
         {
-            return column.Header as string;
+            return (string?)column.GetValue(KeyProperty);
+        }
+
+        public static void SetKey(DependencyObject column, string? value)
+        {
+            column.SetValue(KeyProperty, value);
         }
 
         public static void Apply(DataGrid grid, IReadOnlyList<ColumnSettings> saved)
@@ -92,7 +103,7 @@ namespace VR.BulkUninstaller.Helpers
 
                 var item = new MenuItem
                 {
-                    Header = key,
+                    Header = column.Header,
                     IsCheckable = true,
                     IsChecked = column.Visibility == Visibility.Visible,
                     IsEnabled = !AlwaysVisible.Contains(key),

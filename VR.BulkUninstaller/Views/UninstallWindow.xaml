@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:helpers="clr-namespace:VR.BulkUninstaller.Helpers"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:vm="clr-namespace:VR.BulkUninstaller.ViewModels"
@@ -115,28 +116,28 @@
                 DockPanel.Dock="Top"
                 FontSize="22"
                 FontWeight="SemiBold"
-                Text="Ready to uninstall" />
+                Text="{helpers:Tr Wizard_ReadyTitle}" />
             <TextBlock
                 Margin="0,4,0,14"
                 DockPanel.Dock="Top"
                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                Text="Uninstallers run one after another. Afterwards the leftovers of the removed apps are searched, and you choose what to delete."
+                Text="{helpers:Tr Wizard_ReadyText}"
                 TextWrapping="Wrap" />
             <ui:InfoBar
-                Title="Simulation mode"
+                Title="{helpers:Tr Wizard_SimTitle}"
                 Margin="0,0,0,12"
                 DockPanel.Dock="Top"
                 IsClosable="False"
                 IsOpen="{Binding IsSimulation}"
-                Message="Nothing will be removed: uninstallers are not started and leftovers are not deleted."
+                Message="{helpers:Tr Wizard_SimText}"
                 Severity="Informational" />
             <ui:InfoBar
-                Title="Protected apps are skipped"
+                Title="{helpers:Tr Wizard_ProtTitle}"
                 Margin="0,0,0,12"
                 DockPanel.Dock="Top"
                 IsClosable="False"
                 IsOpen="{Binding HasProtectedTargets}"
-                Message="Some selected apps are marked as not removable by their installer."
+                Message="{helpers:Tr Wizard_ProtText}"
                 Severity="Warning" />
             <DockPanel Margin="0,14,0,0" DockPanel.Dock="Bottom">
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -144,20 +145,20 @@
                         Margin="0,0,8,0"
                         Command="{Binding CloseCommand}"
                         Style="{StaticResource FlatButton}"
-                        Content="Cancel" />
+                        Content="{helpers:Tr Cancel}" />
                     <Button
                         Command="{Binding StartCommand}"
                         Style="{StaticResource AccentButton}">
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon Margin="0,0,8,0" Symbol="Delete24" />
-                            <TextBlock Text="Uninstall" />
+                            <TextBlock Text="{helpers:Tr Uninstall}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
                 <ui:ToggleSwitch
-                    Content="Quiet when possible"
+                    Content="{helpers:Tr QuietWhenPossible}"
                     IsChecked="{Binding PreferQuiet}"
-                    ToolTip="Use the uninstaller's silent mode when it has one" />
+                    ToolTip="{helpers:Tr Quiet_Tip}" />
             </DockPanel>
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <ItemsControl ItemTemplate="{StaticResource AppRowTemplate}" ItemsSource="{Binding Rows}" />
@@ -173,12 +174,12 @@
                 DockPanel.Dock="Top"
                 FontSize="22"
                 FontWeight="SemiBold"
-                Text="Uninstalling..." />
+                Text="{helpers:Tr Wizard_UninstallingTitle}" />
             <TextBlock
                 Margin="0,4,0,14"
                 DockPanel.Dock="Top"
                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                Text="Answer the uninstaller windows that open. If one is stuck or you closed it, skip it."
+                Text="{helpers:Tr Wizard_UninstallingText}"
                 TextWrapping="Wrap" />
             <StackPanel
                 Margin="0,14,0,0"
@@ -191,7 +192,7 @@
                     Style="{StaticResource FlatButton}">
                     <StackPanel Orientation="Horizontal">
                         <ui:SymbolIcon Margin="0,0,8,0" Symbol="Next24" />
-                        <TextBlock Text="Skip current" />
+                        <TextBlock Text="{helpers:Tr SkipCurrent}" />
                     </StackPanel>
                 </Button>
                 <Button
@@ -199,7 +200,7 @@
                     Style="{StaticResource FlatButton}">
                     <StackPanel Orientation="Horizontal">
                         <ui:SymbolIcon Margin="0,0,8,0" Symbol="Stop24" />
-                        <TextBlock Text="Stop after current" />
+                        <TextBlock Text="{helpers:Tr StopAfterCurrent}" />
                     </StackPanel>
                 </Button>
             </StackPanel>
@@ -241,12 +242,12 @@
                 DockPanel.Dock="Top"
                 FontSize="22"
                 FontWeight="SemiBold"
-                Text="Leftovers found" />
+                Text="{helpers:Tr Wizard_LeftoversTitle}" />
             <TextBlock
                 Margin="0,4,0,12"
                 DockPanel.Dock="Top"
                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                Text="Items the search is sure about are checked. Files and folders go to the Recycle Bin; registry items are exported to a .reg backup first."
+                Text="{helpers:Tr Wizard_LeftoversText}"
                 TextWrapping="Wrap" />
             <DockPanel Margin="0,0,0,8" DockPanel.Dock="Top">
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -254,19 +255,19 @@
                         Margin="0,0,4,0"
                         Style="{StaticResource FlatButton}"
                         Command="{Binding CheckAllLeftoversCommand}"
-                        ToolTip="Check all shown">
+                        ToolTip="{helpers:Tr CheckAllShown}">
                         <ui:SymbolIcon Symbol="CheckboxChecked24" />
                     </Button>
                     <Button
                         Style="{StaticResource FlatButton}"
                         Command="{Binding UncheckAllLeftoversCommand}"
-                        ToolTip="Uncheck all">
+                        ToolTip="{helpers:Tr UncheckAll}">
                         <ui:SymbolIcon Symbol="CheckboxUnchecked24" />
                     </Button>
                 </StackPanel>
                 <CheckBox
                     HorizontalAlignment="Left"
-                    Content="Show unlikely matches"
+                    Content="{helpers:Tr ShowUnlikely}"
                     IsChecked="{Binding ShowUnlikely}"
                     Style="{StaticResource FilterRow}" />
             </DockPanel>
@@ -276,20 +277,20 @@
                         Margin="0,0,8,0"
                         Command="{Binding SkipLeftoversCommand}"
                         Style="{StaticResource FlatButton}"
-                        Content="Keep all" />
+                        Content="{helpers:Tr KeepAll}" />
                     <Button
                         Command="{Binding RemoveLeftoversCommand}"
                         Style="{StaticResource AccentButton}">
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon Margin="0,0,8,0" Symbol="Delete24" />
-                            <TextBlock Text="{Binding CheckedLeftoverCount, StringFormat=Remove {0} items}" />
+                            <TextBlock Text="{Binding CheckedLeftoverCount, Converter={StaticResource Format}, ConverterParameter=RemoveItems}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
                 <TextBlock
                     VerticalAlignment="Center"
                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                    Text="Double-click an item to open it." />
+                    Text="{helpers:Tr DoubleClickHint}" />
             </DockPanel>
             <ListView
                 ItemsSource="{Binding LeftoversView}"
@@ -391,13 +392,13 @@
                     Style="{StaticResource FlatButton}">
                     <StackPanel Orientation="Horizontal">
                         <ui:SymbolIcon Margin="0,0,8,0" Symbol="FolderOpen24" />
-                        <TextBlock Text="Open backup folder" />
+                        <TextBlock Text="{helpers:Tr OpenBackupFolder}" />
                     </StackPanel>
                 </Button>
                 <Button
                     Command="{Binding CloseCommand}"
                     Style="{StaticResource AccentButton}"
-                    Content="Close" />
+                    Content="{helpers:Tr Close}" />
             </StackPanel>
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <ItemsControl ItemsSource="{Binding SummaryDetails}">

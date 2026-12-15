@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>  <data name="Rescan" xml:space="preserve"><value>Rescan</value></data>
+  <data name="Rescan_Tip" xml:space="preserve"><value>Scan for installed apps again (F5)</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Theme" xml:space="preserve"><value>THEME</value></data>
+  <data name="Accent" xml:space="preserve"><value>ACCENT</value></data>
+  <data name="Panes" xml:space="preserve"><value>PANES</value></data>
+  <data name="Language" xml:space="preserve"><value>LANGUAGE</value></data>
+  <data name="RestartToApply" xml:space="preserve"><value>The new language applies after a restart.</value></data>
+  <data name="Restart" xml:space="preserve"><value>Restart now</value></data>
+  <data name="Pane_Filters" xml:space="preserve"><value>Filters</value></data>
+  <data name="Pane_Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Stat_AppsShown" xml:space="preserve"><value>apps shown</value></data>
+  <data name="Stat_DiskSpace" xml:space="preserve"><value>disk space</value></data>
+  <data name="Stat_Selected" xml:space="preserve"><value>selected</value></data>
+  <data name="Sources" xml:space="preserve"><value>SOURCES</value></data>
+  <data name="Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="SizeHeader" xml:space="preserve"><value>SIZE</value></data>
+  <data name="InstalledHeader" xml:space="preserve"><value>INSTALLED</value></data>
+  <data name="AlsoShow" xml:space="preserve"><value>ALSO SHOW</value></data>
+  <data name="SystemComponents" xml:space="preserve"><value>System components</value></data>
+  <data name="Updates" xml:space="preserve"><value>Updates</value></data>
+  <data name="ProtectedApps" xml:space="preserve"><value>Protected apps</value></data>
+  <data name="From" xml:space="preserve"><value>From</value></data>
+  <data name="To" xml:space="preserve"><value>To</value></data>
+  <data name="NoLimit" xml:space="preserve"><value>no limit</value></data>
+  <data name="CheckAllShown" xml:space="preserve"><value>Check every app shown</value></data>
+  <data name="UncheckAll" xml:space="preserve"><value>Uncheck all</value></data>
+  <data name="Columns_Tip" xml:space="preserve"><value>Choose columns (or right-click a column header)</value></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>Search by name, publisher or folder</value></data>
+  <data name="ClearSearch_Tip" xml:space="preserve"><value>Clear (Esc)</value></data>
+  <data name="Col_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Col_Publisher" xml:space="preserve"><value>Publisher</value></data>
+  <data name="Col_Version" xml:space="preserve"><value>Version</value></data>
+  <data name="Col_Installed" xml:space="preserve"><value>Installed</value></data>
+  <data name="Col_Size" xml:space="preserve"><value>Size</value></data>
+  <data name="Col_Source" xml:space="preserve"><value>Source</value></data>
+  <data name="Col_InstallFolder" xml:space="preserve"><value>Install folder</value></data>
+  <data name="Col_UninstallCommand" xml:space="preserve"><value>Uninstall command</value></data>
+  <data name="Col_QuietUninstallCommand" xml:space="preserve"><value>Quiet uninstall command</value></data>
+  <data name="Col_RegistryKey" xml:space="preserve"><value>Registry key</value></data>
+  <data name="Details_Empty" xml:space="preserve"><value>Select an app to see its details</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="Registry" xml:space="preserve"><value>Registry</value></data>
+  <data name="QuietWhenPossible" xml:space="preserve"><value>Quiet when possible</value></data>
+  <data name="Quiet_Tip" xml:space="preserve"><value>Use the uninstaller&apos;s silent mode when it has one</value></data>
+  <data name="Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Uninstall" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="Loading" xml:space="preserve"><value>Looking for installed apps...</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="DateFromFiles" xml:space="preserve"><value>{0} (from file dates: the app reported none or an impossible one)</value></data>
+  <data name="Custom" xml:space="preserve"><value>Custom</value></data>
+  <data name="Size_Any" xml:space="preserve"><value>Any size</value></data>
+  <data name="Size_Over100Mb" xml:space="preserve"><value>Over 100 MB</value></data>
+  <data name="Size_Over1Gb" xml:space="preserve"><value>Over 1 GB</value></data>
+  <data name="Size_Over10Gb" xml:space="preserve"><value>Over 10 GB</value></data>
+  <data name="Size_Unknown" xml:space="preserve"><value>Unknown size</value></data>
+  <data name="Date_Any" xml:space="preserve"><value>Any time</value></data>
+  <data name="Date_Last7Days" xml:space="preserve"><value>Last 7 days</value></data>
+  <data name="Date_Last30Days" xml:space="preserve"><value>Last 30 days</value></data>
+  <data name="Date_LastYear" xml:space="preserve"><value>Last year</value></data>
+  <data name="Date_OlderThanYear" xml:space="preserve"><value>Older than a year</value></data>
+  <data name="Date_Unknown" xml:space="preserve"><value>Unknown date</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Like Windows</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Accent_Teal" xml:space="preserve"><value>Teal</value></data>
+  <data name="Accent_Violet" xml:space="preserve"><value>Violet</value></data>
+  <data name="Accent_Coral" xml:space="preserve"><value>Coral</value></data>
+  <data name="Accent_Blue" xml:space="preserve"><value>Blue</value></data>
+  <data name="Accent_Amber" xml:space="preserve"><value>Amber</value></data>
+  <data name="Accent_Windows" xml:space="preserve"><value>Windows accent</value></data>
+  <data name="Source_Registry" xml:space="preserve"><value>Installer</value></data>
+  <data name="Source_Msi" xml:space="preserve"><value>MSI</value></data>
+  <data name="Source_Store" xml:space="preserve"><value>Store</value></data>
+  <data name="Source_WindowsFeature" xml:space="preserve"><value>Windows feature</value></data>
+  <data name="Source_WindowsUpdate" xml:space="preserve"><value>Windows update</value></data>
+  <data name="Source_Orphan" xml:space="preserve"><value>Orphaned folder</value></data>
+  <data name="Source_Unknown" xml:space="preserve"><value>Other</value></data>
+  <data name="State_Uninstalling" xml:space="preserve"><value>Uninstalling...</value></data>
+  <data name="State_Completed" xml:space="preserve"><value>Done</value></data>
+  <data name="State_Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="State_Skipped" xml:space="preserve"><value>Skipped</value></data>
+  <data name="State_Protected" xml:space="preserve"><value>Protected, skipped</value></data>
+  <data name="State_Invalid" xml:space="preserve"><value>Already gone</value></data>
+  <data name="State_Paused" xml:space="preserve"><value>Paused</value></data>
+  <data name="State_Waiting" xml:space="preserve"><value>Waiting</value></data>
+  <data name="Confidence_VeryGood" xml:space="preserve"><value>Very sure</value></data>
+  <data name="Confidence_Good" xml:space="preserve"><value>Sure</value></data>
+  <data name="Confidence_Questionable" xml:space="preserve"><value>Unsure</value></data>
+  <data name="Confidence_Bad" xml:space="preserve"><value>Unlikely</value></data>
+  <data name="Wizard_TitleOne" xml:space="preserve"><value>Uninstall {0}</value></data>
+  <data name="Wizard_TitleMany" xml:space="preserve"><value>Uninstall {0} apps</value></data>
+  <data name="Wizard_ReadyTitle" xml:space="preserve"><value>Ready to uninstall</value></data>
+  <data name="Wizard_ReadyText" xml:space="preserve"><value>Uninstallers run one after another. Afterwards the leftovers of the removed apps are searched, and you choose what to delete.</value></data>
+  <data name="Wizard_SimTitle" xml:space="preserve"><value>Simulation mode</value></data>
+  <data name="Wizard_SimText" xml:space="preserve"><value>Nothing will be removed: uninstallers are not started and leftovers are not deleted.</value></data>
+  <data name="Wizard_ProtTitle" xml:space="preserve"><value>Protected apps are skipped</value></data>
+  <data name="Wizard_ProtText" xml:space="preserve"><value>Some selected apps are marked as not removable by their installer.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Wizard_UninstallingTitle" xml:space="preserve"><value>Uninstalling...</value></data>
+  <data name="Wizard_UninstallingText" xml:space="preserve"><value>Answer the uninstaller windows that open. If one is stuck or you closed it, skip it.</value></data>
+  <data name="SkipCurrent" xml:space="preserve"><value>Skip current</value></data>
+  <data name="StopAfterCurrent" xml:space="preserve"><value>Stop after current</value></data>
+  <data name="Wizard_LeftoversTitle" xml:space="preserve"><value>Leftovers found</value></data>
+  <data name="Wizard_LeftoversText" xml:space="preserve"><value>Items the search is sure about are checked. Files and folders go to the Recycle Bin; registry items are exported to a .reg backup first.</value></data>
+  <data name="ShowUnlikely" xml:space="preserve"><value>Show unlikely matches</value></data>
+  <data name="KeepAll" xml:space="preserve"><value>Keep all</value></data>
+  <data name="RemoveItems" xml:space="preserve"><value>Remove {0} items</value></data>
+  <data name="DoubleClickHint" xml:space="preserve"><value>Double-click an item to open it.</value></data>
+  <data name="OpenBackupFolder" xml:space="preserve"><value>Open backup folder</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Wizard_Searching" xml:space="preserve"><value>Looking for leftovers...</value></data>
+  <data name="Wizard_Removing" xml:space="preserve"><value>Removing leftovers...</value></data>
+  <data name="Summary_Done" xml:space="preserve"><value>{0} of {1} uninstalled</value></data>
+  <data name="Summary_Simulation" xml:space="preserve"><value>{0} (simulation: nothing was really removed)</value></data>
+  <data name="Summary_Removed" xml:space="preserve"><value>{0} leftovers removed. Files and folders are in the Recycle Bin; registry items were exported first.</value></data>
+  <data name="Summary_NoneRemoved" xml:space="preserve"><value>No leftovers were removed.</value></data>
+  <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Protected, not offered: {0}</value></data>
+  <data name="Summary_NotRemoved" xml:space="preserve"><value>Not removed: {0}</value></data>
+  <data name="Summary_Failed" xml:space="preserve"><value>Failed: {0} {1}</value></data>
+  <data name="Wizard_WaitStep" xml:space="preserve"><value>Wait until this step finishes (or skip the current uninstaller).</value></data>
+  <data name="Error_Title" xml:space="preserve"><value>Bulk Uninstaller — error</value></data>
+</root>

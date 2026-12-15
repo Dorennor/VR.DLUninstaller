@@ -28,26 +28,15 @@ namespace VR.BulkUninstaller.Helpers
             switch (source)
             {
                 case AppSource.Registry:
-                    return "Installer";
-
                 case AppSource.Msi:
-                    return "MSI";
-
                 case AppSource.Store:
-                    return "Store";
-
                 case AppSource.WindowsFeature:
-                    return "Windows feature";
-
                 case AppSource.WindowsUpdate:
-                    return "Windows update";
-
                 case AppSource.Orphan:
-                    return "Orphaned folder";
-
                 case AppSource.Unknown:
-                    return "Other";
+                    return Loc.Get("Source_" + source);
 
+                // Product names (Steam, Chocolatey, Scoop, Oculus, ...) stay as they are.
                 default:
                     return source.ToString();
             }

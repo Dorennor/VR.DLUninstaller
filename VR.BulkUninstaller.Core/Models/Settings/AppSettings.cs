@@ -7,6 +7,11 @@ namespace VR.BulkUninstaller.Core.Models.Settings
     /// </summary>
     public class AppSettings
     {
+        /// <summary>
+        /// UI language (also used by the BCU core for its progress texts); applied at startup.
+        /// </summary>
+        public AppLanguage Language { get; set; } = AppLanguage.English;
+
         public AppTheme Theme { get; set; } = AppTheme.System;
 
         public AccentPreset Accent { get; set; } = AccentPreset.Windows;

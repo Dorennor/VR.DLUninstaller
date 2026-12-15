@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Input;
 
+using VR.BulkUninstaller.Helpers;
 using VR.BulkUninstaller.Models;
 using VR.BulkUninstaller.ViewModels;
 
@@ -36,7 +37,7 @@ namespace VR.BulkUninstaller.Views
             if (step is UninstallStep.Uninstalling or UninstallStep.Searching or UninstallStep.Removing)
             {
                 e.Cancel = true;
-                MessageBox.Show(this, "Wait until this step finishes (or skip the current uninstaller).", this.Title,
+                MessageBox.Show(this, Loc.Get("Wizard_WaitStep"), this.Title,
                     MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }

@@ -100,3 +100,11 @@ Main window (WPF-UI FluentWindow, Mica, light/dark/system theme + accent):
 - Submodule code: untouched, not reformatted, excluded from our analyzers.
 - UI language: English (like other apps); chat Ukrainian.
 - No GitHub releases / pushes unless asked; repo visibility decided later.
+
+## Requests 2026-12-15 (later)
+
+- [x] Theme "Like Windows" + Windows accent by default.
+- [x] Size range slider (min/max) and install date From/To filters next to the preset chips.
+- [ ] Localization: resource-based UI strings, English default, Ukrainian, switch in Appearance (restart to apply); the BCU core follows the app language (its progress texts came in the Windows language).
+- [ ] Settings: port everything from BCU's top settings panel and extend it with more options.
+- [ ] Fork BCU (private) to speed up the core: parallel MSI component lookup, faster duplicate merge (now each entry vs each entry). Measured scan ~8 s: registry 1.9, missing info 3.0 (waits on MSI lookup ~3), merge 1.2, info for merged 1.3; Windows updates 4.8 now run in parallel. Candidates for upstream PRs.

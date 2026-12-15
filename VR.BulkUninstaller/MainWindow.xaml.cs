@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -98,6 +99,18 @@ namespace VR.BulkUninstaller
         {
             this.SearchBox.Focus();
             this.SearchBox.SelectAll();
+        }
+
+        /// <summary>
+        /// Closing saves the settings (with the new language); the new instance inherits our elevation, so no second UAC prompt.
+        /// </summary>
+        private void OnRestartClick(object sender, RoutedEventArgs e)
+        {
+            this.AppearanceButton.IsChecked = false;
+            this.Close();
+
+            if (Environment.ProcessPath is { } path)
+                Process.Start(new ProcessStartInfo(path) { UseShellExecute = false });
         }
 
         private void OnClearSearchClick(object sender, RoutedEventArgs e)

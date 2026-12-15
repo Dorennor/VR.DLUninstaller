@@ -9,6 +9,7 @@ using VR.BulkUninstaller.Core.Interfaces;
 using VR.BulkUninstaller.Core.Models;
 using VR.BulkUninstaller.Core.Models.Enums;
 using VR.BulkUninstaller.Core.Models.Settings;
+using VR.BulkUninstaller.Helpers;
 using VR.BulkUninstaller.Interfaces;
 using VR.BulkUninstaller.Models;
 
@@ -110,9 +111,9 @@ namespace VR.BulkUninstaller.ViewModels
                 var count = this.Rows.Count;
 
                 if (count == 1)
-                    return $"Uninstall {this.Rows[0].App.Name}";
+                    return Loc.Format("Wizard_TitleOne", this.Rows[0].App.Name);
 
-                return $"Uninstall {count} apps";
+                return Loc.Format("Wizard_TitleMany", count);
             }
         }
 
@@ -185,7 +186,7 @@ namespace VR.BulkUninstaller.ViewModels
             }
 
             this.Step = UninstallStep.Removing;
-            this.BusyText = "Removing leftovers...";
+            this.BusyText = Loc.Get("Wizard_Removing");
             this.BusyDetail = string.Empty;
 
             var progress = new Progress<CatalogProgress>(report => this.BusyDetail = report.Detail ?? string.Empty);
@@ -281,14 +282,14 @@ namespace VR.BulkUninstaller.ViewModels
             }
 
             this.Step = UninstallStep.Searching;
-            this.BusyText = "Looking for leftovers...";
+            this.BusyText = Loc.Get("Wizard_Searching");
             this.BusyDetail = string.Empty;
 
             var progress = new Progress<CatalogProgress>(report => this.BusyDetail = report.Detail ?? report.Message);
             var result = await this.leftoverService.FindAsync(targets, this.allApps, progress, CancellationToken.None);
 
             foreach (var skipped in result.ProtectedSkipped)
-                this.SummaryDetails.Add("Protected, not offered: " + skipped);
+                this.SummaryDetails.Add(Loc.Format("Summary_ProtectedSkipped", skipped));
 
             foreach (var item in result.Items)
                 this.Leftovers.Add(this.CreateLeftoverRow(item));
@@ -330,28 +331,28 @@ namespace VR.BulkUninstaller.ViewModels
             var done = this.Rows.Count(row => row.State is UninstallState.Completed or UninstallState.Invalid);
             var failed = this.Rows.Where(row => row.State == UninstallState.Failed).ToList();
 
-            this.SummaryTitle = $"{done} of {this.Rows.Count} uninstalled";
+            this.SummaryTitle = Loc.Format("Summary_Done", done, this.Rows.Count);
 
             if (this.IsSimulation)
-                this.SummaryTitle += " (simulation: nothing was really removed)";
+                this.SummaryTitle = Loc.Format("Summary_Simulation", this.SummaryTitle);
 
             var lines = new List<string>();
 
             if (removal is not null)
             {
-                lines.Add($"{removal.Removed} leftovers removed. Files and folders are in the Recycle Bin; registry items were exported first.");
+                lines.Add(Loc.Format("Summary_Removed", removal.Removed));
                 this.BackupDirectory = removal.BackupDirectory;
 
                 foreach (var failure in removal.Failed)
-                    this.SummaryDetails.Add("Not removed: " + failure);
+                    this.SummaryDetails.Add(Loc.Format("Summary_NotRemoved", failure));
             }
             else
             {
-                lines.Add("No leftovers were removed.");
+                lines.Add(Loc.Get("Summary_NoneRemoved"));
             }
 
             foreach (var row in failed)
-                this.SummaryDetails.Add($"Failed: {row.App.Name} {row.Error}".TrimEnd());
+                this.SummaryDetails.Add(Loc.Format("Summary_Failed", row.App.Name, row.Error).TrimEnd());
 
             this.SummaryText = string.Join(Environment.NewLine, lines);
             this.Step = UninstallStep.Done;

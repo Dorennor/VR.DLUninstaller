@@ -114,12 +114,12 @@ namespace VR.BulkUninstaller.ViewModels
         private static string GetInstallDateDetails(InstalledApp app)
         {
             if (app.InstallDate is not { } date)
-                return "Unknown";
+                return Loc.Get("Unknown");
 
             var text = date.ToString("d", CultureInfo.CurrentCulture);
 
             if (app.InstallDateSource == InstallDateSource.FileTime)
-                return text + " (from file dates: the app reported none or an impossible one)";
+                return Loc.Format("DateFromFiles", text);
 
             return text;
         }

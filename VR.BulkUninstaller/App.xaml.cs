@@ -1,11 +1,15 @@
+using System.Globalization;
 using System.Windows;
 using System.Windows.Threading;
 
 using Microsoft.Extensions.DependencyInjection;
 
 using VR.BulkUninstaller.Core.Interfaces;
+using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BulkUninstaller.Core.Models.Settings;
 using VR.BulkUninstaller.Core.Models.Storage;
 using VR.BulkUninstaller.Core.Services;
+using VR.BulkUninstaller.Helpers;
 using VR.BulkUninstaller.Interfaces;
 using VR.BulkUninstaller.Services;
 using VR.BulkUninstaller.ViewModels;
@@ -24,6 +28,7 @@ namespace VR.BulkUninstaller
             var services = new ServiceCollection();
             ConfigureServices(services);
             this.serviceProvider = services.BuildServiceProvider();
+            ApplyLanguage(this.serviceProvider.GetRequiredService<AppSettings>().Language);
 
             this.MainWindow = this.serviceProvider.GetRequiredService<MainWindow>();
             this.MainWindow.Show();
@@ -55,9 +60,24 @@ namespace VR.BulkUninstaller
             services.AddSingleton<MainWindow>();
         }
 
+        /// <summary>
+        /// UI culture only: dates and numbers keep the Windows format. Set as the default for all threads, so the BCU
+        /// core (it runs on worker threads) reports progress in the same language.
+        /// </summary>
+        private static void ApplyLanguage(AppLanguage language)
+        {
+            var culture = CultureInfo.GetCultureInfo("en");
+
+            if (language == AppLanguage.Ukrainian)
+                culture = CultureInfo.GetCultureInfo("uk");
+
+            CultureInfo.DefaultThreadCurrentUICulture = culture;
+            CultureInfo.CurrentUICulture = culture;
+        }
+
         private static void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
-            MessageBox.Show(e.Exception.ToString(), "Bulk Uninstaller — error", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(e.Exception.ToString(), Loc.Get("Error_Title"), MessageBoxButton.OK, MessageBoxImage.Error);
             e.Handled = true;
         }
     }
