@@ -1,0 +1,67 @@
+using System.Windows.Media;
+
+using CommunityToolkit.Mvvm.ComponentModel;
+
+using Wpf.Ui.Controls;
+
+using VR.BulkUninstaller.Core.Models;
+using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BulkUninstaller.Helpers;
+
+namespace VR.BulkUninstaller.ViewModels
+{
+    public partial class LeftoverRowViewModel : ObservableObject
+    {
+        [ObservableProperty]
+        private bool isChecked;
+
+        public LeftoverRowViewModel(LeftoverItem item)
+        {
+            this.Item = item;
+
+            // Only items the search is sure about start checked; unsure ones need a look first.
+            this.isChecked = item.Confidence >= LeftoverConfidence.Good;
+        }
+
+        public LeftoverItem Item { get; }
+
+        public string AppName => this.Item.AppName;
+
+        public string Location => this.Item.Location;
+
+        public string Category => this.Item.Category;
+
+        public string Reasons => this.Item.Reasons;
+
+        public LeftoverConfidence Confidence => this.Item.Confidence;
+
+        public string ConfidenceText => StateStyles.GetText(this.Item.Confidence);
+
+        public Brush ConfidenceBrush => StateStyles.GetBrush(this.Item.Confidence);
+
+        public SymbolRegular KindSymbol
+        {
+            get
+            {
+                switch (this.Item.Kind)
+                {
+                    case LeftoverKind.Folder:
+                        return SymbolRegular.Folder24;
+
+                    case LeftoverKind.File:
+                        return SymbolRegular.Document24;
+
+                    case LeftoverKind.RegistryKey:
+                    case LeftoverKind.RegistryValue:
+                        return SymbolRegular.Key24;
+
+                    case LeftoverKind.Startup:
+                        return SymbolRegular.Rocket24;
+
+                    default:
+                        return SymbolRegular.Settings24;
+                }
+            }
+        }
+    }
+}

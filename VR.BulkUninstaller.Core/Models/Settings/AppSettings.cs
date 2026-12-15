@@ -9,6 +9,17 @@ namespace VR.BulkUninstaller.Core.Models.Settings
     {
         public AppTheme Theme { get; set; } = AppTheme.System;
 
+        public AccentPreset Accent { get; set; } = AccentPreset.Teal;
+
+        /// <summary>
+        /// App list columns: visibility, width and order. Columns missing here use their defaults.
+        /// </summary>
+        public List<ColumnSettings> Columns { get; set; } = [];
+
+        public string SortColumn { get; set; } = "Name";
+
+        public bool SortDescending { get; set; }
+
         public WindowPlacementSettings Window { get; set; } = new();
 
         public FilterSettings Filters { get; set; } = new();
@@ -27,11 +38,23 @@ namespace VR.BulkUninstaller.Core.Models.Settings
         /// </summary>
         public List<string> DisabledBuiltInProtectedPaths { get; set; } = [];
 
+        /// <summary>
+        /// Use the uninstaller's quiet mode when it has one.
+        /// </summary>
+        public bool PreferQuietUninstall { get; set; } = true;
+
+        /// <summary>
+        /// Test mode (set by hand in Settings.json): uninstallers are not started and leftovers are not deleted, only reported.
+        /// </summary>
+        public bool SimulateRemoval { get; set; }
+
         public void Normalize()
         {
             this.Window ??= new();
             this.Filters ??= new();
             this.Filters.HiddenSources ??= [];
+            this.Columns ??= [];
+            this.SortColumn ??= "Name";
             this.ProtectedPaths ??= [];
             this.DisabledBuiltInProtectedPaths ??= [];
         }

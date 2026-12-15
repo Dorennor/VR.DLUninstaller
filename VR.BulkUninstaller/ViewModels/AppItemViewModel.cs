@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Windows.Media;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 
@@ -16,6 +17,15 @@ namespace VR.BulkUninstaller.ViewModels
         [ObservableProperty]
         private bool isChecked;
 
+        /// <summary>
+        /// Size relative to the biggest app in the list (0..1), drawn as a bar in the Size column.
+        /// </summary>
+        [ObservableProperty]
+        private double sizeRatio;
+
+        private ImageSource? icon;
+        private bool isIconLoaded;
+
         public AppItemViewModel(InstalledApp app)
         {
             this.App = app;
@@ -25,6 +35,45 @@ namespace VR.BulkUninstaller.ViewModels
         }
 
         public InstalledApp App { get; }
+
+        /// <summary>
+        /// Converted on first use, so only rows that get shown pay for it.
+        /// </summary>
+        public ImageSource? Icon
+        {
+            get
+            {
+                if (!this.isIconLoaded)
+                {
+                    this.icon = IconConverter.ToImageSource(this.App.Icon);
+                    this.isIconLoaded = true;
+                }
+
+                return this.icon;
+            }
+        }
+
+        public bool HasIcon => this.Icon is not null;
+
+        /// <summary>
+        /// First letter of the name, shown on the placeholder tile of apps without an icon.
+        /// </summary>
+        public string Initial
+        {
+            get
+            {
+                var letter = this.Name.FirstOrDefault(char.IsLetterOrDigit);
+
+                if (letter == default)
+                    return "?";
+
+                return char.ToUpperInvariant(letter).ToString();
+            }
+        }
+
+        public Brush SourceBrush => SourceColors.Get(this.App.Source);
+
+        public Brush SourceSoftBrush => SourceColors.GetSoft(this.App.Source);
 
         public string Name => this.App.Name;
 

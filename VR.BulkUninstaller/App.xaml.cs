@@ -40,11 +40,17 @@ namespace VR.BulkUninstaller
             services.AddSingleton(TimeProvider.System);
             services.AddSingleton(new AppPaths(AppContext.BaseDirectory));
             services.AddSingleton<ISettingsStore, JsonSettingsStore>();
+            services.AddSingleton(provider => provider.GetRequiredService<ISettingsStore>().Load());
             services.AddSingleton<IThemeService, ThemeService>();
             services.AddSingleton<IShellService, ShellService>();
             services.AddSingleton<IFileTimes, FileTimes>();
             services.AddSingleton<IInstallDateResolver, InstallDateResolver>();
             services.AddSingleton<IAppCatalog, BcuAppCatalog>();
+            services.AddSingleton<IProtectedPaths, ProtectedPaths>();
+            services.AddSingleton<ILeftoverService, BcuLeftoverService>();
+            services.AddSingleton<IUninstallRunner, BcuUninstallRunner>();
+            services.AddSingleton<IUninstallDialogService, UninstallDialogService>();
+            services.AddTransient<UninstallViewModel>();
             services.AddSingleton<MainViewModel>();
             services.AddSingleton<MainWindow>();
         }

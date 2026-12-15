@@ -10,6 +10,7 @@ namespace VR.BulkUninstaller.Core.Models.Storage
             this.BaseDirectory = baseDirectory;
             this.SettingsFilePath = Path.Combine(baseDirectory, "Settings.json");
             this.BackupsDirectory = Path.Combine(baseDirectory, "Backups");
+            this.LogsDirectory = Path.Combine(baseDirectory, "Logs");
         }
 
         public string BaseDirectory { get; }
@@ -20,5 +21,7 @@ namespace VR.BulkUninstaller.Core.Models.Storage
         /// Registry exports and copies of removed leftovers, one folder per removal.
         /// </summary>
         public string BackupsDirectory { get; }
+
+        public string LogsDirectory { get; }
     }
 }

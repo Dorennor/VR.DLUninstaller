@@ -1,3 +1,5 @@
+using System.Windows.Media;
+
 using CommunityToolkit.Mvvm.ComponentModel;
 
 using VR.BulkUninstaller.Core.Models.Enums;
@@ -25,5 +27,7 @@ namespace VR.BulkUninstaller.ViewModels
         public AppSource Source { get; }
 
         public string Name { get; }
+
+        public Brush Brush => SourceColors.Get(this.Source);
     }
 }

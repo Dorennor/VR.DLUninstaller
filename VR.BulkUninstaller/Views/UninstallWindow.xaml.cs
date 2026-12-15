@@ -1,0 +1,49 @@
+using System.ComponentModel;
+using System.Windows;
+using System.Windows.Input;
+
+using VR.BulkUninstaller.Models;
+using VR.BulkUninstaller.ViewModels;
+
+namespace VR.BulkUninstaller.Views
+{
+    public partial class UninstallWindow
+    {
+        private readonly UninstallViewModel viewModel;
+
+        public UninstallWindow(UninstallViewModel viewModel)
+        {
+            this.viewModel = viewModel;
+            this.DataContext = viewModel;
+            this.InitializeComponent();
+
+            viewModel.CloseRequested += this.OnCloseRequested;
+            this.Closing += this.OnClosing;
+        }
+
+        private void OnCloseRequested(object? sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        /// <summary>
+        /// While uninstallers run or leftovers are being removed the window stays open: closing it would orphan the work.
+        /// </summary>
+        private void OnClosing(object? sender, CancelEventArgs e)
+        {
+            var step = this.viewModel.Step;
+
+            if (step is UninstallStep.Uninstalling or UninstallStep.Searching or UninstallStep.Removing)
+            {
+                e.Cancel = true;
+                MessageBox.Show(this, "Wait until this step finishes (or skip the current uninstaller).", this.Title,
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
+
+        private void OnLeftoverDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            this.viewModel.OpenLeftoverCommand.Execute(this.viewModel.SelectedLeftover);
+        }
+    }
+}

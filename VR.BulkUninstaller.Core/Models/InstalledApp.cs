@@ -52,5 +52,10 @@ namespace VR.BulkUninstaller.Core.Models
         public bool IsRegistered { get; init; }
 
         public bool HasStartupEntries { get; init; }
+
+        /// <summary>
+        /// The app icon BCU extracted (from DisplayIcon or the main exe), null when it found none.
+        /// </summary>
+        public System.Drawing.Icon? Icon => this.Entry.GetIcon();
     }
 }

@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Media;
 
 using Wpf.Ui.Appearance;
 using Wpf.Ui.Controls;
@@ -10,27 +11,43 @@ namespace VR.BulkUninstaller.Services
 {
     public class ThemeService : IThemeService
     {
-        private bool isWatching;
-
-        public void Apply(Window window, AppTheme theme)
+        private static readonly Dictionary<AccentPreset, Color> Accents = new()
         {
+            [AccentPreset.Teal] = Color.FromRgb(0x14, 0xB8, 0xA6),
+            [AccentPreset.Violet] = Color.FromRgb(0x8B, 0x5C, 0xF6),
+            [AccentPreset.Coral] = Color.FromRgb(0xF2, 0x6D, 0x5B),
+            [AccentPreset.Blue] = Color.FromRgb(0x3B, 0x82, 0xF6),
+            [AccentPreset.Amber] = Color.FromRgb(0xF5, 0x9E, 0x0B),
+        };
+
+        private Window? watchedWindow;
+        private AccentPreset accent = AccentPreset.Teal;
+
+        public void Apply(Window window, AppTheme theme, AccentPreset accent)
+        {
+            this.accent = accent;
+
             if (theme == AppTheme.System)
             {
-                ApplicationThemeManager.ApplySystemTheme(true);
-
-                if (!this.isWatching)
+                if (this.watchedWindow is null)
                 {
-                    SystemThemeWatcher.Watch(window, WindowBackdropType.Mica, true);
-                    this.isWatching = true;
+                    // The watcher re-applies the Windows theme (and accent) on change; ours goes back on top right after.
+                    SystemThemeWatcher.Watch(window, WindowBackdropType.None, false);
+                    ApplicationThemeManager.Changed += this.OnThemeChanged;
+                    this.watchedWindow = window;
                 }
+
+                ApplicationThemeManager.ApplySystemTheme(false);
+                this.ApplyAccent();
 
                 return;
             }
 
-            if (this.isWatching)
+            if (this.watchedWindow is not null)
             {
-                SystemThemeWatcher.UnWatch(window);
-                this.isWatching = false;
+                SystemThemeWatcher.UnWatch(this.watchedWindow);
+                ApplicationThemeManager.Changed -= this.OnThemeChanged;
+                this.watchedWindow = null;
             }
 
             var applicationTheme = ApplicationTheme.Dark;
@@ -38,7 +55,63 @@ namespace VR.BulkUninstaller.Services
             if (theme == AppTheme.Light)
                 applicationTheme = ApplicationTheme.Light;
 
-            ApplicationThemeManager.Apply(applicationTheme, WindowBackdropType.Mica, true);
+            ApplicationThemeManager.Apply(applicationTheme, WindowBackdropType.None, false);
+            this.ApplyAccent();
+        }
+
+        /// <summary>
+        /// The app's own surface colors (see App.xaml), swapped for the light theme.
+        /// </summary>
+        private static void ApplyPalette(bool isLight)
+        {
+            var resources = Application.Current.Resources;
+
+            if (isLight)
+            {
+                resources["AppBackgroundBrush"] = Solid(0xF3, 0xF4, 0xF7);
+                resources["SurfaceBrush"] = Solid(0xFF, 0xFF, 0xFF);
+                resources["SurfaceRaisedBrush"] = Solid(0xF6, 0xF7, 0xF9);
+                resources["SurfaceBorderBrush"] = Solid(0xE2, 0xE5, 0xEB);
+                resources["RowHoverBrush"] = Solid(0xF1, 0xF3, 0xF6);
+                resources["RowSelectedBrush"] = Solid(0xE7, 0xEA, 0xF0);
+
+                return;
+            }
+
+            resources["AppBackgroundBrush"] = Solid(0x0F, 0x11, 0x15);
+            resources["SurfaceBrush"] = Solid(0x16, 0x19, 0x1F);
+            resources["SurfaceRaisedBrush"] = Solid(0x1D, 0x21, 0x29);
+            resources["SurfaceBorderBrush"] = Solid(0x26, 0x2B, 0x35);
+            resources["RowHoverBrush"] = Solid(0x1D, 0x21, 0x29);
+            resources["RowSelectedBrush"] = Solid(0x24, 0x2A, 0x34);
+        }
+
+        private static SolidColorBrush Solid(byte r, byte g, byte b)
+        {
+            var brush = new SolidColorBrush(Color.FromRgb(r, g, b));
+            brush.Freeze();
+
+            return brush;
+        }
+
+        private void OnThemeChanged(ApplicationTheme currentApplicationTheme, Color systemAccent)
+        {
+            this.ApplyAccent();
+        }
+
+        private void ApplyAccent()
+        {
+            var theme = ApplicationThemeManager.GetAppTheme();
+            ApplyPalette(theme == ApplicationTheme.Light);
+
+            if (!Accents.TryGetValue(this.accent, out var color))
+            {
+                ApplicationAccentColorManager.ApplySystemAccent();
+
+                return;
+            }
+
+            ApplicationAccentColorManager.Apply(color, theme, false);
         }
     }
 }

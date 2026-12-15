@@ -1,6 +1,14 @@
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
+using System.Windows.Threading;
+
+using CommunityToolkit.Mvvm.Input;
 
 using VR.BulkUninstaller.Helpers;
 using VR.BulkUninstaller.Interfaces;
@@ -11,6 +19,7 @@ namespace VR.BulkUninstaller
     public partial class MainWindow
     {
         private const double MinPaneWidth = 160;
+        private const double SplitterWidth = 12;
 
         private readonly MainViewModel viewModel;
         private readonly IThemeService themeService;
@@ -20,24 +29,31 @@ namespace VR.BulkUninstaller
         {
             this.viewModel = viewModel;
             this.themeService = themeService;
+            this.FocusSearchCommand = new RelayCommand(this.FocusSearch);
             this.DataContext = viewModel;
             this.InitializeComponent();
 
-            var window = viewModel.Settings.Window;
-            WindowPlacement.Apply(this, window);
-            this.wasMaximizedBeforeMinimize = window.IsMaximized;
+            var settings = viewModel.Settings;
+            WindowPlacement.Apply(this, settings.Window);
+            this.wasMaximizedBeforeMinimize = settings.Window.IsMaximized;
             this.ApplyPaneLayout();
+            ColumnLayout.Apply(this.AppGrid, settings.Columns);
+            this.ApplySort();
+            this.AttachHeaderMenu();
 
             this.Loaded += this.OnLoaded;
             this.StateChanged += this.OnStateChanged;
             this.Closing += this.OnClosing;
+            this.AppGrid.Sorting += this.OnGridSorting;
             this.viewModel.PropertyChanged += this.OnViewModelPropertyChanged;
         }
+
+        public ICommand FocusSearchCommand { get; }
 
         private async void OnLoaded(object sender, RoutedEventArgs e)
         {
             this.Loaded -= this.OnLoaded;
-            this.themeService.Apply(this, this.viewModel.Settings.Theme);
+            this.ApplyTheme();
             await this.viewModel.ReloadCommand.ExecuteAsync(null);
         }
 
@@ -49,8 +65,10 @@ namespace VR.BulkUninstaller
 
         private void OnClosing(object? sender, CancelEventArgs e)
         {
+            var settings = this.viewModel.Settings;
             this.StorePaneWidths();
-            WindowPlacement.Capture(this, this.viewModel.Settings.Window, this.wasMaximizedBeforeMinimize);
+            settings.Columns = ColumnLayout.Capture(this.AppGrid);
+            WindowPlacement.Capture(this, settings.Window, this.wasMaximizedBeforeMinimize);
             this.viewModel.SaveSettings();
         }
 
@@ -59,7 +77,8 @@ namespace VR.BulkUninstaller
             switch (e.PropertyName)
             {
                 case nameof(MainViewModel.SelectedTheme):
-                    this.themeService.Apply(this, this.viewModel.Settings.Theme);
+                case nameof(MainViewModel.SelectedAccent):
+                    this.ApplyTheme();
                     break;
 
                 case nameof(MainViewModel.ShowFilterPane):
@@ -68,6 +87,108 @@ namespace VR.BulkUninstaller
                     this.ApplyPaneLayout();
                     break;
             }
+        }
+
+        private void ApplyTheme()
+        {
+            this.themeService.Apply(this, this.viewModel.Settings.Theme, this.viewModel.Settings.Accent);
+        }
+
+        private void FocusSearch()
+        {
+            this.SearchBox.Focus();
+            this.SearchBox.SelectAll();
+        }
+
+        private void OnClearSearchClick(object sender, RoutedEventArgs e)
+        {
+            this.viewModel.SearchText = string.Empty;
+            this.SearchBox.Focus();
+        }
+
+        private void OnSearchKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.Escape)
+                return;
+
+            this.viewModel.SearchText = string.Empty;
+            e.Handled = true;
+        }
+
+        private void OnColumnsButtonClick(object sender, RoutedEventArgs e)
+        {
+            var menu = ColumnLayout.CreateChooserMenu(this.AppGrid);
+            menu.PlacementTarget = this.ColumnsButton;
+            menu.Placement = PlacementMode.Bottom;
+            menu.IsOpen = true;
+        }
+
+        /// <summary>
+        /// Right-click on any column header opens the same column chooser.
+        /// </summary>
+        private void AttachHeaderMenu()
+        {
+            var baseStyle = this.AppGrid.ColumnHeaderStyle ?? this.TryFindResource(typeof(DataGridColumnHeader)) as Style;
+            var style = new Style(typeof(DataGridColumnHeader), baseStyle);
+            style.Setters.Add(new EventSetter(ContextMenuOpeningEvent, new ContextMenuEventHandler(this.OnHeaderContextMenuOpening)));
+            style.Setters.Add(new Setter(ContextMenuProperty, new ContextMenu()));
+            this.AppGrid.ColumnHeaderStyle = style;
+        }
+
+        private void OnHeaderContextMenuOpening(object sender, ContextMenuEventArgs e)
+        {
+            if (sender is DataGridColumnHeader header)
+                header.ContextMenu = ColumnLayout.CreateChooserMenu(this.AppGrid);
+        }
+
+        private void OnGridSorting(object sender, DataGridSortingEventArgs e)
+        {
+            var column = e.Column;
+
+            // The grid sets the new direction after this event; read it once it has.
+            this.Dispatcher.BeginInvoke(DispatcherPriority.Background, () =>
+            {
+                var key = ColumnLayout.GetKey(column);
+
+                if (key is null || column.SortDirection is null)
+                    return;
+
+                this.viewModel.Settings.SortColumn = key;
+                this.viewModel.Settings.SortDescending = column.SortDirection == ListSortDirection.Descending;
+            });
+        }
+
+        private void ApplySort()
+        {
+            var settings = this.viewModel.Settings;
+            var column = this.AppGrid.Columns.FirstOrDefault(c => ColumnLayout.GetKey(c) == settings.SortColumn)
+                ?? this.AppGrid.Columns.First(c => ColumnLayout.GetKey(c) == "Name");
+
+            var direction = ListSortDirection.Ascending;
+
+            if (settings.SortDescending)
+                direction = ListSortDirection.Descending;
+
+            var view = this.viewModel.AppsView;
+            view.SortDescriptions.Clear();
+            view.SortDescriptions.Add(new(column.SortMemberPath, direction));
+            column.SortDirection = direction;
+        }
+
+        /// <summary>
+        /// The details slide in a little and fade in when the selected app changes.
+        /// </summary>
+        private void OnDetailsTargetUpdated(object? sender, DataTransferEventArgs e)
+        {
+            if (e.Property != DataContextProperty)
+                return;
+
+            var duration = TimeSpan.FromMilliseconds(220);
+            var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+            this.DetailsScroll.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, duration));
+
+            if (this.DetailsScroll.RenderTransform is TranslateTransform transform)
+                transform.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(14, 0, duration) { EasingFunction = ease });
         }
 
         /// <summary>
@@ -104,7 +225,7 @@ namespace VR.BulkUninstaller
 
             pane.MinWidth = MinPaneWidth;
             pane.Width = new GridLength(Math.Max(width, MinPaneWidth));
-            splitter.Width = new GridLength(8);
+            splitter.Width = new GridLength(SplitterWidth);
         }
     }
 }

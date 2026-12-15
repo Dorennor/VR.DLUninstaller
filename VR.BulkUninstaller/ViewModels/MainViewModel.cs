@@ -21,6 +21,7 @@ namespace VR.BulkUninstaller.ViewModels
         private readonly IAppCatalog appCatalog;
         private readonly ISettingsStore settingsStore;
         private readonly IShellService shellService;
+        private readonly IUninstallDialogService uninstallDialogService;
         private readonly TimeProvider timeProvider;
         private bool isRestoringFilters;
 
@@ -43,10 +44,18 @@ namespace VR.BulkUninstaller.ViewModels
         private string searchText = string.Empty;
 
         [ObservableProperty]
-        private string statusText = string.Empty;
+        private int shownCount;
 
         [ObservableProperty]
+        private string shownSizeText = string.Empty;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasChecked))]
+        [NotifyCanExecuteChangedFor(nameof(UninstallCommand))]
         private int checkedCount;
+
+        [ObservableProperty]
+        private string checkedSizeText = string.Empty;
 
         [ObservableProperty]
         private AppItemViewModel? selectedApp;
@@ -71,22 +80,34 @@ namespace VR.BulkUninstaller.ViewModels
         private ChoiceOption<AppTheme> selectedTheme;
 
         [ObservableProperty]
+        private ChoiceOption<AccentPreset> selectedAccent;
+
+        [ObservableProperty]
         private bool showFilterPane;
 
         [ObservableProperty]
         private bool showDetailsPane;
 
-        public MainViewModel(IAppCatalog appCatalog, ISettingsStore settingsStore, IShellService shellService, TimeProvider timeProvider)
+        [ObservableProperty]
+        private bool preferQuietUninstall;
+
+        public MainViewModel(
+            IAppCatalog appCatalog,
+            ISettingsStore settingsStore,
+            AppSettings settings,
+            IShellService shellService,
+            IUninstallDialogService uninstallDialogService,
+            TimeProvider timeProvider)
         {
             this.appCatalog = appCatalog;
             this.settingsStore = settingsStore;
+            this.Settings = settings;
             this.shellService = shellService;
+            this.uninstallDialogService = uninstallDialogService;
             this.timeProvider = timeProvider;
-            this.Settings = settingsStore.Load();
 
             this.AppsView = CollectionViewSource.GetDefaultView(this.Apps);
             this.AppsView.Filter = this.FilterApp;
-            this.AppsView.SortDescriptions.Add(new(nameof(AppItemViewModel.Name), ListSortDirection.Ascending));
 
             foreach (var source in SourceNames.DisplayOrder)
                 this.SourceFilters.Add(this.CreateSourceFilter(source));
@@ -94,6 +115,7 @@ namespace VR.BulkUninstaller.ViewModels
             this.selectedSizeFilter = this.SizeFilterOptions[0];
             this.selectedDateFilter = this.DateFilterOptions[0];
             this.selectedTheme = this.ThemeOptions[0];
+            this.selectedAccent = this.AccentOptions[0];
             this.RestoreFromSettings();
         }
 
@@ -104,6 +126,8 @@ namespace VR.BulkUninstaller.ViewModels
         public ObservableCollection<AppItemViewModel> Apps { get; } = [];
 
         public ICollectionView AppsView { get; }
+
+        public bool HasChecked => this.CheckedCount > 0;
 
         /// <summary>
         /// Only sources that have apps are shown in the filter pane.
@@ -131,9 +155,19 @@ namespace VR.BulkUninstaller.ViewModels
 
         public IReadOnlyList<ChoiceOption<AppTheme>> ThemeOptions { get; } =
         [
-            new(AppTheme.System, "System theme"),
+            new(AppTheme.System, "Like Windows"),
             new(AppTheme.Dark, "Dark"),
             new(AppTheme.Light, "Light"),
+        ];
+
+        public IReadOnlyList<ChoiceOption<AccentPreset>> AccentOptions { get; } =
+        [
+            new(AccentPreset.Teal, "Teal"),
+            new(AccentPreset.Violet, "Violet"),
+            new(AccentPreset.Coral, "Coral"),
+            new(AccentPreset.Blue, "Blue"),
+            new(AccentPreset.Amber, "Amber"),
+            new(AccentPreset.Windows, "Windows accent"),
         ];
 
         public void SaveSettings()
@@ -157,11 +191,13 @@ namespace VR.BulkUninstaller.ViewModels
                 var progress = new Progress<CatalogProgress>(this.OnProgress);
                 var apps = await this.appCatalog.LoadAsync(progress, CancellationToken.None);
 
+                this.SelectedApp = null;
                 this.Apps.Clear();
 
                 foreach (var app in apps)
                     this.Apps.Add(this.CreateItem(app));
 
+                this.UpdateSizeRatios();
                 this.UpdateSourceCounts();
                 this.RefreshView();
             }
@@ -169,6 +205,17 @@ namespace VR.BulkUninstaller.ViewModels
             {
                 this.IsLoading = false;
             }
+        }
+
+        [RelayCommand(CanExecute = nameof(HasChecked))]
+        private async Task UninstallAsync()
+        {
+            var targets = this.Apps.Where(app => app.IsChecked).Select(app => app.App).ToList();
+            var all = this.Apps.Select(app => app.App).ToList();
+            var changed = this.uninstallDialogService.Run(targets, all, this.PreferQuietUninstall);
+
+            if (changed)
+                await this.ReloadAsync();
         }
 
         [RelayCommand]
@@ -260,6 +307,11 @@ namespace VR.BulkUninstaller.ViewModels
             this.Settings.Theme = value.Value;
         }
 
+        partial void OnSelectedAccentChanged(ChoiceOption<AccentPreset> value)
+        {
+            this.Settings.Accent = value.Value;
+        }
+
         partial void OnShowFilterPaneChanged(bool value)
         {
             this.Settings.ShowFilterPane = value;
@@ -268,6 +320,11 @@ namespace VR.BulkUninstaller.ViewModels
         partial void OnShowDetailsPaneChanged(bool value)
         {
             this.Settings.ShowDetailsPane = value;
+        }
+
+        partial void OnPreferQuietUninstallChanged(bool value)
+        {
+            this.Settings.PreferQuietUninstall = value;
         }
 
         private void RestoreFromSettings()
@@ -283,8 +340,10 @@ namespace VR.BulkUninstaller.ViewModels
                 this.SelectedSizeFilter = this.SizeFilterOptions.FirstOrDefault(o => o.Value == filters.Size) ?? this.SizeFilterOptions[0];
                 this.SelectedDateFilter = this.DateFilterOptions.FirstOrDefault(o => o.Value == filters.InstallDate) ?? this.DateFilterOptions[0];
                 this.SelectedTheme = this.ThemeOptions.FirstOrDefault(o => o.Value == this.Settings.Theme) ?? this.ThemeOptions[0];
+                this.SelectedAccent = this.AccentOptions.FirstOrDefault(o => o.Value == this.Settings.Accent) ?? this.AccentOptions[0];
                 this.ShowFilterPane = this.Settings.ShowFilterPane;
                 this.ShowDetailsPane = this.Settings.ShowDetailsPane;
+                this.PreferQuietUninstall = this.Settings.PreferQuietUninstall;
 
                 foreach (var filter in this.SourceFilters)
                     filter.IsChecked = !filters.HiddenSources.Contains(filter.Source);
@@ -337,6 +396,20 @@ namespace VR.BulkUninstaller.ViewModels
                 filter.Count = counts.GetValueOrDefault(filter.Source);
         }
 
+        /// <summary>
+        /// Square-root scale: with a 200 GB game in the list, a 2 GB app still gets a visible bar.
+        /// </summary>
+        private void UpdateSizeRatios()
+        {
+            var max = this.Apps.Select(app => app.App.SizeBytes ?? 0).DefaultIfEmpty(0).Max();
+
+            if (max <= 0)
+                return;
+
+            foreach (var app in this.Apps)
+                app.SizeRatio = Math.Sqrt((double)(app.App.SizeBytes ?? 0) / max);
+        }
+
         private AppItemViewModel CreateItem(InstalledApp app)
         {
             var item = new AppItemViewModel(app);
@@ -348,7 +421,7 @@ namespace VR.BulkUninstaller.ViewModels
         private void OnItemPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName == nameof(AppItemViewModel.IsChecked))
-                this.UpdateStatus();
+                this.UpdateChecked();
         }
 
         private void OnProgress(CatalogProgress report)
@@ -380,14 +453,18 @@ namespace VR.BulkUninstaller.ViewModels
         private void RefreshView()
         {
             this.AppsView.Refresh();
-            this.UpdateStatus();
+
+            var shown = this.AppsView.Cast<AppItemViewModel>().ToList();
+            this.ShownCount = shown.Count;
+            this.ShownSizeText = SizeFormatter.Format(shown.Sum(app => app.App.SizeBytes ?? 0));
+            this.UpdateChecked();
         }
 
-        private void UpdateStatus()
+        private void UpdateChecked()
         {
-            var visible = this.AppsView.Cast<object>().Count();
-            this.CheckedCount = this.Apps.Count(app => app.IsChecked);
-            this.StatusText = $"{visible} of {this.Apps.Count} apps shown, {this.CheckedCount} selected";
+            var checkedApps = this.Apps.Where(app => app.IsChecked).ToList();
+            this.CheckedCount = checkedApps.Count;
+            this.CheckedSizeText = SizeFormatter.Format(checkedApps.Sum(app => app.App.SizeBytes ?? 0));
         }
     }
 }

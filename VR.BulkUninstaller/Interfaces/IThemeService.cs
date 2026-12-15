@@ -7,8 +7,8 @@ namespace VR.BulkUninstaller.Interfaces
     public interface IThemeService
     {
         /// <summary>
-        /// Applies the theme; <see cref="AppTheme.System"/> follows the Windows setting live.
+        /// Applies theme and accent; <see cref="AppTheme.System"/> follows the Windows setting live.
         /// </summary>
-        void Apply(Window window, AppTheme theme);
+        void Apply(Window window, AppTheme theme, AccentPreset accent);
     }
 }

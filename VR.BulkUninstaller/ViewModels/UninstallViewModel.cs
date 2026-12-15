@@ -1,0 +1,360 @@
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Windows.Data;
+
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+
+using VR.BulkUninstaller.Core.Interfaces;
+using VR.BulkUninstaller.Core.Models;
+using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BulkUninstaller.Core.Models.Settings;
+using VR.BulkUninstaller.Interfaces;
+using VR.BulkUninstaller.Models;
+
+namespace VR.BulkUninstaller.ViewModels
+{
+    /// <summary>
+    /// The uninstall wizard: confirm → uninstall one by one → search leftovers → review and remove them → summary.
+    /// </summary>
+    public partial class UninstallViewModel : ObservableObject, IDisposable
+    {
+        private readonly IUninstallRunner runner;
+        private readonly ILeftoverService leftoverService;
+        private readonly IShellService shellService;
+        private readonly AppSettings settings;
+        private IReadOnlyList<InstalledApp> allApps = [];
+        private IUninstallSession? session;
+        private SynchronizationContext? uiContext;
+        private bool isDisposed;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsConfirmStep), nameof(IsUninstallingStep), nameof(IsBusyStep), nameof(IsLeftoversStep), nameof(IsDoneStep))]
+        private UninstallStep step = UninstallStep.Confirm;
+
+        [ObservableProperty]
+        private bool preferQuiet;
+
+        [ObservableProperty]
+        private string busyText = string.Empty;
+
+        [ObservableProperty]
+        private string busyDetail = string.Empty;
+
+        [ObservableProperty]
+        private bool showUnlikely;
+
+        [ObservableProperty]
+        private int checkedLeftoverCount;
+
+        [ObservableProperty]
+        private LeftoverRowViewModel? selectedLeftover;
+
+        [ObservableProperty]
+        private string summaryTitle = string.Empty;
+
+        [ObservableProperty]
+        private string summaryText = string.Empty;
+
+        [ObservableProperty]
+        private string backupDirectory = string.Empty;
+
+        public UninstallViewModel(IUninstallRunner runner, ILeftoverService leftoverService, IShellService shellService, AppSettings settings)
+        {
+            this.runner = runner;
+            this.leftoverService = leftoverService;
+            this.shellService = shellService;
+            this.settings = settings;
+
+            this.LeftoversView = CollectionViewSource.GetDefaultView(this.Leftovers);
+            this.LeftoversView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(LeftoverRowViewModel.AppName)));
+            this.LeftoversView.Filter = this.FilterLeftover;
+        }
+
+        /// <summary>
+        /// Asks the window to close.
+        /// </summary>
+        public event EventHandler? CloseRequested;
+
+        public ObservableCollection<UninstallRowViewModel> Rows { get; } = [];
+
+        public ObservableCollection<LeftoverRowViewModel> Leftovers { get; } = [];
+
+        public ICollectionView LeftoversView { get; }
+
+        public ObservableCollection<string> SummaryDetails { get; } = [];
+
+        /// <summary>
+        /// True once anything may have been removed: the main list should be rescanned.
+        /// </summary>
+        public bool ChangedAnything { get; private set; }
+
+        public bool IsSimulation => this.settings.SimulateRemoval;
+
+        public bool HasProtectedTargets => this.Rows.Any(row => row.App.IsProtected);
+
+        public bool IsConfirmStep => this.Step == UninstallStep.Confirm;
+
+        public bool IsUninstallingStep => this.Step == UninstallStep.Uninstalling;
+
+        public bool IsBusyStep => this.Step is UninstallStep.Searching or UninstallStep.Removing;
+
+        public bool IsLeftoversStep => this.Step == UninstallStep.Leftovers;
+
+        public bool IsDoneStep => this.Step == UninstallStep.Done;
+
+        public string Title
+        {
+            get
+            {
+                var count = this.Rows.Count;
+
+                if (count == 1)
+                    return $"Uninstall {this.Rows[0].App.Name}";
+
+                return $"Uninstall {count} apps";
+            }
+        }
+
+        public void Initialize(IReadOnlyList<InstalledApp> targets, IReadOnlyList<InstalledApp> allApps, bool preferQuiet)
+        {
+            this.allApps = allApps;
+            this.PreferQuiet = preferQuiet;
+
+            foreach (var app in targets)
+                this.Rows.Add(new(app));
+
+            this.OnPropertyChanged(nameof(this.Title));
+            this.OnPropertyChanged(nameof(this.HasProtectedTargets));
+        }
+
+        public void Dispose()
+        {
+            this.Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        protected virtual void Dispose(bool disposing)
+        {
+            if (this.isDisposed)
+                return;
+
+            if (disposing && this.session is not null)
+            {
+                this.session.Changed -= this.OnSessionChanged;
+                this.session.Dispose();
+            }
+
+            this.isDisposed = true;
+        }
+
+        [RelayCommand]
+        private void Start()
+        {
+            this.uiContext = SynchronizationContext.Current;
+            this.ChangedAnything = true;
+            this.Step = UninstallStep.Uninstalling;
+
+            this.session = this.runner.Start([.. this.Rows.Select(row => row.App)], this.PreferQuiet);
+            this.session.Changed += this.OnSessionChanged;
+            this.UpdateRows();
+        }
+
+        [RelayCommand]
+        private void SkipCurrent()
+        {
+            this.session?.SkipCurrent();
+        }
+
+        [RelayCommand]
+        private void StopAfterCurrent()
+        {
+            this.session?.StopAfterCurrent();
+        }
+
+        [RelayCommand]
+        private async Task RemoveLeftoversAsync()
+        {
+            var items = this.Leftovers.Where(row => row.IsChecked).Select(row => row.Item).ToList();
+
+            if (items.Count == 0)
+            {
+                this.ShowSummary(null);
+
+                return;
+            }
+
+            this.Step = UninstallStep.Removing;
+            this.BusyText = "Removing leftovers...";
+            this.BusyDetail = string.Empty;
+
+            var progress = new Progress<CatalogProgress>(report => this.BusyDetail = report.Detail ?? string.Empty);
+            var result = await this.leftoverService.RemoveAsync(items, progress, CancellationToken.None);
+            this.ShowSummary(result);
+        }
+
+        [RelayCommand]
+        private void SkipLeftovers()
+        {
+            this.ShowSummary(null);
+        }
+
+        [RelayCommand]
+        private void CheckAllLeftovers()
+        {
+            foreach (var row in this.LeftoversView.Cast<LeftoverRowViewModel>())
+                row.IsChecked = true;
+        }
+
+        [RelayCommand]
+        private void UncheckAllLeftovers()
+        {
+            foreach (var row in this.Leftovers)
+                row.IsChecked = false;
+        }
+
+        [RelayCommand]
+        private void OpenLeftover(LeftoverRowViewModel? row)
+        {
+            if (row is null)
+                return;
+
+            row.Item.TryOpen();
+        }
+
+        [RelayCommand]
+        private void OpenBackupFolder()
+        {
+            this.shellService.OpenFolder(this.BackupDirectory);
+        }
+
+        [RelayCommand]
+        private void Close()
+        {
+            this.CloseRequested?.Invoke(this, EventArgs.Empty);
+        }
+
+        partial void OnShowUnlikelyChanged(bool value)
+        {
+            this.LeftoversView.Refresh();
+            this.UpdateCheckedLeftovers();
+        }
+
+        private bool FilterLeftover(object item)
+        {
+            return this.ShowUnlikely || item is LeftoverRowViewModel { Confidence: > LeftoverConfidence.Bad };
+        }
+
+        private void OnSessionChanged(object? sender, EventArgs e)
+        {
+            if (this.uiContext is null)
+            {
+                this.UpdateRows();
+
+                return;
+            }
+
+            this.uiContext.Post(_ => this.UpdateRows(), null);
+        }
+
+        private void UpdateRows()
+        {
+            if (this.session is null)
+                return;
+
+            for (var index = 0; index < this.session.Items.Count; index++)
+                this.Rows[index].Update(this.session.Items[index]);
+
+            if (this.session.IsFinished && this.Step == UninstallStep.Uninstalling)
+                _ = this.SearchLeftoversAsync();
+        }
+
+        private async Task SearchLeftoversAsync()
+        {
+            var targets = this.session?.GetLeftoverTargets() ?? [];
+
+            if (targets.Count == 0)
+            {
+                this.ShowSummary(null);
+
+                return;
+            }
+
+            this.Step = UninstallStep.Searching;
+            this.BusyText = "Looking for leftovers...";
+            this.BusyDetail = string.Empty;
+
+            var progress = new Progress<CatalogProgress>(report => this.BusyDetail = report.Detail ?? report.Message);
+            var result = await this.leftoverService.FindAsync(targets, this.allApps, progress, CancellationToken.None);
+
+            foreach (var skipped in result.ProtectedSkipped)
+                this.SummaryDetails.Add("Protected, not offered: " + skipped);
+
+            foreach (var item in result.Items)
+                this.Leftovers.Add(this.CreateLeftoverRow(item));
+
+            this.LeftoversView.Refresh();
+            this.UpdateCheckedLeftovers();
+
+            if (this.Leftovers.Count == 0)
+            {
+                this.ShowSummary(null);
+
+                return;
+            }
+
+            this.Step = UninstallStep.Leftovers;
+        }
+
+        private LeftoverRowViewModel CreateLeftoverRow(LeftoverItem item)
+        {
+            var row = new LeftoverRowViewModel(item);
+            row.PropertyChanged += this.OnLeftoverPropertyChanged;
+
+            return row;
+        }
+
+        private void OnLeftoverPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(LeftoverRowViewModel.IsChecked))
+                this.UpdateCheckedLeftovers();
+        }
+
+        private void UpdateCheckedLeftovers()
+        {
+            this.CheckedLeftoverCount = this.Leftovers.Count(row => row.IsChecked);
+        }
+
+        private void ShowSummary(LeftoverRemovalResult? removal)
+        {
+            var done = this.Rows.Count(row => row.State is UninstallState.Completed or UninstallState.Invalid);
+            var failed = this.Rows.Where(row => row.State == UninstallState.Failed).ToList();
+
+            this.SummaryTitle = $"{done} of {this.Rows.Count} uninstalled";
+
+            if (this.IsSimulation)
+                this.SummaryTitle += " (simulation: nothing was really removed)";
+
+            var lines = new List<string>();
+
+            if (removal is not null)
+            {
+                lines.Add($"{removal.Removed} leftovers removed. Files and folders are in the Recycle Bin; registry items were exported first.");
+                this.BackupDirectory = removal.BackupDirectory;
+
+                foreach (var failure in removal.Failed)
+                    this.SummaryDetails.Add("Not removed: " + failure);
+            }
+            else
+            {
+                lines.Add("No leftovers were removed.");
+            }
+
+            foreach (var row in failed)
+                this.SummaryDetails.Add($"Failed: {row.App.Name} {row.Error}".TrimEnd());
+
+            this.SummaryText = string.Join(Environment.NewLine, lines);
+            this.Step = UninstallStep.Done;
+        }
+    }
+}

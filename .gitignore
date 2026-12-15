@@ -13,3 +13,5 @@ Backups/
 
 # Installer output
 dist/
+Logs/
+InfoCache.xml

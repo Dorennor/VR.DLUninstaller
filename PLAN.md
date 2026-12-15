@@ -60,6 +60,9 @@ Main window (WPF-UI FluentWindow, Mica, light/dark/system theme + accent):
       enforced again at delete time. "Never suggest this" action on any leftover item.
 - [~] Install date sanity (problem 7): reject future / pre-1995 dates → fall back to file times; show date source in details; sort by DateTime.
 - [ ] Window state (problem 8): save RestoreBounds + last non-minimized state on close; restore maximized correctly; multi-monitor safe.
+- [ ] User requests 2026-12-15: app icons next to names (like BCU); fully customizable table (show/hide/reorder columns,
+      remembered widths/sort); search bar right above the table (browser-like, Ctrl+F); richer look beyond plain "Win11 cosplay":
+      own accent colors, stat cards, colored source badges, size bars, selection action bar, subtle animations — no gimmicks.
 - [ ] Settings page: theme, scan sources, quiet uninstall, backup location/mode, protected paths, junk confidence default.
 - [ ] App data backup + Export/Import (same pattern as Universal Backup Tool / Games Progress Tracker).
 - [ ] Inno installer + Deploy.ps1; version 0.1.0.
