@@ -1,0 +1,98 @@
+using UninstallTools;
+
+using VR.BulkUninstaller.Core.Helpers;
+using VR.BulkUninstaller.Core.Models;
+using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BulkUninstaller.Core.Models.Settings;
+
+namespace VR.BulkUninstaller.Tests.Services
+{
+    public class AppFilterTests
+    {
+        private static readonly DateTime Today = new(2026, 12, 15);
+
+        [Test]
+        public void HidesSystemComponentsUpdatesAndProtectedByDefault()
+        {
+            var filters = new FilterSettings();
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(AppFilter.Matches(CreateApp(isSystemComponent: true), filters, null, Today), Is.False);
+                Assert.That(AppFilter.Matches(CreateApp(isUpdate: true), filters, null, Today), Is.False);
+                Assert.That(AppFilter.Matches(CreateApp(source: AppSource.WindowsUpdate), filters, null, Today), Is.False);
+                Assert.That(AppFilter.Matches(CreateApp(isProtected: true), filters, null, Today), Is.False);
+                Assert.That(AppFilter.Matches(CreateApp(), filters, null, Today), Is.True);
+            });
+        }
+
+        [Test]
+        public void HiddenSourceIsFilteredOut()
+        {
+            var filters = new FilterSettings { HiddenSources = [AppSource.Store] };
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(AppFilter.Matches(CreateApp(source: AppSource.Store), filters, null, Today), Is.False);
+                Assert.That(AppFilter.Matches(CreateApp(source: AppSource.Steam), filters, null, Today), Is.True);
+            });
+        }
+
+        [TestCase(SizeFilter.Over1Gb, 2L * 1024 * 1024 * 1024, ExpectedResult = true)]
+        [TestCase(SizeFilter.Over1Gb, 500L * 1024 * 1024, ExpectedResult = false)]
+        [TestCase(SizeFilter.Over1Gb, null, ExpectedResult = false)]
+        [TestCase(SizeFilter.Unknown, null, ExpectedResult = true)]
+        [TestCase(SizeFilter.Any, null, ExpectedResult = true)]
+        public bool FiltersBySize(SizeFilter filter, long? size)
+        {
+            return AppFilter.Matches(CreateApp(size: size), new() { Size = filter }, null, Today);
+        }
+
+        [TestCase(DateFilter.Last7Days, "2026-12-10", ExpectedResult = true)]
+        [TestCase(DateFilter.Last7Days, "2026-12-01", ExpectedResult = false)]
+        [TestCase(DateFilter.OlderThanYear, "2025-01-01", ExpectedResult = true)]
+        [TestCase(DateFilter.OlderThanYear, "2026-06-01", ExpectedResult = false)]
+        [TestCase(DateFilter.Unknown, null, ExpectedResult = true)]
+        [TestCase(DateFilter.Last30Days, null, ExpectedResult = false)]
+        public bool FiltersByInstallDate(DateFilter filter, string? date)
+        {
+            DateTime? installDate = null;
+
+            if (date is not null)
+                installDate = DateTime.Parse(date, System.Globalization.CultureInfo.InvariantCulture);
+
+            return AppFilter.Matches(CreateApp(installDate: installDate), new() { InstallDate = filter }, null, Today);
+        }
+
+        [TestCase("discord", ExpectedResult = true)]
+        [TestCase("DISCORD INC", ExpectedResult = true)]
+        [TestCase(@"AppData\Local\Discord", ExpectedResult = true)]
+        [TestCase("steam", ExpectedResult = false)]
+        public bool SearchMatchesNamePublisherAndFolder(string search)
+        {
+            return AppFilter.Matches(CreateApp(), new(), search, Today);
+        }
+
+        private static InstalledApp CreateApp(
+            AppSource source = AppSource.Registry,
+            bool isSystemComponent = false,
+            bool isUpdate = false,
+            bool isProtected = false,
+            long? size = null,
+            DateTime? installDate = null)
+        {
+            return new(new ApplicationUninstallerEntry())
+            {
+                Name = "Discord",
+                Publisher = "Discord Inc.",
+                InstallLocation = @"C:\Users\Test\AppData\Local\Discord",
+                Source = source,
+                IsSystemComponent = isSystemComponent,
+                IsUpdate = isUpdate,
+                IsProtected = isProtected,
+                SizeBytes = size,
+                InstallDate = installDate,
+            };
+        }
+    }
+}

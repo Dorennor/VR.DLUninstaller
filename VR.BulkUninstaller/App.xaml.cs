@@ -4,7 +4,10 @@ using System.Windows.Threading;
 using Microsoft.Extensions.DependencyInjection;
 
 using VR.BulkUninstaller.Core.Interfaces;
+using VR.BulkUninstaller.Core.Models.Storage;
 using VR.BulkUninstaller.Core.Services;
+using VR.BulkUninstaller.Interfaces;
+using VR.BulkUninstaller.Services;
 using VR.BulkUninstaller.ViewModels;
 
 namespace VR.BulkUninstaller
@@ -35,6 +38,10 @@ namespace VR.BulkUninstaller
         private static void ConfigureServices(IServiceCollection services)
         {
             services.AddSingleton(TimeProvider.System);
+            services.AddSingleton(new AppPaths(AppContext.BaseDirectory));
+            services.AddSingleton<ISettingsStore, JsonSettingsStore>();
+            services.AddSingleton<IThemeService, ThemeService>();
+            services.AddSingleton<IShellService, ShellService>();
             services.AddSingleton<IFileTimes, FileTimes>();
             services.AddSingleton<IInstallDateResolver, InstallDateResolver>();
             services.AddSingleton<IAppCatalog, BcuAppCatalog>();

@@ -1,0 +1,29 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+
+using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BulkUninstaller.Helpers;
+
+namespace VR.BulkUninstaller.ViewModels
+{
+    /// <summary>
+    /// One source checkbox in the filter pane ("Steam (42)").
+    /// </summary>
+    public partial class SourceFilterViewModel : ObservableObject
+    {
+        [ObservableProperty]
+        private bool isChecked = true;
+
+        [ObservableProperty]
+        private int count;
+
+        public SourceFilterViewModel(AppSource source)
+        {
+            this.Source = source;
+            this.Name = SourceNames.Get(source);
+        }
+
+        public AppSource Source { get; }
+
+        public string Name { get; }
+    }
+}

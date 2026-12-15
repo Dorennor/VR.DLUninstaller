@@ -9,8 +9,8 @@
     Title="{Binding ApplicationTitle}"
     Width="1280"
     Height="820"
-    MinWidth="760"
-    MinHeight="480"
+    MinWidth="900"
+    MinHeight="520"
     d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
     ExtendsContentIntoTitleBar="True"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
@@ -18,6 +18,38 @@
     WindowCornerPreference="Round"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
+    <ui:FluentWindow.Resources>
+        <Style x:Key="PaneHeader" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,14,0,6" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <Style x:Key="DetailLabel" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,10,0,2" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <!--  Read-only text that can be selected and copied.  -->
+        <Style x:Key="DetailValue" TargetType="TextBox">
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="IsReadOnlyCaretVisible" Value="False" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="SelectionBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Decorator x:Name="PART_ContentHost" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </ui:FluentWindow.Resources>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -28,119 +60,296 @@
 
         <ui:TitleBar Title="{Binding ApplicationTitle}" Grid.Row="0" />
 
-        <!--  Toolbar: reload + search.  -->
+        <!--  Toolbar.  -->
         <DockPanel Grid.Row="1" Margin="12,4,12,8">
-            <ui:Button
-                Appearance="Secondary"
-                Command="{Binding ReloadCommand}"
-                Content="Reload"
-                DockPanel.Dock="Left"
-                Icon="{ui:SymbolIcon ArrowClockwise24}" />
+            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                <ui:Button
+                    Appearance="Secondary"
+                    Command="{Binding ReloadCommand}"
+                    Content="Reload"
+                    Icon="{ui:SymbolIcon ArrowClockwise24}"
+                    ToolTip="Scan for installed apps again" />
+                <ui:Button
+                    Margin="8,0,0,0"
+                    Appearance="Secondary"
+                    Command="{Binding CheckAllShownCommand}"
+                    Icon="{ui:SymbolIcon CheckboxChecked24}"
+                    ToolTip="Check every app shown" />
+                <ui:Button
+                    Margin="4,0,0,0"
+                    Appearance="Secondary"
+                    Command="{Binding UncheckAllCommand}"
+                    Icon="{ui:SymbolIcon CheckboxUnchecked24}"
+                    ToolTip="Uncheck all apps" />
+            </StackPanel>
             <StackPanel
                 Margin="12,0,0,0"
                 DockPanel.Dock="Right"
                 Orientation="Horizontal">
-                <CheckBox Content="System components" IsChecked="{Binding ShowSystemComponents}" />
-                <CheckBox
+                <ToggleButton
+                    Content="Filters"
+                    IsChecked="{Binding ShowFilterPane}"
+                    ToolTip="Show or hide the filter pane" />
+                <ToggleButton
+                    Margin="4,0,0,0"
+                    Content="Details"
+                    IsChecked="{Binding ShowDetailsPane}"
+                    ToolTip="Show or hide the details pane" />
+                <ComboBox
+                    Width="150"
                     Margin="8,0,0,0"
-                    Content="Updates"
-                    IsChecked="{Binding ShowUpdates}" />
-                <CheckBox
-                    Margin="8,0,0,0"
-                    Content="Protected"
-                    IsChecked="{Binding ShowProtected}" />
+                    DisplayMemberPath="Label"
+                    ItemsSource="{Binding ThemeOptions}"
+                    SelectedItem="{Binding SelectedTheme}"
+                    ToolTip="Theme" />
             </StackPanel>
             <ui:TextBox
                 Margin="12,0,0,0"
+                ClearButtonEnabled="True"
                 Icon="{ui:SymbolIcon Search24}"
                 PlaceholderText="Search by name, publisher or folder"
                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
         </DockPanel>
 
-        <!--  App list. Check state is bound to the row view model, so it survives sorting and filtering.  -->
-        <DataGrid
-            Grid.Row="2"
-            Margin="12,0,12,0"
-            AutoGenerateColumns="False"
-            CanUserAddRows="False"
-            CanUserDeleteRows="False"
-            EnableRowVirtualization="True"
-            GridLinesVisibility="None"
-            HeadersVisibility="Column"
-            ItemsSource="{Binding AppsView}"
-            SelectionMode="Extended"
-            VirtualizingPanel.IsVirtualizing="True"
-            VirtualizingPanel.VirtualizationMode="Recycling">
-            <DataGrid.Columns>
-                <DataGridTemplateColumn Width="56" CanUserResize="False">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type vm:AppItemViewModel}">
-                            <CheckBox
-                                MinWidth="0"
-                                HorizontalAlignment="Center"
-                                IsChecked="{Binding IsChecked, UpdateSourceTrigger=PropertyChanged}" />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-                <DataGridTextColumn
-                    Width="2*"
-                    Binding="{Binding Name, Mode=OneWay}"
-                    Header="Name"
-                    IsReadOnly="True" />
-                <DataGridTextColumn
-                    Width="*"
-                    Binding="{Binding Publisher, Mode=OneWay}"
-                    Header="Publisher"
-                    IsReadOnly="True" />
-                <DataGridTextColumn
-                    Width="110"
-                    Binding="{Binding Version, Mode=OneWay}"
-                    Header="Version"
-                    IsReadOnly="True" />
-                <DataGridTextColumn
-                    Width="110"
-                    Binding="{Binding InstallDate, Mode=OneWay, StringFormat=yyyy-MM-dd}"
-                    Header="Installed"
-                    IsReadOnly="True" />
-                <DataGridTextColumn
-                    Width="100"
-                    Binding="{Binding SizeText, Mode=OneWay}"
-                    Header="Size"
-                    IsReadOnly="True"
-                    SortMemberPath="SizeBytes" />
-                <DataGridTextColumn
-                    Width="110"
-                    Binding="{Binding Source, Mode=OneWay}"
-                    Header="Source"
-                    IsReadOnly="True" />
-            </DataGrid.Columns>
-        </DataGrid>
+        <Grid Grid.Row="2" Margin="12,0,12,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="FilterColumn" Width="230" MinWidth="0" />
+                <ColumnDefinition x:Name="FilterSplitterColumn" Width="8" />
+                <ColumnDefinition Width="*" MinWidth="300" />
+                <ColumnDefinition x:Name="DetailsSplitterColumn" Width="8" />
+                <ColumnDefinition x:Name="DetailsColumn" Width="340" MinWidth="0" />
+            </Grid.ColumnDefinitions>
 
-        <!--  Loading overlay.  -->
-        <Border
-            Grid.Row="2"
-            Margin="12,0,12,0"
-            Background="{DynamicResource ApplicationBackgroundBrush}"
-            CornerRadius="8"
-            Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}">
-            <StackPanel
-                Width="420"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center">
-                <TextBlock
-                    FontSize="16"
-                    Text="{Binding ProgressText}"
-                    TextTrimming="CharacterEllipsis" />
-                <ProgressBar
-                    Margin="0,12,0,8"
-                    IsIndeterminate="{Binding IsProgressIndeterminate}"
-                    Value="{Binding ProgressValue}" />
-                <TextBlock
-                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                    Text="{Binding ProgressDetail}"
-                    TextTrimming="CharacterEllipsis" />
-            </StackPanel>
-        </Border>
+            <!--  Filter pane.  -->
+            <ScrollViewer
+                Grid.Column="0"
+                VerticalScrollBarVisibility="Auto"
+                Visibility="{Binding ShowFilterPane, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel Margin="4,0,8,8">
+                    <DockPanel>
+                        <ui:Button
+                            Padding="6,2"
+                            Appearance="Transparent"
+                            Command="{Binding ResetFiltersCommand}"
+                            Content="Reset"
+                            DockPanel.Dock="Right"
+                            FontSize="12" />
+                        <TextBlock Style="{StaticResource PaneHeader}" Text="SOURCES" />
+                    </DockPanel>
+                    <ItemsControl ItemsSource="{Binding SourceFilters}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:SourceFilterViewModel}">
+                                <CheckBox Margin="0,1" IsChecked="{Binding IsChecked}">
+                                    <CheckBox.Style>
+                                        <Style BasedOn="{StaticResource {x:Type CheckBox}}" TargetType="CheckBox">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Count}" Value="0">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </CheckBox.Style>
+                                    <TextBlock>
+                                        <Run Text="{Binding Name, Mode=OneWay}" />
+                                        <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding Count, Mode=OneWay, StringFormat=({0})}" />
+                                    </TextBlock>
+                                </CheckBox>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Style="{StaticResource PaneHeader}" Text="SIZE" />
+                    <ComboBox
+                        DisplayMemberPath="Label"
+                        ItemsSource="{Binding SizeFilterOptions}"
+                        SelectedItem="{Binding SelectedSizeFilter}" />
+
+                    <TextBlock Style="{StaticResource PaneHeader}" Text="INSTALLED" />
+                    <ComboBox
+                        DisplayMemberPath="Label"
+                        ItemsSource="{Binding DateFilterOptions}"
+                        SelectedItem="{Binding SelectedDateFilter}" />
+
+                    <TextBlock Style="{StaticResource PaneHeader}" Text="ALSO SHOW" />
+                    <CheckBox
+                        Margin="0,1"
+                        Content="System components"
+                        IsChecked="{Binding ShowSystemComponents}" />
+                    <CheckBox
+                        Margin="0,1"
+                        Content="Updates"
+                        IsChecked="{Binding ShowUpdates}" />
+                    <CheckBox
+                        Margin="0,1"
+                        Content="Protected apps"
+                        IsChecked="{Binding ShowProtected}" />
+                </StackPanel>
+            </ScrollViewer>
+            <GridSplitter
+                x:Name="FilterSplitter"
+                Grid.Column="1"
+                Width="8"
+                HorizontalAlignment="Stretch"
+                Background="Transparent"
+                Visibility="{Binding ShowFilterPane, Converter={StaticResource BoolToVisibility}}" />
+
+            <!--  App list. Check state is bound to the row view model, so it survives sorting and filtering.  -->
+            <DataGrid
+                Grid.Column="2"
+                AutoGenerateColumns="False"
+                CanUserAddRows="False"
+                CanUserDeleteRows="False"
+                EnableRowVirtualization="True"
+                GridLinesVisibility="None"
+                HeadersVisibility="Column"
+                ItemsSource="{Binding AppsView}"
+                SelectedItem="{Binding SelectedApp}"
+                SelectionMode="Single"
+                VirtualizingPanel.IsVirtualizing="True"
+                VirtualizingPanel.VirtualizationMode="Recycling">
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Width="56" CanUserResize="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate DataType="{x:Type vm:AppItemViewModel}">
+                                <CheckBox
+                                    MinWidth="0"
+                                    HorizontalAlignment="Center"
+                                    IsChecked="{Binding IsChecked, UpdateSourceTrigger=PropertyChanged}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn
+                        Width="2*"
+                        Binding="{Binding Name, Mode=OneWay}"
+                        Header="Name"
+                        IsReadOnly="True" />
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Publisher, Mode=OneWay}"
+                        Header="Publisher"
+                        IsReadOnly="True" />
+                    <DataGridTextColumn
+                        Width="100"
+                        Binding="{Binding Version, Mode=OneWay}"
+                        Header="Version"
+                        IsReadOnly="True" />
+                    <DataGridTextColumn
+                        Width="105"
+                        Binding="{Binding InstallDate, Mode=OneWay, StringFormat=yyyy-MM-dd}"
+                        Header="Installed"
+                        IsReadOnly="True" />
+                    <DataGridTextColumn
+                        Width="95"
+                        Binding="{Binding SizeText, Mode=OneWay}"
+                        Header="Size"
+                        IsReadOnly="True"
+                        SortMemberPath="SizeBytes" />
+                    <DataGridTextColumn
+                        Width="120"
+                        Binding="{Binding SourceName, Mode=OneWay}"
+                        Header="Source"
+                        IsReadOnly="True" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!--  Loading overlay over the list.  -->
+            <Border
+                Grid.Column="2"
+                Background="{DynamicResource ApplicationBackgroundBrush}"
+                CornerRadius="8"
+                Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel
+                    Width="420"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+                    <TextBlock
+                        FontSize="16"
+                        Text="{Binding ProgressText}"
+                        TextTrimming="CharacterEllipsis" />
+                    <ProgressBar
+                        Margin="0,12,0,8"
+                        IsIndeterminate="{Binding IsProgressIndeterminate}"
+                        Value="{Binding ProgressValue}" />
+                    <TextBlock
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Text="{Binding ProgressDetail}"
+                        TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </Border>
+
+            <GridSplitter
+                x:Name="DetailsSplitter"
+                Grid.Column="3"
+                Width="8"
+                HorizontalAlignment="Stretch"
+                Background="Transparent"
+                Visibility="{Binding ShowDetailsPane, Converter={StaticResource BoolToVisibility}}" />
+
+            <!--  Details pane for the selected app.  -->
+            <Border
+                Grid.Column="4"
+                Padding="14,4,14,12"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                CornerRadius="8"
+                Visibility="{Binding ShowDetailsPane, Converter={StaticResource BoolToVisibility}}">
+                <Grid>
+                    <TextBlock
+                        Margin="0,16,0,0"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Text="Select an app to see its details."
+                        TextWrapping="Wrap" />
+                    <ScrollViewer
+                        DataContext="{Binding SelectedApp}"
+                        VerticalScrollBarVisibility="Auto"
+                        Visibility="{Binding Converter={StaticResource NullToCollapsed}}">
+                        <StackPanel Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
+                            <TextBox
+                                Margin="0,12,0,0"
+                                FontSize="18"
+                                FontWeight="SemiBold"
+                                Style="{StaticResource DetailValue}"
+                                Text="{Binding Name, Mode=OneWay}" />
+                            <TextBlock Style="{StaticResource DetailLabel}" Text="Publisher" />
+                            <TextBox Style="{StaticResource DetailValue}" Text="{Binding Publisher, Mode=OneWay}" />
+                            <TextBlock Style="{StaticResource DetailLabel}" Text="Version" />
+                            <TextBox Style="{StaticResource DetailValue}" Text="{Binding Version, Mode=OneWay}" />
+                            <TextBlock Style="{StaticResource DetailLabel}" Text="Installed" />
+                            <TextBox Style="{StaticResource DetailValue}" Text="{Binding InstallDateDetails, Mode=OneWay}" />
+                            <TextBlock Style="{StaticResource DetailLabel}" Text="Size" />
+                            <TextBox Style="{StaticResource DetailValue}" Text="{Binding SizeText, Mode=OneWay}" />
+                            <TextBlock Style="{StaticResource DetailLabel}" Text="Source" />
+                            <TextBox Style="{StaticResource DetailValue}" Text="{Binding SourceName, Mode=OneWay}" />
+                            <TextBlock Style="{StaticResource DetailLabel}" Text="Install folder" />
+                            <TextBox Style="{StaticResource DetailValue}" Text="{Binding InstallLocation, Mode=OneWay}" />
+                            <TextBlock Style="{StaticResource DetailLabel}" Text="Uninstall command" />
+                            <TextBox Style="{StaticResource DetailValue}" Text="{Binding UninstallString, Mode=OneWay}" />
+                            <TextBlock Style="{StaticResource DetailLabel}" Text="Quiet uninstall command" />
+                            <TextBox Style="{StaticResource DetailValue}" Text="{Binding QuietUninstallString, Mode=OneWay}" />
+                            <TextBlock Style="{StaticResource DetailLabel}" Text="Registry key" />
+                            <TextBox Style="{StaticResource DetailValue}" Text="{Binding RegistryPath, Mode=OneWay}" />
+                            <WrapPanel Margin="0,14,0,0">
+                                <ui:Button
+                                    Margin="0,0,8,8"
+                                    Appearance="Secondary"
+                                    Command="{Binding DataContext.OpenInstallFolderCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    CommandParameter="{Binding}"
+                                    Content="Open folder"
+                                    Icon="{ui:SymbolIcon FolderOpen24}"
+                                    IsEnabled="{Binding HasInstallLocation}" />
+                                <ui:Button
+                                    Margin="0,0,8,8"
+                                    Appearance="Secondary"
+                                    Command="{Binding DataContext.OpenRegistryKeyCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    CommandParameter="{Binding}"
+                                    Content="Open in Registry Editor"
+                                    Icon="{ui:SymbolIcon Open24}"
+                                    IsEnabled="{Binding HasRegistryPath}" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
 
         <TextBlock
             Grid.Row="3"

@@ -1,3 +1,5 @@
+using System.Globalization;
+
 using CommunityToolkit.Mvvm.ComponentModel;
 
 using VR.BulkUninstaller.Core.Models;
@@ -18,6 +20,8 @@ namespace VR.BulkUninstaller.ViewModels
         {
             this.App = app;
             this.SizeText = SizeFormatter.Format(app.SizeBytes);
+            this.SourceName = SourceNames.Get(app.Source);
+            this.InstallDateDetails = GetInstallDateDetails(app);
         }
 
         public InstalledApp App { get; }
@@ -30,21 +34,45 @@ namespace VR.BulkUninstaller.ViewModels
 
         public DateTime? InstallDate => this.App.InstallDate;
 
-        public bool IsInstallDateFromFiles => this.App.InstallDateSource == InstallDateSource.FileTime;
+        /// <summary>
+        /// Date with where it came from, for the details pane.
+        /// </summary>
+        public string InstallDateDetails { get; }
 
+        /// <summary>
+        /// Sort key: unknown sizes go below every known one.
+        /// </summary>
         public long SizeBytes => this.App.SizeBytes ?? -1;
 
         public string SizeText { get; }
 
         public AppSource Source => this.App.Source;
 
+        public string SourceName { get; }
+
         public string InstallLocation => this.App.InstallLocation;
 
-        public bool IsMatch(string search)
+        public string UninstallString => this.App.UninstallString;
+
+        public string QuietUninstallString => this.App.QuietUninstallString;
+
+        public string RegistryPath => this.App.RegistryPath;
+
+        public bool HasInstallLocation => !string.IsNullOrEmpty(this.App.InstallLocation);
+
+        public bool HasRegistryPath => !string.IsNullOrEmpty(this.App.RegistryPath);
+
+        private static string GetInstallDateDetails(InstalledApp app)
         {
-            return this.Name.Contains(search, StringComparison.CurrentCultureIgnoreCase)
-                || this.Publisher.Contains(search, StringComparison.CurrentCultureIgnoreCase)
-                || this.InstallLocation.Contains(search, StringComparison.CurrentCultureIgnoreCase);
+            if (app.InstallDate is not { } date)
+                return "Unknown";
+
+            var text = date.ToString("d", CultureInfo.CurrentCulture);
+
+            if (app.InstallDateSource == InstallDateSource.FileTime)
+                return text + " (from file dates: the app reported none or an impossible one)";
+
+            return text;
         }
     }
 }

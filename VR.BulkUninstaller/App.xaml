@@ -2,6 +2,7 @@
     x:Class="VR.BulkUninstaller.App"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="clr-namespace:VR.BulkUninstaller.Helpers.Converters"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     ShutdownMode="OnMainWindowClose">
     <Application.Resources>
@@ -12,6 +13,7 @@
             </ResourceDictionary.MergedDictionaries>
 
             <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <converters:NullToVisibilityConverter x:Key="NullToCollapsed" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>
