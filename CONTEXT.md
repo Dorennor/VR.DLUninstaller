@@ -7,11 +7,12 @@ Status: idea / analysis stage (2026-12-15). Name is a working title.
 
 Plan with stages and checkboxes: PLAN.md. Root cause analysis + alternatives: ANALYSIS.md.
 
-- `external/BCU` — git submodule, upstream BCUninstaller/Bulk-Crap-Uninstaller, **never edited** (pinned 30da6093, v6.3).
+- `external/BCU` — bundled BCU source (was a submodule; base upstream 30da6093, v6.3; see external/BCU-UPSTREAM.md). Our
+  core changes are separate commits so they can become upstream PRs later.
 - `tools/Build-BCU.ps1` — builds the BCU core with Visual Studio MSBuild (UninstallTools has a COM reference that
   `dotnet build` can't resolve) into `build/bcu/win-x64`: every helper exe self-contained, one shared runtime, like upstream
   publish.bat. `tools/BCU.Override.props` is passed as CustomAfterMicrosoftCommonProps and retargets all BCU projects to
-  net10.0-windows10.0.18362.0 without touching the submodule. Run after clone and after every submodule update.
+  net10.0-windows10.0.18362.0 without editing BCU project files. Run after clone and after every change under external/BCU.
 - `VR.BulkUninstaller.Core` — our logic. References UninstallTools/KlocTools/ObjectListView/Interop.Scripting dlls from
   `build/bcu/win-x64` + BCU's packages (System.Management 8.0.0, TaskScheduler 2.12.2) so they land in our deps.json.
   `BcuAppCatalog` wraps `ApplicationUninstallerFactory`; `InstallDateResolver` fixes problem 7 (rejects future/pre-1995 dates
@@ -21,7 +22,7 @@ Plan with stages and checkboxes: PLAN.md. Root cause analysis + alternatives: AN
   Release manifest = requireAdministrator; Debug runs as invoker for UI work.
 - `VR.BulkUninstaller.Tests` — NUnit.
 - Target: .NET 10 (latest LTS), SDK 11 installed. Our root Directory.Build.props holds TFM/version; MSBuild picks BCU's own
-  Directory.Build.props for submodule projects, so ours never leaks there.
+  Directory.Build.props for its projects, so ours never leaks there.
 - Verified 2026-12-15: build + analyzers clean, 20 tests pass, app lists apps incl. Steam games from the BCU core.
 
 ## Source project: BCU

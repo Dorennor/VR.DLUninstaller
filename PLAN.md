@@ -4,15 +4,14 @@ Working title. Status markers: [ ] todo, [~] in progress, [x] done.
 
 ## 0. Repository layout (decision 2026-12-15)
 
-Own repo, BCU as an **unmodified git submodule** (`external/BCU` → upstream BCUninstaller/Bulk-Crap-Uninstaller, pinned commit).
+Own private repo `Dorennor/VR.BulkUninstaller`. BCU was first an unmodified submodule; on 2026-12-15 (user decision) its source
+was bundled into `external/BCU` (base upstream commit 30da6093, see `external/BCU-UPSTREAM.md`) so core changes (scan speed)
+live in our private repo.
 
-- Why not a GitHub fork as the main repo: a fork of a public repo is always public (user has not decided public/private),
-  and our app is mostly new code (WPF UI, scanners, Steam module), not a patch set.
-- Upstream PRs stay possible: when a core fix is worth sending (Steam wait loop, install date, 4-char match rule), create a
-  fork `Dorennor/Bulk-Crap-Uninstaller` (public, Actions disabled, remote `mine`), branch from upstream, PR. Our submodule
-  keeps pointing at upstream; we never depend on unmerged fork commits.
-- Upstream updates: `git submodule update --remote external/BCU`, build, run tests, smoke-test → commit the new pin.
-- Our fixes to core behaviour live in our code (wrappers, own scanners, post-processing), never in the submodule.
+- Core changes are ordinary commits under `external/BCU`, kept small and self-contained, so they can later go to a public
+  fork `Dorennor/Bulk-Crap-Uninstaller` (Actions disabled, remote `mine`) as upstream PRs.
+- Upstream updates: merge the new upstream source into `external/BCU` by hand (diff from 30da6093), build, test.
+- Prefer fixes in our own code (wrappers, scanners, post-processing); touch the core only where it is the real bottleneck.
 - Licensing: BCU is Apache-2.0. Ship its `Licence.txt` + `NOTICE` in the installer (`licenses\BCU\`), mention it in README and
   the About page. Our code: license chosen when the repo goes public (MIT or Apache-2.0).
 - Name must not imitate BCU branding (own name, own icon).
