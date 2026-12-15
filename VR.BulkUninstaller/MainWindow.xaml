@@ -304,10 +304,18 @@
                             Content="{helpers:Tr SystemComponents}"
                             IsChecked="{Binding ShowSystemComponents}"
                             Style="{StaticResource FilterRow}" />
-                        <CheckBox
-                            Content="{helpers:Tr Updates}"
-                            IsChecked="{Binding ShowUpdates}"
-                            Style="{StaticResource FilterRow}" />
+                        <CheckBox IsChecked="{Binding ShowUpdates}" Style="{StaticResource FilterRow}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{helpers:Tr Updates}" />
+                                <ui:ProgressRing
+                                    Width="12"
+                                    Height="12"
+                                    Margin="8,0,0,0"
+                                    IsIndeterminate="True"
+                                    ToolTip="{helpers:Tr UpdatesLoading}"
+                                    Visibility="{Binding IsLoadingUpdates, Converter={StaticResource BoolToVisibility}}" />
+                            </StackPanel>
+                        </CheckBox>
                         <CheckBox
                             Content="{helpers:Tr ProtectedApps}"
                             IsChecked="{Binding ShowProtected}"

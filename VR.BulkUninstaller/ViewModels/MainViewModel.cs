@@ -24,6 +24,7 @@ namespace VR.BulkUninstaller.ViewModels
         private readonly IUninstallDialogService uninstallDialogService;
         private readonly TimeProvider timeProvider;
         private bool isRestoringFilters;
+        private int scanNumber;
         private bool isApplyingRange;
         private readonly AppLanguage startupLanguage;
 
@@ -109,6 +110,12 @@ namespace VR.BulkUninstaller.ViewModels
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsRestartNeeded))]
         private ChoiceOption<AppLanguage> selectedLanguage;
+
+        /// <summary>
+        /// Windows updates are still on their way (shown next to the "Updates" filter).
+        /// </summary>
+        [ObservableProperty]
+        private bool isLoadingUpdates;
 
         [ObservableProperty]
         private bool showFilterPane;
@@ -233,6 +240,12 @@ namespace VR.BulkUninstaller.ViewModels
             this.ProgressText = Loc.Get("Loading");
             this.ProgressDetail = string.Empty;
 
+            // Windows updates load in parallel and join the list when they arrive (the Windows Update service can take
+            // half a minute); a newer scan makes an older one's late results obsolete.
+            var scan = ++this.scanNumber;
+            var updatesTask = this.appCatalog.LoadWindowsUpdatesAsync(CancellationToken.None);
+            this.IsLoadingUpdates = true;
+
             try
             {
                 var progress = new Progress<CatalogProgress>(this.OnProgress);
@@ -252,6 +265,32 @@ namespace VR.BulkUninstaller.ViewModels
             {
                 this.IsLoading = false;
             }
+
+            await this.AddWindowsUpdatesAsync(updatesTask, scan);
+        }
+
+        private async Task AddWindowsUpdatesAsync(Task<IReadOnlyList<InstalledApp>> updatesTask, int scan)
+        {
+            IReadOnlyList<InstalledApp> updates = [];
+
+            try
+            {
+                updates = await updatesTask;
+            }
+            catch (Exception ex) when (ex is InvalidOperationException or System.IO.IOException or System.ComponentModel.Win32Exception)
+            {
+                // No update list this time (service unavailable): the rest of the list is still complete.
+            }
+
+            if (scan != this.scanNumber)
+                return;
+
+            foreach (var app in updates)
+                this.Apps.Add(this.CreateItem(app));
+
+            this.IsLoadingUpdates = false;
+            this.UpdateSourceCounts();
+            this.RefreshView();
         }
 
         [RelayCommand(CanExecute = nameof(HasChecked))]

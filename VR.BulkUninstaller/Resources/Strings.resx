@@ -125,4 +125,5 @@
   <data name="Summary_Failed" xml:space="preserve"><value>Failed: {0} {1}</value></data>
   <data name="Wizard_WaitStep" xml:space="preserve"><value>Wait until this step finishes (or skip the current uninstaller).</value></data>
   <data name="Error_Title" xml:space="preserve"><value>Bulk Uninstaller — error</value></data>
+  <data name="UpdatesLoading" xml:space="preserve"><value>Windows updates are still loading (the Windows Update service can be slow)</value></data>
 </root>

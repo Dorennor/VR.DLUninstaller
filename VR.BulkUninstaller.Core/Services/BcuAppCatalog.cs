@@ -50,10 +50,6 @@ namespace VR.BulkUninstaller.Core.Services
             var stopwatch = Stopwatch.StartNew();
             var lastStep = string.Empty;
 
-            // BCU asks Store, Steam, Windows features and Windows updates one after another on a single thread; the update
-            // list alone takes ~5 s. Its entries (KB updates) never merge with others, so it runs here in parallel instead.
-            var updatesTask = Task.Run(ScanWindowsUpdates, cancellationToken);
-
             try
             {
                 var entries = ApplicationUninstallerFactory.GetUninstallerEntries(report =>
@@ -71,10 +67,6 @@ namespace VR.BulkUninstaller.Core.Services
                 });
 
                 Trace.WriteLine($"[Timing] BCU scan: {stopwatch.ElapsedMilliseconds} ms, {entries.Count} entries");
-
-                var updates = updatesTask.GetAwaiter().GetResult();
-                Trace.WriteLine($"[Timing] With Windows updates: {stopwatch.ElapsedMilliseconds} ms, {updates.Count} updates");
-                entries = [.. entries, .. updates];
                 stopwatch.Restart();
 
                 var apps = new List<InstalledApp>(entries.Count);
@@ -99,16 +91,18 @@ namespace VR.BulkUninstaller.Core.Services
             // No cache: every scan reads the real state (a cached size or path can be stale after an update).
             UninstallToolsGlobalConfig.EnableAppInfoCache = false;
             SetMaxThreadsPerDrive();
+            // Windows updates: see LoadWindowsUpdatesAsync.
             UninstallToolsGlobalConfig.ScanWinUpdates = false;
         }
 
-        private static IList<ApplicationUninstallerEntry> ScanWindowsUpdates()
+        public Task<IReadOnlyList<InstalledApp>> LoadWindowsUpdatesAsync(CancellationToken cancellationToken)
         {
-            var stopwatch = Stopwatch.StartNew();
-            var updates = new WindowsUpdateFactory().GetUninstallerEntries(null);
-            Trace.WriteLine($"[Timing] Windows updates (parallel): {stopwatch.ElapsedMilliseconds} ms");
+            return Task.Run<IReadOnlyList<InstalledApp>>(() =>
+            {
+                ConfigureCore();
 
-            return updates;
+                return [.. new WindowsUpdateFactory().GetUninstallerEntries(null).Select(this.Map)];
+            }, cancellationToken);
         }
 
         /// <summary>

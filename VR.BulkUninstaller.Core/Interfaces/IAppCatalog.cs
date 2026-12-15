@@ -7,6 +7,15 @@ namespace VR.BulkUninstaller.Core.Interfaces
     /// </summary>
     public interface IAppCatalog
     {
+        /// <summary>
+        /// Everything except Windows updates (KB), which come from <see cref="LoadWindowsUpdatesAsync"/>.
+        /// </summary>
         Task<IReadOnlyList<InstalledApp>> LoadAsync(IProgress<CatalogProgress>? progress, CancellationToken cancellationToken);
+
+        /// <summary>
+        /// Windows updates come from the Windows Update service, which sometimes needs half a minute; they are loaded on their
+        /// own, so the app list does not wait for them.
+        /// </summary>
+        Task<IReadOnlyList<InstalledApp>> LoadWindowsUpdatesAsync(CancellationToken cancellationToken);
     }
 }
