@@ -205,27 +205,121 @@ namespace Klocman.IO
 
                 var sw = Stopwatch.StartNew();
 
-                // TODO This is slow, on the order of ~8 seconds (4 with AsParallel) on an SSD. It could use caching of GetProductCode and _componentPathLookup
-                // 20% of time is spent in GetAllComponents, 80% in GetProductCode
-                _componentLookup = GetAllComponents()
-                                   .ToList().AsParallel() // Cuts total time by about 45%, ToList is critical
-                                   .ToLookup(GetProductCode, StringComparer.OrdinalIgnoreCase);
+                // Fast path: Windows Installer keeps every component with its client products in the registry
+                // (Installer\UserData\<SID>\Components\<packed component>, one value per packed product code), so one
+                // registry pass replaces a MsiGetProductCode call per component (~3-8 s). Falls back to the API if that fails.
+                var pairs = TryReadComponentProductsFromRegistry();
+                var source = "registry";
 
-                _reverseComponentLookup = _componentLookup
-                                          .Where(x => !string.IsNullOrEmpty(x.Key))
-                                          .SelectMany(x => x.Select(y => new { product = x.Key, component = y, }))
-                                          .ToDictionary(x => x.component, x => x.product);
+                if (pairs == null)
+                {
+                    source = "MSI API";
+                    // 20% of time is spent in GetAllComponents, 80% in GetProductCode
+                    pairs = GetAllComponents()
+                            .ToList().AsParallel() // Cuts total time by about 45%, ToList is critical
+                            .Select(component => new KeyValuePair<string, string>(component, GetProductCodeFromApi(component)))
+                            .ToList();
+                }
 
-                Trace.WriteLine($"[Performance] Built MSI component lookup in {sw.Elapsed.TotalSeconds:F2} seconds");
+                _componentLookup = pairs.ToLookup(x => x.Value, x => x.Key, StringComparer.OrdinalIgnoreCase);
+
+                _reverseComponentLookup = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var pair in pairs)
+                {
+                    if (!string.IsNullOrEmpty(pair.Value))
+                        _reverseComponentLookup.TryAdd(pair.Key, pair.Value);
+                }
+
+                Trace.WriteLine($"[Performance] Built MSI component lookup from {source} in {sw.Elapsed.TotalSeconds:F2} seconds");
             }
-            return;
+        }
 
-            static string GetProductCode(string component)
+        /// <summary>
+        /// (component, product) pairs, both as "{GUID}", for every installed component, for all users. A component used by
+        /// several products is resolved with MsiGetProductCode, so the result matches the API path exactly. Null when the
+        /// Installer registry data can't be read.
+        /// </summary>
+        private static List<KeyValuePair<string, string>> TryReadComponentProductsFromRegistry()
+        {
+            const string userDataPath = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Installer\UserData";
+            // Value name used for components that are not owned by any product (permanent / shared system components).
+            const string noProduct = "00000000000000000000000000000000";
+
+            try
             {
-                var lpBuf39 = new StringBuilder(40);
-                var ret = MsiWrapper.MsiGetProductCode(component, lpBuf39);
-                return ret != 0 ? null : lpBuf39.ToString();
+                using var baseKey = Microsoft.Win32.RegistryKey.OpenBaseKey(Microsoft.Win32.RegistryHive.LocalMachine, Microsoft.Win32.RegistryView.Registry64);
+                using var userData = baseKey.OpenSubKey(userDataPath);
+                if (userData == null) return null;
+
+                var clients = new ConcurrentDictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+                foreach (var sid in userData.GetSubKeyNames())
+                {
+                    var componentsPath = userDataPath + @"\" + sid + @"\Components";
+                    using var components = baseKey.OpenSubKey(componentsPath);
+                    if (components == null) continue;
+
+                    // ~70k small keys: opened in parallel, each worker with its own handle to the parent key.
+                    System.Threading.Tasks.Parallel.ForEach(
+                        System.Collections.Concurrent.Partitioner.Create(components.GetSubKeyNames(), true),
+                        () => baseKey.OpenSubKey(componentsPath),
+                        (packedComponent, _, parent) =>
+                        {
+                            if (parent == null || !TryUnpackGuid(packedComponent, out var component)) return parent;
+
+                            using var componentKey = parent.OpenSubKey(packedComponent);
+                            if (componentKey == null) return parent;
+
+                            foreach (var packedProduct in componentKey.GetValueNames())
+                            {
+                                if (packedProduct == noProduct || !TryUnpackGuid(packedProduct, out var product)) continue;
+
+                                var list = clients.GetOrAdd(component, _ => new List<string>(1));
+                                lock (list) list.Add(product);
+                            }
+
+                            return parent;
+                        },
+                        parent => parent?.Dispose());
+                }
+
+                if (clients.IsEmpty) return null;
+
+                var result = new List<KeyValuePair<string, string>>(clients.Count);
+                foreach (var (component, products) in clients)
+                {
+                    var product = products.Count == 1 ? products[0] : GetProductCodeFromApi(component) ?? products[0];
+                    result.Add(new KeyValuePair<string, string>(component, product));
+                }
+
+                return result;
             }
+            catch (Exception ex) when (ex is System.Security.SecurityException or UnauthorizedAccessException or IOException or AggregateException)
+            {
+                Trace.WriteLine("Reading MSI components from the registry failed, using the MSI API: " + ex.Message);
+                return null;
+            }
+        }
+
+        private static string GetProductCodeFromApi(string component)
+        {
+            var lpBuf39 = new StringBuilder(40);
+            var ret = MsiWrapper.MsiGetProductCode(component, lpBuf39);
+            return ret != 0 ? null : lpBuf39.ToString();
+        }
+
+        /// <summary>
+        /// Installer registry keys store GUIDs "packed" (32 hex digits, parts reversed); returns the "{GUID}" form.
+        /// </summary>
+        private static bool TryUnpackGuid(string packed, out string guid)
+        {
+            guid = null;
+            if (packed.Length != 32) return false;
+
+            var unpacked = packed.Reverse(GuidRegistryFormatPattern);
+            if (!Guid.TryParseExact(unpacked, "N", out var parsed)) return false;
+
+            guid = parsed.ToString("B").ToUpperInvariant();
+            return true;
         }
 
         // TODO Use the lookups instead? Some products don't have any components though.
