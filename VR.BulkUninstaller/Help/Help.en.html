@@ -27,7 +27,7 @@
 <main>
 <h1>Bulk Crap Uninstaller</h1>
 <p class="lead">A new interface on the original Bulk Crap Uninstaller core by Marcin Szeniak: find every installed program, remove many at once, quietly where possible, and clean up what they leave behind.</p>
-<nav><a href="#list">The list</a><a href="#select">Selecting</a><a href="#uninstall">Uninstalling</a><a href="#tools">Tools</a><a href="#safety">Safety</a><a href="#keys">Shortcuts</a></nav>
+<nav><a href="#list">The list</a><a href="#select">Selecting</a><a href="#uninstall">Uninstalling</a><a href="#tools">Tools</a><a href="#safety">Safety</a><a href="#console">Command line</a><a href="#keys">Shortcuts</a></nav>
 
 <h2 id="list">The list</h2>
 <p>Every program the scan finds is one row: registry and MSI entries, Steam games, Microsoft Store apps, Windows features and updates, Chocolatey and Scoop packages, and folders that belong to no installed program (<i>orphaned folders</i>).</p>
@@ -78,6 +78,9 @@
   <li><b>Simulation</b> (Settings → Uninstalling) runs the whole wizard without changing anything.</li>
   <li>A <b>restore point</b> can be made before every run, and shutdown is blocked while uninstallers work.</li>
 </ul>
+
+<h2 id="console">Command line</h2>
+<p><i>BCU-console.exe</i> next to the program works like BCU's console app and reads the same settings: <i>list</i> [/F=json|xml], <i>export</i> file [/F=json|xml], <i>uninstall</i> list.bcul [/Q quiet] [/U unattended] [/N dry run] [/J=level leftovers] [/V]. Return codes: 0 done, 1 invalid or nothing matched in a dry run, 1223 cancelled. Run <i>BCU-console /?</i> for details; uninstalling needs an elevated command prompt.</p>
 
 <h2 id="keys">Keyboard shortcuts</h2>
 <table>

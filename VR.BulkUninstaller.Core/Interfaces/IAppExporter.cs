@@ -13,6 +13,11 @@ namespace VR.BulkUninstaller.Core.Interfaces
         void ExportData(IReadOnlyList<InstalledApp> apps, string path);
 
         /// <summary>
+        /// The same data as text: BCU's XML, or our JSON when <paramref name="json"/> (BCU-console list /F).
+        /// </summary>
+        string Serialize(IReadOnlyList<InstalledApp> apps, bool json);
+
+        /// <summary>
         /// One command per app: the quiet one when possible, otherwise the normal one (BCU behaviour).
         /// </summary>
         IReadOnlyList<string> CreateBatchScript(IReadOnlyList<InstalledApp> apps);

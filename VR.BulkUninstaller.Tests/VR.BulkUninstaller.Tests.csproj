@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\VR.BulkUninstaller.Core\VR.BulkUninstaller.Core.csproj" />
+    <ProjectReference Include="..\VR.BulkUninstaller.Cli\VR.BulkUninstaller.Cli.csproj" />
   </ItemGroup>
 
   <!--  Plain file references are not transitive: tests that use BCU types (UninstallerType...) reference the dll themselves.  -->

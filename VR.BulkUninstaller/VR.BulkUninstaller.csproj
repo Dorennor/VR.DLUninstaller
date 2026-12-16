@@ -48,6 +48,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\VR.BulkUninstaller.Core\VR.BulkUninstaller.Core.csproj" />
+    <!--  BCU-console.exe next to ours (same folder: same Settings.json and BCU helpers).  -->
+    <ProjectReference Include="..\VR.BulkUninstaller.Cli\VR.BulkUninstaller.Cli.csproj" />
   </ItemGroup>
 
   <!--  BCU helper exes (SteamHelper, StoreAppHelper, ...) with their files go next to our exe, for build and publish.  -->

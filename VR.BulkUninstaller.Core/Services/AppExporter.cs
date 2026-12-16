@@ -33,6 +33,14 @@ namespace VR.BulkUninstaller.Core.Services
             ApplicationEntrySerializer.SerializeApplicationEntries(path, [.. apps.Select(app => app.Entry)]);
         }
 
+        public string Serialize(IReadOnlyList<InstalledApp> apps, bool json)
+        {
+            if (json)
+                return JsonSerializer.Serialize(apps.Select(ToRecord), JsonOptions);
+
+            return ApplicationEntrySerializer.SerializeApplicationEntriesToXml(apps.Select(app => app.Entry));
+        }
+
         public IReadOnlyList<string> CreateBatchScript(IReadOnlyList<InstalledApp> apps)
         {
             var commands = apps

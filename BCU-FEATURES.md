@@ -261,7 +261,10 @@ Advanced operations:
 - [x] Properties "Save to file".
 
 ## 11. Command line (BCU-console)
-- [ ] `list [/F=json|xml]`, `export <file> [/F=json|xml]`, `uninstall <list.bcul> [/Q] [/U] [/V] [/N dry run]
+- [x] `list [/F=json|xml]`, `export <file> [/F=json|xml]`, `uninstall <list.bcul> [/Q] [/U] [/V] [/N dry run]
+      [/J=<level> junk cleanup]`, return codes 0 / 1 / 1223. ours: BCU-console.exe (VR.BulkUninstaller.Cli) next to the main exe,
+      on our core and Settings.json (never written); first Ctrl+C = stop after current; uninstall without /N needs an elevated prompt;
+      junk respects protected folders + the registry backup setting.|xml]`, `export <file> [/F=json|xml]`, `uninstall <list.bcul> [/Q] [/U] [/V] [/N dry run]
       [/J=<level> junk cleanup]`, return codes 0 / 1 / 1223. ours: same verbs in a console mode of our exe or a
       separate small exe; later (after the GUI parity).
 

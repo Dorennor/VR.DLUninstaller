@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="VR.BulkUninstaller.Cli/VR.BulkUninstaller.Cli.csproj" />
   <Project Path="VR.BulkUninstaller.Core/VR.BulkUninstaller.Core.csproj" />
   <Project Path="VR.BulkUninstaller.Tests/VR.BulkUninstaller.Tests.csproj" />
   <Project Path="VR.BulkUninstaller/VR.BulkUninstaller.csproj" />
