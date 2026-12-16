@@ -27,7 +27,10 @@ namespace VR.BulkUninstaller.ViewModels
         private readonly AppSettings settings;
         private readonly IUninstallHooks hooks;
         private readonly IProcessInspector processInspector;
+        private readonly IDialogService dialogService;
+        private readonly IShutdownBlocker shutdownBlocker;
         private IDisposable? keepAwake;
+        private IDisposable? shutdownBlock;
         private IReadOnlyList<InstalledApp> allApps = [];
         private IUninstallSession? session;
         private SynchronizationContext? uiContext;
@@ -77,8 +80,11 @@ namespace VR.BulkUninstaller.ViewModels
         private string backupDirectory = string.Empty;
 
         public UninstallViewModel(IUninstallRunner runner, ILeftoverService leftoverService, IShellService shellService,
-            AppSettings settings, IUninstallHooks hooks, IProcessInspector processInspector)
+            AppSettings settings, IUninstallHooks hooks, IProcessInspector processInspector,
+            IDialogService dialogService, IShutdownBlocker shutdownBlocker)
         {
+            this.dialogService = dialogService;
+            this.shutdownBlocker = shutdownBlocker;
             this.processInspector = processInspector;
             this.Rows.CollectionChanged += this.OnRowsChanged;
             this.hooks = hooks;
@@ -217,6 +223,7 @@ namespace VR.BulkUninstaller.ViewModels
             {
                 this.processTimer.Stop();
                 this.keepAwake?.Dispose();
+                this.shutdownBlock?.Dispose();
                 this.hooks.EndRestorePoint();
             }
 
@@ -256,6 +263,9 @@ namespace VR.BulkUninstaller.ViewModels
             if (options.PreventSleep)
                 this.keepAwake = this.hooks.KeepAwake();
 
+            if (options.PreventShutdown && !this.IsSimulation)
+                this.shutdownBlock = this.shutdownBlocker.Block(Loc.Get("Shutdown_Reason"));
+
             this.Step = UninstallStep.Uninstalling;
 
             this.session = this.runner.Start([.. this.Rows.Select(row => new UninstallRequest(row.App, row.WantQuiet))]);
@@ -292,7 +302,7 @@ namespace VR.BulkUninstaller.ViewModels
             this.BusyDetail = string.Empty;
 
             var progress = new Progress<CatalogProgress>(report => this.BusyDetail = report.Detail ?? string.Empty);
-            var result = await this.leftoverService.RemoveAsync(items, progress, CancellationToken.None);
+            var result = await this.leftoverService.RemoveAsync(items, this.ShouldBackUpRegistry(items), progress, CancellationToken.None);
             this.ShowSummary(result);
         }
 
@@ -379,7 +389,9 @@ namespace VR.BulkUninstaller.ViewModels
             this.BusyDetail = string.Empty;
 
             this.keepAwake?.Dispose();
+            this.shutdownBlock?.Dispose();
             this.keepAwake = null;
+            this.shutdownBlock = null;
             this.hooks.EndRestorePoint();
 
             var options = this.settings.Uninstall;
@@ -390,7 +402,7 @@ namespace VR.BulkUninstaller.ViewModels
                     this.SummaryDetails.Add(Loc.Format("Summary_CommandFailed", failure));
             }
 
-            if (this.settings.Leftovers.SearchAfterUninstall)
+            if (this.ShouldSearchLeftovers())
                 await this.SearchLeftoversAsync();
             else
                 this.ShowSummary(null);

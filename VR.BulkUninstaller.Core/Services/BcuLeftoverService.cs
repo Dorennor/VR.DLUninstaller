@@ -59,10 +59,10 @@ namespace VR.BulkUninstaller.Core.Services
             }, cancellationToken);
         }
 
-        public Task<LeftoverRemovalResult> RemoveAsync(IReadOnlyList<LeftoverItem> items, IProgress<CatalogProgress>? progress,
+        public Task<LeftoverRemovalResult> RemoveAsync(IReadOnlyList<LeftoverItem> items, bool backupRegistry, IProgress<CatalogProgress>? progress,
             CancellationToken cancellationToken)
         {
-            return Task.Run(() => this.Remove(items, progress, cancellationToken), cancellationToken);
+            return Task.Run(() => this.Remove(items, backupRegistry, progress, cancellationToken), cancellationToken);
         }
 
         internal static LeftoverKind GetKind(IJunkResult junk)
@@ -203,7 +203,7 @@ namespace VR.BulkUninstaller.Core.Services
             return new(sorted, skipped);
         }
 
-        private LeftoverRemovalResult Remove(IReadOnlyList<LeftoverItem> items, IProgress<CatalogProgress>? progress,
+        private LeftoverRemovalResult Remove(IReadOnlyList<LeftoverItem> items, bool backupRegistry, IProgress<CatalogProgress>? progress,
             CancellationToken cancellationToken)
         {
             var stamp = this.timeProvider.GetLocalNow().ToString("yyyy-MM-dd_HH-mm-ss", CultureInfo.InvariantCulture);
@@ -236,7 +236,7 @@ namespace VR.BulkUninstaller.Core.Services
                 try
                 {
                     // Files go to the Recycle Bin (BCU's Backup does nothing for them); registry items are exported to .reg.
-                    if (this.settings.Leftovers.BackupRegistry)
+                    if (backupRegistry)
                         item.Junk.Backup(backupDirectory);
 
                     if (!this.settings.Uninstall.Simulate)

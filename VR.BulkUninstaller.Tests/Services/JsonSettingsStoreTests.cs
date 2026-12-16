@@ -61,6 +61,23 @@ namespace VR.BulkUninstaller.Tests.Services
         }
 
         [Test]
+        public void OldOnOffLeftoverSettingsBecomeNever()
+        {
+            var paths = new AppPaths(this.directory);
+            Directory.CreateDirectory(this.directory);
+            File.WriteAllText(paths.SettingsFilePath, """{ "Leftovers": { "SearchAfterUninstall": false, "BackupRegistry": false } }""");
+
+            var settings = new JsonSettingsStore(paths).Load();
+
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(settings.Leftovers.SearchAfter, Is.EqualTo(AskMode.Never));
+                Assert.That(settings.Leftovers.RegistryBackup, Is.EqualTo(AskMode.Never));
+                Assert.That(settings.Leftovers.SearchAfterUninstall, Is.Null);
+            }
+        }
+
+        [Test]
         public void BrokenFileGivesDefaults()
         {
             var paths = new AppPaths(this.directory);

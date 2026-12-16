@@ -374,7 +374,10 @@ namespace VR.BulkUninstaller.ViewModels
             var rescan = this.settingsDialogService.Show();
             this.ApplyAppearanceFromSettings();
             this.OnDetailsViewChanged();
-            this.PreferQuietUninstall = this.Settings.Uninstall.PreferQuiet;
+
+            // The list switches can also be changed in Settings; the filter pane shows them again.
+            this.RestoreFromSettings();
+            this.RefreshView();
 
             if (rescan)
                 await this.ReloadAsync();

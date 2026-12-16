@@ -44,6 +44,16 @@ namespace VR.BulkUninstaller.Core.Models.Settings
         /// </summary>
         public bool PreventSleep { get; set; } = true;
 
+        /// <summary>
+        /// Blocks Windows shutdown / restart while uninstallers run (BCU "Prevent system shutdown/restart").
+        /// </summary>
+        public bool PreventShutdown { get; set; } = true;
+
+        /// <summary>
+        /// Confirm step: point out apps that have no quiet uninstaller (BCU "Ask to remove loud uninstallers from a quiet task").
+        /// </summary>
+        public bool WarnLoudInQuiet { get; set; } = true;
+
         public AskMode CreateRestorePoint { get; set; } = AskMode.Ask;
 
         /// <summary>

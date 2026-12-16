@@ -16,9 +16,9 @@ namespace VR.BulkUninstaller.Core.Interfaces
         Task<LeftoverSearchResult> FindOrphansAsync(IReadOnlyList<InstalledApp> allApps, OrphanLocations locations, CancellationToken cancellationToken);
 
         /// <summary>
-        /// Backs up (registry → .reg) and deletes the items. Protected paths are checked again right before each deletion.
+        /// Deletes the items, exporting registry items to .reg first when <paramref name="backupRegistry"/> is set. Protected paths are checked again right before each deletion.
         /// </summary>
-        Task<LeftoverRemovalResult> RemoveAsync(IReadOnlyList<LeftoverItem> items, IProgress<CatalogProgress>? progress,
+        Task<LeftoverRemovalResult> RemoveAsync(IReadOnlyList<LeftoverItem> items, bool backupRegistry, IProgress<CatalogProgress>? progress,
             CancellationToken cancellationToken);
     }
 }

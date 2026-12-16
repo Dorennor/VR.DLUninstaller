@@ -193,6 +193,22 @@
                                 </StackPanel>
                             </DockPanel>
                         </Border>
+                        <TextBlock Style="{StaticResource SettingGroup}" Text="{helpers:Tr Set_GroupFilters}" />
+                        <Border Style="{StaticResource SettingCard}">
+                            <StackPanel>
+                                <TextBlock Margin="0,0,0,8" Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_GroupFilters_Desc}" />
+                                <ItemsControl ItemsSource="{Binding FilterToggles}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <DockPanel Margin="0,4">
+                                                <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding IsOn}" />
+                                                <TextBlock VerticalAlignment="Center" Text="{Binding Title}" />
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
@@ -355,6 +371,15 @@
                         </Border>
                         <Border Style="{StaticResource SettingCard}">
                             <DockPanel>
+                                <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding Uninstall.WarnLoudInQuiet}" />
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_WarnLoud}" />
+                                    <TextBlock Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_WarnLoud_Desc}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource SettingCard}">
+                            <DockPanel>
                                 <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding Uninstall.RetryFailedQuiet}" />
                                 <StackPanel Margin="0,0,16,0">
                                     <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_RetryQuiet}" />
@@ -461,6 +486,15 @@
                         </Border>
                         <Border Style="{StaticResource SettingCard}">
                             <DockPanel>
+                                <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding Uninstall.PreventShutdown}" />
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_PreventShutdown}" />
+                                    <TextBlock Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_PreventShutdown_Desc}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource SettingCard}">
+                            <DockPanel>
                                 <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding Uninstall.IgnoreBcuProtection}" />
                                 <StackPanel Margin="0,0,16,0">
                                     <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_IgnoreProtection}" />
@@ -485,13 +519,11 @@
                     <StackPanel Margin="4,0,0,16">
                         <TextBlock Style="{StaticResource SettingGroup}" Text="{helpers:Tr Set_GroupSearch}" />
                         <Border Style="{StaticResource SettingCard}">
-                            <DockPanel>
-                                <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding Leftovers.SearchAfterUninstall}" />
-                                <StackPanel Margin="0,0,16,0">
-                                    <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_SearchAfter}" />
-                                    <TextBlock Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_SearchAfter_Desc}" />
-                                </StackPanel>
-                            </DockPanel>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_SearchAfter}" />
+                                <TextBlock Margin="0,0,0,8" Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_SearchAfter_Desc}" />
+                                <ListBox DisplayMemberPath="Label" ItemsSource="{Binding AskOptions}" SelectedValue="{Binding Leftovers.SearchAfter}" SelectedValuePath="Value" Style="{StaticResource ChipList}" />
+                            </StackPanel>
                         </Border>
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>
@@ -511,13 +543,11 @@
                         </Border>
                         <TextBlock Style="{StaticResource SettingGroup}" Text="{helpers:Tr Set_GroupBackup}" />
                         <Border Style="{StaticResource SettingCard}">
-                            <DockPanel>
-                                <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding Leftovers.BackupRegistry}" />
-                                <StackPanel Margin="0,0,16,0">
-                                    <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_BackupRegistry}" />
-                                    <TextBlock Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_BackupRegistry_Desc}" />
-                                </StackPanel>
-                            </DockPanel>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_BackupRegistry}" />
+                                <TextBlock Margin="0,0,0,8" Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_BackupRegistry_Desc}" />
+                                <ListBox DisplayMemberPath="Label" ItemsSource="{Binding AskOptions}" SelectedValue="{Binding Leftovers.RegistryBackup}" SelectedValuePath="Value" Style="{StaticResource ChipList}" />
+                            </StackPanel>
                         </Border>
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>

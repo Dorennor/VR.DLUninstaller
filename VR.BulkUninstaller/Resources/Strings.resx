@@ -207,7 +207,7 @@
   <data name="Set_ShowRisky" xml:space="preserve"><value>Show unlikely leftovers</value></data>
   <data name="Set_ShowRisky_Desc" xml:space="preserve"><value>Items the search barely trusts are listed (never checked) behind the &quot;Show unlikely&quot; switch.</value></data>
   <data name="Set_BackupRegistry" xml:space="preserve"><value>Export registry leftovers before removing</value></data>
-  <data name="Set_BackupRegistry_Desc" xml:space="preserve"><value>Saves .reg files you can double-click to restore. Files and folders always go to the Recycle Bin.</value></data>
+  <data name="Set_BackupRegistry_Desc" xml:space="preserve"><value>Saves .reg files you can double-click to restore. &quot;Never&quot; removes registry entries without a backup. Files and folders always go to the Recycle Bin.</value></data>
   <data name="Set_BackupFolder" xml:space="preserve"><value>Backup folder</value></data>
   <data name="Set_BackupFolder_Desc" xml:space="preserve"><value>Where the .reg exports go (a subfolder per removal).</value></data>
   <data name="Set_BackupFolder_Default" xml:space="preserve"><value>Default: the app&apos;s data folder</value></data>
@@ -599,4 +599,29 @@
   <data name="Wizard_LeaveOutLoud" xml:space="preserve"><value>Leave them out</value></data>
   <data name="Set_IntelligentSort" xml:space="preserve"><value>Smart uninstall order</value></data>
   <data name="Set_IntelligentSort_Desc" xml:space="preserve"><value>Programs with their own windows first, big ones and MSI early, updates and simple folder deletes last (as BCU).</value></data>
+  <data name="Ask_Always" xml:space="preserve"><value>Always</value></data>
+  <data name="Ask_Ask" xml:space="preserve"><value>Ask each time</value></data>
+  <data name="Ask_Never" xml:space="preserve"><value>Never</value></data>
+  <data name="Set_GroupFilters" xml:space="preserve"><value>What the list shows</value></data>
+  <data name="Set_GroupFilters_Desc" xml:space="preserve"><value>The same switches as in the filter pane: change them here or there.</value></data>
+  <data name="Set_F_HideMicrosoft" xml:space="preserve"><value>Hide apps published by Microsoft</value></data>
+  <data name="Set_F_Unregistered" xml:space="preserve"><value>Show unregistered apps (found only on disk)</value></data>
+  <data name="Set_F_SystemComponents" xml:space="preserve"><value>Show system components</value></data>
+  <data name="Set_F_Protected" xml:space="preserve"><value>Show protected apps</value></data>
+  <data name="Set_F_Tweaks" xml:space="preserve"><value>Show tweaks</value></data>
+  <data name="Set_F_Updates" xml:space="preserve"><value>Show updates</value></data>
+  <data name="Set_F_Features" xml:space="preserve"><value>Show Windows features</value></data>
+  <data name="Set_F_Store" xml:space="preserve"><value>Show Microsoft Store apps</value></data>
+  <data name="Set_F_Invalid" xml:space="preserve"><value>Show apps with a missing uninstaller</value></data>
+  <data name="Set_PreventShutdown" xml:space="preserve"><value>Block shutdown and restart while uninstalling</value></data>
+  <data name="Set_PreventShutdown_Desc" xml:space="preserve"><value>Windows asks before closing the app, so an uninstall is not cut off halfway.</value></data>
+  <data name="Set_WarnLoud" xml:space="preserve"><value>Point out apps without a quiet uninstaller</value></data>
+  <data name="Set_WarnLoud_Desc" xml:space="preserve"><value>Before a quiet uninstall, shows which apps will open their own windows and lets you leave them out.</value></data>
+  <data name="Shutdown_Reason" xml:space="preserve"><value>Uninstalling apps. Please wait until it finishes.</value></data>
+  <data name="Leftovers_AskTitle" xml:space="preserve"><value>Look for leftovers?</value></data>
+  <data name="Leftovers_AskText" xml:space="preserve"><value>The uninstallers have finished. Look for files, folders and registry entries they left behind? You review everything before it is removed.</value></data>
+  <data name="Leftovers_AskSearch" xml:space="preserve"><value>Search</value></data>
+  <data name="Backup_AskTitle" xml:space="preserve"><value>Export registry entries first?</value></data>
+  <data name="Backup_AskText" xml:space="preserve"><value>Save the checked registry entries to .reg files before removing them? Double-click such a file to bring the entries back.</value></data>
+  <data name="Backup_AskYes" xml:space="preserve"><value>Export</value></data>
 </root>

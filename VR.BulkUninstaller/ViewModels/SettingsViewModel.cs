@@ -34,6 +34,7 @@ namespace VR.BulkUninstaller.ViewModels
             this.Scan = Copy(settings.Scan);
             this.Uninstall = Copy(settings.Uninstall);
             this.Leftovers = Copy(settings.Leftovers);
+            this.Filters = Copy(settings.Filters);
             this.CustomProgramFolders = [.. settings.Scan.CustomProgramFolders];
             this.ProtectedFolders = [.. settings.ProtectedPaths];
             this.BuiltInProtected = [.. protectedPaths.BuiltIn.Select(pair => new BuiltInProtectedFolder(pair.Key, pair.Value,
@@ -47,6 +48,27 @@ namespace VR.BulkUninstaller.ViewModels
                 new(DoubleClickAction.Uninstall, Loc.Get("DoubleClick_Uninstall")),
                 new(DoubleClickAction.OpenInstallFolder, Loc.Get("DoubleClick_OpenFolder")),
                 new(DoubleClickAction.DoNothing, Loc.Get("DoubleClick_Nothing")),
+            ];
+
+            // BCU Settings → General → Filtering: the same switches as the filter pane, as defaults.
+            this.FilterToggles =
+            [
+                new(Loc.Get("Set_F_HideMicrosoft"), () => this.Filters.HideMicrosoft, value => this.Filters.HideMicrosoft = value),
+                this.SourceToggle("Set_F_Unregistered", AppSource.Orphan),
+                new(Loc.Get("Set_F_SystemComponents"), () => this.Filters.ShowSystemComponents, value => this.Filters.ShowSystemComponents = value),
+                new(Loc.Get("Set_F_Protected"), () => this.Filters.ShowProtected, value => this.Filters.ShowProtected = value),
+                new(Loc.Get("Set_F_Tweaks"), () => this.Filters.ShowTweaks, value => this.Filters.ShowTweaks = value),
+                new(Loc.Get("Set_F_Updates"), () => this.Filters.ShowUpdates, value => this.Filters.ShowUpdates = value),
+                this.SourceToggle("Set_F_Features", AppSource.WindowsFeature),
+                this.SourceToggle("Set_F_Store", AppSource.Store),
+                new(Loc.Get("Set_F_Invalid"), () => this.Filters.ShowInvalid, value => this.Filters.ShowInvalid = value),
+            ];
+
+            this.AskOptions =
+            [
+                new(AskMode.Always, Loc.Get("Ask_Always")),
+                new(AskMode.Ask, Loc.Get("Ask_Ask")),
+                new(AskMode.Never, Loc.Get("Ask_Never")),
             ];
 
             this.DetailsViewOptions =
@@ -110,6 +132,12 @@ namespace VR.BulkUninstaller.ViewModels
         public UninstallSettings Uninstall { get; }
 
         public LeftoverSettings Leftovers { get; }
+
+        public FilterSettings Filters { get; }
+
+        public IReadOnlyList<SettingToggle> FilterToggles { get; }
+
+        public IReadOnlyList<ChoiceOption<AskMode>> AskOptions { get; }
 
         public ObservableCollection<string> CustomProgramFolders { get; }
 
@@ -182,6 +210,7 @@ namespace VR.BulkUninstaller.ViewModels
             this.settings.Scan = this.Scan;
             this.settings.Uninstall = this.Uninstall;
             this.settings.Leftovers = this.Leftovers;
+            this.settings.Filters = this.Filters;
             this.settings.ProtectedPaths = [.. this.ProtectedFolders];
             this.settings.DisabledBuiltInProtectedPaths = [.. this.BuiltInProtected.Where(item => !item.IsEnabled).Select(item => item.Path)];
             this.settings.Normalize();
@@ -203,6 +232,11 @@ namespace VR.BulkUninstaller.ViewModels
             this.CopyInto(new ScanSettings(), this.Scan);
             this.CopyInto(new UninstallSettings(), this.Uninstall);
             this.CopyInto(new LeftoverSettings(), this.Leftovers);
+            this.CopyInto(new FilterSettings(), this.Filters);
+
+            foreach (var toggle in this.FilterToggles)
+                toggle.Refresh();
+
             this.CustomProgramFolders.Clear();
 
             foreach (var item in this.BuiltInProtected)
@@ -213,6 +247,17 @@ namespace VR.BulkUninstaller.ViewModels
             this.OnPropertyChanged(nameof(this.Scan));
             this.OnPropertyChanged(nameof(this.Uninstall));
             this.OnPropertyChanged(nameof(this.Leftovers));
+        }
+
+        private SettingToggle SourceToggle(string titleKey, AppSource source)
+        {
+            return new(Loc.Get(titleKey), () => !this.Filters.HiddenSources.Contains(source), value =>
+            {
+                this.Filters.HiddenSources.Remove(source);
+
+                if (!value)
+                    this.Filters.HiddenSources.Add(source);
+            });
         }
 
         private static T Copy<T>(T value)

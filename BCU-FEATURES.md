@@ -169,7 +169,7 @@ Advanced operations:
 - [x] Retry failed quiet once, kill stuck quiet, click-through automatizer (settings done).
 - [ ] Generate missing quiet uninstallers if possible (setting in BCU UninstallationSettings).
 - [ ] Disable collision prevention when running uninstallers manually (setting).
-- [ ] Prevent system shutdown/restart while uninstalling (BCU blocks shutdown; ours: keep awake only — add shutdown block).
+- [x] Prevent system shutdown/restart while uninstalling (setting; ShutdownBlockReason + SessionEnding cancel).
 
 ### 4.3 Leftovers (BCU JunkRemoveWindow)
 - [x] Search after uninstall (setting), for completed / invalid / skipped-and-gone apps.
@@ -178,8 +178,8 @@ Advanced operations:
 - [ ] Export... the leftover list to a text file.
 - [x] Running processes check before removing (files in use).
 - [x] Order: commands first, startup/services next, then files and registry.
-- [x] Backup: registry .reg export (setting), files to Recycle Bin. [ ] BCU "Backup before leftover removal":
-      Always ask / Never / Create automatically in directory — ours has the folder; add "ask" mode.
+- [x] Backup: registry .reg export (setting), files to Recycle Bin. [x] BCU "Backup before leftover removal":
+      Always / Ask each time / Never (registry export; folder setting).
 - [x] Simulation mode.
 - [ ] Leftover scanners — BCU core already runs all of them (keep): install location, uninstaller location, common
       drive folders (AppData/ProgramData/Documents...), Prefetch, WER reports, specific uninstaller kinds,
@@ -235,11 +235,12 @@ Advanced operations:
 - [x] Double-click action: Show details (default) / Open properties / Toggle check / Uninstall / Open folder / Do nothing.
 - [ ] Interface: checkboxes vs selection, groups, highlight special / missing / certified, color-blind mode,
       [-] DPI-aware (WPF always is), [x] language.
-- [ ] Message boxes: "Search for junk after uninstalling" Ask/Always/Never (ours: on/off → add Ask),
-      "Always show junk with low confidence" [x], "Ask to remove loud uninstallers from a quiet task",
+- [x] Message boxes: "Search for junk after uninstalling" Always/Ask/Never,
+      "Always show junk with low confidence" [x], "Ask to remove loud uninstallers from a quiet task" [x] (setting),
       [-] "Never ask for feedback".
-- [ ] Intelligent uninstaller sorting (setting), Generate missing quiet uninstallers, Disable collision prevention,
-      Prevent shutdown.
+- [ ] [x] Intelligent uninstaller sorting (setting), Generate missing quiet uninstallers, Disable collision prevention,
+      [x] Prevent shutdown.
+- [x] General → Filtering defaults: Settings → Interface → "What the list shows" (same switches as the filter pane).
 - [x] Auto-load Default.bcul.
 - [-] Caches (certificate cache, info cache, "Clear caches") — user rule: never show stale data.
 - [-] Update check, usage statistics, user ratings (BCU services).

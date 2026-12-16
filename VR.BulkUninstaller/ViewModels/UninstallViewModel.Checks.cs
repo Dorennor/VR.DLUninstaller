@@ -239,6 +239,45 @@ namespace VR.BulkUninstaller.ViewModels
             }
         }
 
+        /// <summary>
+        /// BCU "Search for junk after uninstalling": Always, Never or Ask.
+        /// </summary>
+        private bool ShouldSearchLeftovers()
+        {
+            switch (this.settings.Leftovers.SearchAfter)
+            {
+                case AskMode.Always:
+                    return true;
+
+                case AskMode.Never:
+                    return false;
+
+                default:
+                    return this.dialogService.Confirm(Loc.Get("Leftovers_AskTitle"), Loc.Get("Leftovers_AskText"), Loc.Get("Leftovers_AskSearch"));
+            }
+        }
+
+        /// <summary>
+        /// BCU "Backup before leftover removal"; only asked when registry items are among the removed ones.
+        /// </summary>
+        private bool ShouldBackUpRegistry(IReadOnlyList<LeftoverItem> items)
+        {
+            if (!items.Any(item => item.Kind is LeftoverKind.RegistryKey or LeftoverKind.RegistryValue))
+                return false;
+
+            switch (this.settings.Leftovers.RegistryBackup)
+            {
+                case AskMode.Always:
+                    return true;
+
+                case AskMode.Never:
+                    return false;
+
+                default:
+                    return this.dialogService.Confirm(Loc.Get("Backup_AskTitle"), Loc.Get("Backup_AskText"), Loc.Get("Backup_AskYes"));
+            }
+        }
+
         private void TryKill(RunningProcess process)
         {
             try
@@ -297,7 +336,7 @@ namespace VR.BulkUninstaller.ViewModels
             var loud = included.Count(row => !row.CanBeQuiet);
             this.LoudNotice = string.Empty;
 
-            if (this.PreferQuiet && loud > 0)
+            if (this.settings.Uninstall.WarnLoudInQuiet && this.PreferQuiet && loud > 0)
                 this.LoudNotice = Loc.Format("Wizard_LoudNotice", loud);
             this.ConfirmSummary = Loc.Format("Wizard_Summary", included.Count, sizeText);
         }

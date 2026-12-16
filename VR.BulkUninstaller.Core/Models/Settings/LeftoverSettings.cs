@@ -7,7 +7,15 @@ namespace VR.BulkUninstaller.Core.Models.Settings
     /// </summary>
     public class LeftoverSettings
     {
-        public bool SearchAfterUninstall { get; set; } = true;
+        /// <summary>
+        /// Search for leftovers after uninstalling: always, never, or ask each time (BCU "Search for junk after uninstalling").
+        /// </summary>
+        public AskMode SearchAfter { get; set; } = AskMode.Always;
+
+        /// <summary>
+        /// Old on/off form of <see cref="SearchAfter"/>; read once by <see cref="AppSettings.Normalize"/>, then dropped.
+        /// </summary>
+        public bool? SearchAfterUninstall { get; set; }
 
         /// <summary>
         /// Items at or above this confidence are checked in the review list.
@@ -20,9 +28,14 @@ namespace VR.BulkUninstaller.Core.Models.Settings
         public bool ShowRisky { get; set; } = true;
 
         /// <summary>
-        /// Exports registry leftovers to .reg files before deleting them (files always go to the Recycle Bin).
+        /// Export registry leftovers to .reg files before deleting them: always, never, or ask (files always go to the Recycle Bin).
         /// </summary>
-        public bool BackupRegistry { get; set; } = true;
+        public AskMode RegistryBackup { get; set; } = AskMode.Always;
+
+        /// <summary>
+        /// Old on/off form of <see cref="RegistryBackup"/>; read once by <see cref="AppSettings.Normalize"/>, then dropped.
+        /// </summary>
+        public bool? BackupRegistry { get; set; }
 
         /// <summary>
         /// Folder for the .reg backups; empty = the app's data folder.

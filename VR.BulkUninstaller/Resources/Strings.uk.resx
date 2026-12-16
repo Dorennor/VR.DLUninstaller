@@ -207,7 +207,7 @@
   <data name="Set_ShowRisky" xml:space="preserve"><value>Показувати малоймовірні залишки</value></data>
   <data name="Set_ShowRisky_Desc" xml:space="preserve"><value>Елементи, яким пошук майже не довіряє, показуються (ніколи не позначені) за перемикачем «Показати малоймовірні».</value></data>
   <data name="Set_BackupRegistry" xml:space="preserve"><value>Експортувати залишки реєстру перед видаленням</value></data>
-  <data name="Set_BackupRegistry_Desc" xml:space="preserve"><value>Зберігає .reg-файли, які можна відновити подвійним кліком. Файли й папки завжди йдуть у Кошик.</value></data>
+  <data name="Set_BackupRegistry_Desc" xml:space="preserve"><value>Зберігає .reg-файли, які можна відновити подвійним кліком. «Ніколи» — видаляти записи реєстру без копії. Файли й папки завжди йдуть у Кошик.</value></data>
   <data name="Set_BackupFolder" xml:space="preserve"><value>Папка резервних копій</value></data>
   <data name="Set_BackupFolder_Desc" xml:space="preserve"><value>Куди йдуть .reg-експорти (окрема підпапка для кожного видалення).</value></data>
   <data name="Set_BackupFolder_Default" xml:space="preserve"><value>Типово: папка даних застосунку</value></data>
@@ -599,4 +599,29 @@
   <data name="Wizard_LeaveOutLoud" xml:space="preserve"><value>Не видаляти їх</value></data>
   <data name="Set_IntelligentSort" xml:space="preserve"><value>Розумний порядок видалення</value></data>
   <data name="Set_IntelligentSort_Desc" xml:space="preserve"><value>Спершу програми з власними вікнами, великі й MSI раніше, оновлення та прості видалення папок наприкінці (як у БЦУ).</value></data>
+  <data name="Ask_Always" xml:space="preserve"><value>Завжди</value></data>
+  <data name="Ask_Ask" xml:space="preserve"><value>Питати щоразу</value></data>
+  <data name="Ask_Never" xml:space="preserve"><value>Ніколи</value></data>
+  <data name="Set_GroupFilters" xml:space="preserve"><value>Що показує список</value></data>
+  <data name="Set_GroupFilters_Desc" xml:space="preserve"><value>Ті самі перемикачі, що й на панелі фільтрів: змінюйте тут або там.</value></data>
+  <data name="Set_F_HideMicrosoft" xml:space="preserve"><value>Ховати програми від Microsoft</value></data>
+  <data name="Set_F_Unregistered" xml:space="preserve"><value>Показувати незареєстровані програми (знайдені лише на диску)</value></data>
+  <data name="Set_F_SystemComponents" xml:space="preserve"><value>Показувати системні компоненти</value></data>
+  <data name="Set_F_Protected" xml:space="preserve"><value>Показувати захищені програми</value></data>
+  <data name="Set_F_Tweaks" xml:space="preserve"><value>Показувати твіки</value></data>
+  <data name="Set_F_Updates" xml:space="preserve"><value>Показувати оновлення</value></data>
+  <data name="Set_F_Features" xml:space="preserve"><value>Показувати компоненти Windows</value></data>
+  <data name="Set_F_Store" xml:space="preserve"><value>Показувати програми з Microsoft Store</value></data>
+  <data name="Set_F_Invalid" xml:space="preserve"><value>Показувати програми без деінсталятора</value></data>
+  <data name="Set_PreventShutdown" xml:space="preserve"><value>Блокувати вимкнення й перезапуск під час видалення</value></data>
+  <data name="Set_PreventShutdown_Desc" xml:space="preserve"><value>Windows спитає, перш ніж закрити програму, тож видалення не обірветься на півдорозі.</value></data>
+  <data name="Set_WarnLoud" xml:space="preserve"><value>Попереджати про програми без тихого деінсталятора</value></data>
+  <data name="Set_WarnLoud_Desc" xml:space="preserve"><value>Перед тихим видаленням показує, які програми відкриють свої вікна, і дозволяє їх пропустити.</value></data>
+  <data name="Shutdown_Reason" xml:space="preserve"><value>Триває видалення програм. Зачекайте, доки воно завершиться.</value></data>
+  <data name="Leftovers_AskTitle" xml:space="preserve"><value>Шукати залишки?</value></data>
+  <data name="Leftovers_AskText" xml:space="preserve"><value>Деінсталятори завершили роботу. Пошукати файли, папки й записи реєстру, які вони лишили? Ви все переглянете перед видаленням.</value></data>
+  <data name="Leftovers_AskSearch" xml:space="preserve"><value>Шукати</value></data>
+  <data name="Backup_AskTitle" xml:space="preserve"><value>Спершу експортувати записи реєстру?</value></data>
+  <data name="Backup_AskText" xml:space="preserve"><value>Зберегти позначені записи реєстру у .reg-файли перед видаленням? Подвійний клік по такому файлу поверне записи.</value></data>
+  <data name="Backup_AskYes" xml:space="preserve"><value>Експортувати</value></data>
 </root>

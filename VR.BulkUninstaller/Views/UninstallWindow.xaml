@@ -515,6 +515,9 @@
                 SelectedItem="{Binding SelectedLeftover}"
                 VirtualizingPanel.IsVirtualizingWhenGrouping="True"
                 VirtualizingPanel.ScrollUnit="Pixel">
+                <ListView.Resources>
+                    <Style BasedOn="{StaticResource ListScrollBar}" TargetType="ScrollBar" />
+                </ListView.Resources>
                 <ListView.GroupStyle>
                     <GroupStyle>
                         <GroupStyle.HeaderTemplate>

@@ -70,6 +70,16 @@ namespace VR.BulkUninstaller.Core.Models.Settings
             this.Uninstall.MaxConcurrent = Math.Clamp(this.Uninstall.MaxConcurrent, 1, 8);
             this.Leftovers ??= new();
             this.Leftovers.BackupDirectory ??= string.Empty;
+
+            // Settings from before Ask/Always/Never: an "off" becomes Never, then the old field is dropped.
+            if (this.Leftovers.SearchAfterUninstall == false)
+                this.Leftovers.SearchAfter = AskMode.Never;
+
+            if (this.Leftovers.BackupRegistry == false)
+                this.Leftovers.RegistryBackup = AskMode.Never;
+
+            this.Leftovers.SearchAfterUninstall = null;
+            this.Leftovers.BackupRegistry = null;
             this.Filters.HiddenSources ??= [];
             this.Columns ??= [];
             this.SortColumn ??= "Name";
