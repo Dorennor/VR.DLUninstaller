@@ -642,8 +642,12 @@
                     Command="{Binding ModifyCommand}"
                     IsEnabled="{Binding CanModify}"
                     Style="{StaticResource FlatButton}"
-                    ToolTip="{helpers:Tr Op_Modify}">
-                    <ui:SymbolIcon Symbol="Wrench24" />
+                    ToolTip="{helpers:Tr Tb_Modify_Tip}"
+                    ToolTipService.ShowOnDisabled="True">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="Wrench24" />
+                        <TextBlock Margin="8,0,0,0" Text="{helpers:Tr Op_Modify}" />
+                    </StackPanel>
                 </Button>
                 <Button
                     Margin="4,0,0,0"

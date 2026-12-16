@@ -203,8 +203,9 @@
                     <Button
                         Margin="0,0,8,0"
                         Command="{Binding CloseCommand}"
-                        Style="{StaticResource FlatButton}"
-                        Content="{helpers:Tr Cancel}" />
+                        Content="{helpers:Tr Cancel}"
+                        IsCancel="True"
+                        Style="{StaticResource FlatButton}" />
                     <Button
                         Command="{Binding StartCommand}"
                         IsEnabled="{Binding HasIncludedRows}"
@@ -619,6 +620,7 @@
                 </Button>
                 <Button
                     Command="{Binding CloseCommand}"
+                    IsCancel="True"
                     Style="{StaticResource AccentButton}"
                     Content="{helpers:Tr Close}" />
             </StackPanel>

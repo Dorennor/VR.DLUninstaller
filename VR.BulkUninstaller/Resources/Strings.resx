@@ -676,4 +676,5 @@
   <data name="ColumnFilter_Clear" xml:space="preserve"><value>Show all</value></data>
   <data name="ColumnFilter_All" xml:space="preserve"><value>Tick every value (the ones the search shows)</value></data>
   <data name="ColumnFilter_None" xml:space="preserve"><value>Untick every value (the ones the search shows)</value></data>
+  <data name="Tb_Modify_Tip" xml:space="preserve"><value>Run the installer in change mode: add or remove components, or repair. Only for apps that offer it.</value></data>
 </root>

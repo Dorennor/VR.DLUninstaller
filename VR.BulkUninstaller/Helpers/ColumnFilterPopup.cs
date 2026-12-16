@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Media;
 
 using VR.BulkUninstaller.Interfaces;
@@ -58,6 +59,16 @@ namespace VR.BulkUninstaller.Helpers
                 Child = panel,
             };
 
+            // Keys go to the panel (search box first), so Esc closes it.
+            panel.PreviewKeyDown += (_, args) =>
+            {
+                if (args.Key == Key.Escape)
+                {
+                    popup.IsOpen = false;
+                    args.Handled = true;
+                }
+            };
+            popup.Opened += (_, _) => panel.FocusFirst();
             popup.IsOpen = true;
             UpdateIndicators(grid, source);
         }

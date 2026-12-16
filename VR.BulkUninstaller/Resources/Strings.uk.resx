@@ -676,4 +676,5 @@
   <data name="ColumnFilter_Clear" xml:space="preserve"><value>Показати всі</value></data>
   <data name="ColumnFilter_All" xml:space="preserve"><value>Позначити всі значення (ті, що показує пошук)</value></data>
   <data name="ColumnFilter_None" xml:space="preserve"><value>Зняти всі значення (ті, що показує пошук)</value></data>
+  <data name="Tb_Modify_Tip" xml:space="preserve"><value>Запустити інсталятор у режимі зміни: додати чи прибрати компоненти або відновити. Лише для програм, які це підтримують.</value></data>
 </root>
