@@ -5,6 +5,7 @@ Repo: private `Dorennor/VR.BulkUninstaller` (pushed). Name "Bulk Uninstaller" is
 
 ## Current status and next steps (paused 2026-12-16, resume here)
 
+Parity checklist: BCU-FEATURES.md (work from it; user wants 1:1 BCU then more).
 Done (see PLAN.md checkboxes): WPF app on the BCU core; scan speed-up (≈5.4 s); Settings window; graphite design approved by the user ("норм UI вийшов", more polish
 later); icons, column chooser, persisted layout/sort; search bar above the list; filters incl. size range slider and date
 From/To; details pane; uninstall wizard + leftover review (NOT yet tested by the user on a real uninstall); protected paths

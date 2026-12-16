@@ -1,0 +1,255 @@
+# BCU feature inventory (1:1 parity checklist)
+
+Every user-facing feature of Bulk Crap Uninstaller 6.3 (upstream 30da6093), found by going through its source
+(`external/BCU/source`: BulkCrapUninstaller main window + all forms/controls/settings, UninstallTools dialogs and core,
+BCU-console). Goal set by the user on 2026-12-17: reproduce ALL of it, then add more on top.
+
+Status: `[x]` done in our app, `[~]` partly, `[ ]` missing, `[-]` dropped on purpose (reason given; the user may
+overrule). "ours:" = what we add on top or do differently.
+
+Order of work: UI + base first (everything below except real uninstall tests), then the uninstall test app
+(PLAN.md), then real uninstall tests.
+
+---
+
+## 1. App start and window
+
+- [x] Runs as administrator (UAC prompt at start; manifest `requireAdministrator`, in every build since 2026-12-17).
+- [x] Splash/loading while the first scan runs (ours: progress text + core step).
+- [x] Window position, size and maximized state remembered.
+- [ ] First-start setup wizard (BCU FirstStartBox, 6 pages): language, show system components / protected / unregistered,
+      disable protection, checkboxes vs selection, groups, certificate highlighting, network options.
+      ours: a short first-run page with the same visibility choices (no network page).
+- [-] News popup after an upgrade, feedback nag, donate button (BCU-specific).
+- [x] Title shows app name; ours: stats in the header.
+- [ ] Command line for the GUI: a `.bcul` uninstall list path as argument loads it on start (StartupArgumentTools).
+- [ ] Auto-load `Default.bcul` uninstall list on start (setting "Automatically load Uninstall List named Default.bcul").
+
+## 2. Application list
+
+### 2.1 Columns (all 20, each can be shown/hidden, reordered, resized; sort by any column)
+- [x] Name — [ ] grouping by first letter
+- [x] Publisher — [ ] grouping by publisher (smart: trimmed company names)
+- [ ] Certificate (signer; validity checked in the background; BCU caches it — ours: no cache, compute in background)
+- [-] User rating (BCU online rating service; see 2.6)
+- [x] Version — [ ] grouping by major version
+- [x] Install date
+- [x] Size
+- [ ] Startup (has autostart entries; shows how many / enabled)
+- [ ] 64-bit (x64 / x86 / ARM / unknown)
+- [x] Uninstall command (BCU shows it without the exe path quoting noise; grouping by uninstaller exe)
+- [ ] Quiet uninstall command (BCU shows the generated quiet command too)
+- [ ] About URL
+- [ ] Install source
+- [x] Install location
+- [ ] Uninstaller kind (MSI, NSIS, Inno Setup, InstallShield, Steam, Store app, Windows feature/update, Chocolatey,
+      Scoop, Oculus, PowerShell, SdbInst, simple delete)
+- [ ] System component (yes/no)
+- [ ] Integrity (uninstaller valid / missing)
+- [ ] Protected (NoRemove)
+- [x] Registry key
+- [ ] Product code (GUID)
+- [ ] Custom note (user's own note, edited from the context menu; stored per app)
+- ours extra: [x] Source badge, [ ] Uninstaller location, [ ] Display icon, [ ] Install date source, [ ] Comment,
+  [ ] Modify command.
+- [ ] "Auto-resize all columns" command.
+- [x] Column chooser in the header context menu; layout + sort remembered.
+
+### 2.2 Grouping and selection
+- [ ] Show items in groups (group by the sorted column, smart keys per column — BCU "UninstallerListUseGroups").
+- [~] Select using checkboxes (we always use checkboxes) — [ ] setting to switch to plain multi-selection like BCU.
+- [ ] Select all / Deselect all / Invert selection (BCU toolbar buttons).
+- [ ] Right-click on an unchecked row checks it (BCU) — decide; ours: right-click acts on the row under the mouse +
+      checked rows.
+- [ ] Type-to-find: typing letters jumps to the matching app (BCU SelectItemFromKeystroke).
+
+### 2.3 Colors / highlighting (BCU legend; setting "Highlight special uninstallers", "Highlight missing",
+"Highlight certified", color-blind palette)
+- [ ] Unregistered app (red), Missing/invalid uninstaller (grey), Verified certificate (green), Unverified certificate
+      (blue), Windows Store app, Windows feature — ours: source badges already; add row tints + legend popup.
+- [ ] Color legend window/popup (toggle "Show color legend").
+- [ ] Color-blind mode palette.
+
+### 2.4 Search and filtering
+- [x] Search box (BCU: "Search" with comparison method + target property + invert).
+- [ ] Search options: comparison Any / Contains / Equals / StartsWith / EndsWith / Regex, target = any column or one
+      property, Invert results. ours: keep the simple box, add an options dropdown.
+- [x] Sidebar filters: Hide published by Microsoft [ ], Show system components [x], Show protected [x], Show updates [x],
+      Show Windows features [~ via source], Show Store apps [~ via source], Show tweaks [ ], Show unregistered [~ Orphan source].
+- [ ] Show invalid (missing uninstaller) filter.
+- [ ] Quick filters menu: Default filters, Only basic applications, Only system components, Everything,
+      Only started automatically, Only web browsers, View Tweaks, View Unregistered, View Updates, View Invalid,
+      View Windows Features, View Windows Store Apps (each sets the sidebar switches + a search).
+- [x] ours: size range, install date range, source chips.
+- [ ] Advanced filtering = Uninstall lists (`.bcul`): list of named filters, each include/exclude with several
+      conditions (text, comparison, property, invert); Open..., Save as..., Save as default, Delete default,
+      "Add selected applications as filters", context menu Include / Exclude for selected apps. Replaces the sidebar
+      while active. Used by BCU-console too.
+
+### 2.5 Treemap
+- [ ] "Show treemap": size treemap of the visible apps under the list; hover shows the app, click selects it,
+      right-click opens the context menu (BCU SimpleTreeMap).
+
+### 2.6 Ratings
+- [-] User ratings (BCU online service: rate Useful / Good / Questionable / Bad / Junk / Dangerous, rating column).
+      Dropped: it is BCU's own server. Can come back if the user wants.
+
+### 2.7 Status bar
+- [x] Total shown / total size; [x] checked count + size. [ ] Status text of background work (startup refresh, certs).
+
+## 3. Context menu on an app (and the same actions in the main menu "Basic / Advanced operations")
+
+Basic operations:
+- [x] Uninstall (Del) — via our wizard.
+- [ ] Uninstall quietly (Shift+Del).
+- [ ] Modify (runs the app's ModifyPath; enabled only for one app that has it).
+- [ ] Copy to clipboard: Full information (Ctrl+C), Program name, Product code/GUID, Full registry path,
+      Uninstall string, Advanced... (pattern window: `{PropertyName}` placeholders for every property, insert list,
+      "Unescape" option, live preview, Copy all).
+- [ ] Open in Explorer: Install location, Uninstaller location, Source location (each enabled only when known).
+- [ ] Open web page (About URL).
+- [ ] Search online: Google, AlternativeTo, Slant, FossHub, SourceForge, GitHub, FileHippo.
+- [-] Rate... (see 2.6).
+- [ ] Run... submenu: the app's executables found in its folder (sorted best first), click starts one.
+- [ ] Show properties (Alt+Enter) — Properties window (section 5).
+- [ ] Custom note... (one or many apps).
+- [ ] Include / Exclude (only while an uninstall list is active, section 2.4).
+
+Advanced operations:
+- [ ] Uninstall manually (Ctrl+Shift+Del) = leftover search + removal without running the uninstaller (for broken
+      or missing uninstallers, unregistered apps).
+- [ ] MSI: Install or configure (/I), Uninstall (/X), Quiet uninstall (/X /qb) — "Uninstall using MsiExec" submenu,
+      one app with a product code.
+- [ ] Rename... (changes DisplayName in the registry; registered apps only; protected blocked unless protection is off).
+- [ ] Disable autostart (all autostart entries of the selected apps).
+- [ ] Delete registry key (uninstall entry only; confirmation; protected warning).
+- [ ] Create backup... (Ctrl+B) — export the uninstall registry keys to a .reg file.
+- [ ] Open key in Regedit (Ctrl+R).
+- [ ] Take ownership (submenu with the app's folders: takeown + icacls).
+- [x] ours already: Open install folder, Open registry key (details pane buttons).
+
+## 4. Uninstalling
+
+### 4.1 Start
+- [x] Protected apps warning; skipped unless "Disable protection" (setting done).
+- [ ] Running processes check before uninstall (BCU ProcessWaiter): lists processes that use files in the app folders,
+      Kill all / wait / ignore; Steam is never killed for Steam games.
+- [x] Uninstall wizard, BCU pages:
+  - [ ] Related applications ("you might also want to uninstall": updates, add-ons, other apps of the same
+        install folder/publisher — BCU RelatedUninstallerAdder), check to add.
+  - [~] Confirmation list: [ ] per app "Uninstall" and "Quiet" checkboxes, [ ] drag to reorder,
+        [ ] "Intelligent sort" (simple deletes last, loud before quiet, updates/system/protected later, big first, MSI first).
+  - [ ] Running apps page (see above).
+  - [~] Settings page: quiet, concurrent, restore point (have quiet + restore point toggles).
+  - [ ] Final page: summary (count, total size, quiet/concurrent/restore point flags, "files still used" warning),
+        "BEGIN UNINSTALLATION".
+- [x] Restore point (Ask/Always/Never), before/after commands, keep awake (done 2026-12-16).
+- [ ] "Ask to remove loud uninstallers from a quiet task" (setting): when quiet is requested but some apps have no
+      quiet mode, ask whether to run them loud or drop them.
+- [ ] Uninstall lock: only one uninstall task at a time; main window locked while it runs (BCU hides it).
+
+### 4.2 Progress window (BCU UninstallProgressWindow)
+- [x] List with status per app; [ ] Id column, [ ] Quiet column.
+- [~] Skip current (have), [ ] Terminate (kill the uninstaller process), [ ] Run uninstaller now (start a waiting one
+      immediately), [ ] Uninstall manually (for a failed one), [ ] Open install directory, [ ] Properties — per row.
+- [ ] "Put PC to sleep when done".
+- [~] Cancel / stop after current (have stop after current).
+- [x] Retry failed quiet once, kill stuck quiet, click-through automatizer (settings done).
+- [ ] Generate missing quiet uninstallers if possible (setting in BCU UninstallationSettings).
+- [ ] Disable collision prevention when running uninstallers manually (setting).
+- [ ] Prevent system shutdown/restart while uninstalling (BCU blocks shutdown; ours: keep awake only — add shutdown block).
+
+### 4.3 Leftovers (BCU JunkRemoveWindow)
+- [x] Search after uninstall (setting), for completed / invalid / skipped-and-gone apps.
+- [x] List: item path, confidence, uninstaller name; preselect by confidence; hide bad confidence toggle.
+- [ ] Item context menu: Open (location), Copy to clipboard, Details (confidence reasons — we show reasons inline).
+- [ ] Export... the leftover list to a text file.
+- [ ] Running processes check before removing (files in use).
+- [x] Order: commands first, startup/services next, then files and registry.
+- [x] Backup: registry .reg export (setting), files to Recycle Bin. [ ] BCU "Backup before leftover removal":
+      Always ask / Never / Create automatically in directory — ours has the folder; add "ask" mode.
+- [x] Simulation mode.
+- [ ] Leftover scanners — BCU core already runs all of them (keep): install location, uninstaller location, common
+      drive folders (AppData/ProgramData/Documents...), Prefetch, WER reports, specific uninstaller kinds,
+      shortcuts, startup entries; registry: Software keys, uninstaller keys, registered applications, COM, AppCompat
+      flags, audio policy, debug tracing, tracing, event log, firewall rules, heap leak detection, installer folders,
+      UserAssist. ours on top: Stage 3 scanners in PLAN.md.
+
+### 4.4 Other uninstall entry points
+- [ ] Uninstall by window, shortcut or file (Target window: crosshair drag onto a window, or pick a .lnk/.exe, or an
+      install folder; can select a folder with many apps) → uninstall quietly.
+- [ ] Uninstall from directory... (pick a folder → find its uninstaller or registered apps there → offer to run them).
+- [ ] Clean up "Program Files" folders (BCU ProgramFilesOrphans: folders in Program Files with no app → leftover window).
+- [-] Uninstall BCUninstaller (self) — ours: "Uninstall Bulk Uninstaller" in Help menu runs our Inno uninstaller.
+
+## 5. Properties window (BCU PropertiesWindow)
+- [ ] Tabs: Overview (all entry properties, localized names), Uninstaller information, Registry (all values of the
+      uninstall key), Certificate (signer details), plus startup entries; Copy to clipboard, Save to file...
+      ours: our details pane stays; the window shows everything.
+
+## 6. Main menu (BCU menu bar) → our header "Menu" button
+- File: [x] Reload (F5), [ ] Open uninstall list (Ctrl+O), [ ] Export data of selected (XML; ours also JSON/CSV),
+  [ ] Export to a batch uninstall script (.bat: quiet command if possible, else loud), [ ] Create PowerShell remove
+  script for Store apps (.ps1), [x] Exit (Alt+F4).
+- View: [ ] Show toolbar, [x] panes (our filter/details panes = BCU settings sidebar), [-] status bar toggle,
+  [ ] Show treemap, [ ] Show color legend, [x] theme ("Use system theme" → our Appearance), [ ] Auto-resize columns,
+  [x] Search (Ctrl+F / F3).
+- Quick filters: see 2.4.
+- Basic operations / Advanced operations: see section 3.
+- Tools: [ ] Startup manager (section 7), [ ] Clean up Program Files, [ ] Uninstall by window/directory/file,
+  [ ] Uninstall from directory, [ ] Troubleshoot uninstallation problems (Microsoft troubleshooter .diagcab BCU ships),
+  [ ] Start Disk Cleanup (cleanmgr), [ ] Install .NET 3.5 (DISM enable NetFx3), [ ] Create a new restore point,
+  [ ] Open "Programs and Features", [ ] Open "System Recovery", [x] Settings (Ctrl+P — [ ] hotkey).
+- Help: [ ] Open help, [ ] Start setup wizard, [-] Check for updates, [-] Submit feedback, [ ] Reset settings,
+  [ ] Uninstall this app, [ ] About (version, licences: BCU Apache-2.0 + its third-party list), [ ] Open debug window
+  → ours: open logs folder.
+
+## 7. Startup manager (BCU StartupManagerWindow)
+- [ ] All autostart entries: Run/RunOnce registry keys (user + machine, 32/64), Startup folders, services,
+      scheduled tasks, browser helper objects.
+- [ ] Columns: Program name, Enabled, Publisher, Location, Command.
+- [ ] Actions: Enable/Disable, Delete, Run command, Open executable location, Open link location, Copy, Create backup,
+      Move to registry, Run for all users, Refresh, Export...
+- [ ] After closing, the app list's Startup column is refreshed.
+
+## 8. Settings (BCU SettingsWindow + sidebars) — ported 2026-12-16, remaining:
+- [x] Scan sources, program folders, removable drives, auto-detect folders.
+- [x] Quiet / retry / kill stuck / click-through / daemon / concurrency / one loud / restore point / simulate /
+      ignore protection / before+after commands / leftover options / protected folders.
+- [ ] Double-click action: Do nothing / Open properties / Uninstall (ours + Toggle check, Open folder).
+- [ ] Interface: checkboxes vs selection, groups, highlight special / missing / certified, color-blind mode,
+      [-] DPI-aware (WPF always is), [x] language.
+- [ ] Message boxes: "Search for junk after uninstalling" Ask/Always/Never (ours: on/off → add Ask),
+      "Always show junk with low confidence" [x], "Ask to remove loud uninstallers from a quiet task",
+      [-] "Never ask for feedback".
+- [ ] Intelligent uninstaller sorting (setting), Generate missing quiet uninstallers, Disable collision prevention,
+      Prevent shutdown.
+- [ ] Auto-load Default.bcul.
+- [-] Caches (certificate cache, info cache, "Clear caches") — user rule: never show stale data.
+- [-] Update check, usage statistics, user ratings (BCU services).
+- [x] ours: theme/accent, protected folders with Vortex markers.
+
+## 9. Keyboard shortcuts (BCU SetupHotkeys)
+- [x] F5 reload; [x] Ctrl+F search; [ ] F3 search; [ ] Ctrl+O open uninstall list; [ ] Alt+F4 exit (Windows does it);
+  [ ] Del uninstall; [ ] Shift+Del quiet uninstall; [ ] Ctrl+Shift+Del uninstall manually; [ ] Ctrl+C copy full info;
+  [ ] Alt+Enter properties; [ ] Ctrl+B registry backup; [ ] Ctrl+R open in Regedit; [ ] Ctrl+P settings;
+  ours: [ ] Space toggle check, [ ] Ctrl+A / Ctrl+Shift+A / Ctrl+I select all/none/invert, [x] Esc clears search.
+
+## 10. Import / export formats
+- [ ] Export selected apps: BCU XML (ApplicationEntrySerializer) — same format so BCU can read it; ours also JSON.
+- [ ] Uninstall lists `.bcul` (XML of filters) — open/save, compatible with BCU and BCU-console.
+- [ ] Batch uninstall script `.bat`, Store apps PowerShell remove script `.ps1`.
+- [ ] Leftover list export (text).
+- [ ] Startup entries export.
+- [ ] Properties "Save to file".
+
+## 11. Command line (BCU-console)
+- [ ] `list [/F=json|xml]`, `export <file> [/F=json|xml]`, `uninstall <list.bcul> [/Q] [/U] [/V] [/N dry run]
+      [/J=<level> junk cleanup]`, return codes 0 / 1 / 1223. ours: same verbs in a console mode of our exe or a
+      separate small exe; later (after the GUI parity).
+
+## 12. Scan sources (core — all kept)
+- [x] Registry, MSI, drives (unregistered), predefined rules/tweaks (ScriptFactory), Steam, Store apps, Windows
+      features, Windows updates, Chocolatey, Scoop, Oculus. Info adders (icons, sizes, executables, certificates,
+      quiet uninstall string generators for NSIS/Inno/MSI, web browser marker...).
+- ours: faster core (≈5.4 s), Windows updates join later, no cache.

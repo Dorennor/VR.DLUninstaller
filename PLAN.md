@@ -110,6 +110,9 @@ Main window (WPF-UI FluentWindow, own solid "graphite" palette instead of Mica, 
 
 ## Full BCU parity — requested 2026-12-17 (do ALL of it, then add more on top)
 
+**The complete checklist is BCU-FEATURES.md** (every BCU feature found in its source, with status). The list below was
+the first quick pass; BCU-FEATURES.md is the one to work from.
+
 User: "we must reproduce the functionality COMPLETELY, literally EVERYTHING, then add more on top; now it is cut down.
 First finish the UI and the whole base, testing with real uninstalls comes after."
 
