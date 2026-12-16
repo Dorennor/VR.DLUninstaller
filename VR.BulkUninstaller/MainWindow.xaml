@@ -769,6 +769,9 @@
                             VirtualizingPanel.IsVirtualizing="True"
                             VirtualizingPanel.ScrollUnit="Pixel"
                             VirtualizingPanel.VirtualizationMode="Recycling">
+                            <DataGrid.Resources>
+                                <Style BasedOn="{StaticResource ListScrollBar}" TargetType="ScrollBar" />
+                            </DataGrid.Resources>
                             <DataGrid.InputBindings>
                                 <KeyBinding Key="Delete" Command="{Binding UninstallTargetsCommand}" />
                                 <KeyBinding
