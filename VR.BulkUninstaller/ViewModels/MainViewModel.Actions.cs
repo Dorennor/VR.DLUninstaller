@@ -171,6 +171,10 @@ namespace VR.BulkUninstaller.ViewModels
             if (checkedApps.Count > 0)
                 return checkedApps;
 
+            // Check boxes off (BCU "Select using checkboxes"): the selected rows are the targets.
+            if (!this.UseCheckboxes && this.SelectedRows.Count > 0)
+                return [.. this.SelectedRows];
+
             if (this.SelectedApp is { } selected)
                 return [selected];
 

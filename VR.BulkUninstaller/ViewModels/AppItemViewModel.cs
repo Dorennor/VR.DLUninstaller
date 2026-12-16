@@ -5,7 +5,9 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 using VR.BulkUninstaller.Core.Models;
 using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BulkUninstaller.Core.Models.Settings;
 using VR.BulkUninstaller.Helpers;
+using VR.BulkUninstaller.Models;
 
 namespace VR.BulkUninstaller.ViewModels
 {
@@ -34,6 +36,21 @@ namespace VR.BulkUninstaller.ViewModels
         /// </summary>
         [ObservableProperty]
         private string certificateText = string.Empty;
+
+        /// <summary>
+        /// Signature state from the background check: true verified, false unverified, null none / not checked yet.
+        /// </summary>
+        [ObservableProperty]
+        private bool? certificateValid;
+
+        [ObservableProperty]
+        private RowHighlight highlight;
+
+        private static readonly HashSet<AppSource> SpecialSources =
+        [
+            AppSource.Steam, AppSource.Store, AppSource.Chocolatey, AppSource.Scoop, AppSource.Oculus,
+            AppSource.WindowsFeature, AppSource.WindowsUpdate, AppSource.Script,
+        ];
 
         private ImageSource? icon;
         private bool isIconLoaded;
@@ -188,12 +205,40 @@ namespace VR.BulkUninstaller.ViewModels
 
         public bool HasRegistryPath => !string.IsNullOrEmpty(this.App.RegistryPath);
 
+        /// <summary>
+        /// BCU color rules, most important first: missing uninstaller, unregistered, signature, special uninstaller.
+        /// </summary>
+        public void UpdateHighlight(InterfaceSettings settings)
+        {
+            this.Highlight = this.GetHighlight(settings);
+        }
+
         private static string YesOrEmpty(bool value)
         {
             if (value)
                 return Loc.Get("Yes");
 
             return string.Empty;
+        }
+
+        private RowHighlight GetHighlight(InterfaceSettings settings)
+        {
+            if (settings.HighlightMissing && !this.App.IsValid)
+                return RowHighlight.MissingUninstaller;
+
+            if (settings.HighlightSpecial && this.App.IsOrphaned)
+                return RowHighlight.Unregistered;
+
+            if (settings.HighlightCertified && this.CertificateValid == true)
+                return RowHighlight.CertificateVerified;
+
+            if (settings.HighlightCertified && this.CertificateValid == false)
+                return RowHighlight.CertificateUnverified;
+
+            if (settings.HighlightSpecial && SpecialSources.Contains(this.App.Source))
+                return RowHighlight.Special;
+
+            return RowHighlight.None;
         }
 
         private static string GetInstallDateDetails(InstalledApp app)

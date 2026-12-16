@@ -43,6 +43,7 @@ namespace VR.BulkUninstaller
             this.ApplySort();
             this.AttachHeaderMenu();
             this.AttachListInteraction();
+            this.AttachListView();
 
             this.Loaded += this.OnLoaded;
             this.StateChanged += this.OnStateChanged;
@@ -202,6 +203,7 @@ namespace VR.BulkUninstaller
 
                 this.viewModel.Settings.SortColumn = key;
                 this.viewModel.Settings.SortDescending = column.SortDirection == ListSortDirection.Descending;
+                this.ApplyGrouping();
             });
         }
 

@@ -64,6 +64,17 @@ namespace VR.BulkUninstaller.ViewModels
                 new(Loc.Get("Set_F_Invalid"), () => this.Filters.ShowInvalid, value => this.Filters.ShowInvalid = value),
             ];
 
+            // BCU "List view settings", also in the side pane.
+            this.ListViewToggles =
+            [
+                new(Loc.Get("ListView_Checkboxes"), () => this.Interface.UseCheckboxes, value => this.Interface.UseCheckboxes = value),
+                new(Loc.Get("ListView_Groups"), () => this.Interface.ShowGroups, value => this.Interface.ShowGroups = value),
+                new(Loc.Get("ListView_Certified"), () => this.Interface.HighlightCertified, value => this.Interface.HighlightCertified = value),
+                new(Loc.Get("ListView_Missing"), () => this.Interface.HighlightMissing, value => this.Interface.HighlightMissing = value),
+                new(Loc.Get("ListView_Special"), () => this.Interface.HighlightSpecial, value => this.Interface.HighlightSpecial = value),
+                new(Loc.Get("ListView_ColorBlind"), () => this.Interface.ColorBlindMode, value => this.Interface.ColorBlindMode = value),
+            ];
+
             this.AskOptions =
             [
                 new(AskMode.Always, Loc.Get("Ask_Always")),
@@ -136,6 +147,8 @@ namespace VR.BulkUninstaller.ViewModels
         public FilterSettings Filters { get; }
 
         public IReadOnlyList<SettingToggle> FilterToggles { get; }
+
+        public IReadOnlyList<SettingToggle> ListViewToggles { get; }
 
         public IReadOnlyList<ChoiceOption<AskMode>> AskOptions { get; }
 
@@ -233,6 +246,9 @@ namespace VR.BulkUninstaller.ViewModels
             this.CopyInto(new UninstallSettings(), this.Uninstall);
             this.CopyInto(new LeftoverSettings(), this.Leftovers);
             this.CopyInto(new FilterSettings(), this.Filters);
+
+            foreach (var toggle in this.ListViewToggles)
+                toggle.Refresh();
 
             foreach (var toggle in this.FilterToggles)
                 toggle.Refresh();

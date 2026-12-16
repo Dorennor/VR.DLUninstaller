@@ -22,6 +22,7 @@ namespace VR.BulkUninstaller.Services
 
         private Window? watchedWindow;
         private AccentPreset accent = AccentPreset.Teal;
+        private bool colorBlind;
 
         public void Apply(Window window, AppTheme theme, AccentPreset accent)
         {
@@ -86,6 +87,57 @@ namespace VR.BulkUninstaller.Services
             resources["RowSelectedBrush"] = Solid(0x24, 0x2A, 0x34);
         }
 
+        public void SetColorBlind(bool colorBlind)
+        {
+            this.colorBlind = colorBlind;
+            this.ApplyHighlights(ApplicationThemeManager.GetAppTheme() == ApplicationTheme.Light);
+        }
+
+        /// <summary>
+        /// Name colors of highlighted rows (BCU list colors); darker on the light theme. The color-blind set uses the
+        /// Okabe–Ito colors, which stay apart for red-green color blindness.
+        /// </summary>
+        private void ApplyHighlights(bool isLight)
+        {
+            var resources = Application.Current.Resources;
+            resources["HighlightMissingBrush"] = Solid(0x80, 0x86, 0x91);
+
+            if (this.colorBlind && isLight)
+            {
+                resources["HighlightVerifiedBrush"] = Solid(0x00, 0x72, 0xB2);
+                resources["HighlightUnverifiedBrush"] = Solid(0xD5, 0x5E, 0x00);
+                resources["HighlightSpecialBrush"] = Solid(0xA8, 0x4C, 0x8A);
+                resources["HighlightUnregisteredBrush"] = Solid(0x8A, 0x6D, 0x00);
+
+                return;
+            }
+
+            if (this.colorBlind)
+            {
+                resources["HighlightVerifiedBrush"] = Solid(0x56, 0xB4, 0xE9);
+                resources["HighlightUnverifiedBrush"] = Solid(0xE6, 0x9F, 0x00);
+                resources["HighlightSpecialBrush"] = Solid(0xCC, 0x79, 0xA7);
+                resources["HighlightUnregisteredBrush"] = Solid(0xF0, 0xE4, 0x42);
+
+                return;
+            }
+
+            if (isLight)
+            {
+                resources["HighlightVerifiedBrush"] = Solid(0x2E, 0x7D, 0x32);
+                resources["HighlightUnverifiedBrush"] = Solid(0x1D, 0x5F, 0xBF);
+                resources["HighlightSpecialBrush"] = Solid(0x86, 0x3F, 0xB5);
+                resources["HighlightUnregisteredBrush"] = Solid(0xB2, 0x5A, 0x00);
+
+                return;
+            }
+
+            resources["HighlightVerifiedBrush"] = Solid(0x6C, 0xCB, 0x5F);
+            resources["HighlightUnverifiedBrush"] = Solid(0x60, 0xA5, 0xFA);
+            resources["HighlightSpecialBrush"] = Solid(0xC7, 0x92, 0xEA);
+            resources["HighlightUnregisteredBrush"] = Solid(0xF2, 0x8B, 0x4B);
+        }
+
         private static SolidColorBrush Solid(byte r, byte g, byte b)
         {
             var brush = new SolidColorBrush(Color.FromRgb(r, g, b));
@@ -103,6 +155,7 @@ namespace VR.BulkUninstaller.Services
         {
             var theme = ApplicationThemeManager.GetAppTheme();
             ApplyPalette(theme == ApplicationTheme.Light);
+            this.ApplyHighlights(theme == ApplicationTheme.Light);
 
             if (!Accents.TryGetValue(this.accent, out var color))
             {

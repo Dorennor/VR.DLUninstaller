@@ -15,5 +15,35 @@ namespace VR.BulkUninstaller.Core.Models.Settings
         /// Open Default.bcul at start when it exists (BCU "Automatically load the default uninstall list").
         /// </summary>
         public bool AutoLoadDefaultList { get; set; }
+
+        /// <summary>
+        /// BCU "Select using checkboxes": off hides the check boxes and operations work on the selected rows.
+        /// </summary>
+        public bool UseCheckboxes { get; set; } = true;
+
+        /// <summary>
+        /// BCU "Show items in groups": groups by the sort column (first letter for names).
+        /// </summary>
+        public bool ShowGroups { get; set; }
+
+        /// <summary>
+        /// BCU "Highlight certified uninstallers": verified / unverified signatures in their own colors.
+        /// </summary>
+        public bool HighlightCertified { get; set; }
+
+        /// <summary>
+        /// BCU "Highlight missing uninstallers": apps whose uninstaller is gone are greyed out.
+        /// </summary>
+        public bool HighlightMissing { get; set; } = true;
+
+        /// <summary>
+        /// BCU "Highlight special uninstallers": unregistered apps and store / Steam / feature / package-manager entries.
+        /// </summary>
+        public bool HighlightSpecial { get; set; }
+
+        /// <summary>
+        /// BCU "Color-blind mode": a highlight palette that stays apart for red-green color blindness.
+        /// </summary>
+        public bool ColorBlindMode { get; set; }
     }
 }

@@ -10,5 +10,10 @@ namespace VR.BulkUninstaller.Interfaces
         /// Applies theme and accent; <see cref="AppTheme.System"/> follows the Windows setting live.
         /// </summary>
         void Apply(Window window, AppTheme theme, AccentPreset accent);
+
+        /// <summary>
+        /// Switches the list highlight colors to the color-blind palette (BCU "Color-blind mode").
+        /// </summary>
+        void SetColorBlind(bool colorBlind);
     }
 }

@@ -629,4 +629,33 @@
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Everything known about the selected app (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Settings (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>Target uninstall</value></data>
+  <data name="ListView_Header" xml:space="preserve"><value>List view</value></data>
+  <data name="ListView_Checkboxes" xml:space="preserve"><value>Select using check boxes</value></data>
+  <data name="ListView_Groups" xml:space="preserve"><value>Show items in groups</value></data>
+  <data name="ListView_Certified" xml:space="preserve"><value>Highlight certified uninstallers</value></data>
+  <data name="ListView_Certified_Tip" xml:space="preserve"><value>Green: the signature is verified. Blue: signed, but the signature could not be verified.</value></data>
+  <data name="ListView_Missing" xml:space="preserve"><value>Highlight missing uninstallers</value></data>
+  <data name="ListView_Missing_Tip" xml:space="preserve"><value>Grey: the uninstaller is gone; only the leftovers can be removed.</value></data>
+  <data name="ListView_Special" xml:space="preserve"><value>Highlight special uninstallers</value></data>
+  <data name="ListView_Special_Tip" xml:space="preserve"><value>Orange: unregistered app (found only on disk). Violet: Store, Steam, Windows features, updates, package managers and scripts.</value></data>
+  <data name="ListView_ColorBlind" xml:space="preserve"><value>Color-blind mode</value></data>
+  <data name="ListView_ColorBlind_Tip" xml:space="preserve"><value>Highlight colors that stay apart for red-green color blindness.</value></data>
+  <data name="Group_NoDate" xml:space="preserve"><value>No install date</value></data>
+  <data name="Group_SizeUnknown" xml:space="preserve"><value>Size unknown</value></data>
+  <data name="Group_SizeHuge" xml:space="preserve"><value>10 GB and more</value></data>
+  <data name="Group_SizeLarge" xml:space="preserve"><value>1–10 GB</value></data>
+  <data name="Group_SizeMedium" xml:space="preserve"><value>100 MB – 1 GB</value></data>
+  <data name="Group_SizeSmall" xml:space="preserve"><value>10–100 MB</value></data>
+  <data name="Group_SizeTiny" xml:space="preserve"><value>Under 10 MB</value></data>
+  <data name="Group_Empty" xml:space="preserve"><value>(empty)</value></data>
+  <data name="Pane_ListView" xml:space="preserve"><value>LIST VIEW</value></data>
+  <data name="Pane_Highlight" xml:space="preserve"><value>HIGHLIGHT</value></data>
+  <data name="Pane_Checkboxes" xml:space="preserve"><value>Check boxes</value></data>
+  <data name="Pane_Groups" xml:space="preserve"><value>Groups</value></data>
+  <data name="Pane_Certified" xml:space="preserve"><value>Signed uninstallers</value></data>
+  <data name="Pane_Missing" xml:space="preserve"><value>Missing uninstallers</value></data>
+  <data name="Pane_Special" xml:space="preserve"><value>Special uninstallers</value></data>
+  <data name="Pane_ColorBlind" xml:space="preserve"><value>Color-blind colors</value></data>
+  <data name="Pane_Checkboxes_Tip" xml:space="preserve"><value>Select apps with check boxes. Off: operations act on the selected rows (Ctrl / Shift + click).</value></data>
+  <data name="Pane_Groups_Tip" xml:space="preserve"><value>Group the list by the column it is sorted by.</value></data>
 </root>

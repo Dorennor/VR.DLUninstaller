@@ -629,4 +629,33 @@
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Усе, що відомо про вибрану програму (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Налаштування (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>Видалити за ціллю</value></data>
+  <data name="ListView_Header" xml:space="preserve"><value>Вигляд списку</value></data>
+  <data name="ListView_Checkboxes" xml:space="preserve"><value>Вибирати галочками</value></data>
+  <data name="ListView_Groups" xml:space="preserve"><value>Показувати групами</value></data>
+  <data name="ListView_Certified" xml:space="preserve"><value>Підсвічувати підписані деінсталятори</value></data>
+  <data name="ListView_Certified_Tip" xml:space="preserve"><value>Зелений: підпис перевірено. Синій: підписано, але підпис не вдалося перевірити.</value></data>
+  <data name="ListView_Missing" xml:space="preserve"><value>Підсвічувати відсутні деінсталятори</value></data>
+  <data name="ListView_Missing_Tip" xml:space="preserve"><value>Сірий: деінсталятора вже немає; можна прибрати лише залишки.</value></data>
+  <data name="ListView_Special" xml:space="preserve"><value>Підсвічувати особливі деінсталятори</value></data>
+  <data name="ListView_Special_Tip" xml:space="preserve"><value>Помаранчевий: незареєстрована програма (знайдена лише на диску). Фіолетовий: Store, Steam, компоненти Windows, оновлення, менеджери пакетів і скрипти.</value></data>
+  <data name="ListView_ColorBlind" xml:space="preserve"><value>Режим для дальтоніків</value></data>
+  <data name="ListView_ColorBlind_Tip" xml:space="preserve"><value>Кольори підсвітки, які розрізняються при червоно-зеленій сліпоті.</value></data>
+  <data name="Group_NoDate" xml:space="preserve"><value>Без дати встановлення</value></data>
+  <data name="Group_SizeUnknown" xml:space="preserve"><value>Розмір невідомий</value></data>
+  <data name="Group_SizeHuge" xml:space="preserve"><value>10 ГБ і більше</value></data>
+  <data name="Group_SizeLarge" xml:space="preserve"><value>1–10 ГБ</value></data>
+  <data name="Group_SizeMedium" xml:space="preserve"><value>100 МБ – 1 ГБ</value></data>
+  <data name="Group_SizeSmall" xml:space="preserve"><value>10–100 МБ</value></data>
+  <data name="Group_SizeTiny" xml:space="preserve"><value>Менше 10 МБ</value></data>
+  <data name="Group_Empty" xml:space="preserve"><value>(порожньо)</value></data>
+  <data name="Pane_ListView" xml:space="preserve"><value>ВИГЛЯД СПИСКУ</value></data>
+  <data name="Pane_Highlight" xml:space="preserve"><value>ПІДСВІЧУВАТИ</value></data>
+  <data name="Pane_Checkboxes" xml:space="preserve"><value>Галочки</value></data>
+  <data name="Pane_Groups" xml:space="preserve"><value>Групи</value></data>
+  <data name="Pane_Certified" xml:space="preserve"><value>Підписані деінсталятори</value></data>
+  <data name="Pane_Missing" xml:space="preserve"><value>Відсутні деінсталятори</value></data>
+  <data name="Pane_Special" xml:space="preserve"><value>Особливі деінсталятори</value></data>
+  <data name="Pane_ColorBlind" xml:space="preserve"><value>Кольори для дальтоніків</value></data>
+  <data name="Pane_Checkboxes_Tip" xml:space="preserve"><value>Вибирати програми галочками. Вимкнено: операції діють на виділені рядки (Ctrl / Shift + клік).</value></data>
+  <data name="Pane_Groups_Tip" xml:space="preserve"><value>Групувати список за колонкою, за якою він відсортований.</value></data>
 </root>

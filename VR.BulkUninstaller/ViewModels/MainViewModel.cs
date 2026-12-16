@@ -341,6 +341,8 @@ namespace VR.BulkUninstaller.ViewModels
                     key = "Cert_Verified";
 
                 item.CertificateText = Loc.Format(key, info.Signer);
+                item.CertificateValid = info.IsValid;
+                item.UpdateHighlight(this.Settings.Interface);
             }
         }
 
@@ -686,6 +688,7 @@ namespace VR.BulkUninstaller.ViewModels
                     filter.IsChecked = !filters.HiddenSources.Contains(filter.Source);
 
                 this.RestoreSearchFilters();
+                this.RestoreListView();
             }
             finally
             {
@@ -760,6 +763,7 @@ namespace VR.BulkUninstaller.ViewModels
             if (this.Settings.Notes.TryGetValue(app.Key, out var note))
                 item.Note = note;
 
+            item.UpdateHighlight(this.Settings.Interface);
             item.PropertyChanged += this.OnItemPropertyChanged;
 
             return item;

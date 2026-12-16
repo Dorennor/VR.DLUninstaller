@@ -193,6 +193,19 @@
                                 </StackPanel>
                             </DockPanel>
                         </Border>
+                        <TextBlock Style="{StaticResource SettingGroup}" Text="{helpers:Tr ListView_Header}" />
+                        <Border Style="{StaticResource SettingCard}">
+                            <ItemsControl ItemsSource="{Binding ListViewToggles}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel Margin="0,4">
+                                            <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding IsOn}" />
+                                            <TextBlock VerticalAlignment="Center" Text="{Binding Title}" />
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Border>
                         <TextBlock Style="{StaticResource SettingGroup}" Text="{helpers:Tr Set_GroupFilters}" />
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>

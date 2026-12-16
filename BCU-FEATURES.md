@@ -31,7 +31,7 @@ Order of work: UI + base first (everything below except real uninstall tests), t
 ## 2. Application list
 
 ### 2.1 Columns (all 20, each can be shown/hidden, reordered, resized; sort by any column)
-- [x] Name — [ ] grouping by first letter
+- [x] Name — [x] grouping by first letter
 - [x] Publisher — [ ] grouping by publisher (smart: trimmed company names)
 - [x] Certificate (signer; validity checked in the background; BCU caches it — ours: no cache, compute in background)
 - [-] User rating (BCU online rating service; see 2.6)
@@ -59,7 +59,7 @@ Order of work: UI + base first (everything below except real uninstall tests), t
 - [x] Column chooser in the header context menu; layout + sort remembered.
 
 ### 2.2 Grouping and selection
-- [ ] Show items in groups (group by the sorted column, smart keys per column — BCU "UninstallerListUseGroups").
+- [x] Show items in groups (group by the sorted column, smart keys per column — BCU "UninstallerListUseGroups"). Ours: name → first letter, size → ranges, date → month, other columns → value. [ ] smart publisher / major-version keys.
 - [~] Select using checkboxes (we always use checkboxes) — [ ] setting to switch to plain multi-selection like BCU.
 - [x] Select all / Deselect all / Invert selection (BCU toolbar buttons).
 - [x] Right-click: DECIDED (2026-12-17) — operations act on the checked apps; a right-click on an unchecked row acts on
@@ -77,10 +77,10 @@ Order of work: UI + base first (everything below except real uninstall tests), t
 
 ### 2.3 Colors / highlighting (BCU legend; setting "Highlight special uninstallers", "Highlight missing",
 "Highlight certified", color-blind palette)
-- [ ] Unregistered app (red), Missing/invalid uninstaller (grey), Verified certificate (green), Unverified certificate
+- [x] Unregistered app (red), Missing/invalid uninstaller (grey), Verified certificate (green), Unverified certificate
       (blue), Windows Store app, Windows feature — ours: source badges already; add row tints + legend popup.
-- [ ] Color legend window/popup (toggle "Show color legend").
-- [ ] Color-blind mode palette.
+- [x] Color legend: colored dots next to each "Highlight" switch in the side pane + tooltips (no separate window).
+- [x] Color-blind mode palette.
 
 ### 2.4 Search and filtering
 - [x] Search box (BCU: "Search" with comparison method + target property + invert).
@@ -233,7 +233,7 @@ Advanced operations:
 - [x] Quiet / retry / kill stuck / click-through / daemon / concurrency / one loud / restore point / simulate /
       ignore protection / before+after commands / leftover options / protected folders.
 - [x] Double-click action: Show details (default) / Open properties / Toggle check / Uninstall / Open folder / Do nothing.
-- [ ] Interface: checkboxes vs selection, groups, highlight special / missing / certified, color-blind mode,
+- [x] Interface: checkboxes vs selection, groups, highlight special / missing / certified, color-blind mode,
       [-] DPI-aware (WPF always is), [x] language.
 - [x] Message boxes: "Search for junk after uninstalling" Always/Ask/Never,
       "Always show junk with low confidence" [x], "Ask to remove loud uninstallers from a quiet task" [x] (setting),

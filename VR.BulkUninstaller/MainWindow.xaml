@@ -705,7 +705,7 @@
             </StackPanel>
         </DockPanel>
 
-        <Grid Grid.Row="3" Margin="20,0,20,20">
+        <Grid Grid.Row="3" Margin="20,4,20,20">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition x:Name="FilterColumn" Width="230" />
                 <ColumnDefinition x:Name="FilterSplitterColumn" Width="12" />
@@ -1086,6 +1086,88 @@
                             Content="{helpers:Tr Filter_HideMicrosoft}"
                             IsChecked="{Binding HideMicrosoft}"
                             Style="{StaticResource FilterRow}" />
+
+                        <TextBlock
+                            Margin="6,16,0,6"
+                            Style="{StaticResource PaneHeader}"
+                            Text="{helpers:Tr Pane_ListView}" />
+                        <CheckBox
+                            IsChecked="{Binding UseCheckboxes}"
+                            Style="{StaticResource FilterRow}"
+                            ToolTip="{helpers:Tr Pane_Checkboxes_Tip}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{helpers:Tr Pane_Checkboxes}" />
+                            </StackPanel>
+                        </CheckBox>
+                        <CheckBox
+                            IsChecked="{Binding ShowGroups}"
+                            Style="{StaticResource FilterRow}"
+                            ToolTip="{helpers:Tr Pane_Groups_Tip}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{helpers:Tr Pane_Groups}" />
+                            </StackPanel>
+                        </CheckBox>
+                        <TextBlock
+                            Margin="6,16,0,6"
+                            Style="{StaticResource PaneHeader}"
+                            Text="{helpers:Tr Pane_Highlight}" />
+                        <CheckBox
+                            IsChecked="{Binding HighlightCertified}"
+                            Style="{StaticResource FilterRow}"
+                            ToolTip="{helpers:Tr ListView_Certified_Tip}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{helpers:Tr Pane_Certified}" />
+                                <Ellipse
+                                    Width="8"
+                                    Height="8"
+                                    Margin="6,0,0,0"
+                                    Fill="{DynamicResource HighlightVerifiedBrush}" />
+                                <Ellipse
+                                    Width="8"
+                                    Height="8"
+                                    Margin="6,0,0,0"
+                                    Fill="{DynamicResource HighlightUnverifiedBrush}" />
+                            </StackPanel>
+                        </CheckBox>
+                        <CheckBox
+                            IsChecked="{Binding HighlightMissing}"
+                            Style="{StaticResource FilterRow}"
+                            ToolTip="{helpers:Tr ListView_Missing_Tip}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{helpers:Tr Pane_Missing}" />
+                                <Ellipse
+                                    Width="8"
+                                    Height="8"
+                                    Margin="6,0,0,0"
+                                    Fill="{DynamicResource HighlightMissingBrush}" />
+                            </StackPanel>
+                        </CheckBox>
+                        <CheckBox
+                            IsChecked="{Binding HighlightSpecial}"
+                            Style="{StaticResource FilterRow}"
+                            ToolTip="{helpers:Tr ListView_Special_Tip}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{helpers:Tr Pane_Special}" />
+                                <Ellipse
+                                    Width="8"
+                                    Height="8"
+                                    Margin="6,0,0,0"
+                                    Fill="{DynamicResource HighlightUnregisteredBrush}" />
+                                <Ellipse
+                                    Width="8"
+                                    Height="8"
+                                    Margin="6,0,0,0"
+                                    Fill="{DynamicResource HighlightSpecialBrush}" />
+                            </StackPanel>
+                        </CheckBox>
+                        <CheckBox
+                            IsChecked="{Binding ColorBlindMode}"
+                            Style="{StaticResource FilterRow}"
+                            ToolTip="{helpers:Tr ListView_ColorBlind_Tip}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{helpers:Tr Pane_ColorBlind}" />
+                            </StackPanel>
+                        </CheckBox>
                         <Button
                             Margin="2,16,0,0"
                             HorizontalAlignment="Stretch"
@@ -1308,6 +1390,7 @@
                             SelectionMode="Extended"
                             SelectionUnit="FullRow"
                             VirtualizingPanel.IsVirtualizing="True"
+                            VirtualizingPanel.IsVirtualizingWhenGrouping="True"
                             VirtualizingPanel.ScrollUnit="Pixel"
                             VirtualizingPanel.VirtualizationMode="Recycling">
                             <DataGrid.Resources>
@@ -1373,6 +1456,25 @@
                                     </Setter>
                                 </Style>
                             </DataGrid.CellStyle>
+                            <!--  BCU "Show items in groups": a header line with the group name and count.  -->
+                            <DataGrid.GroupStyle>
+                                <GroupStyle>
+                                    <GroupStyle.HeaderTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Margin="12,12,0,4" Orientation="Horizontal">
+                                                <TextBlock
+                                                    FontWeight="SemiBold"
+                                                    Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                                    Text="{Binding Name}" />
+                                                <TextBlock
+                                                    Margin="8,0,0,0"
+                                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                                    Text="{Binding ItemCount}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GroupStyle.HeaderTemplate>
+                                </GroupStyle>
+                            </DataGrid.GroupStyle>
                             <DataGrid.RowStyle>
                                 <Style TargetType="DataGridRow">
                                     <Setter Property="Background" Value="Transparent" />
@@ -1467,7 +1569,30 @@
                                                     VerticalAlignment="Center"
                                                     FontWeight="SemiBold"
                                                     Text="{Binding Name}"
-                                                    TextTrimming="CharacterEllipsis" />
+                                                    TextTrimming="CharacterEllipsis">
+                                                    <!--  BCU list colors (Highlight … in the side pane).  -->
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Highlight}" Value="MissingUninstaller">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource HighlightMissingBrush}" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Highlight}" Value="Unregistered">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource HighlightUnregisteredBrush}" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Highlight}" Value="CertificateVerified">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource HighlightVerifiedBrush}" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Highlight}" Value="CertificateUnverified">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource HighlightUnverifiedBrush}" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Highlight}" Value="Special">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource HighlightSpecialBrush}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
                                             </StackPanel>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
