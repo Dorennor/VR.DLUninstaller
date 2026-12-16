@@ -154,12 +154,16 @@ namespace VR.BulkUninstaller.ViewModels
         }
 
         /// <summary>
-        /// Cheap update of the menu bar's operation menus (enabled when anything is checked or selected).
+        /// Cheap update of the menu bar's operation menus (enabled when anything is checked or selected) and of the
+        /// toolbar's Modify button (one target with a change command).
         /// </summary>
         private void RefreshTargetState()
         {
             this.ContextRow = null;
-            this.HasTargets = this.GetTargets().Count > 0;
+
+            var targets = this.GetTargets();
+            this.HasTargets = targets.Count > 0;
+            this.CanModify = targets.Count == 1 && !string.IsNullOrEmpty(targets[0].ModifyPath);
         }
 
         private List<AppItemViewModel> GetTargets()

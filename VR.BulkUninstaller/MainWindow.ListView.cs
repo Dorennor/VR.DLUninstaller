@@ -23,7 +23,7 @@ namespace VR.BulkUninstaller
 
         private void OnListSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            this.viewModel.SelectedRows = [.. this.AppGrid.SelectedItems.OfType<AppItemViewModel>()];
+            this.viewModel.SetSelectedRows([.. this.AppGrid.SelectedItems.OfType<AppItemViewModel>()]);
         }
 
         private void OnListViewSettingChanged(object? sender, PropertyChangedEventArgs e)

@@ -214,7 +214,7 @@ namespace VR.BulkUninstaller.Core.Services
                 AboutUri = entry.GetAboutUri(),
                 TrimmedName = entry.DisplayNameTrimmed ?? string.Empty,
                 InstallSource = entry.InstallSource ?? string.Empty,
-                ModifyPath = entry.ModifyPath ?? string.Empty,
+                ModifyPath = ModifyCommand.Normalize(entry.ModifyPath),
                 UninstallerLocation = entry.UninstallerLocation ?? string.Empty,
                 DisplayIcon = entry.DisplayIcon ?? string.Empty,
                 Comment = entry.Comment ?? string.Empty,

@@ -28,7 +28,16 @@ namespace VR.BulkUninstaller.ViewModels
         /// <summary>
         /// Rows selected in the grid (set by the window); the targets of operations when check boxes are off.
         /// </summary>
-        public IReadOnlyList<AppItemViewModel> SelectedRows { get; set; } = [];
+        public IReadOnlyList<AppItemViewModel> SelectedRows { get; private set; } = [];
+
+        /// <summary>
+        /// The grid's selected rows (the targets while check boxes are off).
+        /// </summary>
+        public void SetSelectedRows(IReadOnlyList<AppItemViewModel> rows)
+        {
+            this.SelectedRows = rows;
+            this.RefreshTargetState();
+        }
 
         private void RestoreListView()
         {
