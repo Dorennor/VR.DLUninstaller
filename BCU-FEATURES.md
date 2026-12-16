@@ -253,3 +253,24 @@ Advanced operations:
       features, Windows updates, Chocolatey, Scoop, Oculus. Info adders (icons, sizes, executables, certificates,
       quiet uninstall string generators for NSIS/Inno/MSI, web browser marker...).
 - ours: faster core (≈5.4 s), Windows updates join later, no cache.
+
+---
+
+## 13. User notes 2026-12-17 (on top of parity)
+
+1. Details pane: must be hideable with a button; current content is "a primitive mess of text boxes" — redo it
+   prettier, with MORE useful info and NO duplicates of the list columns.
+2. Horizontal scroll with mouse wheel tilt (Logitech G502 X) does not work in the list → handle WM_MOUSEHWHEEL.
+3. The details pane eats too much space. Make the details view a setting:
+   - Slide-over panel (default): slides over the list from the right, closes when clicking anywhere else / Esc;
+   - Popup window on double-click (like BCU Properties);
+   - Docked side panel (current behaviour, with a hide button);
+   - Off.
+   Content ideas (useful, not duplicated): what will happen on uninstall (uninstaller kind, quiet possible, MSI code),
+   folder size breakdown + open, autostart entries (with enable/disable), certificate (signer, valid), executables
+   found (Run), registry key (open/backup), install source, related apps (updates/add-ons), protection/system flags
+   explained in words, custom note, leftovers risk (protected folders, Vortex).
+4. Install date with TIME for exact sorting. The registry InstallDate value has only the day (yyyyMMdd). Time can come
+   from the uninstall key's last write time (when it is on the same day as InstallDate), else from the install folder /
+   uninstaller file creation time; show where it came from (we already show the date source). Display "yyyy-MM-dd HH:mm"
+   with a setting for date only.
