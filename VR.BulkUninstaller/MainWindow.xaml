@@ -10,6 +10,7 @@
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:vm="clr-namespace:VR.BulkUninstaller.ViewModels"
     Title="{Binding ApplicationTitle}"
+    Icon="pack://application:,,,/Assets/AppIcon.ico"
     Width="1280"
     Height="820"
     MinWidth="900"
@@ -335,7 +336,11 @@
             </Border.OpacityMask>
         </Border>
 
-        <ui:TitleBar Title="{Binding ApplicationTitle}" Grid.Row="0" />
+        <ui:TitleBar Title="{Binding ApplicationTitle}" Grid.Row="0">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Source="pack://application:,,,/Assets/AppIcon.ico" />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
 
         <!--  Menu bar (BCU: File, View, Quick filters, Basic / Advanced operations, Tools, Help).  -->
         <Menu

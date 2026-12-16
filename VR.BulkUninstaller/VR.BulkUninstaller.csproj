@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
     <OutputType>WinExe</OutputType>
     <!-- LibraryImport (window targeting) generates unsafe marshalling code. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -14,6 +15,10 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\AppIcon.ico" />
+  </ItemGroup>
 
   <!--  Uninstalling and leftover removal (HKLM, Program Files) need admin rights: Windows asks (UAC) at start, like BCU.  -->
   <PropertyGroup>
