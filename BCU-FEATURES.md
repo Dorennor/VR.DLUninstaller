@@ -25,8 +25,8 @@ Order of work: UI + base first (everything below except real uninstall tests), t
       to Settings → Appearance (language asks to restart on save). User 2026-12-17.
 - [-] News popup after an upgrade, feedback nag, donate button (BCU-specific).
 - [x] Title shows app name; ours: stats in the header.
-- [ ] Command line for the GUI: a `.bcul` uninstall list path as argument loads it on start (StartupArgumentTools).
-- [ ] Auto-load `Default.bcul` uninstall list on start (setting "Automatically load Uninstall List named Default.bcul").
+- [x] Command line for the GUI: a `.bcul` uninstall list path as argument loads it on start (StartupArgumentTools).
+- [x] Auto-load `Default.bcul` uninstall list on start (setting "Automatically load Uninstall List named Default.bcul").
 
 ## 2. Application list
 
@@ -125,7 +125,7 @@ Basic operations:
 - [x] Run... submenu: the app's executables found in its folder (sorted best first), click starts one.
 - [x] Show properties (Alt+Enter) — Properties window (section 5).
 - [x] Custom note... (one or many apps).
-- [ ] Include / Exclude (only while an uninstall list is active, section 2.4).
+- [x] Include / Exclude (only while an uninstall list is active, section 2.4).
 
 Advanced operations:
 - [ ] Uninstall manually (Ctrl+Shift+Del) = leftover search + removal without running the uninstaller (for broken
@@ -252,12 +252,12 @@ Advanced operations:
   ours: [ ] Space toggle check, [ ] Ctrl+A / Ctrl+Shift+A / Ctrl+I select all/none/invert, [x] Esc clears search.
 
 ## 10. Import / export formats
-- [ ] Export selected apps: BCU XML (ApplicationEntrySerializer) — same format so BCU can read it; ours also JSON.
-- [ ] Uninstall lists `.bcul` (XML of filters) — open/save, compatible with BCU and BCU-console.
-- [ ] Batch uninstall script `.bat`, Store apps PowerShell remove script `.ps1`.
+- [x] Export selected apps: BCU XML (ApplicationEntrySerializer) — same format so BCU can read it; ours also JSON.
+- [x] Uninstall lists `.bcul` (XML of filters) — open/save, compatible with BCU and BCU-console.
+- [x] Batch uninstall script `.bat`, Store apps PowerShell remove script `.ps1`.
 - [ ] Leftover list export (text).
-- [ ] Startup entries export.
-- [ ] Properties "Save to file".
+- [x] Startup entries export.
+- [x] Properties "Save to file".
 
 ## 11. Command line (BCU-console)
 - [ ] `list [/F=json|xml]`, `export <file> [/F=json|xml]`, `uninstall <list.bcul> [/Q] [/U] [/V] [/N dry run]
