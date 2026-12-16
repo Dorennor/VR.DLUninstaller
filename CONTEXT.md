@@ -3,9 +3,9 @@
 Own bulk uninstaller on .NET WPF + WPF UI, built on the core of Bulk Crap Uninstaller (БЦУ = BCU).
 Repo: private `Dorennor/VR.BulkUninstaller` (pushed). Name "Bulk Uninstaller" is a working title.
 
-## Current status and next steps (paused 2026-12-15, resume here)
+## Current status and next steps (paused 2026-12-16, resume here)
 
-Done (see PLAN.md checkboxes): WPF app on the BCU core; graphite design approved by the user ("норм UI вийшов", more polish
+Done (see PLAN.md checkboxes): WPF app on the BCU core; scan speed-up (≈5.4 s); Settings window; graphite design approved by the user ("норм UI вийшов", more polish
 later); icons, column chooser, persisted layout/sort; search bar above the list; filters incl. size range slider and date
 From/To; details pane; uninstall wizard + leftover review (NOT yet tested by the user on a real uninstall); protected paths
 with Vortex markers; English/Ukrainian localization (English default, restart to switch; BCU core follows the app language);
