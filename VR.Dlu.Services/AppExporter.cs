@@ -48,7 +48,7 @@ namespace VR.Dlu.Services
                 .Where(command => !string.IsNullOrEmpty(command))
                 .OfType<string>();
 
-            return ["@echo off", "echo DLU generated batch uninstall script", .. commands, "pause", "exit"];
+            return ["@echo off", "echo Dorennor's Leftovers Uninstaller generated batch uninstall script", .. commands, "pause", "exit"];
         }
 
         public IReadOnlyList<string> CreateStoreRemoveScript(IReadOnlyList<InstalledApp> apps)

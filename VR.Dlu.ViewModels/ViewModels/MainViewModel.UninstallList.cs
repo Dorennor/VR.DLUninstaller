@@ -57,7 +57,7 @@ namespace VR.Dlu.ViewModels
             var version = typeof(MainViewModel).Assembly.GetName().Version ?? new Version(0, 0);
             var architecture = RuntimeInformation.ProcessArchitecture.ToString().ToLowerInvariant();
 
-            return $"DLU v{version.ToString(3)} {architecture}";
+            return $"Dorennor's Leftovers Uninstaller v{version.ToString(3)} {architecture}";
         }
 
         private ListEditorOptions ListOptions => this.listOptions ??= new ListEditorOptions(this.listService.Targets);

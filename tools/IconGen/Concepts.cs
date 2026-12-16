@@ -21,8 +21,10 @@ internal static class Concepts
             Falling(dc, px, isSmall);
         else if (concept == 'E')
             Magnifier(dc, px, isSmall);
-        else
+        else if (concept == 'F')
             AppBin(dc, px, isSmall);
+        else
+            Framed(dc, px, isSmall, concept);
 
         dc.Pop();
     }
@@ -302,5 +304,66 @@ internal static class Concepts
 
         if (px >= 32)
             Minus(dc, new Point(167, 200), 36, 12);
+    }
+
+    private static Geometry Sparkle(Point c, double r)
+    {
+        var geometry = new StreamGeometry();
+        var inner = r * 0.28;
+
+        using (var context = geometry.Open())
+        {
+            context.BeginFigure(new Point(c.X, c.Y - r), true, true);
+            context.QuadraticBezierTo(new Point(c.X + inner, c.Y - inner), new Point(c.X + r, c.Y), true, true);
+            context.QuadraticBezierTo(new Point(c.X + inner, c.Y + inner), new Point(c.X, c.Y + r), true, true);
+            context.QuadraticBezierTo(new Point(c.X - inner, c.Y + inner), new Point(c.X - r, c.Y), true, true);
+            context.QuadraticBezierTo(new Point(c.X - inner, c.Y - inner), new Point(c.X, c.Y - r), true, true);
+        }
+
+        return geometry;
+    }
+
+    // G: D on a dark squircle plate with a blue rim. H: D on a light plate. I: G plus sparkles and leftover crumbs.
+    private static void Framed(DrawingContext dc, int px, bool isSmall, char concept)
+    {
+        var plateRect = new Rect(8, 8, 240, 240);
+        var radius = 60.0;
+        var rim = new LinearGradientBrush(C("#9CC7FF"), C("#2C5EE8"), new Point(0, 0), new Point(1, 1));
+        Brush plate = new LinearGradientBrush(C("#243766"), C("#0D1430"), new Point(0, 0), new Point(1, 1));
+
+        if (concept == 'H')
+            plate = new LinearGradientBrush(C("#F4F8FF"), C("#C8DAFF"), new Point(0, 0), new Point(1, 1));
+
+        var rimWidth = 8.0;
+
+        if (isSmall)
+            rimWidth = 14;
+
+        dc.DrawRoundedRectangle(plate, new Pen(rim, rimWidth), plateRect, radius, radius);
+
+        if (concept == 'I' && !isSmall)
+        {
+            var glow = Vertical("#FFFFFF", "#BFD8FF");
+            dc.DrawGeometry(glow, null, Sparkle(new Point(62, 64), 16));
+            dc.DrawGeometry(glow, null, Sparkle(new Point(206, 176), 11));
+            dc.DrawGeometry(glow, null, Sparkle(new Point(44, 112), 8));
+        }
+
+        var scale = 0.74;
+
+        if (isSmall)
+            scale = 0.84;
+
+        dc.PushTransform(new ScaleTransform(scale, scale, 128, 134));
+        Falling(dc, px, isSmall);
+        dc.Pop();
+
+        if (concept == 'I' && !isSmall)
+        {
+            var orange = Vertical("#FFB54F", "#F0482A");
+            dc.DrawRoundedRectangle(orange, null, new Rect(196, 120, 11, 11), 3, 3);
+            dc.DrawRoundedRectangle(orange, null, new Rect(212, 140, 8, 8), 2, 2);
+            dc.DrawRoundedRectangle(orange, null, new Rect(50, 200, 9, 9), 2, 2);
+        }
     }
 }

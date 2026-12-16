@@ -1,4 +1,4 @@
-// Renders the DLU icon: BCU's octagon (a nod to the original) as dark forged steel with an ember rim and a
+// Renders the Dorennor's Leftovers Uninstaller icon: BCU's octagon (a nod to the original) as dark forged steel with an ember rim and a
 // glowing B; sparks at large sizes. WPF, written as a multi-size .ico (PNG frames) plus a 256 px preview PNG.
 // Usage: dotnet run -- <out.ico> <preview.png> [title.png] [sheet.png]
 using System.Globalization;

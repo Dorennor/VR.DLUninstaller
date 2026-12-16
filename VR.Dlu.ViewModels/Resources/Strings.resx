@@ -124,7 +124,7 @@
   <data name="Summary_NotRemoved" xml:space="preserve"><value>Not removed: {0}</value></data>
   <data name="Summary_Failed" xml:space="preserve"><value>Failed: {0} {1}</value></data>
   <data name="Wizard_WaitStep" xml:space="preserve"><value>Wait until this step finishes (or skip the current uninstaller).</value></data>
-  <data name="Error_Title" xml:space="preserve"><value>DLU — error</value></data>
+  <data name="Error_Title" xml:space="preserve"><value>Dorennor&apos;s Leftovers Uninstaller — error</value></data>
   <data name="UpdatesLoading" xml:space="preserve"><value>Windows updates are still loading (the Windows Update service can be slow)</value></data>
   <data name="Settings" xml:space="preserve"><value>Settings</value></data>
   <data name="Settings_Tip" xml:space="preserve"><value>Settings: scan sources, uninstall, leftovers, protected folders</value></data>
@@ -488,7 +488,7 @@
   <data name="Export_Error" xml:space="preserve"><value>Could not export</value></data>
   <data name="Menu_Help" xml:space="preserve"><value>Help</value></data>
   <data name="Tools_RestorePoint" xml:space="preserve"><value>Create a restore point</value></data>
-  <data name="Tools_RestorePointName" xml:space="preserve"><value>DLU: manual restore point</value></data>
+  <data name="Tools_RestorePointName" xml:space="preserve"><value>Dorennor&apos;s Leftovers Uninstaller: manual restore point</value></data>
   <data name="Tools_RestorePointDone" xml:space="preserve"><value>The restore point was created.</value></data>
   <data name="Tools_Recovery" xml:space="preserve"><value>Open System Recovery</value></data>
   <data name="Tools_DiskCleanup" xml:space="preserve"><value>Start Disk Cleanup</value></data>
@@ -501,10 +501,10 @@
   <data name="Help_Logs" xml:space="preserve"><value>Open logs folder</value></data>
   <data name="Help_ResetSettings" xml:space="preserve"><value>Reset all settings</value></data>
   <data name="Help_ResetSettings_Question" xml:space="preserve"><value>Reset every setting (filters, columns, appearance, protected folders) to the defaults? The app restarts.</value></data>
-  <data name="Help_UninstallSelf" xml:space="preserve"><value>Uninstall DLU</value></data>
+  <data name="Help_UninstallSelf" xml:space="preserve"><value>Uninstall Dorennor&apos;s Leftovers Uninstaller</value></data>
   <data name="Help_UninstallSelf_Question" xml:space="preserve"><value>Close this app and start its uninstaller?</value></data>
-  <data name="About_Title" xml:space="preserve"><value>About DLU</value></data>
-  <data name="About_Text" xml:space="preserve"><value>DLU — Dorennor&apos;s Leftovers Uninstaller {0}\nAn unofficial fork and modernization of Bulk Crap Uninstaller by Marcin Szeniak: a new interface on its core. Without BCU none of this would exist.\nOriginal project: https://github.com/Klocman/Bulk-Crap-Uninstaller\nNot an official BCU release: please do not report problems with this fork to the BCU project.</value></data>
+  <data name="About_Title" xml:space="preserve"><value>About Dorennor&apos;s Leftovers Uninstaller</value></data>
+  <data name="About_Text" xml:space="preserve"><value>Dorennor&apos;s Leftovers Uninstaller {0}\nAn unofficial fork and modernization of Bulk Crap Uninstaller by Marcin Szeniak: a new interface on its core. Without BCU none of this would exist.\nOriginal project: https://github.com/Klocman/Bulk-Crap-Uninstaller\nNot an official BCU release: please do not report problems with this fork to the BCU project.</value></data>
   <data name="About_Licences" xml:space="preserve"><value>Bulk Crap Uninstaller core (UninstallTools, KlocTools, helpers) — Apache License 2.0, © Marcin Szeniak; changed files are marked (BCU-Licence.txt, BCU-NOTICE.txt next to the program)\nWPF-UI — MIT, © lepo.co\nCommunityToolkit.Mvvm — MIT, © .NET Foundation\nMicrosoft.Extensions.DependencyInjection — MIT, © .NET Foundation</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Startup manager</value></data>
   <data name="Startup_OpenFile" xml:space="preserve"><value>Open file location</value></data>
@@ -719,7 +719,7 @@
   <data name="Setup_Finish" xml:space="preserve"><value>Finish</value></data>
   <data name="Setup_Skip" xml:space="preserve"><value>Skip</value></data>
   <data name="Setup_Skip_Tip" xml:space="preserve"><value>Keep the current settings; everything can be changed later in Settings.</value></data>
-  <data name="Setup_WelcomeTitle" xml:space="preserve"><value>Welcome to DLU — Dorennor&apos;s Leftovers Uninstaller</value></data>
+  <data name="Setup_WelcomeTitle" xml:space="preserve"><value>Welcome to Dorennor&apos;s Leftovers Uninstaller</value></data>
   <data name="Setup_WelcomeText" xml:space="preserve"><value>A few choices before the first scan. Everything here can be changed later in Settings (Ctrl+P).</value></data>
   <data name="Setup_RestartNote" xml:space="preserve"><value>The new language applies after a restart.</value></data>
   <data name="Setup_ListTitle" xml:space="preserve"><value>What the list shows</value></data>

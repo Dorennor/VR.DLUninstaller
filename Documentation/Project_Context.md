@@ -1,8 +1,9 @@
-# DLU — project context
+# Dorennor's Leftovers Uninstaller — project context
 
 Own rework of Bulk Crap Uninstaller (БЦУ = BCU) on .NET 10 WPF + WPF-UI, built on BCU's own core.
-Name (final, user 2026-12-17): **DLU — Dorennor's Leftovers Uninstaller** (exe `DLU.exe`, console `DLU-console.exe`,
-projects `VR.Dlu.*`; was "VR Bulk Uninstaller", then "BCU Reforged"). GitHub repo still `Dorennor/VR.BulkUninstaller`
+Name (final, user 2026-12-17): **Dorennor's Leftovers Uninstaller** — the full name everywhere the full name was used
+before (exe `Dorennors Leftovers Uninstaller.exe` — no apostrophe, WPF rejects it in an assembly name; title, About, Help, README); the abbreviation DLU only where BCUR was
+(console `DLU-console.exe`); projects `VR.Dlu.*` (user's choice). Earlier names: "VR Bulk Uninstaller", then "BCU Reforged". GitHub repo still `Dorennor/VR.BulkUninstaller`
 (rename to `VR.Dlu` with the local folder at push time). Icon: new concepts in tools/IconGen/Concepts.cs, user picks one. User decisions 2026-12-17: personal test rework for now,
 always credit the original (About, Help → Credits, NOTICE, README, headers of changed BCU files); later maybe a proper
 fork of BCU + upstream PRs in a separate repo (following the author's docs/standards/icons there).
@@ -61,7 +62,7 @@ dotnet test VR.Dlu.Tests
   keep BCU file names: the core starts them by name), `.ThirdParty.ObjectListView`; base upstream 30da6093 (v6.3).
   `.editorconfig` has a section turning our rules off for them. See Documentation/BCU_Origin.md.
 - `VR.Dlu.Models` → `Interfaces` → `Services` → `ViewModels` (WPF library: ICollectionView grouping, brushes,
-  WPF-UI symbols) → `UI` (WinExe "DLU", self-contained win-x64, NOT single-file: the core finds its helper
+  WPF-UI symbols) → `UI` (WinExe "Dorennor's Leftovers Uninstaller", self-contained win-x64, NOT single-file: the core finds its helper
   exes next to itself). The UI project references the BCU helper exe projects so they are built and copied next to it,
   plus `VR.Dlu.Cli` (DLU-console.exe). Models reference VR.Dlu.Core (InstalledApp wraps BCU's entry).
 - `VR.Dlu.Tests` — NUnit; references Services, ViewModels and Cli.

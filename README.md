@@ -1,4 +1,4 @@
-# DLU — Dorennor's Leftovers Uninstaller
+# Dorennor's Leftovers Uninstaller
 
 A personal rework of [Bulk Crap Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller) (BCU) by Marcin Szeniak:
 a new WPF interface (Fluent style, English and Ukrainian) on BCU's own scanning, uninstalling and leftover-search core.
@@ -6,7 +6,7 @@ Without BCU none of this would exist — all credit for the core goes to its aut
 
 > **Status: test rework for personal use.** It is not an official BCU release and not a finished product. Real
 > uninstalls are still being tested. If it turns out well, the plan is a proper fork of BCU and pull requests to the
-> original project; until then please don't report problems with DLU to the BCU project.
+> original project; until then please don't report problems with Dorennor's Leftovers Uninstaller to the BCU project.
 
 ## What it does
 
@@ -25,7 +25,7 @@ Without BCU none of this would exist — all credit for the core goes to its aut
 | `VR.Dlu.Interfaces` | Service interfaces. |
 | `VR.Dlu.Services` | Services on the BCU core (catalogue, uninstall runner, leftovers, startup, settings store) and their helpers. |
 | `VR.Dlu.ViewModels` | View models, presentation models, UI service interfaces and the UI strings (`Resources/Strings*.resx`). |
-| `VR.Dlu.UI` | WPF app `DLU.exe`: windows, controls, WPF services, help pages, icon. |
+| `VR.Dlu.UI` | WPF app `Dorennors Leftovers Uninstaller.exe`: windows, controls, WPF services, help pages, icon. |
 | `VR.Dlu.Cli` | `DLU-console.exe`. |
 | `VR.Dlu.Tests` | NUnit tests. |
 | `VR.Dlu.Core`, `.Core.Tools`, `.Core.Shared` | The original BCU core (UninstallTools, KlocTools, HelperTools): finds apps, uninstalls, searches leftovers. |

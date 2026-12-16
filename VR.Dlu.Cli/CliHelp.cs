@@ -7,7 +7,7 @@ namespace VR.Dlu.Cli
 
             DLU-console uninstall [drive:][path]filename [/Q] [/U] [/V] [/N] [/J=<Level>] - Uninstall applications.
              filename       - The .bcul uninstall list that says which applications to uninstall
-                              (save one in DLU: File > Save uninstall list).
+                              (save one in Dorennor's Leftovers Uninstaller: File > Save uninstall list).
 
             DLU-console export [drive:][path]filename [/V] [/F=<Format>] - Export installed application data to a file.
              filename       - Where to save the data (xml by default, json when /F=json is passed or the name ends

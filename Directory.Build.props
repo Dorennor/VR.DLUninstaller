@@ -10,7 +10,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Version>0.1.0</Version>
     <Authors>Dorennor</Authors>
-    <Product>DLU</Product>
+    <Product>Dorennor's Leftovers Uninstaller</Product>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">

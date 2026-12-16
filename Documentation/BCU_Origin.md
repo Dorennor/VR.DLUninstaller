@@ -1,6 +1,6 @@
 # Code from the original Bulk Crap Uninstaller
 
-DLU is built on [Bulk Crap Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller) (BCU) by
+Dorennor's Leftovers Uninstaller is built on [Bulk Crap Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller) (BCU) by
 Marcin Szeniak. Licence: Apache License 2.0 — [Licenses/BCU-Licence.txt](../Licenses/BCU-Licence.txt) and
 [Licenses/BCU-NOTICE.txt](../Licenses/BCU-NOTICE.txt), both shipped next to the program.
 
@@ -33,7 +33,7 @@ be compared with upstream; our conventions and analyzers are off for it (`.edito
 Plan (user, 2026-12-17): cover this code with tests as far as possible, then refresh it step by step (our conventions,
 namespaces, nullable) until it is ours like the rest of the solution.
 
-## Left out (not used by DLU)
+## Left out (not used by Dorennor's Leftovers Uninstaller)
 
 BCU's WinForms program (`BulkCrapUninstaller`), `BCU-console` (ours is `VR.Dlu.Cli`), `BCU-launcher`, tests,
 `NBug_custom`, `NetSettingBinder`, `PortableSettingsProvider`, `SimpleTreeMap` (+ test app), the WinForms editors in

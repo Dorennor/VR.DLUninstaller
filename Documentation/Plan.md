@@ -1,4 +1,4 @@
-# DLU (ex VR.BulkUninstaller) — implementation plan
+# Dorennor's Leftovers Uninstaller (ex VR.BulkUninstaller) — implementation plan
 
 > Historical plan written while the project was VR.BulkUninstaller; paths like `external/BCU` and `VR.BulkUninstaller.Core`
 > now are the `VR.Dlu.*` projects (see README "Solution layout").

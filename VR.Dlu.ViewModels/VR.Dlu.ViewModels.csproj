@@ -12,7 +12,6 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="VR.Dlu.Tests" />
-    <InternalsVisibleTo Include="DLU" />
   </ItemGroup>
 
   <ItemGroup>
