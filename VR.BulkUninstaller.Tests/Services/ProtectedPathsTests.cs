@@ -22,6 +22,20 @@ namespace VR.BulkUninstaller.Tests.Services
         }
 
         [Test]
+        public void ProtectsWindowsFoldersInProgramFiles()
+        {
+            var programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+            var paths = this.Create();
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(paths.IsProtected(Path.Combine(programFiles, "ModifiableWindowsApps"), out _), Is.True);
+                Assert.That(paths.IsProtected(Path.Combine(programFiles, "WindowsPowerShell", "Scripts"), out _), Is.True);
+                Assert.That(paths.IsProtected(Path.Combine(programFiles, "Some Removed App"), out _), Is.False);
+            });
+        }
+
+        [Test]
         public void ProtectsFoldersInsideVortexStaging()
         {
             var staging = this.CreateFolder("Vortex Mods", "fallout4");

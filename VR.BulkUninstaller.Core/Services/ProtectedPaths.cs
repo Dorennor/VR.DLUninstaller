@@ -14,6 +14,20 @@ namespace VR.BulkUninstaller.Core.Services
         private const string VortexStagingMarker = "__vortex_staging_folder";
         private const string VortexDeploymentPattern = "vortex.deployment*.json";
 
+        private static readonly KeyValuePair<string, string>[] WindowsProgramFolders =
+        [
+            new("ModifiableWindowsApps", "Windows: Xbox / Game Pass games (Gaming Services)"),
+            new("WindowsPowerShell", "Windows PowerShell modules and scripts"),
+            new("PackageManagement", "Windows PowerShell package providers"),
+            new("Windows Security", "Windows Security"),
+            new("Windows Defender Advanced Threat Protection", "Windows Defender"),
+            new("Windows Portable Devices", "Windows"),
+            new("Windows Sidebar", "Windows"),
+            new("Windows Multimedia Platform", "Windows"),
+            new("Microsoft Update Health Tools", "Windows Update"),
+            new("MSBuild", "Windows / .NET build tools"),
+        ];
+
         private readonly AppSettings settings;
         private readonly List<KeyValuePair<string, string>> builtIn;
 
@@ -31,6 +45,14 @@ namespace VR.BulkUninstaller.Core.Services
                 new(Path.Combine(roaming, "ludusavi"), "Ludusavi settings"),
                 new(appPaths.BaseDirectory, "this app"),
             ];
+
+            // Folders Windows itself keeps in Program Files that BCU's name blacklist misses; they are often empty, so the
+            // Program Files cleanup offered them as "very sure" leftovers.
+            foreach (var programFiles in GetProgramFilesFolders())
+            {
+                foreach (var (name, why) in WindowsProgramFolders)
+                    this.builtIn.Add(new(Path.Combine(programFiles, name), why));
+            }
         }
 
         public IReadOnlyList<KeyValuePair<string, string>> BuiltIn => this.builtIn;
@@ -62,6 +84,17 @@ namespace VR.BulkUninstaller.Core.Services
             }
 
             return false;
+        }
+
+        private static IEnumerable<string> GetProgramFilesFolders()
+        {
+            return new[]
+                {
+                    Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+                    Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
+                }
+                .Where(folder => folder.Length > 0)
+                .Distinct(StringComparer.OrdinalIgnoreCase);
         }
 
         internal static bool IsSameOrInside(string path, string folder)
