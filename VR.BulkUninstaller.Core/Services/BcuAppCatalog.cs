@@ -182,7 +182,17 @@ namespace VR.BulkUninstaller.Core.Services
                 Architecture = GetArchitecture(entry.Is64Bit),
                 StartupEntryCount = entry.StartupEntries?.Count() ?? 0,
                 EnabledStartupEntryCount = entry.StartupEntries?.Count(startup => !startup.Disabled) ?? 0,
+                Autostart = GetAutostart(entry),
             };
+        }
+
+        private static List<AutostartInfo> GetAutostart(ApplicationUninstallerEntry entry)
+        {
+            if (entry.StartupEntries is not { } startups)
+                return [];
+
+            return [.. startups.Select(startup => new AutostartInfo(startup.ProgramName ?? string.Empty, startup.ParentLongName ?? string.Empty,
+                startup.Command ?? string.Empty, !startup.Disabled))];
         }
 
         private static string GetArchitecture(MachineType type)

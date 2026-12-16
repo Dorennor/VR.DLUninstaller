@@ -168,7 +168,7 @@
                         Visibility="{Binding CanCreateRestorePoint, Converter={StaticResource BoolToVisibility}}" />
                 </StackPanel>
             </DockPanel>
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ScrollViewer Padding="0,0,14,0" VerticalScrollBarVisibility="Auto">
                 <ItemsControl ItemTemplate="{StaticResource AppRowTemplate}" ItemsSource="{Binding Rows}" />
             </ScrollViewer>
         </DockPanel>
@@ -212,7 +212,7 @@
                     </StackPanel>
                 </Button>
             </StackPanel>
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ScrollViewer Padding="0,0,14,0" VerticalScrollBarVisibility="Auto">
                 <ItemsControl ItemTemplate="{StaticResource AppRowTemplate}" ItemsSource="{Binding Rows}" />
             </ScrollViewer>
         </DockPanel>
@@ -408,7 +408,7 @@
                     Style="{StaticResource AccentButton}"
                     Content="{helpers:Tr Close}" />
             </StackPanel>
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ScrollViewer Padding="0,0,14,0" VerticalScrollBarVisibility="Auto">
                 <ItemsControl ItemsSource="{Binding SummaryDetails}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>

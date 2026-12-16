@@ -63,7 +63,7 @@ Order of work: UI + base first (everything below except real uninstall tests), t
       that row alone without checking it (BCU checks it); nothing checked → the selected row(s).
 - [x] Type-to-find: typing letters jumps to the matching app (BCU SelectItemFromKeystroke).
 - [x] Double-click: setting (Settings → Interface): Check/uncheck (default), Uninstall (this row only), Open install
-      folder, Do nothing; [ ] Open properties once the Properties window exists.
+      folder, Do nothing, Show details (default), Open properties.
 - [x] Menu (Apps) key opens the context menu; the context menu does not open when nothing is selected.
 - [x] Context menu items are enabled per selection (Modify/MSI only for one app with ModifyPath/product code; Open
       folder / web page / Run only when known).
@@ -120,7 +120,7 @@ Basic operations:
 - [x] Search online: Google, AlternativeTo, Slant, FossHub, SourceForge, GitHub, FileHippo.
 - [-] Rate... (see 2.6).
 - [x] Run... submenu: the app's executables found in its folder (sorted best first), click starts one.
-- [ ] Show properties (Alt+Enter) — Properties window (section 5).
+- [x] Show properties (Alt+Enter) — Properties window (section 5).
 - [x] Custom note... (one or many apps).
 - [ ] Include / Exclude (only while an uninstall list is active, section 2.4).
 
@@ -192,7 +192,7 @@ Advanced operations:
 - [-] Uninstall BCUninstaller (self) — ours: "Uninstall Bulk Uninstaller" in Help menu runs our Inno uninstaller.
 
 ## 5. Properties window (BCU PropertiesWindow)
-- [ ] Tabs: Overview (all entry properties, localized names), Uninstaller information, Registry (all values of the
+- [x] Tabs: Overview (all entry properties, localized names), Uninstaller information, Registry (all values of the
       uninstall key), Certificate (signer details), plus startup entries; Copy to clipboard, Save to file...
       ours: our details pane stays; the window shows everything.
 
@@ -229,7 +229,7 @@ Advanced operations:
 - [x] Scan sources, program folders, removable drives, auto-detect folders.
 - [x] Quiet / retry / kill stuck / click-through / daemon / concurrency / one loud / restore point / simulate /
       ignore protection / before+after commands / leftover options / protected folders.
-- [~] Double-click action: [x] Do nothing / Uninstall / Toggle check / Open folder, [ ] Open properties.
+- [x] Double-click action: Show details (default) / Open properties / Toggle check / Uninstall / Open folder / Do nothing.
 - [ ] Interface: checkboxes vs selection, groups, highlight special / missing / certified, color-blind mode,
       [-] DPI-aware (WPF always is), [x] language.
 - [ ] Message boxes: "Search for junk after uninstalling" Ask/Always/Never (ours: on/off → add Ask),
@@ -245,7 +245,7 @@ Advanced operations:
 ## 9. Keyboard shortcuts (BCU SetupHotkeys)
 - [x] F5 reload; [x] Ctrl+F search; [x] F3 search; [ ] Ctrl+O open uninstall list; [x] Alt+F4 exit (Windows does it);
   [x] Del uninstall; [x] Shift+Del quiet uninstall; [ ] Ctrl+Shift+Del uninstall manually; [x] Ctrl+C copy full info;
-  [ ] Alt+Enter properties; [x] Ctrl+B registry backup; [x] Ctrl+R open in Regedit; [x] Ctrl+P settings;
+  [x] Alt+Enter properties; [x] Ctrl+B registry backup; [x] Ctrl+R open in Regedit; [x] Ctrl+P settings;
   ours: [ ] Space toggle check, [ ] Ctrl+A / Ctrl+Shift+A / Ctrl+I select all/none/invert, [x] Esc clears search.
 
 ## 10. Import / export formats
@@ -271,10 +271,10 @@ Advanced operations:
 
 ## 13. User notes 2026-12-17 (on top of parity)
 
-1. Details pane: must be hideable with a button; current content is "a primitive mess of text boxes" — redo it
+1. [x] Details pane: must be hideable with a button; current content is "a primitive mess of text boxes" — redo it
    prettier, with MORE useful info and NO duplicates of the list columns.
 2. [x] Horizontal scroll with mouse wheel tilt (Logitech G502 X) does not work in the list → handle WM_MOUSEHWHEEL.
-3. The details pane eats too much space. Make the details view a setting:
+3. [x] The details pane eats too much space. Make the details view a setting:
    - Slide-over panel (default): slides over the list from the right, closes when clicking anywhere else / Esc;
    - Popup window on double-click (like BCU Properties);
    - Docked side panel (current behaviour, with a hide button);
@@ -289,3 +289,9 @@ Advanced operations:
    with a setting for date only.
    Done: "yyyy-MM-dd HH:mm". Also fixed: Steam games (no InstallDate value) showed the folder's LAST WRITE time from
    BCU (= last patch day) or steam.exe's date; now the game folder's creation time is used.
+   Done 2026-12-17: Settings → Interface → App details: Slide-over (default; double-click or "Show details", closes on a
+   click elsewhere / Esc), Docked (hide button in the pane header), Off (Properties window). New content: chips, size +
+   install date tiles, notices explaining flags, how it uninstalls (+ product code, commands in an expander),
+   locations with open/copy, autostart entries with "Disable all", signature, note, actions (Uninstall, Properties,
+   website, Google). Properties window: Overview / Uninstaller file / Registry / Certificate / Autostart, copy/save.
+   Also fixed (user report): scrollbars overlapped content — every scroll area now has a gutter.

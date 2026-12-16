@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 
 using VR.BulkUninstaller.ViewModels;
 
@@ -27,6 +28,8 @@ namespace VR.BulkUninstaller
             this.AppGrid.MouseDoubleClick += this.OnListDoubleClick;
             this.AppGrid.PreviewTextInput += this.OnListTextInput;
             this.MainMenu.AddHandler(MenuItem.ClickEvent, new RoutedEventHandler(this.OnOperationItemClick));
+            this.PreviewMouseDown += this.OnWindowPreviewMouseDown;
+            this.PreviewKeyDown += this.OnWindowPreviewKeyDown;
         }
 
         private static T? FindParent<T>(DependencyObject? element)
@@ -144,6 +147,71 @@ namespace VR.BulkUninstaller
             this.AppGrid.SelectedItem = match;
             this.AppGrid.ScrollIntoView(match);
             e.Handled = true;
+        }
+
+        /// <summary>
+        /// A click anywhere outside the slide-over closes it (the click still does its normal job).
+        /// </summary>
+        private void OnWindowPreviewMouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (!this.viewModel.IsDetailsOverlayOpen || e.OriginalSource is not DependencyObject source)
+                return;
+
+            if (!IsInside(source, this.DetailsOverlay))
+                this.viewModel.IsDetailsOverlayOpen = false;
+        }
+
+        private void OnWindowPreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape && this.viewModel.IsDetailsOverlayOpen)
+            {
+                this.viewModel.IsDetailsOverlayOpen = false;
+                e.Handled = true;
+            }
+        }
+
+        private static bool IsInside(DependencyObject element, DependencyObject container)
+        {
+            while (element is not null)
+            {
+                if (element == container)
+                    return true;
+
+                if (element is Visual or System.Windows.Media.Media3D.Visual3D)
+                    element = VisualTreeHelper.GetParent(element) ?? LogicalTreeHelper.GetParent(element);
+                else
+                    element = LogicalTreeHelper.GetParent(element);
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Slides the details panel in from the right (and back out).
+        /// </summary>
+        private void AnimateDetailsOverlay(bool open)
+        {
+            var duration = TimeSpan.FromMilliseconds(200);
+            var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+            var distance = this.DetailsOverlay.Width + 24;
+
+            if (open)
+            {
+                this.DetailsOverlay.Visibility = Visibility.Visible;
+                this.DetailsOverlayShift.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(distance, 0, duration) { EasingFunction = ease });
+                this.DetailsOverlay.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, duration));
+                return;
+            }
+
+            var slide = new DoubleAnimation(0, distance, duration) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseIn } };
+            slide.Completed += (_, _) =>
+            {
+                if (!this.viewModel.IsDetailsOverlayOpen)
+                    this.DetailsOverlay.Visibility = Visibility.Collapsed;
+            };
+
+            this.DetailsOverlayShift.BeginAnimation(TranslateTransform.XProperty, slide);
+            this.DetailsOverlay.BeginAnimation(OpacityProperty, new DoubleAnimation(1, 0, duration));
         }
 
         private void OnExitClick(object sender, RoutedEventArgs e)

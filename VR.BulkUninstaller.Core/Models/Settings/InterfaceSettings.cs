@@ -7,6 +7,8 @@ namespace VR.BulkUninstaller.Core.Models.Settings
     /// </summary>
     public class InterfaceSettings
     {
-        public DoubleClickAction DoubleClick { get; set; } = DoubleClickAction.ToggleCheck;
+        public DoubleClickAction DoubleClick { get; set; } = DoubleClickAction.ShowDetails;
+
+        public DetailsView DetailsView { get; set; } = DetailsView.SlideOver;
     }
 }

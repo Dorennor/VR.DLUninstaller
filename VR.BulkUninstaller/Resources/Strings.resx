@@ -318,4 +318,72 @@
   <data name="Menu_BasicOps" xml:space="preserve"><value>Basic operations</value></data>
   <data name="Menu_AdvancedOps" xml:space="preserve"><value>Advanced operations</value></data>
   <data name="Menu_Tools" xml:space="preserve"><value>Tools</value></data>
+  <data name="Set_DetailsView" xml:space="preserve"><value>App details</value></data>
+  <data name="Set_DetailsView_Desc" xml:space="preserve"><value>Slide-over: a panel slides over the list and closes when you click anywhere else. Docked: a pane next to the list follows the selected app. Off: details open in the Properties window.</value></data>
+  <data name="DetailsView_SlideOver" xml:space="preserve"><value>Slide-over</value></data>
+  <data name="DetailsView_Docked" xml:space="preserve"><value>Docked</value></data>
+  <data name="DetailsView_Off" xml:space="preserve"><value>Off</value></data>
+  <data name="DoubleClick_ShowDetails" xml:space="preserve"><value>Show details</value></data>
+  <data name="DoubleClick_Properties" xml:space="preserve"><value>Open properties</value></data>
+  <data name="Menu_Details" xml:space="preserve"><value>App details</value></data>
+  <data name="Op_ShowDetails" xml:space="preserve"><value>Show details</value></data>
+  <data name="Op_Properties" xml:space="preserve"><value>Properties</value></data>
+  <data name="Details_Title" xml:space="preserve"><value>DETAILS</value></data>
+  <data name="Details_Hide" xml:space="preserve"><value>Hide the details pane</value></data>
+  <data name="Details_Close" xml:space="preserve"><value>Close (Esc)</value></data>
+  <data name="Details_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Details_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Details_SectionUninstall" xml:space="preserve"><value>UNINSTALL</value></data>
+  <data name="Details_SectionLocations" xml:space="preserve"><value>LOCATIONS</value></data>
+  <data name="Details_SectionAutostart" xml:space="preserve"><value>AUTOSTART</value></data>
+  <data name="Details_SectionSignature" xml:space="preserve"><value>SIGNATURE</value></data>
+  <data name="Details_Commands" xml:space="preserve"><value>Commands</value></data>
+  <data name="Details_UninstallVia" xml:space="preserve"><value>Uninstalled by: {0}</value></data>
+  <data name="Details_UnknownUninstaller" xml:space="preserve"><value>unknown uninstaller</value></data>
+  <data name="Details_QuietAvailable" xml:space="preserve"><value>can run quietly</value></data>
+  <data name="Details_QuietMissing" xml:space="preserve"><value>no quiet mode, its window will ask questions</value></data>
+  <data name="Details_DisableAll" xml:space="preserve"><value>Disable all</value></data>
+  <data name="Details_NoSignature" xml:space="preserve"><value>Not signed, or the signature is still being checked.</value></data>
+  <data name="Details_EditNote" xml:space="preserve"><value>Edit note</value></data>
+  <data name="Details_Google" xml:space="preserve"><value>Search Google</value></data>
+  <data name="Autostart_Enabled" xml:space="preserve"><value>on</value></data>
+  <data name="Autostart_Disabled" xml:space="preserve"><value>off</value></data>
+  <data name="Notice_UninstallerMissing" xml:space="preserve"><value>The uninstaller file is missing. A normal uninstall will fail; use manual uninstall (leftover removal) instead.</value></data>
+  <data name="Notice_Protected" xml:space="preserve"><value>Protected: the app marked itself as not removable (NoRemove). It is skipped unless BCU protection is turned off in Settings.</value></data>
+  <data name="Notice_Orphaned" xml:space="preserve"><value>Orphaned folder: files of an app that is no longer registered. Removing it deletes the folder.</value></data>
+  <data name="Notice_SystemComponent" xml:space="preserve"><value>System component: Windows hides it from &quot;Programs and Features&quot;; usually a part of another app.</value></data>
+  <data name="Notice_Update" xml:space="preserve"><value>An update of another app; removing it rolls that app back.</value></data>
+  <data name="Notice_Tweak" xml:space="preserve"><value>A Windows tweak from BCU: &quot;uninstalling&quot; it changes a Windows setting back.</value></data>
+  <data name="Prop_Title" xml:space="preserve"><value>Properties</value></data>
+  <data name="Prop_TabOverview" xml:space="preserve"><value>Overview</value></data>
+  <data name="Prop_TabUninstaller" xml:space="preserve"><value>Uninstaller file</value></data>
+  <data name="Prop_TabRegistry" xml:space="preserve"><value>Registry</value></data>
+  <data name="Prop_TabCertificate" xml:space="preserve"><value>Certificate</value></data>
+  <data name="Prop_TabAutostart" xml:space="preserve"><value>Autostart</value></data>
+  <data name="Prop_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Prop_Value" xml:space="preserve"><value>Value</value></data>
+  <data name="Prop_CopyAll" xml:space="preserve"><value>Copy tab</value></data>
+  <data name="Prop_Save" xml:space="preserve"><value>Save to file…</value></data>
+  <data name="Prop_SaveTitle" xml:space="preserve"><value>Save properties</value></data>
+  <data name="Prop_SaveFilter" xml:space="preserve"><value>Text file (*.txt)|*.txt</value></data>
+  <data name="Prop_CopyValue" xml:space="preserve"><value>Copy value</value></data>
+  <data name="Prop_CopyRows" xml:space="preserve"><value>Copy rows</value></data>
+  <data name="Prop_NoAutostart" xml:space="preserve"><value>This app has no autostart entries.</value></data>
+  <data name="Prop_Failed" xml:space="preserve"><value>Could not read this: {0}</value></data>
+  <data name="Prop_UninstallerMissing" xml:space="preserve"><value>The uninstaller file does not exist: {0}</value></data>
+  <data name="Prop_NoUninstaller" xml:space="preserve"><value>This app has no uninstaller file.</value></data>
+  <data name="Prop_MsiUninstaller" xml:space="preserve"><value>Windows Installer (msiexec) uninstalls this app; there is no separate uninstaller file.</value></data>
+  <data name="Prop_NotInRegistry" xml:space="preserve"><value>This app has no uninstall entry in the registry.</value></data>
+  <data name="Prop_NoCertificate" xml:space="preserve"><value>No signature found on the uninstaller or the app&apos;s files.</value></data>
+  <data name="CertProp_Signer" xml:space="preserve"><value>Signed by</value></data>
+  <data name="CertProp_Trusted" xml:space="preserve"><value>Trusted by Windows</value></data>
+  <data name="CertProp_IssuedBy" xml:space="preserve"><value>Issued by</value></data>
+  <data name="CertProp_ValidFrom" xml:space="preserve"><value>Valid from</value></data>
+  <data name="CertProp_ValidTo" xml:space="preserve"><value>Valid to</value></data>
+  <data name="CertProp_Subject" xml:space="preserve"><value>Subject</value></data>
+  <data name="CertProp_Issuer" xml:space="preserve"><value>Issuer</value></data>
+  <data name="CertProp_SerialNumber" xml:space="preserve"><value>Serial number</value></data>
+  <data name="CertProp_Thumbprint" xml:space="preserve"><value>Thumbprint</value></data>
+  <data name="CertProp_SignatureAlgorithm" xml:space="preserve"><value>Signature algorithm</value></data>
+  <data name="CertProp_Version" xml:space="preserve"><value>Version</value></data>
 </root>

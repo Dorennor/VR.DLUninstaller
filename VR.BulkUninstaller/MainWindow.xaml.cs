@@ -85,9 +85,13 @@ namespace VR.BulkUninstaller
                     break;
 
                 case nameof(MainViewModel.ShowFilterPane):
-                case nameof(MainViewModel.ShowDetailsPane):
+                case nameof(MainViewModel.IsDetailsDocked):
                     this.StorePaneWidths();
                     this.ApplyPaneLayout();
+                    break;
+
+                case nameof(MainViewModel.IsDetailsOverlayOpen):
+                    this.AnimateDetailsOverlay(this.viewModel.IsDetailsOverlayOpen);
                     break;
             }
         }
@@ -213,7 +217,7 @@ namespace VR.BulkUninstaller
         {
             var window = this.viewModel.Settings.Window;
             SetPane(this.FilterColumn, this.FilterSplitterColumn, this.viewModel.ShowFilterPane, window.FilterPaneWidth);
-            SetPane(this.DetailsColumn, this.DetailsSplitterColumn, this.viewModel.ShowDetailsPane, window.DetailsPaneWidth);
+            SetPane(this.DetailsColumn, this.DetailsSplitterColumn, this.viewModel.IsDetailsDocked, window.DetailsPaneWidth);
         }
 
         private void StorePaneWidths()

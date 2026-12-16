@@ -106,6 +106,8 @@ namespace VR.BulkUninstaller.Core.Models
         /// </summary>
         public string Architecture { get; init; } = string.Empty;
 
+        public IReadOnlyList<AutostartInfo> Autostart { get; init; } = [];
+
         public int StartupEntryCount { get; init; }
 
         public int EnabledStartupEntryCount { get; init; }

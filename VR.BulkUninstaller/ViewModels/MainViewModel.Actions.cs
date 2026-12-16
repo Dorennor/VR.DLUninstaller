@@ -126,6 +126,12 @@ namespace VR.BulkUninstaller.ViewModels
                 case DoubleClickAction.OpenInstallFolder:
                     this.shellService.OpenFolder(row.InstallLocation);
                     break;
+                case DoubleClickAction.ShowDetails:
+                    this.ShowDetailsFor(row);
+                    break;
+                case DoubleClickAction.OpenProperties:
+                    this.propertiesDialogService.Show([row]);
+                    break;
                 case DoubleClickAction.DoNothing:
                     break;
                 default:
@@ -341,7 +347,11 @@ namespace VR.BulkUninstaller.ViewModels
         [RelayCommand]
         private void EditNote()
         {
-            var targets = this.GetTargets();
+            this.EditNotes(this.GetTargets());
+        }
+
+        private void EditNotes(IReadOnlyList<AppItemViewModel> targets)
+        {
             if (targets.Count == 0)
                 return;
 
@@ -410,7 +420,12 @@ namespace VR.BulkUninstaller.ViewModels
         [RelayCommand]
         private async Task DisableAutostartAsync()
         {
-            var targets = this.GetTargets().Where(app => app.App.EnabledStartupEntryCount > 0).ToList();
+            await this.DisableAutostartForAsync(this.GetTargets());
+        }
+
+        private async Task DisableAutostartForAsync(IReadOnlyList<AppItemViewModel> apps)
+        {
+            var targets = apps.Where(app => app.App.EnabledStartupEntryCount > 0).ToList();
             if (targets.Count == 0)
                 return;
 

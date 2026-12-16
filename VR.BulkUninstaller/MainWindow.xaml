@@ -29,6 +29,10 @@
             Modifiers="Control" />
         <KeyBinding Key="F5" Command="{Binding ReloadCommand}" />
         <KeyBinding
+            Key="Return"
+            Command="{Binding ShowPropertiesCommand}"
+            Modifiers="Alt" />
+        <KeyBinding
             Key="F3"
             Command="{Binding FocusSearchCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
         <KeyBinding
@@ -161,6 +165,19 @@
                 </MenuItem.ItemTemplate>
             </MenuItem>
             <Separator />
+            <MenuItem Command="{Binding ShowDetailsCommand}" Header="{helpers:Tr Op_ShowDetails}">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="PanelRight24" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem
+                Command="{Binding ShowPropertiesCommand}"
+                Header="{helpers:Tr Op_Properties}"
+                InputGestureText="Alt+Enter">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="TextBulletListSquare24" />
+                </MenuItem.Icon>
+            </MenuItem>
             <MenuItem Command="{Binding EditNoteCommand}" Header="{helpers:Tr Op_Note}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Note24" />
@@ -314,10 +331,23 @@
                     Header="{helpers:Tr Pane_Filters}"
                     IsCheckable="True"
                     IsChecked="{Binding ShowFilterPane}" />
-                <MenuItem
-                    Header="{helpers:Tr Pane_Details}"
-                    IsCheckable="True"
-                    IsChecked="{Binding ShowDetailsPane}" />
+                <MenuItem Header="{helpers:Tr Menu_Details}">
+                    <MenuItem
+                        Command="{Binding SetDetailsViewCommand}"
+                        CommandParameter="{x:Static enums:DetailsView.SlideOver}"
+                        Header="{helpers:Tr DetailsView_SlideOver}"
+                        IsChecked="{Binding IsSlideOverMode, Mode=OneWay}" />
+                    <MenuItem
+                        Command="{Binding SetDetailsViewCommand}"
+                        CommandParameter="{x:Static enums:DetailsView.Docked}"
+                        Header="{helpers:Tr DetailsView_Docked}"
+                        IsChecked="{Binding IsDockedMode, Mode=OneWay}" />
+                    <MenuItem
+                        Command="{Binding SetDetailsViewCommand}"
+                        CommandParameter="{x:Static enums:DetailsView.Off}"
+                        Header="{helpers:Tr DetailsView_Off}"
+                        IsChecked="{Binding IsDetailsOffMode, Mode=OneWay}" />
+                </MenuItem>
                 <Separator />
                 <MenuItem
                     Command="{Binding FocusSearchCommand, RelativeSource={RelativeSource AncestorType=Window}}"
@@ -436,10 +466,6 @@
                                 Content="{helpers:Tr Pane_Filters}"
                                 IsChecked="{Binding ShowFilterPane}"
                                 Style="{StaticResource FilterRow}" />
-                            <CheckBox
-                                Content="{helpers:Tr Pane_Details}"
-                                IsChecked="{Binding ShowDetailsPane}"
-                                Style="{StaticResource FilterRow}" />
                         </StackPanel>
                     </Border>
                 </Popup>
@@ -493,7 +519,7 @@
                 Padding="10,2,10,12"
                 Style="{StaticResource PaneCard}"
                 Visibility="{Binding ShowFilterPane, Converter={StaticResource BoolToVisibility}}">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ScrollViewer Padding="0,0,14,0" VerticalScrollBarVisibility="Auto">
                     <StackPanel>
                         <DockPanel>
                             <Button
@@ -1137,146 +1163,106 @@
                 Grid.Column="3"
                 HorizontalAlignment="Stretch"
                 Background="Transparent"
-                Visibility="{Binding ShowDetailsPane, Converter={StaticResource BoolToVisibility}}" />
+                Visibility="{Binding IsDetailsDocked, Converter={StaticResource BoolToVisibility}}" />
 
-            <!--  Details pane for the selected app.  -->
+            <!--  Docked details pane (Settings → Interface → Details: Docked) for the selected app.  -->
             <Border
                 Grid.Column="4"
-                Padding="18,6,18,14"
+                Padding="18,6,10,0"
                 Style="{StaticResource PaneCard}"
-                Visibility="{Binding ShowDetailsPane, Converter={StaticResource BoolToVisibility}}">
-                <Grid>
-                    <StackPanel
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        Opacity="0.7"
-                        Visibility="{Binding SelectedApp, Converter={StaticResource NullToVisible}}">
-                        <ui:SymbolIcon
-                            HorizontalAlignment="Center"
-                            FontSize="40"
-                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                            Symbol="AppsListDetail24" />
+                Visibility="{Binding IsDetailsDocked, Converter={StaticResource BoolToVisibility}}">
+                <DockPanel>
+                    <DockPanel Margin="0,4,0,0" DockPanel.Dock="Top">
+                        <Button
+                            Padding="6"
+                            Command="{Binding HideDetailsPaneCommand}"
+                            DockPanel.Dock="Right"
+                            Style="{StaticResource FlatButton}"
+                            ToolTip="{helpers:Tr Details_Hide}">
+                            <ui:SymbolIcon FontSize="14" Symbol="PanelRightContract24" />
+                        </Button>
                         <TextBlock
-                            Margin="0,10,0,0"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource PaneHeader}"
+                            Text="{helpers:Tr Details_Title}" />
+                    </DockPanel>
+                    <Grid>
+                        <StackPanel
                             HorizontalAlignment="Center"
-                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                            Text="{helpers:Tr Details_Empty}" />
-                    </StackPanel>
-                    <ScrollViewer
-                        x:Name="DetailsScroll"
-                        Background="{DynamicResource PaneBackgroundBrush}"
-                        DataContext="{Binding SelectedApp, NotifyOnTargetUpdated=True}"
-                        TargetUpdated="OnDetailsTargetUpdated"
-                        VerticalScrollBarVisibility="Auto"
-                        Visibility="{Binding Converter={StaticResource NullToCollapsed}}">
-                        <ScrollViewer.RenderTransform>
-                            <TranslateTransform />
-                        </ScrollViewer.RenderTransform>
-                        <StackPanel>
-                            <StackPanel Margin="0,14,0,0" Orientation="Horizontal">
-                                <Grid
-                                    Width="40"
-                                    Height="40"
-                                    Margin="0,0,12,0">
-                                    <Image
-                                        RenderOptions.BitmapScalingMode="HighQuality"
-                                        Source="{Binding Icon}"
-                                        Visibility="{Binding HasIcon, Converter={StaticResource BoolToVisibility}}" />
-                                    <Border
-                                        Background="{Binding SourceSoftBrush}"
-                                        CornerRadius="6"
-                                        Visibility="{Binding HasIcon, Converter={StaticResource InverseBoolToVisibility}}">
-                                        <TextBlock
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center"
-                                            FontSize="18"
-                                            FontWeight="Bold"
-                                            Foreground="{Binding SourceBrush}"
-                                            Text="{Binding Initial}" />
-                                    </Border>
-                                </Grid>
-                                <Border
-                                    Padding="8,2,8,3"
-                                    VerticalAlignment="Center"
-                                    Background="{Binding SourceSoftBrush}"
-                                    CornerRadius="4">
-                                    <TextBlock
-                                        FontSize="12"
-                                        FontWeight="SemiBold"
-                                        Foreground="{Binding SourceBrush}"
-                                        Text="{Binding SourceName}" />
-                                </Border>
-                            </StackPanel>
-                            <TextBox
-                                Margin="0,12,0,0"
-                                FontSize="20"
-                                FontWeight="SemiBold"
-                                Style="{StaticResource DetailValue}"
-                                Text="{Binding Name, Mode=OneWay}" />
-                            <TextBox
+                            VerticalAlignment="Center"
+                            Opacity="0.7"
+                            Visibility="{Binding SelectedApp, Converter={StaticResource NullToVisible}}">
+                            <ui:SymbolIcon
+                                HorizontalAlignment="Center"
+                                FontSize="40"
+                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                Symbol="AppsListDetail24" />
+                            <TextBlock
+                                Margin="0,10,0,0"
+                                HorizontalAlignment="Center"
                                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                Style="{StaticResource DetailValue}"
-                                Text="{Binding Publisher, Mode=OneWay}" />
-
-                            <UniformGrid Margin="0,14,0,0" Columns="2">
-                                <StackPanel>
-                                    <TextBlock Style="{StaticResource DetailLabel}" Text="{helpers:Tr Col_Version}" />
-                                    <TextBox Style="{StaticResource DetailValue}" Text="{Binding Version, Mode=OneWay}" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <TextBlock Style="{StaticResource DetailLabel}" Text="{helpers:Tr Col_Size}" />
-                                    <TextBox Style="{StaticResource DetailValue}" Text="{Binding SizeText, Mode=OneWay}" />
-                                </StackPanel>
-                            </UniformGrid>
-                            <TextBlock Style="{StaticResource DetailLabel}" Text="{helpers:Tr Col_Installed}" />
-                            <TextBox Style="{StaticResource DetailValue}" Text="{Binding InstallDateDetails, Mode=OneWay}" />
-                            <TextBlock Style="{StaticResource DetailLabel}" Text="{helpers:Tr Col_InstallFolder}" />
-                            <TextBox Style="{StaticResource DetailValue}" Text="{Binding InstallLocation, Mode=OneWay}" />
-                            <TextBlock Style="{StaticResource DetailLabel}" Text="{helpers:Tr Col_UninstallCommand}" />
-                            <TextBox
-                                FontFamily="Cascadia Mono, Consolas"
-                                FontSize="12"
-                                Style="{StaticResource DetailValue}"
-                                Text="{Binding UninstallString, Mode=OneWay}" />
-                            <TextBlock Style="{StaticResource DetailLabel}" Text="{helpers:Tr Col_QuietUninstallCommand}" />
-                            <TextBox
-                                FontFamily="Cascadia Mono, Consolas"
-                                FontSize="12"
-                                Style="{StaticResource DetailValue}"
-                                Text="{Binding QuietUninstallString, Mode=OneWay}" />
-                            <TextBlock Style="{StaticResource DetailLabel}" Text="{helpers:Tr Col_RegistryKey}" />
-                            <TextBox
-                                FontFamily="Cascadia Mono, Consolas"
-                                FontSize="12"
-                                Style="{StaticResource DetailValue}"
-                                Text="{Binding RegistryPath, Mode=OneWay}" />
-                            <WrapPanel Margin="0,16,0,0">
-                                <Button
-                                    Margin="0,0,8,8"
-                                    Command="{Binding DataContext.OpenInstallFolderCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                                    CommandParameter="{Binding}"
-                                    Style="{StaticResource FlatButton}"
-                                    IsEnabled="{Binding HasInstallLocation}">
-                                    <StackPanel Orientation="Horizontal">
-                                        <ui:SymbolIcon Margin="0,0,8,0" Symbol="FolderOpen24" />
-                                        <TextBlock Text="{helpers:Tr OpenFolder}" />
-                                    </StackPanel>
-                                    </Button>
-                                <Button
-                                    Margin="0,0,8,8"
-                                    Command="{Binding DataContext.OpenRegistryKeyCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                                    CommandParameter="{Binding}"
-                                    Style="{StaticResource FlatButton}"
-                                    IsEnabled="{Binding HasRegistryPath}">
-                                    <StackPanel Orientation="Horizontal">
-                                        <ui:SymbolIcon Margin="0,0,8,0" Symbol="Open24" />
-                                        <TextBlock Text="{helpers:Tr Registry}" />
-                                    </StackPanel>
-                                    </Button>
-                            </WrapPanel>
+                                Text="{helpers:Tr Details_Empty}" />
                         </StackPanel>
+                        <ScrollViewer
+                            x:Name="DetailsScroll"
+                            Padding="0,0,14,0"
+                            DataContext="{Binding SelectedApp, NotifyOnTargetUpdated=True}"
+                            TargetUpdated="OnDetailsTargetUpdated"
+                            VerticalScrollBarVisibility="Auto"
+                            Visibility="{Binding Converter={StaticResource NullToCollapsed}}">
+                            <ScrollViewer.RenderTransform>
+                                <TranslateTransform />
+                            </ScrollViewer.RenderTransform>
+                            <controls:AppDetailsView />
+                        </ScrollViewer>
+                    </Grid>
+                </DockPanel>
+            </Border>
+
+            <!--  Slide-over details (default): over the right side of the list; a click elsewhere or Esc closes it.  -->
+            <Border
+                x:Name="DetailsOverlay"
+                Grid.Column="2"
+                Grid.ColumnSpan="3"
+                Width="460"
+                Margin="0,0,0,0"
+                Padding="18,6,10,0"
+                HorizontalAlignment="Right"
+                Background="{DynamicResource AppBackgroundBrush}"
+                BorderBrush="{DynamicResource SurfaceBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="10"
+                DataContext="{Binding DetailsApp}"
+                Visibility="Collapsed">
+                <Border.Effect>
+                    <DropShadowEffect
+                        BlurRadius="28"
+                        Opacity="0.45"
+                        ShadowDepth="0"
+                        Color="Black" />
+                </Border.Effect>
+                <Border.RenderTransform>
+                    <TranslateTransform x:Name="DetailsOverlayShift" />
+                </Border.RenderTransform>
+                <DockPanel>
+                    <DockPanel Margin="0,4,0,0" DockPanel.Dock="Top">
+                        <Button
+                            Padding="6"
+                            Command="{Binding DataContext.CloseDetailsCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                            DockPanel.Dock="Right"
+                            Style="{StaticResource FlatButton}"
+                            ToolTip="{helpers:Tr Details_Close}">
+                            <ui:SymbolIcon FontSize="14" Symbol="Dismiss24" />
+                        </Button>
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            Style="{StaticResource PaneHeader}"
+                            Text="{helpers:Tr Details_Title}" />
+                    </DockPanel>
+                    <ScrollViewer Padding="0,0,14,0" VerticalScrollBarVisibility="Auto">
+                        <controls:AppDetailsView />
                     </ScrollViewer>
-                </Grid>
+                </DockPanel>
             </Border>
         </Grid>
 

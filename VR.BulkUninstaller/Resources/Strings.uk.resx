@@ -318,4 +318,72 @@
   <data name="Menu_BasicOps" xml:space="preserve"><value>Основні дії</value></data>
   <data name="Menu_AdvancedOps" xml:space="preserve"><value>Розширені дії</value></data>
   <data name="Menu_Tools" xml:space="preserve"><value>Інструменти</value></data>
+  <data name="Set_DetailsView" xml:space="preserve"><value>Деталі програми</value></data>
+  <data name="Set_DetailsView_Desc" xml:space="preserve"><value>Висувна: панель виїжджає поверх списку й закривається кліком будь-де поза нею. Закріплена: панель поруч зі списком показує вибрану програму. Вимкнено: деталі відкриваються у вікні властивостей.</value></data>
+  <data name="DetailsView_SlideOver" xml:space="preserve"><value>Висувна</value></data>
+  <data name="DetailsView_Docked" xml:space="preserve"><value>Закріплена</value></data>
+  <data name="DetailsView_Off" xml:space="preserve"><value>Вимкнено</value></data>
+  <data name="DoubleClick_ShowDetails" xml:space="preserve"><value>Показати деталі</value></data>
+  <data name="DoubleClick_Properties" xml:space="preserve"><value>Відкрити властивості</value></data>
+  <data name="Menu_Details" xml:space="preserve"><value>Деталі програми</value></data>
+  <data name="Op_ShowDetails" xml:space="preserve"><value>Показати деталі</value></data>
+  <data name="Op_Properties" xml:space="preserve"><value>Властивості</value></data>
+  <data name="Details_Title" xml:space="preserve"><value>ДЕТАЛІ</value></data>
+  <data name="Details_Hide" xml:space="preserve"><value>Сховати панель деталей</value></data>
+  <data name="Details_Close" xml:space="preserve"><value>Закрити (Esc)</value></data>
+  <data name="Details_Copy" xml:space="preserve"><value>Копіювати</value></data>
+  <data name="Details_Open" xml:space="preserve"><value>Відкрити</value></data>
+  <data name="Details_SectionUninstall" xml:space="preserve"><value>ВИДАЛЕННЯ</value></data>
+  <data name="Details_SectionLocations" xml:space="preserve"><value>РОЗТАШУВАННЯ</value></data>
+  <data name="Details_SectionAutostart" xml:space="preserve"><value>АВТОЗАПУСК</value></data>
+  <data name="Details_SectionSignature" xml:space="preserve"><value>ПІДПИС</value></data>
+  <data name="Details_Commands" xml:space="preserve"><value>Команди</value></data>
+  <data name="Details_UninstallVia" xml:space="preserve"><value>Видаляється через: {0}</value></data>
+  <data name="Details_UnknownUninstaller" xml:space="preserve"><value>невідомий деінсталятор</value></data>
+  <data name="Details_QuietAvailable" xml:space="preserve"><value>може працювати тихо</value></data>
+  <data name="Details_QuietMissing" xml:space="preserve"><value>без тихого режиму, вікно деінсталятора ставитиме питання</value></data>
+  <data name="Details_DisableAll" xml:space="preserve"><value>Вимкнути всі</value></data>
+  <data name="Details_NoSignature" xml:space="preserve"><value>Не підписано, або підпис ще перевіряється.</value></data>
+  <data name="Details_EditNote" xml:space="preserve"><value>Змінити нотатку</value></data>
+  <data name="Details_Google" xml:space="preserve"><value>Шукати в Google</value></data>
+  <data name="Autostart_Enabled" xml:space="preserve"><value>увімкнено</value></data>
+  <data name="Autostart_Disabled" xml:space="preserve"><value>вимкнено</value></data>
+  <data name="Notice_UninstallerMissing" xml:space="preserve"><value>Файл деінсталятора відсутній. Звичайне видалення не спрацює; використовуйте ручне видалення (прибирання залишків).</value></data>
+  <data name="Notice_Protected" xml:space="preserve"><value>Захищено: програма позначила себе як невидаленну (NoRemove). Вона пропускається, доки захист BCU не вимкнено в налаштуваннях.</value></data>
+  <data name="Notice_Orphaned" xml:space="preserve"><value>Осиротіла папка: файли програми, яка вже не зареєстрована. Видалення прибирає папку.</value></data>
+  <data name="Notice_SystemComponent" xml:space="preserve"><value>Системний компонент: Windows ховає його з «Програм і засобів»; зазвичай це частина іншої програми.</value></data>
+  <data name="Notice_Update" xml:space="preserve"><value>Оновлення іншої програми; його видалення відкочує ту програму.</value></data>
+  <data name="Notice_Tweak" xml:space="preserve"><value>Твік Windows від BCU: «видалення» повертає налаштування Windows.</value></data>
+  <data name="Prop_Title" xml:space="preserve"><value>Властивості</value></data>
+  <data name="Prop_TabOverview" xml:space="preserve"><value>Огляд</value></data>
+  <data name="Prop_TabUninstaller" xml:space="preserve"><value>Файл деінсталятора</value></data>
+  <data name="Prop_TabRegistry" xml:space="preserve"><value>Реєстр</value></data>
+  <data name="Prop_TabCertificate" xml:space="preserve"><value>Сертифікат</value></data>
+  <data name="Prop_TabAutostart" xml:space="preserve"><value>Автозапуск</value></data>
+  <data name="Prop_Name" xml:space="preserve"><value>Назва</value></data>
+  <data name="Prop_Value" xml:space="preserve"><value>Значення</value></data>
+  <data name="Prop_CopyAll" xml:space="preserve"><value>Копіювати вкладку</value></data>
+  <data name="Prop_Save" xml:space="preserve"><value>Зберегти у файл…</value></data>
+  <data name="Prop_SaveTitle" xml:space="preserve"><value>Зберегти властивості</value></data>
+  <data name="Prop_SaveFilter" xml:space="preserve"><value>Текстовий файл (*.txt)|*.txt</value></data>
+  <data name="Prop_CopyValue" xml:space="preserve"><value>Копіювати значення</value></data>
+  <data name="Prop_CopyRows" xml:space="preserve"><value>Копіювати рядки</value></data>
+  <data name="Prop_NoAutostart" xml:space="preserve"><value>Ця програма не має записів автозапуску.</value></data>
+  <data name="Prop_Failed" xml:space="preserve"><value>Не вдалося прочитати: {0}</value></data>
+  <data name="Prop_UninstallerMissing" xml:space="preserve"><value>Файл деінсталятора не існує: {0}</value></data>
+  <data name="Prop_NoUninstaller" xml:space="preserve"><value>Ця програма не має файлу деінсталятора.</value></data>
+  <data name="Prop_MsiUninstaller" xml:space="preserve"><value>Цю програму видаляє Windows Installer (msiexec); окремого файлу деінсталятора немає.</value></data>
+  <data name="Prop_NotInRegistry" xml:space="preserve"><value>Ця програма не має запису деінсталяції в реєстрі.</value></data>
+  <data name="Prop_NoCertificate" xml:space="preserve"><value>Підпису на деінсталяторі чи файлах програми не знайдено.</value></data>
+  <data name="CertProp_Signer" xml:space="preserve"><value>Підписав</value></data>
+  <data name="CertProp_Trusted" xml:space="preserve"><value>Довірений Windows</value></data>
+  <data name="CertProp_IssuedBy" xml:space="preserve"><value>Видав</value></data>
+  <data name="CertProp_ValidFrom" xml:space="preserve"><value>Дійсний з</value></data>
+  <data name="CertProp_ValidTo" xml:space="preserve"><value>Дійсний до</value></data>
+  <data name="CertProp_Subject" xml:space="preserve"><value>Суб&apos;єкт</value></data>
+  <data name="CertProp_Issuer" xml:space="preserve"><value>Видавець</value></data>
+  <data name="CertProp_SerialNumber" xml:space="preserve"><value>Серійний номер</value></data>
+  <data name="CertProp_Thumbprint" xml:space="preserve"><value>Відбиток</value></data>
+  <data name="CertProp_SignatureAlgorithm" xml:space="preserve"><value>Алгоритм підпису</value></data>
+  <data name="CertProp_Version" xml:space="preserve"><value>Версія</value></data>
 </root>

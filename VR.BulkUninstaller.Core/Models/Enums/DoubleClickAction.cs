@@ -9,5 +9,15 @@ namespace VR.BulkUninstaller.Core.Models.Enums
         ToggleCheck,
         Uninstall,
         OpenInstallFolder,
+
+        /// <summary>
+        /// Details as set in <see cref="DetailsView"/> (slide-over, docked pane or the Properties window).
+        /// </summary>
+        ShowDetails,
+
+        /// <summary>
+        /// BCU's default: the Properties window.
+        /// </summary>
+        OpenProperties,
     }
 }

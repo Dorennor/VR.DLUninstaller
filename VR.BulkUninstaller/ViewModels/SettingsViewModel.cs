@@ -38,10 +38,19 @@ namespace VR.BulkUninstaller.ViewModels
 
             this.DoubleClickOptions =
             [
+                new(DoubleClickAction.ShowDetails, Loc.Get("DoubleClick_ShowDetails")),
+                new(DoubleClickAction.OpenProperties, Loc.Get("DoubleClick_Properties")),
                 new(DoubleClickAction.ToggleCheck, Loc.Get("DoubleClick_ToggleCheck")),
                 new(DoubleClickAction.Uninstall, Loc.Get("DoubleClick_Uninstall")),
                 new(DoubleClickAction.OpenInstallFolder, Loc.Get("DoubleClick_OpenFolder")),
                 new(DoubleClickAction.DoNothing, Loc.Get("DoubleClick_Nothing")),
+            ];
+
+            this.DetailsViewOptions =
+            [
+                new(DetailsView.SlideOver, Loc.Get("DetailsView_SlideOver")),
+                new(DetailsView.Docked, Loc.Get("DetailsView_Docked")),
+                new(DetailsView.Off, Loc.Get("DetailsView_Off")),
             ];
 
             this.RestorePointOptions =
@@ -61,6 +70,8 @@ namespace VR.BulkUninstaller.ViewModels
         public InterfaceSettings Interface { get; }
 
         public IReadOnlyList<ChoiceOption<DoubleClickAction>> DoubleClickOptions { get; }
+
+        public IReadOnlyList<ChoiceOption<DetailsView>> DetailsViewOptions { get; }
 
         public ScanSettings Scan { get; }
 

@@ -25,6 +25,7 @@ namespace VR.BulkUninstaller.ViewModels
         private readonly ISettingsDialogService settingsDialogService;
         private readonly IAppActions appActions;
         private readonly IDialogService dialogService;
+        private readonly IPropertiesDialogService propertiesDialogService;
         private readonly TimeProvider timeProvider;
         private bool isRestoringFilters;
         private int scanNumber;
@@ -138,6 +139,7 @@ namespace VR.BulkUninstaller.ViewModels
             ISettingsDialogService settingsDialogService,
             IAppActions appActions,
             IDialogService dialogService,
+            IPropertiesDialogService propertiesDialogService,
             TimeProvider timeProvider)
         {
             this.appCatalog = appCatalog;
@@ -148,6 +150,7 @@ namespace VR.BulkUninstaller.ViewModels
             this.settingsDialogService = settingsDialogService;
             this.appActions = appActions;
             this.dialogService = dialogService;
+            this.propertiesDialogService = propertiesDialogService;
             this.timeProvider = timeProvider;
 
             this.AppsView = CollectionViewSource.GetDefaultView(this.Apps);
@@ -332,6 +335,7 @@ namespace VR.BulkUninstaller.ViewModels
         private async Task OpenSettingsAsync()
         {
             var rescan = this.settingsDialogService.Show();
+            this.OnDetailsViewChanged();
             this.PreferQuietUninstall = this.Settings.Uninstall.PreferQuiet;
 
             if (rescan)
@@ -601,6 +605,7 @@ namespace VR.BulkUninstaller.ViewModels
         partial void OnShowDetailsPaneChanged(bool value)
         {
             this.Settings.ShowDetailsPane = value;
+            this.OnDetailsViewChanged();
         }
 
         partial void OnPreferQuietUninstallChanged(bool value)
