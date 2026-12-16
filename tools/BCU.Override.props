@@ -1,9 +1,0 @@
-<Project>
-  <!--
-    Passed to MSBuild by tools\Build-BCU.ps1 as CustomAfterMicrosoftCommonProps: it is imported after BCU's own
-    Directory.Build.props, so it retargets every BCU project (and its project references) without touching the submodule.
-  -->
-  <PropertyGroup>
-    <TargetFramework>net10.0-windows10.0.18362.0</TargetFramework>
-  </PropertyGroup>
-</Project>

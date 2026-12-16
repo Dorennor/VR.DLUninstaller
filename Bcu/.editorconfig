@@ -1,0 +1,6 @@
+# Original Bulk Crap Uninstaller code: kept in its own style (our code conventions and analyzers do not apply here),
+# so changes stay small and easy to send upstream.
+root = true
+
+[*.cs]
+dotnet_analyzer_diagnostic.severity = none
