@@ -32,10 +32,10 @@ Order of work: UI + base first (everything below except real uninstall tests), t
 
 ### 2.1 Columns (all 20, each can be shown/hidden, reordered, resized; sort by any column)
 - [x] Name — [x] grouping by first letter
-- [x] Publisher — [ ] grouping by publisher (smart: trimmed company names)
+- [x] Publisher — [x] grouping by publisher (smart: trimmed company names)
 - [x] Certificate (signer; validity checked in the background; BCU caches it — ours: no cache, compute in background)
 - [-] User rating (BCU online rating service; see 2.6)
-- [x] Version — [ ] grouping by major version
+- [x] Version — [x] grouping by major version
 - [x] Install date
 - [x] Size
 - [x] Startup (has autostart entries; shows how many / enabled)
@@ -53,14 +53,14 @@ Order of work: UI + base first (everything below except real uninstall tests), t
 - [x] Registry key
 - [x] Product code (GUID)
 - [x] Custom note (user's own note, edited from the context menu; stored per app)
-- ours extra: [x] Source badge, [x] Uninstaller location, [ ] Display icon, [ ] Install date source, [x] Comment,
+- ours extra: [x] Excel-style column value filters (main list + startup manager), [x] Source badge, [x] Uninstaller location, [ ] Display icon, [ ] Install date source, [x] Comment,
   [x] Modify command.
 - [x] "Auto-resize all columns" command (View menu).
 - [x] Column chooser in the header context menu; layout + sort remembered.
 
 ### 2.2 Grouping and selection
-- [x] Show items in groups (group by the sorted column, smart keys per column — BCU "UninstallerListUseGroups"). Ours: name → first letter, size → ranges, date → month, other columns → value. [ ] smart publisher / major-version keys.
-- [~] Select using checkboxes (we always use checkboxes) — [ ] setting to switch to plain multi-selection like BCU.
+- [x] Show items in groups (group by the sorted column, smart keys per column — BCU "UninstallerListUseGroups"). Ours: name → first letter, size → ranges, date → month, other columns → value. [x] smart publisher / major-version keys.
+- [x] Select using checkboxes — [x] setting to switch to plain multi-selection like BCU (sidebar + Settings).
 - [x] Select all / Deselect all / Invert selection (BCU toolbar buttons).
 - [x] Right-click: DECIDED (2026-12-17) — operations act on the checked apps; a right-click on an unchecked row acts on
       that row alone without checking it (BCU checks it); nothing checked → the selected row(s).
@@ -161,10 +161,10 @@ Advanced operations:
 - [x] Uninstall lock (ours: the wizard is modal): only one uninstall task at a time; main window locked while it runs (BCU hides it).
 
 ### 4.2 Progress window (BCU UninstallProgressWindow)
-- [x] List with status per app; [ ] Id column, [ ] Quiet column.
-- [~] Skip current (have), [ ] Terminate (kill the uninstaller process), [ ] Run uninstaller now (start a waiting one
-      immediately), [ ] Uninstall manually (for a failed one), [ ] Open install directory, [ ] Properties — per row.
-- [ ] "Put PC to sleep when done".
+- [x] List with status per app; [x] Id column (#n before the icon), [x] Quiet column (quiet / with its window in the row).
+- [x] Skip current (have) + per row (right-click menu): [x] Skip, [x] Terminate (asks first), [x] Run uninstaller again (waiting / failed / skipped one
+      queued again with its window), [x] Uninstall manually (held back, leftovers wizard; done if removed), [x] Open install directory, [x] Properties.
+- [x] "Put PC to sleep when done" (30 s cancellable countdown once the run and leftover search are over; leftover review waits).
 - [~] Cancel / stop after current (have stop after current).
 - [x] Retry failed quiet once, kill stuck quiet, click-through automatizer (settings done).
 - [ ] Generate missing quiet uninstallers if possible (setting in BCU UninstallationSettings).
@@ -207,13 +207,13 @@ Advanced operations:
 - File: [x] Reload (F5), [x] Open uninstall list (Ctrl+O), [x] Export data of selected (XML in BCU format; ours also JSON/CSV),
   [x] Export to a batch uninstall script (.bat: quiet command if possible, else loud), [x] Create PowerShell remove
   script for Store apps (.ps1), [x] Exit (Alt+F4).
-- View: [ ] Show toolbar, [x] panes (our filter/details panes = BCU settings sidebar), [-] status bar toggle,
+- View: [x] Show toolbar (header toolbar, always shown; adapts to width), [x] panes (our filter/details panes = BCU settings sidebar), [-] status bar toggle,
   [ ] Show treemap, [ ] Show color legend, [x] theme ("Use system theme" → our Appearance), [ ] Auto-resize columns,
   [x] Search (Ctrl+F / F3).
 - Quick filters: see 2.4.
 - Basic operations / Advanced operations: see section 3.
-- Tools: [ ] Startup manager (section 7), [ ] Clean up Program Files, [ ] Uninstall by window/directory/file,
-  [ ] Uninstall from directory, [-] Troubleshoot uninstallation problems (dropped: Microsoft retired that troubleshooter; the .diagcab is not shipped),
+- Tools: [x] Startup manager (section 7), [x] Clean up Program Files (orphaned folders), [x] Uninstall by window/directory/file,
+  [x] Uninstall from directory, [-] Troubleshoot uninstallation problems (dropped: Microsoft retired that troubleshooter; the .diagcab is not shipped),
   [x] Start Disk Cleanup (cleanmgr), [x] Install .NET 3.5 (DISM enable NetFx3, asks first), [x] Create a new restore point (frequency set to 0 only while it is made, then restored — BCU leaves it at 0),
   [x] Open "Programs and Features", [x] Open "System Recovery", [x] Settings (Ctrl+P).
 - Help: [ ] Open help, [ ] Start setup wizard, [-] Check for updates, [-] Submit feedback, [x] Reset settings,
@@ -238,7 +238,7 @@ Advanced operations:
 - [x] Message boxes: "Search for junk after uninstalling" Always/Ask/Never,
       "Always show junk with low confidence" [x], "Ask to remove loud uninstallers from a quiet task" [x] (setting),
       [-] "Never ask for feedback".
-- [ ] [x] Intelligent uninstaller sorting (setting), Generate missing quiet uninstallers, Disable collision prevention,
+- [x] Intelligent uninstaller sorting (setting), [ ] Generate missing quiet uninstallers, [ ] Disable collision prevention,
       [x] Prevent shutdown.
 - [x] General → Filtering defaults: Settings → Interface → "What the list shows" (same switches as the filter pane).
 - [x] Auto-load Default.bcul.
@@ -247,10 +247,10 @@ Advanced operations:
 - [x] ours: theme/accent, protected folders with Vortex markers.
 
 ## 9. Keyboard shortcuts (BCU SetupHotkeys)
-- [x] F5 reload; [x] Ctrl+F search; [x] F3 search; [ ] Ctrl+O open uninstall list; [x] Alt+F4 exit (Windows does it);
-  [x] Del uninstall; [x] Shift+Del quiet uninstall; [ ] Ctrl+Shift+Del uninstall manually; [x] Ctrl+C copy full info;
+- [x] F5 reload; [x] Ctrl+F search; [x] F3 search; [x] Ctrl+O open uninstall list; [x] Alt+F4 exit (Windows does it);
+  [x] Del uninstall; [x] Shift+Del quiet uninstall; [x] Ctrl+Shift+Del uninstall manually; [x] Ctrl+C copy full info;
   [x] Alt+Enter properties; [x] Ctrl+B registry backup; [x] Ctrl+R open in Regedit; [x] Ctrl+P settings;
-  ours: [ ] Space toggle check, [ ] Ctrl+A / Ctrl+Shift+A / Ctrl+I select all/none/invert, [x] Esc clears search.
+  ours: [x] Space toggle check (all selected rows), [ ] Ctrl+A / Ctrl+Shift+A / Ctrl+I select all/none/invert, [x] Esc clears search.
 
 ## 10. Import / export formats
 - [x] Export selected apps: BCU XML (ApplicationEntrySerializer) — same format so BCU can read it; ours also JSON.

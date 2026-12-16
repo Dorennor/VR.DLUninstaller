@@ -84,6 +84,16 @@
                                 Text="{Binding StateText}" />
                         </StackPanel>
                     </Border>
+                    <!--  BCU Id column: the order number in the run.  -->
+                    <TextBlock
+                        MinWidth="28"
+                        Margin="0,0,8,0"
+                        VerticalAlignment="Center"
+                        DockPanel.Dock="Left"
+                        FontSize="12"
+                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                        Text="{Binding IdText}"
+                        Visibility="{Binding DataContext.IsConfirmStep, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource InverseBoolToVisibility}}" />
                     <Grid
                         Width="28"
                         Height="28"
@@ -113,6 +123,7 @@
                             <Run Text="{Binding Display.SourceName, Mode=OneWay}" />
                             <Run Text="·" />
                             <Run Text="{Binding Display.SizeText, Mode=OneWay}" />
+                            <Run Text="{Binding ModeText, Mode=OneWay}" />
                             <Run Foreground="{StaticResource DangerBrush}" Text="{Binding Error, Mode=OneWay}" />
                         </TextBlock>
                     </StackPanel>
@@ -125,6 +136,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <ui:TitleBar
             Title="{Binding Title}"
@@ -395,10 +407,9 @@
                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                 Text="{helpers:Tr Wizard_UninstallingText}"
                 TextWrapping="Wrap" />
+            <DockPanel Margin="0,14,0,0" DockPanel.Dock="Bottom">
             <StackPanel
-                Margin="0,14,0,0"
-                HorizontalAlignment="Right"
-                DockPanel.Dock="Bottom"
+                DockPanel.Dock="Right"
                 Orientation="Horizontal">
                 <Button
                     Margin="0,0,8,0"
@@ -418,8 +429,92 @@
                     </StackPanel>
                 </Button>
             </StackPanel>
+            <!--  BCU "Put PC to sleep when done"; row tools are in the right-click menu.  -->
+            <StackPanel VerticalAlignment="Center">
+                <CheckBox
+                    HorizontalAlignment="Left"
+                    Content="{helpers:Tr Wizard_SleepWhenDone}"
+                    IsChecked="{Binding SleepWhenDone}"
+                    Style="{StaticResource FilterRow}"
+                    ToolTip="{helpers:Tr Wizard_SleepWhenDone_Tip}" />
+                <TextBlock
+                    Margin="0,2,0,0"
+                    FontSize="12"
+                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                    Text="{helpers:Tr Wizard_RowMenuHint}" />
+            </StackPanel>
+            </DockPanel>
             <ScrollViewer Padding="0,0,14,0" VerticalScrollBarVisibility="Auto">
-                <ItemsControl ItemTemplate="{StaticResource AppRowTemplate}" ItemsSource="{Binding Rows}" />
+                <ItemsControl ItemTemplate="{StaticResource AppRowTemplate}" ItemsSource="{Binding Rows}">
+                    <!--  BCU progress window tools, per row (right-click).  -->
+                    <ItemsControl.ItemContainerStyle>
+                        <Style TargetType="ContentPresenter">
+                            <Setter Property="Tag" Value="{Binding DataContext, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
+                            <Setter Property="ContextMenu">
+                                <Setter.Value>
+                                    <ContextMenu>
+                                        <MenuItem
+                                            Command="{Binding PlacementTarget.Tag.SkipRowCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                            CommandParameter="{Binding}"
+                                            Header="{helpers:Tr Wizard_Skip}"
+                                            IsEnabled="{Binding CanSkip}">
+                                            <MenuItem.Icon>
+                                                <ui:SymbolIcon Symbol="Next24" />
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+                                        <MenuItem
+                                            Command="{Binding PlacementTarget.Tag.TerminateRowCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                            CommandParameter="{Binding}"
+                                            Header="{helpers:Tr Wizard_Terminate}"
+                                            IsEnabled="{Binding IsRunning}">
+                                            <MenuItem.Icon>
+                                                <ui:SymbolIcon Symbol="DismissCircle24" />
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+                                        <MenuItem
+                                            Command="{Binding PlacementTarget.Tag.RunRowAgainCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                            CommandParameter="{Binding}"
+                                            Header="{helpers:Tr Wizard_RunAgain}"
+                                            IsEnabled="{Binding CanRunAgain}"
+                                            ToolTip="{helpers:Tr Wizard_RunAgain_Tip}">
+                                            <MenuItem.Icon>
+                                                <ui:SymbolIcon Symbol="Play24" />
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+                                        <MenuItem
+                                            Command="{Binding PlacementTarget.Tag.UninstallRowManuallyCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                            CommandParameter="{Binding}"
+                                            Header="{helpers:Tr Wizard_Manual}"
+                                            IsEnabled="{Binding CanRunAgain}"
+                                            ToolTip="{helpers:Tr Wizard_Manual_Tip}">
+                                            <MenuItem.Icon>
+                                                <ui:SymbolIcon Symbol="Broom24" />
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+                                        <Separator />
+                                        <MenuItem
+                                            Command="{Binding PlacementTarget.Tag.OpenRowFolderCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                            CommandParameter="{Binding}"
+                                            Header="{helpers:Tr Wizard_OpenFolder}"
+                                            IsEnabled="{Binding HasInstallFolder}">
+                                            <MenuItem.Icon>
+                                                <ui:SymbolIcon Symbol="FolderOpen24" />
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+                                        <MenuItem
+                                            Command="{Binding PlacementTarget.Tag.ShowRowPropertiesCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                            CommandParameter="{Binding}"
+                                            Header="{helpers:Tr Op_Properties}">
+                                            <MenuItem.Icon>
+                                                <ui:SymbolIcon Symbol="DocumentText24" />
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+                                    </ContextMenu>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ItemsControl.ItemContainerStyle>
+                </ItemsControl>
             </ScrollViewer>
         </DockPanel>
 
@@ -637,5 +732,29 @@
                 </ItemsControl>
             </ScrollViewer>
         </DockPanel>
+        <!--  "Put PC to sleep when done": the countdown, on whichever page the run ended.  -->
+        <Border
+            Grid.Row="2"
+            Margin="24,0,24,16"
+            Padding="14,10"
+            Background="{DynamicResource SurfaceRaisedBrush}"
+            BorderBrush="{DynamicResource AccentFillColorDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="6"
+            Visibility="{Binding IsSleepCountdown, Converter={StaticResource BoolToVisibility}}">
+            <DockPanel>
+                <Button
+                    Command="{Binding CancelSleepCommand}"
+                    Content="{helpers:Tr Wizard_SleepCancel}"
+                    DockPanel.Dock="Right"
+                    Style="{StaticResource AccentButton}" />
+                <ui:SymbolIcon
+                    Margin="0,0,10,0"
+                    VerticalAlignment="Center"
+                    FontSize="18"
+                    Symbol="WeatherMoon24" />
+                <TextBlock VerticalAlignment="Center" Text="{Binding SleepCountdownText}" />
+            </DockPanel>
+        </Border>
     </Grid>
 </ui:FluentWindow>

@@ -253,6 +253,10 @@ namespace VR.BulkUninstaller.ViewModels
                     return false;
 
                 default:
+                    // Nobody is there to answer when the PC should sleep afterwards: search, the review waits for the user.
+                    if (this.SleepWhenDone)
+                        return true;
+
                     return this.dialogService.Confirm(Loc.Get("Leftovers_AskTitle"), Loc.Get("Leftovers_AskText"), Loc.Get("Leftovers_AskSearch"));
             }
         }

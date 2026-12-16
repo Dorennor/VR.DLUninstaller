@@ -29,6 +29,9 @@ namespace VR.BulkUninstaller.ViewModels
         private readonly IProcessInspector processInspector;
         private readonly IDialogService dialogService;
         private readonly IShutdownBlocker shutdownBlocker;
+        private readonly IUninstallDialogService uninstallDialogService;
+        private readonly IPropertiesDialogService propertiesDialogService;
+        private readonly IPowerService powerService;
         private IDisposable? keepAwake;
         private IDisposable? shutdownBlock;
         private IReadOnlyList<InstalledApp> allApps = [];
@@ -81,8 +84,12 @@ namespace VR.BulkUninstaller.ViewModels
 
         public UninstallViewModel(IUninstallRunner runner, ILeftoverService leftoverService, IShellService shellService,
             AppSettings settings, IUninstallHooks hooks, IProcessInspector processInspector,
-            IDialogService dialogService, IShutdownBlocker shutdownBlocker)
+            IDialogService dialogService, IShutdownBlocker shutdownBlocker, IUninstallDialogService uninstallDialogService,
+            IPropertiesDialogService propertiesDialogService, IPowerService powerService)
         {
+            this.uninstallDialogService = uninstallDialogService;
+            this.propertiesDialogService = propertiesDialogService;
+            this.powerService = powerService;
             this.dialogService = dialogService;
             this.shutdownBlocker = shutdownBlocker;
             this.processInspector = processInspector;
@@ -222,6 +229,7 @@ namespace VR.BulkUninstaller.ViewModels
             if (disposing)
             {
                 this.processTimer.Stop();
+                this.StopSleepCountdown();
                 this.keepAwake?.Dispose();
                 this.shutdownBlock?.Dispose();
                 this.hooks.EndRestorePoint();

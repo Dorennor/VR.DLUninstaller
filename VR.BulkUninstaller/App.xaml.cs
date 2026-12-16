@@ -63,6 +63,7 @@ namespace VR.BulkUninstaller
             services.AddSingleton<ITextProvider, LocTextProvider>();
             services.AddSingleton<IProcessInspector, ProcessInspector>();
             services.AddSingleton<IShutdownBlocker, ShutdownBlocker>();
+            services.AddSingleton<IPowerService, PowerService>();
             services.AddTransient<StartupManagerViewModel>();
             services.AddTransient<PropertiesViewModel>();
             services.AddSingleton<IFileTimes, FileTimes>();

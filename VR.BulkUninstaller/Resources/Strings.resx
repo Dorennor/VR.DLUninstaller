@@ -677,4 +677,20 @@
   <data name="ColumnFilter_All" xml:space="preserve"><value>Tick every value (the ones the search shows)</value></data>
   <data name="ColumnFilter_None" xml:space="preserve"><value>Untick every value (the ones the search shows)</value></data>
   <data name="Tb_Modify_Tip" xml:space="preserve"><value>Run the installer in change mode: add or remove components, or repair. Only for apps that offer it.</value></data>
+  <data name="Wizard_Skip" xml:space="preserve"><value>Skip</value></data>
+  <data name="Wizard_Terminate" xml:space="preserve"><value>Terminate</value></data>
+  <data name="Wizard_TerminateTitle" xml:space="preserve"><value>Terminate the uninstaller?</value></data>
+  <data name="Wizard_TerminateText" xml:space="preserve"><value>The uninstaller of &quot;{0}&quot; will be killed. Half-finished uninstalls can leave the app broken; use it only when the uninstaller hangs.</value></data>
+  <data name="Wizard_RunAgain" xml:space="preserve"><value>Run uninstaller again</value></data>
+  <data name="Wizard_RunAgain_Tip" xml:space="preserve"><value>Queue a waiting, failed or skipped uninstaller again, with its own window.</value></data>
+  <data name="Wizard_Manual" xml:space="preserve"><value>Uninstall manually</value></data>
+  <data name="Wizard_Manual_Tip" xml:space="preserve"><value>Hold this one back, search its leftovers and remove them yourself (for a broken uninstaller).</value></data>
+  <data name="Wizard_OpenFolder" xml:space="preserve"><value>Open install folder</value></data>
+  <data name="Wizard_ModeQuiet" xml:space="preserve"><value>quiet</value></data>
+  <data name="Wizard_ModeLoud" xml:space="preserve"><value>with its window</value></data>
+  <data name="Wizard_SleepWhenDone" xml:space="preserve"><value>Put the PC to sleep when done</value></data>
+  <data name="Wizard_SleepWhenDone_Tip" xml:space="preserve"><value>After the uninstallers (and the leftover search) finish, the PC sleeps after a 30-second countdown you can cancel. The leftover review waits for you.</value></data>
+  <data name="Wizard_SleepCountdown" xml:space="preserve"><value>The PC goes to sleep in {0} s.</value></data>
+  <data name="Wizard_SleepCancel" xml:space="preserve"><value>Don&apos;t sleep</value></data>
+  <data name="Wizard_RowMenuHint" xml:space="preserve"><value>Right-click an app for more: terminate, run again, uninstall manually, folder, properties.</value></data>
 </root>

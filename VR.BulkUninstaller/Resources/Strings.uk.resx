@@ -677,4 +677,20 @@
   <data name="ColumnFilter_All" xml:space="preserve"><value>Позначити всі значення (ті, що показує пошук)</value></data>
   <data name="ColumnFilter_None" xml:space="preserve"><value>Зняти всі значення (ті, що показує пошук)</value></data>
   <data name="Tb_Modify_Tip" xml:space="preserve"><value>Запустити інсталятор у режимі зміни: додати чи прибрати компоненти або відновити. Лише для програм, які це підтримують.</value></data>
+  <data name="Wizard_Skip" xml:space="preserve"><value>Пропустити</value></data>
+  <data name="Wizard_Terminate" xml:space="preserve"><value>Завершити процес</value></data>
+  <data name="Wizard_TerminateTitle" xml:space="preserve"><value>Завершити процес деінсталятора?</value></data>
+  <data name="Wizard_TerminateText" xml:space="preserve"><value>Деінсталятор «{0}» буде примусово завершено. Перерване видалення може залишити програму пошкодженою; робіть це лише тоді, коли деінсталятор завис.</value></data>
+  <data name="Wizard_RunAgain" xml:space="preserve"><value>Запустити деінсталятор знову</value></data>
+  <data name="Wizard_RunAgain_Tip" xml:space="preserve"><value>Поставити в чергу знову (той, що чекає, впав або пропущений), з власним вікном.</value></data>
+  <data name="Wizard_Manual" xml:space="preserve"><value>Видалити вручну</value></data>
+  <data name="Wizard_Manual_Tip" xml:space="preserve"><value>Відкласти цю програму, знайти її залишки й видалити їх (для зламаного деінсталятора).</value></data>
+  <data name="Wizard_OpenFolder" xml:space="preserve"><value>Відкрити папку встановлення</value></data>
+  <data name="Wizard_ModeQuiet" xml:space="preserve"><value>тихо</value></data>
+  <data name="Wizard_ModeLoud" xml:space="preserve"><value>з власним вікном</value></data>
+  <data name="Wizard_SleepWhenDone" xml:space="preserve"><value>Приспати ПК після завершення</value></data>
+  <data name="Wizard_SleepWhenDone_Tip" xml:space="preserve"><value>Коли деінсталятори (і пошук залишків) завершаться, ПК засне після 30-секундного відліку, який можна скасувати. Перегляд залишків чекатиме на вас.</value></data>
+  <data name="Wizard_SleepCountdown" xml:space="preserve"><value>ПК засне через {0} с.</value></data>
+  <data name="Wizard_SleepCancel" xml:space="preserve"><value>Не присипляти</value></data>
+  <data name="Wizard_RowMenuHint" xml:space="preserve"><value>Правий клік по програмі — більше дій: завершити, запустити знову, видалити вручну, папка, властивості.</value></data>
 </root>

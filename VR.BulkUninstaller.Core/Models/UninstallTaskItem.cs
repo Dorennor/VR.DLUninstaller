@@ -1,3 +1,4 @@
+using UninstallTools;
 using UninstallTools.Uninstaller;
 
 using VR.BulkUninstaller.Core.Models.Enums;
@@ -24,6 +25,22 @@ namespace VR.BulkUninstaller.Core.Models
         public bool IsQuiet => this.Entry.IsSilentPossible;
 
         public string? Error => this.Entry.CurrentError?.Message;
+
+        /// <summary>
+        /// BCU order number (the Id column).
+        /// </summary>
+        public int Id => this.Entry.Id;
+
+        /// <summary>
+        /// As BCU: waiting, failed or skipped ones that are not running can be run again.
+        /// </summary>
+        public bool CanRunAgain => !this.Entry.IsRunning && this.State is UninstallState.Waiting or UninstallState.Failed or UninstallState.Skipped;
+
+        /// <summary>
+        /// As BCU: anything not finished can be skipped, except a running MSI (msiexec can't be left half-done).
+        /// </summary>
+        public bool CanSkip => this.State is UninstallState.Waiting or UninstallState.Uninstalling or UninstallState.Failed or UninstallState.Paused
+            && !(this.Entry.IsRunning && this.Entry.UninstallerEntry.UninstallerKind == UninstallerType.Msiexec);
 
         internal static UninstallState Map(UninstallStatus status)
         {

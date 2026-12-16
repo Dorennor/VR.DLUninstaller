@@ -1,9 +1,8 @@
-using System.Windows;
-
 using Microsoft.Extensions.DependencyInjection;
 
 using VR.BulkUninstaller.Core.Models;
 using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BulkUninstaller.Helpers;
 using VR.BulkUninstaller.Interfaces;
 using VR.BulkUninstaller.ViewModels;
 using VR.BulkUninstaller.Views;
@@ -39,7 +38,7 @@ namespace VR.BulkUninstaller.Services
             using var viewModel = this.serviceProvider.GetRequiredService<UninstallViewModel>();
             initialize(viewModel);
 
-            var window = new UninstallWindow(viewModel) { Owner = Application.Current.MainWindow };
+            var window = new UninstallWindow(viewModel) { Owner = DialogOwner.Get() };
             window.ShowDialog();
 
             return viewModel.ChangedAnything;

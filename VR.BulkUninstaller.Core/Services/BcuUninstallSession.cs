@@ -39,6 +39,44 @@ namespace VR.BulkUninstaller.Core.Services
             this.task.Aborted = true;
         }
 
+        public void Skip(UninstallTaskItem item)
+        {
+            item.Entry.SkipWaiting(false);
+        }
+
+        public void Terminate(UninstallTaskItem item)
+        {
+            item.Entry.SkipWaiting(true);
+        }
+
+        public bool RunAgain(UninstallTaskItem item)
+        {
+            if (this.task.Finished || !item.CanRunAgain)
+                return false;
+
+            item.Entry.Reset();
+            item.Entry.IsSilentPossible = false;
+            this.Changed?.Invoke(this, EventArgs.Empty);
+
+            return true;
+        }
+
+        public void BeginManual(UninstallTaskItem item)
+        {
+            item.Entry.Pause();
+            this.Changed?.Invoke(this, EventArgs.Empty);
+        }
+
+        public void EndManual(UninstallTaskItem item, bool removed)
+        {
+            if (removed)
+                item.Entry.ForceFinished();
+            else
+                item.Entry.Resume();
+
+            this.Changed?.Invoke(this, EventArgs.Empty);
+        }
+
         public IReadOnlyList<InstalledApp> GetLeftoverTargets()
         {
             var targets = new List<InstalledApp>();
