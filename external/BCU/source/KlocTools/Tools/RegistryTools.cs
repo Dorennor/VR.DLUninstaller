@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for VR Bulk Uninstaller (a fork): a unique temp file for each registry export.
 */
 
 using System;
@@ -420,7 +421,8 @@ namespace Klocman.Tools
 
             var temp = Path.GetTempPath();
             var tempDirectory = Directory.CreateDirectory(Path.Combine(temp, "BCU"));
-            var tempFile = Path.Combine(tempDirectory.FullName, "tempBackup.reg");
+            // A name per call: another BCU-based program (or a second instance) may export at the same time.
+            var tempFile = Path.Combine(tempDirectory.FullName, "tempBackup_" + Guid.NewGuid().ToString("N") + ".reg");
 
             File.Delete(tempFile);
 
