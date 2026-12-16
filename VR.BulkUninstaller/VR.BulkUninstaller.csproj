@@ -35,6 +35,11 @@
     <InternalsVisibleTo Include="VR.BulkUninstaller.Tests" />
   </ItemGroup>
 
+  <!--  Help → Open help (F1): local pages, like BCU's BCU_manual.html.  -->
+  <ItemGroup>
+    <Content Include="Help\*.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />

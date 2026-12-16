@@ -733,4 +733,5 @@
   <data name="Wizard_MoveBottom" xml:space="preserve"><value>Move to bottom</value></data>
   <data name="Wizard_DragHint" xml:space="preserve"><value>Drag to change the order (uninstallers run top to bottom); right-click for more.</value></data>
   <data name="View_Treemap" xml:space="preserve"><value>Show treemap</value></data>
+  <data name="Help_Open" xml:space="preserve"><value>Open help</value></data>
 </root>

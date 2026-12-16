@@ -5,6 +5,7 @@ using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using VR.BulkUninstaller.Core.Models.Enums;
 using VR.BulkUninstaller.Helpers;
 
 namespace VR.BulkUninstaller.ViewModels
@@ -93,6 +94,23 @@ namespace VR.BulkUninstaller.ViewModels
             var text = Loc.Format("About_Text", AppVersion).Replace("\\n", Environment.NewLine, StringComparison.Ordinal);
             var licences = Loc.Get("About_Licences").Replace("\\n", Environment.NewLine, StringComparison.Ordinal);
             this.dialogService.ShowInfo(Loc.Get("About_Title"), text, licences);
+        }
+
+        /// <summary>
+        /// BCU Help → Open help: the local help page in the UI language.
+        /// </summary>
+        [RelayCommand]
+        private void OpenHelp()
+        {
+            var language = "en";
+
+            if (this.Settings.Language == AppLanguage.Ukrainian)
+                language = "uk";
+
+            var page = Path.Combine(AppContext.BaseDirectory, "Help", "Help." + language + ".html");
+
+            if (File.Exists(page))
+                this.TryRun(() => this.shellService.StartFile(page));
         }
 
         [RelayCommand]

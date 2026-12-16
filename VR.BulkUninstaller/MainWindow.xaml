@@ -29,6 +29,7 @@
             Command="{Binding FocusSearchCommand, RelativeSource={RelativeSource AncestorType=Window}}"
             Modifiers="Control" />
         <KeyBinding Key="F5" Command="{Binding ReloadCommand}" />
+        <KeyBinding Key="F1" Command="{Binding OpenHelpCommand}" />
         <KeyBinding
             Key="Return"
             Command="{Binding ShowPropertiesCommand}"
@@ -574,6 +575,14 @@
                 </MenuItem>
             </MenuItem>
             <MenuItem Header="{helpers:Tr Menu_Help}">
+                <MenuItem
+                    Command="{Binding OpenHelpCommand}"
+                    Header="{helpers:Tr Help_Open}"
+                    InputGestureText="F1">
+                    <MenuItem.Icon>
+                        <ui:SymbolIcon Symbol="QuestionCircle24" />
+                    </MenuItem.Icon>
+                </MenuItem>
                 <MenuItem Command="{Binding RunSetupWizardCommand}" Header="{helpers:Tr Help_SetupWizard}">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="Wand24" />
