@@ -69,6 +69,18 @@ namespace VR.BcuReforged.ViewModels
         }
 
         [RelayCommand]
+        private void StartUninstallTroubleshooter()
+        {
+            this.RunTool(this.systemTools.StartUninstallTroubleshooter);
+        }
+
+        [RelayCommand]
+        private void StartShowHideUpdates()
+        {
+            this.RunTool(this.systemTools.StartShowHideUpdates);
+        }
+
+        [RelayCommand]
         private void InstallNetFx3()
         {
             if (this.dialogService.Confirm(Loc.Get("Tools_NetFx3"), Loc.Get("Tools_NetFx3_Question"), Loc.Get("Tools_Install")))

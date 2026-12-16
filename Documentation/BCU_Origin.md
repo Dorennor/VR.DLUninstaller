@@ -24,6 +24,7 @@ The BCU projects we use are ordinary projects of `VR.BcuReforged.slnx` (solution
 | `VR.BcuReforged.Helpers.UniversalUninstaller` | `UniversalUninstaller` | `UniversalUninstaller.exe` | Removes apps that have no uninstaller (folder-only entries). |
 | `VR.BcuReforged.ThirdParty.ObjectListView` | `ObjectListView` | `ObjectListView.dll` | WinForms list control by Phillip Piper (GPL-3.0-or-later, see its headers), bundled by BCU; used only by `UniversalUninstaller.exe`. |
 | `VR.BcuReforged.Core/es.exe` | `es.exe` | `es.exe` | Everything command line 1.1.0.30 (voidtools, MIT): fast folder sizes when the Everything service runs. |
+| `VR.BcuReforged.UI/Resources/MicrosoftProgram_Install_and_Uninstall.meta.diagcab` | `BulkCrapUninstaller/Resources/...` | `Resources\...` | Microsoft "Program Install and Uninstall" troubleshooter (Tools menu), as in BCU. |
 
 The helper exes keep their original file names: the core starts them by name from its own folder, which is the app's
 output folder. Inside, the code keeps BCU's namespaces (`UninstallTools`, `Klocman`, ...) and style, so it can still
@@ -36,8 +37,7 @@ namespaces, nullable) until it is ours like the rest of the solution.
 
 BCU's WinForms program (`BulkCrapUninstaller`), `BCU-console` (ours is `VR.BcuReforged.Cli`), `BCU-launcher`, tests,
 `NBug_custom`, `NetSettingBinder`, `PortableSettingsProvider`, `SimpleTreeMap` (+ test app), the WinForms editors in
-`UninstallTools/Controls` and `UninstallTools/Dialogs`, the Microsoft install/uninstall troubleshooter (.diagcab:
-retired by Microsoft), the installer, docs and build scripts. They are all in the upstream repository.
+`UninstallTools/Controls` and `UninstallTools/Dialogs`, the installer, docs and build scripts. They are all in the upstream repository.
 
 ## Our changes (Apache-2.0 section 4b: every changed file says so in its header)
 

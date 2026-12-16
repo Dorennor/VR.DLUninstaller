@@ -562,6 +562,12 @@
                         <ui:SymbolIcon Symbol="Broom24" />
                     </MenuItem.Icon>
                 </MenuItem>
+                <MenuItem Command="{Binding StartUninstallTroubleshooterCommand}" Header="{helpers:Tr Tools_Troubleshooter}">
+                    <MenuItem.Icon>
+                        <ui:SymbolIcon Symbol="Wrench24" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Command="{Binding StartShowHideUpdatesCommand}" Header="{helpers:Tr Tools_ShowHideUpdates}" />
                 <MenuItem Command="{Binding InstallNetFx3Command}" Header="{helpers:Tr Tools_NetFx3}" />
                 <MenuItem Command="{Binding OpenProgramsAndFeaturesCommand}" Header="{helpers:Tr Tools_ProgramsAndFeatures}" />
                 <Separator />

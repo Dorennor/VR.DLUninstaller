@@ -52,6 +52,7 @@ rights at start, like BCU. Output: `VR.BcuReforged.UI\bin\<configuration>\net10.
   [Documentation/BCU_Origin.md](Documentation/BCU_Origin.md) and marked in their headers.
 - **ObjectListView** (bundled by BCU, used only by its `UniversalUninstaller.exe` helper) — GPL-3.0-or-later, © Phillip Piper.
 - **es.exe** (Everything command line, bundled by BCU) — MIT, © voidtools.
+- **Microsoft troubleshooters** (`Resources\*.diagcab`: "Program Install and Uninstall", shipped by BCU; "Show or hide updates") — © Microsoft, unmodified.
 - **WPF-UI** — MIT, © lepo.co. **CommunityToolkit.Mvvm**, **Microsoft.Extensions.DependencyInjection** — MIT, © .NET Foundation.
 
 See also [NOTICE](NOTICE).

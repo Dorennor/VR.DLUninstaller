@@ -14,6 +14,8 @@ namespace VR.BcuReforged.Services
     {
         private const string RestoreKeyPath = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore";
         private const string FrequencyValue = "SystemRestorePointCreationFrequency";
+        private const string TroubleshooterFile = "MicrosoftProgram_Install_and_Uninstall.meta.diagcab";
+        private const string ShowHideUpdatesFile = "wushowhide.diagcab";
 
         public bool IsRestoreAvailable => SysRestore.SysRestoreAvailable();
 
@@ -51,6 +53,30 @@ namespace VR.BcuReforged.Services
         public void StartDiskCleanup()
         {
             Process.Start(new ProcessStartInfo("cleanmgr.exe") { UseShellExecute = true });
+        }
+
+        /// <summary>
+        /// Same file and folder as in BCU: Resources next to the app. Windows opens a .diagcab with its troubleshooting
+        /// host (msdt).
+        /// </summary>
+        public void StartUninstallTroubleshooter()
+        {
+            StartDiagnosticPackage(TroubleshooterFile);
+        }
+
+        public void StartShowHideUpdates()
+        {
+            StartDiagnosticPackage(ShowHideUpdatesFile);
+        }
+
+        private static void StartDiagnosticPackage(string fileName)
+        {
+            var path = Path.Combine(AppContext.BaseDirectory, "Resources", fileName);
+
+            if (!File.Exists(path))
+                throw new FileNotFoundException("The Microsoft diagnostic package is missing next to the app", path);
+
+            Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
         }
 
         public void InstallNetFx3()
