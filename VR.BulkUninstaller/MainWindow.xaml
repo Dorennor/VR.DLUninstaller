@@ -70,6 +70,16 @@
                         <TextBlock Text="{helpers:Tr Rescan}" />
                     </StackPanel>
                 </Button>
+                <Button
+                    Margin="6,0,0,0"
+                    Command="{Binding OpenSettingsCommand}"
+                    Style="{StaticResource FlatButton}"
+                    ToolTip="{helpers:Tr Settings_Tip}">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Margin="0,0,8,0" Symbol="Settings24" />
+                        <TextBlock Text="{helpers:Tr Settings}" />
+                    </StackPanel>
+                </Button>
                 <ToggleButton
                     x:Name="AppearanceButton"
                     Margin="6,0,0,0"

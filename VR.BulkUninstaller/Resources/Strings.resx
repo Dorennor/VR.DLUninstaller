@@ -126,4 +126,105 @@
   <data name="Wizard_WaitStep" xml:space="preserve"><value>Wait until this step finishes (or skip the current uninstaller).</value></data>
   <data name="Error_Title" xml:space="preserve"><value>Bulk Uninstaller — error</value></data>
   <data name="UpdatesLoading" xml:space="preserve"><value>Windows updates are still loading (the Windows Update service can be slow)</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Settings_Tip" xml:space="preserve"><value>Settings: scan sources, uninstall, leftovers, protected folders</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Browse" xml:space="preserve"><value>Browse...</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="ResetDefaults" xml:space="preserve"><value>Reset to defaults</value></data>
+  <data name="Set_TabScan" xml:space="preserve"><value>Scanning</value></data>
+  <data name="Set_TabUninstall" xml:space="preserve"><value>Uninstalling</value></data>
+  <data name="Set_TabLeftovers" xml:space="preserve"><value>Leftovers</value></data>
+  <data name="Set_TabProtection" xml:space="preserve"><value>Protected folders</value></data>
+  <data name="Set_TabCommands" xml:space="preserve"><value>Commands</value></data>
+  <data name="Set_GroupSources" xml:space="preserve"><value>WHERE TO LOOK FOR APPS</value></data>
+  <data name="Set_GroupFolders" xml:space="preserve"><value>PROGRAM FOLDERS</value></data>
+  <data name="Set_GroupQuiet" xml:space="preserve"><value>QUIET MODE</value></data>
+  <data name="Set_GroupParallel" xml:space="preserve"><value>SEVERAL AT ONCE</value></data>
+  <data name="Set_GroupSafety" xml:space="preserve"><value>SAFETY</value></data>
+  <data name="Set_GroupSearch" xml:space="preserve"><value>SEARCH</value></data>
+  <data name="Set_GroupBackup" xml:space="preserve"><value>BACKUP</value></data>
+  <data name="Set_GroupBuiltIn" xml:space="preserve"><value>BUILT-IN</value></data>
+  <data name="Set_GroupOwn" xml:space="preserve"><value>YOUR FOLDERS</value></data>
+  <data name="Set_Registry" xml:space="preserve"><value>Installed programs (registry)</value></data>
+  <data name="Set_Registry_Desc" xml:space="preserve"><value>Programs registered in Windows &quot;Installed apps&quot;. Almost always needed.</value></data>
+  <data name="Set_Store" xml:space="preserve"><value>Microsoft Store apps</value></data>
+  <data name="Set_Store_Desc" xml:space="preserve"><value>Apps installed from the Store (UWP / MSIX).</value></data>
+  <data name="Set_Steam" xml:space="preserve"><value>Steam games</value></data>
+  <data name="Set_Steam_Desc" xml:space="preserve"><value>Games from all Steam libraries.</value></data>
+  <data name="Set_Features" xml:space="preserve"><value>Windows features</value></data>
+  <data name="Set_Features_Desc" xml:space="preserve"><value>Optional Windows components (shown with the &quot;System&quot; filter).</value></data>
+  <data name="Set_Updates" xml:space="preserve"><value>Windows updates</value></data>
+  <data name="Set_Updates_Desc" xml:space="preserve"><value>Installed KB updates. The Windows Update service can be slow; they join the list when ready.</value></data>
+  <data name="Set_Chocolatey" xml:space="preserve"><value>Chocolatey packages</value></data>
+  <data name="Set_Chocolatey_Desc" xml:space="preserve"><value>Only when Chocolatey is installed.</value></data>
+  <data name="Set_Scoop" xml:space="preserve"><value>Scoop apps</value></data>
+  <data name="Set_Scoop_Desc" xml:space="preserve"><value>Only when Scoop is installed.</value></data>
+  <data name="Set_Oculus" xml:space="preserve"><value>Oculus / Meta apps</value></data>
+  <data name="Set_Oculus_Desc" xml:space="preserve"><value>Only when the Oculus app is installed.</value></data>
+  <data name="Set_PreDefined" xml:space="preserve"><value>Built-in uninstallers and tweaks</value></data>
+  <data name="Set_PreDefined_Desc" xml:space="preserve"><value>Things without their own uninstaller that the core knows how to remove (e.g. Windows tweaks).</value></data>
+  <data name="Set_Drives" xml:space="preserve"><value>Program folders without an uninstaller</value></data>
+  <data name="Set_Drives_Desc" xml:space="preserve"><value>Looks through program folders for apps that are not registered anywhere (shown as &quot;Orphaned&quot;).</value></data>
+  <data name="Set_AutoFolders" xml:space="preserve"><value>Find program folders automatically</value></data>
+  <data name="Set_AutoFolders_Desc" xml:space="preserve"><value>Besides Program Files, also checks folders where installed apps live (e.g. D:\Games).</value></data>
+  <data name="Set_Removable" xml:space="preserve"><value>Include removable drives</value></data>
+  <data name="Set_Removable_Desc" xml:space="preserve"><value>Also look on USB drives and memory cards.</value></data>
+  <data name="Set_AddProgramFolder" xml:space="preserve"><value>Add program folder</value></data>
+  <data name="Set_PreferQuiet" xml:space="preserve"><value>Quiet when possible</value></data>
+  <data name="Set_PreferQuiet_Desc" xml:space="preserve"><value>Default for the uninstall window: run uninstallers without their windows when they support it.</value></data>
+  <data name="Set_RetryQuiet" xml:space="preserve"><value>Retry a failed quiet uninstall normally</value></data>
+  <data name="Set_RetryQuiet_Desc" xml:space="preserve"><value>If the quiet mode fails, run the uninstaller once more with its window.</value></data>
+  <data name="Set_KillStuck" xml:space="preserve"><value>Stop stuck quiet uninstallers</value></data>
+  <data name="Set_KillStuck_Desc" xml:space="preserve"><value>A quiet uninstaller that does nothing for a long time is closed.</value></data>
+  <data name="Set_ClickThrough" xml:space="preserve"><value>Click through uninstallers automatically</value></data>
+  <data name="Set_ClickThrough_Desc" xml:space="preserve"><value>For uninstallers without a quiet mode: presses &quot;Next / Uninstall / Finish&quot; for you. Close other apps that could get the clicks.</value></data>
+  <data name="Set_KillClickThrough" xml:space="preserve"><value>Stop click-through when it gets stuck</value></data>
+  <data name="Set_KillClickThrough_Desc" xml:space="preserve"><value>Closes the uninstaller if the automatic clicks can&apos;t go on.</value></data>
+  <data name="Set_Daemon" xml:space="preserve"><value>Use one shared click-through helper</value></data>
+  <data name="Set_Daemon_Desc" xml:space="preserve"><value>Faster with many apps. Don&apos;t run Bulk Crap Uninstaller&apos;s click-through at the same time.</value></data>
+  <data name="Set_Concurrent" xml:space="preserve"><value>Run several uninstallers at once</value></data>
+  <data name="Set_Concurrent_Desc" xml:space="preserve"><value>Only uninstallers that can&apos;t collide run together (different folders, at most one MSI).</value></data>
+  <data name="Set_MaxConcurrent" xml:space="preserve"><value>At most at once</value></data>
+  <data name="Set_MaxConcurrent_Desc" xml:space="preserve"><value>How many uninstallers may run at the same time.</value></data>
+  <data name="Set_OneLoud" xml:space="preserve"><value>Only one uninstaller with a window at a time</value></data>
+  <data name="Set_OneLoud_Desc" xml:space="preserve"><value>Two uninstaller windows at once are confusing and can fight for clicks.</value></data>
+  <data name="Set_RestorePoint" xml:space="preserve"><value>System restore point</value></data>
+  <data name="Set_RestorePoint_Desc" xml:space="preserve"><value>Before uninstalling. &quot;Ask&quot; shows a switch in the uninstall window. Windows makes at most one per 24 hours.</value></data>
+  <data name="RestorePoint_Ask" xml:space="preserve"><value>Ask</value></data>
+  <data name="RestorePoint_Always" xml:space="preserve"><value>Always</value></data>
+  <data name="RestorePoint_Never" xml:space="preserve"><value>Never</value></data>
+  <data name="Set_PreventSleep" xml:space="preserve"><value>Keep the PC awake while uninstalling</value></data>
+  <data name="Set_PreventSleep_Desc" xml:space="preserve"><value>Sleep is blocked until the last uninstaller is done.</value></data>
+  <data name="Set_IgnoreProtection" xml:space="preserve"><value>Allow uninstalling protected system entries</value></data>
+  <data name="Set_IgnoreProtection_Desc" xml:space="preserve"><value>The core marks some Windows components as protected and skips them. Turn on only if you know what you remove.</value></data>
+  <data name="Set_Simulate" xml:space="preserve"><value>Simulation (nothing is removed)</value></data>
+  <data name="Set_Simulate_Desc" xml:space="preserve"><value>Goes through the whole uninstall and leftover flow without running uninstallers or deleting anything.</value></data>
+  <data name="Set_SearchAfter" xml:space="preserve"><value>Look for leftovers after uninstalling</value></data>
+  <data name="Set_SearchAfter_Desc" xml:space="preserve"><value>Files, folders and registry entries the uninstaller left behind. You review them before anything is removed.</value></data>
+  <data name="Set_Preselect" xml:space="preserve"><value>Check leftovers automatically from</value></data>
+  <data name="Set_Preselect_Desc" xml:space="preserve"><value>Items at this certainty or higher start checked; the rest you check yourself.</value></data>
+  <data name="Set_ShowRisky" xml:space="preserve"><value>Show unlikely leftovers</value></data>
+  <data name="Set_ShowRisky_Desc" xml:space="preserve"><value>Items the search barely trusts are listed (never checked) behind the &quot;Show unlikely&quot; switch.</value></data>
+  <data name="Set_BackupRegistry" xml:space="preserve"><value>Export registry leftovers before removing</value></data>
+  <data name="Set_BackupRegistry_Desc" xml:space="preserve"><value>Saves .reg files you can double-click to restore. Files and folders always go to the Recycle Bin.</value></data>
+  <data name="Set_BackupFolder" xml:space="preserve"><value>Backup folder</value></data>
+  <data name="Set_BackupFolder_Desc" xml:space="preserve"><value>Where the .reg exports go (a subfolder per removal).</value></data>
+  <data name="Set_BackupFolder_Default" xml:space="preserve"><value>Default: the app&apos;s data folder</value></data>
+  <data name="Set_Protection_Intro" xml:space="preserve"><value>Leftovers inside these folders are never offered and never deleted. Vortex staging folders are found by their marker file wherever they are.</value></data>
+  <data name="Set_AddProtectedFolder" xml:space="preserve"><value>Add protected folder</value></data>
+  <data name="Set_RunCommands" xml:space="preserve"><value>Run my commands around uninstalling</value></data>
+  <data name="Set_RunCommands_Desc" xml:space="preserve"><value>For example, stop a sync app first and start it again afterwards. Each command waits for the previous one.</value></data>
+  <data name="Set_BeforeCommands" xml:space="preserve"><value>Before the first uninstaller</value></data>
+  <data name="Set_BeforeCommands_Desc" xml:space="preserve"><value>One command per line: a program path with arguments.</value></data>
+  <data name="Set_AfterCommands" xml:space="preserve"><value>After the last uninstaller</value></data>
+  <data name="Set_AfterCommands_Desc" xml:space="preserve"><value>Runs before the leftover search.</value></data>
+  <data name="RestorePoint" xml:space="preserve"><value>Restore point</value></data>
+  <data name="RestorePoint_Tip" xml:space="preserve"><value>Create a system restore point before uninstalling</value></data>
+  <data name="Wizard_RestorePoint" xml:space="preserve"><value>Creating a restore point...</value></data>
+  <data name="Wizard_BeforeCommands" xml:space="preserve"><value>Running your commands...</value></data>
+  <data name="Wizard_AfterCommands" xml:space="preserve"><value>Running your commands...</value></data>
+  <data name="Wizard_Finishing" xml:space="preserve"><value>Finishing...</value></data>
+  <data name="Summary_RestorePointFailed" xml:space="preserve"><value>No restore point: {0}</value></data>
+  <data name="Summary_CommandFailed" xml:space="preserve"><value>Command failed: {0}</value></data>
 </root>

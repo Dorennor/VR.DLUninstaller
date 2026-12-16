@@ -155,10 +155,18 @@
                         </StackPanel>
                     </Button>
                 </StackPanel>
-                <ui:ToggleSwitch
-                    Content="{helpers:Tr QuietWhenPossible}"
-                    IsChecked="{Binding PreferQuiet}"
-                    ToolTip="{helpers:Tr Quiet_Tip}" />
+                <StackPanel Orientation="Horizontal">
+                    <ui:ToggleSwitch
+                        Content="{helpers:Tr QuietWhenPossible}"
+                        IsChecked="{Binding PreferQuiet}"
+                        ToolTip="{helpers:Tr Quiet_Tip}" />
+                    <ui:ToggleSwitch
+                        Margin="20,0,0,0"
+                        Content="{helpers:Tr RestorePoint}"
+                        IsChecked="{Binding CreateRestorePoint}"
+                        ToolTip="{helpers:Tr RestorePoint_Tip}"
+                        Visibility="{Binding CanCreateRestorePoint, Converter={StaticResource BoolToVisibility}}" />
+                </StackPanel>
             </DockPanel>
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <ItemsControl ItemTemplate="{StaticResource AppRowTemplate}" ItemsSource="{Binding Rows}" />

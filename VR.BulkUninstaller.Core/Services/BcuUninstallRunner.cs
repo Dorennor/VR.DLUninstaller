@@ -7,7 +7,7 @@ using VR.BulkUninstaller.Core.Models.Settings;
 namespace VR.BulkUninstaller.Core.Services
 {
     /// <summary>
-    /// Runs BCU's <see cref="BulkUninstallTask"/>: one uninstaller at a time, quiet where possible, stuck quiet ones killed.
+    /// Runs BCU's <see cref="BulkUninstallTask"/> with the options from <see cref="UninstallSettings"/>.
     /// </summary>
     public class BcuUninstallRunner : IUninstallRunner
     {
@@ -29,14 +29,14 @@ namespace VR.BulkUninstaller.Core.Services
 
                 if (!entry.IsValid)
                     status = UninstallStatus.Invalid;
-                else if (entry.IsProtected)
+                else if (entry.IsProtected && !this.settings.Uninstall.IgnoreBcuProtection)
                     status = UninstallStatus.Protected;
 
                 var quiet = preferQuiet && entry.QuietUninstallPossible;
                 items.Add(new(app, new BulkUninstallEntry(entry, quiet, status)));
             }
 
-            var configuration = new BulkUninstallConfiguration(false, preferQuiet, this.settings.SimulateRemoval, true, true);
+            var configuration = new BulkUninstallConfiguration(false, preferQuiet, this.settings.Uninstall.Simulate, true, true);
             var task = UninstallManager.CreateBulkUninstallTask([.. items.Select(item => item.Entry)], configuration);
             task.ConcurrentUninstallerCount = 1;
 

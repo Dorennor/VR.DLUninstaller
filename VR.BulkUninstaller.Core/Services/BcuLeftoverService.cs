@@ -145,6 +145,10 @@ namespace VR.BulkUninstaller.Core.Services
             {
                 var location = result.GetDisplayName();
 
+                var confidence = MapConfidence(result.Confidence.GetConfidence());
+                if (confidence == LeftoverConfidence.Bad && !this.settings.Leftovers.ShowRisky)
+                    continue;
+
                 if (result is FileSystemJunk fileJunk && this.protectedPaths.IsProtected(fileJunk.Path.FullName, out var reason))
                 {
                     skipped.Add($"{location} ({reason})");
@@ -158,7 +162,7 @@ namespace VR.BulkUninstaller.Core.Services
                     Location = location,
                     Category = result.Source?.CategoryName ?? string.Empty,
                     Kind = GetKind(result),
-                    Confidence = MapConfidence(result.Confidence.GetConfidence()),
+                    Confidence = confidence,
                     Score = result.Confidence.GetRawConfidence(),
                     Reasons = DescribeReasons(result.Confidence),
                 });
@@ -176,7 +180,11 @@ namespace VR.BulkUninstaller.Core.Services
             CancellationToken cancellationToken)
         {
             var stamp = this.timeProvider.GetLocalNow().ToString("yyyy-MM-dd_HH-mm-ss", CultureInfo.InvariantCulture);
-            var backupDirectory = Path.Combine(this.appPaths.BackupsDirectory, stamp);
+            var backupRoot = this.appPaths.BackupsDirectory;
+            if (!string.IsNullOrWhiteSpace(this.settings.Leftovers.BackupDirectory))
+                backupRoot = this.settings.Leftovers.BackupDirectory;
+
+            var backupDirectory = Path.Combine(backupRoot, stamp);
             Directory.CreateDirectory(backupDirectory);
 
             var ordered = items.OrderBy(item => GetRemovalOrder(item.Junk)).ToList();
@@ -200,9 +208,11 @@ namespace VR.BulkUninstaller.Core.Services
 
                 try
                 {
-                    item.Junk.Backup(backupDirectory);
+                    // Files go to the Recycle Bin (BCU's Backup does nothing for them); registry items are exported to .reg.
+                    if (this.settings.Leftovers.BackupRegistry)
+                        item.Junk.Backup(backupDirectory);
 
-                    if (!this.settings.SimulateRemoval)
+                    if (!this.settings.Uninstall.Simulate)
                         item.Junk.Delete();
 
                     removed++;

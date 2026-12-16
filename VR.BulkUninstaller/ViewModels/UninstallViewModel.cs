@@ -24,6 +24,8 @@ namespace VR.BulkUninstaller.ViewModels
         private readonly ILeftoverService leftoverService;
         private readonly IShellService shellService;
         private readonly AppSettings settings;
+        private readonly IUninstallHooks hooks;
+        private IDisposable? keepAwake;
         private IReadOnlyList<InstalledApp> allApps = [];
         private IUninstallSession? session;
         private SynchronizationContext? uiContext;
@@ -35,6 +37,12 @@ namespace VR.BulkUninstaller.ViewModels
 
         [ObservableProperty]
         private bool preferQuiet;
+
+        /// <summary>
+        /// Create a system restore point first (shown on the confirm step unless turned off in settings).
+        /// </summary>
+        [ObservableProperty]
+        private bool createRestorePoint;
 
         [ObservableProperty]
         private string busyText = string.Empty;
@@ -60,8 +68,10 @@ namespace VR.BulkUninstaller.ViewModels
         [ObservableProperty]
         private string backupDirectory = string.Empty;
 
-        public UninstallViewModel(IUninstallRunner runner, ILeftoverService leftoverService, IShellService shellService, AppSettings settings)
+        public UninstallViewModel(IUninstallRunner runner, ILeftoverService leftoverService, IShellService shellService,
+            AppSettings settings, IUninstallHooks hooks)
         {
+            this.hooks = hooks;
             this.runner = runner;
             this.leftoverService = leftoverService;
             this.shellService = shellService;
@@ -90,7 +100,9 @@ namespace VR.BulkUninstaller.ViewModels
         /// </summary>
         public bool ChangedAnything { get; private set; }
 
-        public bool IsSimulation => this.settings.SimulateRemoval;
+        public bool IsSimulation => this.settings.Uninstall.Simulate;
+
+        public bool CanCreateRestorePoint => this.settings.Uninstall.CreateRestorePoint != AskMode.Never && !this.IsSimulation;
 
         public bool HasProtectedTargets => this.Rows.Any(row => row.App.IsProtected);
 
@@ -98,7 +110,7 @@ namespace VR.BulkUninstaller.ViewModels
 
         public bool IsUninstallingStep => this.Step == UninstallStep.Uninstalling;
 
-        public bool IsBusyStep => this.Step is UninstallStep.Searching or UninstallStep.Removing;
+        public bool IsBusyStep => this.Step is UninstallStep.Preparing or UninstallStep.Finishing or UninstallStep.Searching or UninstallStep.Removing;
 
         public bool IsLeftoversStep => this.Step == UninstallStep.Leftovers;
 
@@ -121,6 +133,7 @@ namespace VR.BulkUninstaller.ViewModels
         {
             this.allApps = allApps;
             this.PreferQuiet = preferQuiet;
+            this.CreateRestorePoint = this.CanCreateRestorePoint;
 
             foreach (var app in targets)
                 this.Rows.Add(new(app));
@@ -146,14 +159,46 @@ namespace VR.BulkUninstaller.ViewModels
                 this.session.Dispose();
             }
 
+            if (disposing)
+            {
+                this.keepAwake?.Dispose();
+                this.hooks.EndRestorePoint();
+            }
+
             this.isDisposed = true;
         }
 
         [RelayCommand]
-        private void Start()
+        private async Task StartAsync()
         {
             this.uiContext = SynchronizationContext.Current;
             this.ChangedAnything = true;
+            var options = this.settings.Uninstall;
+
+            // A simulation changes nothing, so it also makes no restore point and runs no commands.
+            if (!this.IsSimulation)
+            {
+                this.Step = UninstallStep.Preparing;
+                this.BusyDetail = string.Empty;
+
+                if (this.CreateRestorePoint && this.CanCreateRestorePoint)
+                {
+                    this.BusyText = Loc.Get("Wizard_RestorePoint");
+                    if (await this.hooks.BeginRestorePointAsync(this.Rows.Count) is { } error)
+                        this.SummaryDetails.Add(Loc.Format("Summary_RestorePointFailed", error));
+                }
+
+                if (options.RunExternalCommands && !string.IsNullOrWhiteSpace(options.BeforeCommands))
+                {
+                    this.BusyText = Loc.Get("Wizard_BeforeCommands");
+                    foreach (var failure in await this.hooks.RunCommandsAsync(options.BeforeCommands))
+                        this.SummaryDetails.Add(Loc.Format("Summary_CommandFailed", failure));
+                }
+            }
+
+            if (options.PreventSleep)
+                this.keepAwake = this.hooks.KeepAwake();
+
             this.Step = UninstallStep.Uninstalling;
 
             this.session = this.runner.Start([.. this.Rows.Select(row => row.App)], this.PreferQuiet);
@@ -267,7 +312,31 @@ namespace VR.BulkUninstaller.ViewModels
                 this.Rows[index].Update(this.session.Items[index]);
 
             if (this.session.IsFinished && this.Step == UninstallStep.Uninstalling)
-                _ = this.SearchLeftoversAsync();
+                _ = this.FinishUninstallAsync();
+        }
+
+        private async Task FinishUninstallAsync()
+        {
+            this.Step = UninstallStep.Finishing;
+            this.BusyText = Loc.Get("Wizard_Finishing");
+            this.BusyDetail = string.Empty;
+
+            this.keepAwake?.Dispose();
+            this.keepAwake = null;
+            this.hooks.EndRestorePoint();
+
+            var options = this.settings.Uninstall;
+            if (!this.IsSimulation && options.RunExternalCommands && !string.IsNullOrWhiteSpace(options.AfterCommands))
+            {
+                this.BusyText = Loc.Get("Wizard_AfterCommands");
+                foreach (var failure in await this.hooks.RunCommandsAsync(options.AfterCommands))
+                    this.SummaryDetails.Add(Loc.Format("Summary_CommandFailed", failure));
+            }
+
+            if (this.settings.Leftovers.SearchAfterUninstall)
+                await this.SearchLeftoversAsync();
+            else
+                this.ShowSummary(null);
         }
 
         private async Task SearchLeftoversAsync()
@@ -309,7 +378,7 @@ namespace VR.BulkUninstaller.ViewModels
 
         private LeftoverRowViewModel CreateLeftoverRow(LeftoverItem item)
         {
-            var row = new LeftoverRowViewModel(item);
+            var row = new LeftoverRowViewModel(item, this.settings.Leftovers.PreselectFrom);
             row.PropertyChanged += this.OnLeftoverPropertyChanged;
 
             return row;

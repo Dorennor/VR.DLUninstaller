@@ -22,6 +22,7 @@ namespace VR.BulkUninstaller.ViewModels
         private readonly ISettingsStore settingsStore;
         private readonly IShellService shellService;
         private readonly IUninstallDialogService uninstallDialogService;
+        private readonly ISettingsDialogService settingsDialogService;
         private readonly TimeProvider timeProvider;
         private bool isRestoringFilters;
         private int scanNumber;
@@ -132,6 +133,7 @@ namespace VR.BulkUninstaller.ViewModels
             AppSettings settings,
             IShellService shellService,
             IUninstallDialogService uninstallDialogService,
+            ISettingsDialogService settingsDialogService,
             TimeProvider timeProvider)
         {
             this.appCatalog = appCatalog;
@@ -139,6 +141,7 @@ namespace VR.BulkUninstaller.ViewModels
             this.Settings = settings;
             this.shellService = shellService;
             this.uninstallDialogService = uninstallDialogService;
+            this.settingsDialogService = settingsDialogService;
             this.timeProvider = timeProvider;
 
             this.AppsView = CollectionViewSource.GetDefaultView(this.Apps);
@@ -291,6 +294,16 @@ namespace VR.BulkUninstaller.ViewModels
             this.IsLoadingUpdates = false;
             this.UpdateSourceCounts();
             this.RefreshView();
+        }
+
+        [RelayCommand]
+        private async Task OpenSettingsAsync()
+        {
+            var rescan = this.settingsDialogService.Show();
+            this.PreferQuietUninstall = this.Settings.Uninstall.PreferQuiet;
+
+            if (rescan)
+                await this.ReloadAsync();
         }
 
         [RelayCommand(CanExecute = nameof(HasChecked))]
@@ -560,7 +573,7 @@ namespace VR.BulkUninstaller.ViewModels
 
         partial void OnPreferQuietUninstallChanged(bool value)
         {
-            this.Settings.PreferQuietUninstall = value;
+            this.Settings.Uninstall.PreferQuiet = value;
         }
 
         private void RestoreFromSettings()
@@ -593,7 +606,7 @@ namespace VR.BulkUninstaller.ViewModels
                 this.SelectedLanguage = this.LanguageOptions.FirstOrDefault(o => o.Value == this.Settings.Language) ?? this.LanguageOptions[0];
                 this.ShowFilterPane = this.Settings.ShowFilterPane;
                 this.ShowDetailsPane = this.Settings.ShowDetailsPane;
-                this.PreferQuietUninstall = this.Settings.PreferQuietUninstall;
+                this.PreferQuietUninstall = this.Settings.Uninstall.PreferQuiet;
 
                 foreach (var filter in this.SourceFilters)
                     filter.IsChecked = !filters.HiddenSources.Contains(filter.Source);

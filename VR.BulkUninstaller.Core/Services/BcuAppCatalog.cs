@@ -10,6 +10,7 @@ using UninstallTools.Factory;
 using VR.BulkUninstaller.Core.Helpers;
 using VR.BulkUninstaller.Core.Interfaces;
 using VR.BulkUninstaller.Core.Models;
+using VR.BulkUninstaller.Core.Models.Settings;
 using VR.BulkUninstaller.Core.Models.Storage;
 
 namespace VR.BulkUninstaller.Core.Services
@@ -26,9 +27,11 @@ namespace VR.BulkUninstaller.Core.Services
 
         private readonly IInstallDateResolver installDateResolver;
         private readonly AppPaths appPaths;
+        private readonly AppSettings settings;
 
-        public BcuAppCatalog(IInstallDateResolver installDateResolver, AppPaths appPaths)
+        public BcuAppCatalog(IInstallDateResolver installDateResolver, AppPaths appPaths, AppSettings settings)
         {
+            this.settings = settings;
             this.installDateResolver = installDateResolver;
             this.appPaths = appPaths;
         }
@@ -41,7 +44,7 @@ namespace VR.BulkUninstaller.Core.Services
 
         private IReadOnlyList<InstalledApp> Load(IProgress<CatalogProgress>? progress, CancellationToken cancellationToken)
         {
-            ConfigureCore();
+            this.ConfigureCore();
 
             // BCU reports each step's time through Trace ("[Performance] ..."); Logs\scan.log keeps the last scan.
             Directory.CreateDirectory(this.appPaths.LogsDirectory);
@@ -85,9 +88,27 @@ namespace VR.BulkUninstaller.Core.Services
             }
         }
 
-        private static void ConfigureCore()
+        private void ConfigureCore()
         {
-            UninstallToolsGlobalConfig.AutoDetectCustomProgramFiles = true;
+            var scan = this.settings.Scan;
+            UninstallToolsGlobalConfig.ScanRegistry = scan.Registry;
+            UninstallToolsGlobalConfig.ScanDrives = scan.Drives;
+            UninstallToolsGlobalConfig.ScanPreDefined = scan.PreDefined;
+            UninstallToolsGlobalConfig.ScanSteam = scan.Steam;
+            UninstallToolsGlobalConfig.ScanStoreApps = scan.StoreApps;
+            UninstallToolsGlobalConfig.ScanWinFeatures = scan.WindowsFeatures;
+            UninstallToolsGlobalConfig.ScanChocolatey = scan.Chocolatey;
+            UninstallToolsGlobalConfig.ScanScoop = scan.Scoop;
+            UninstallToolsGlobalConfig.ScanOculus = scan.Oculus;
+            UninstallToolsGlobalConfig.AutoDetectCustomProgramFiles = scan.AutoDetectProgramFolders;
+            UninstallToolsGlobalConfig.AutoDetectScanRemovable = scan.ScanRemovableDrives;
+            UninstallToolsGlobalConfig.CustomProgramFiles = [.. scan.CustomProgramFolders.Where(Directory.Exists)];
+
+            var uninstall = this.settings.Uninstall;
+            UninstallToolsGlobalConfig.QuietAutomatization = uninstall.ClickThroughUninstallers;
+            UninstallToolsGlobalConfig.QuietAutomatizationKillStuck = uninstall.KillStuckClickThrough;
+            UninstallToolsGlobalConfig.UseQuietUninstallDaemon = uninstall.UseClickThroughDaemon;
+
             // No cache: every scan reads the real state (a cached size or path can be stale after an update).
             UninstallToolsGlobalConfig.EnableAppInfoCache = false;
             SetMaxThreadsPerDrive();
@@ -97,9 +118,12 @@ namespace VR.BulkUninstaller.Core.Services
 
         public Task<IReadOnlyList<InstalledApp>> LoadWindowsUpdatesAsync(CancellationToken cancellationToken)
         {
+            if (!this.settings.Scan.WindowsUpdates)
+                return Task.FromResult<IReadOnlyList<InstalledApp>>([]);
+
             return Task.Run<IReadOnlyList<InstalledApp>>(() =>
             {
-                ConfigureCore();
+                this.ConfigureCore();
 
                 return [.. new WindowsUpdateFactory().GetUninstallerEntries(null).Select(this.Map)];
             }, cancellationToken);

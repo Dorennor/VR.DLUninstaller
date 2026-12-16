@@ -15,12 +15,12 @@ namespace VR.BulkUninstaller.ViewModels
         [ObservableProperty]
         private bool isChecked;
 
-        public LeftoverRowViewModel(LeftoverItem item)
+        public LeftoverRowViewModel(LeftoverItem item, LeftoverConfidence preselectFrom)
         {
             this.Item = item;
 
-            // Only items the search is sure about start checked; unsure ones need a look first.
-            this.isChecked = item.Confidence >= LeftoverConfidence.Good;
+            // Only items the search is sure enough about start checked (Settings: Leftovers); others need a look first.
+            this.isChecked = item.Confidence >= preselectFrom;
         }
 
         public LeftoverItem Item { get; }

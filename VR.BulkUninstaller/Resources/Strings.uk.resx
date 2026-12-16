@@ -126,4 +126,105 @@
   <data name="Wizard_WaitStep" xml:space="preserve"><value>Зачекайте, доки цей крок завершиться (або пропустіть поточний деінсталятор).</value></data>
   <data name="Error_Title" xml:space="preserve"><value>Bulk Uninstaller — помилка</value></data>
   <data name="UpdatesLoading" xml:space="preserve"><value>Оновлення Windows ще завантажуються (служба Windows Update буває повільною)</value></data>
+  <data name="Settings" xml:space="preserve"><value>Налаштування</value></data>
+  <data name="Settings_Tip" xml:space="preserve"><value>Налаштування: джерела скану, видалення, залишки, захищені папки</value></data>
+  <data name="Save" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="Browse" xml:space="preserve"><value>Огляд...</value></data>
+  <data name="Remove" xml:space="preserve"><value>Прибрати</value></data>
+  <data name="ResetDefaults" xml:space="preserve"><value>Скинути до типових</value></data>
+  <data name="Set_TabScan" xml:space="preserve"><value>Сканування</value></data>
+  <data name="Set_TabUninstall" xml:space="preserve"><value>Видалення</value></data>
+  <data name="Set_TabLeftovers" xml:space="preserve"><value>Залишки</value></data>
+  <data name="Set_TabProtection" xml:space="preserve"><value>Захищені папки</value></data>
+  <data name="Set_TabCommands" xml:space="preserve"><value>Команди</value></data>
+  <data name="Set_GroupSources" xml:space="preserve"><value>ДЕ ШУКАТИ ПРОГРАМИ</value></data>
+  <data name="Set_GroupFolders" xml:space="preserve"><value>ПАПКИ З ПРОГРАМАМИ</value></data>
+  <data name="Set_GroupQuiet" xml:space="preserve"><value>ТИХИЙ РЕЖИМ</value></data>
+  <data name="Set_GroupParallel" xml:space="preserve"><value>КІЛЬКА ОДНОЧАСНО</value></data>
+  <data name="Set_GroupSafety" xml:space="preserve"><value>БЕЗПЕКА</value></data>
+  <data name="Set_GroupSearch" xml:space="preserve"><value>ПОШУК</value></data>
+  <data name="Set_GroupBackup" xml:space="preserve"><value>РЕЗЕРВНА КОПІЯ</value></data>
+  <data name="Set_GroupBuiltIn" xml:space="preserve"><value>ВБУДОВАНІ</value></data>
+  <data name="Set_GroupOwn" xml:space="preserve"><value>ВАШІ ПАПКИ</value></data>
+  <data name="Set_Registry" xml:space="preserve"><value>Встановлені програми (реєстр)</value></data>
+  <data name="Set_Registry_Desc" xml:space="preserve"><value>Програми, зареєстровані у «Встановлених програмах» Windows. Потрібно майже завжди.</value></data>
+  <data name="Set_Store" xml:space="preserve"><value>Застосунки Microsoft Store</value></data>
+  <data name="Set_Store_Desc" xml:space="preserve"><value>Застосунки, встановлені з Store (UWP / MSIX).</value></data>
+  <data name="Set_Steam" xml:space="preserve"><value>Ігри Steam</value></data>
+  <data name="Set_Steam_Desc" xml:space="preserve"><value>Ігри з усіх бібліотек Steam.</value></data>
+  <data name="Set_Features" xml:space="preserve"><value>Компоненти Windows</value></data>
+  <data name="Set_Features_Desc" xml:space="preserve"><value>Додаткові компоненти Windows (видно з фільтром «Системні»).</value></data>
+  <data name="Set_Updates" xml:space="preserve"><value>Оновлення Windows</value></data>
+  <data name="Set_Updates_Desc" xml:space="preserve"><value>Встановлені KB-оновлення. Служба Windows Update буває повільною; вони додаються до списку, коли готові.</value></data>
+  <data name="Set_Chocolatey" xml:space="preserve"><value>Пакети Chocolatey</value></data>
+  <data name="Set_Chocolatey_Desc" xml:space="preserve"><value>Лише якщо встановлено Chocolatey.</value></data>
+  <data name="Set_Scoop" xml:space="preserve"><value>Застосунки Scoop</value></data>
+  <data name="Set_Scoop_Desc" xml:space="preserve"><value>Лише якщо встановлено Scoop.</value></data>
+  <data name="Set_Oculus" xml:space="preserve"><value>Застосунки Oculus / Meta</value></data>
+  <data name="Set_Oculus_Desc" xml:space="preserve"><value>Лише якщо встановлено застосунок Oculus.</value></data>
+  <data name="Set_PreDefined" xml:space="preserve"><value>Вбудовані деінсталятори й твіки</value></data>
+  <data name="Set_PreDefined_Desc" xml:space="preserve"><value>Те, що не має власного деінсталятора, але ядро вміє прибрати (наприклад, твіки Windows).</value></data>
+  <data name="Set_Drives" xml:space="preserve"><value>Папки програм без деінсталятора</value></data>
+  <data name="Set_Drives_Desc" xml:space="preserve"><value>Шукає в папках програм те, що ніде не зареєстроване (показується як «Без деінсталятора»).</value></data>
+  <data name="Set_AutoFolders" xml:space="preserve"><value>Знаходити папки програм автоматично</value></data>
+  <data name="Set_AutoFolders_Desc" xml:space="preserve"><value>Крім Program Files, перевіряє й папки, де лежать встановлені програми (наприклад, D:\Games).</value></data>
+  <data name="Set_Removable" xml:space="preserve"><value>Враховувати знімні диски</value></data>
+  <data name="Set_Removable_Desc" xml:space="preserve"><value>Шукати також на USB-дисках і картах пам&apos;яті.</value></data>
+  <data name="Set_AddProgramFolder" xml:space="preserve"><value>Додати папку з програмами</value></data>
+  <data name="Set_PreferQuiet" xml:space="preserve"><value>Тихо, коли можливо</value></data>
+  <data name="Set_PreferQuiet_Desc" xml:space="preserve"><value>Типово для вікна видалення: запускати деінсталятори без їхніх вікон, якщо вони це підтримують.</value></data>
+  <data name="Set_RetryQuiet" xml:space="preserve"><value>Повторити невдале тихе видалення звичайним</value></data>
+  <data name="Set_RetryQuiet_Desc" xml:space="preserve"><value>Якщо тихий режим не спрацював, запустити деінсталятор ще раз із вікном.</value></data>
+  <data name="Set_KillStuck" xml:space="preserve"><value>Зупиняти завислі тихі деінсталятори</value></data>
+  <data name="Set_KillStuck_Desc" xml:space="preserve"><value>Тихий деінсталятор, який довго нічого не робить, закривається.</value></data>
+  <data name="Set_ClickThrough" xml:space="preserve"><value>Автоматично проклікувати деінсталятори</value></data>
+  <data name="Set_ClickThrough_Desc" xml:space="preserve"><value>Для деінсталяторів без тихого режиму: натискає «Далі / Видалити / Готово» за вас. Закрийте інші програми, які можуть отримати кліки.</value></data>
+  <data name="Set_KillClickThrough" xml:space="preserve"><value>Зупиняти автоклік, якщо він застряг</value></data>
+  <data name="Set_KillClickThrough_Desc" xml:space="preserve"><value>Закриває деінсталятор, якщо автоклік не може продовжити.</value></data>
+  <data name="Set_Daemon" xml:space="preserve"><value>Один спільний помічник для автокліку</value></data>
+  <data name="Set_Daemon_Desc" xml:space="preserve"><value>Швидше з багатьма програмами. Не запускайте одночасно автоклік Bulk Crap Uninstaller.</value></data>
+  <data name="Set_Concurrent" xml:space="preserve"><value>Запускати кілька деінсталяторів одночасно</value></data>
+  <data name="Set_Concurrent_Desc" xml:space="preserve"><value>Разом запускаються лише ті, що не конфліктують (різні папки, не більше одного MSI).</value></data>
+  <data name="Set_MaxConcurrent" xml:space="preserve"><value>Максимум одночасно</value></data>
+  <data name="Set_MaxConcurrent_Desc" xml:space="preserve"><value>Скільки деінсталяторів може працювати одночасно.</value></data>
+  <data name="Set_OneLoud" xml:space="preserve"><value>Лише один деінсталятор із вікном одночасно</value></data>
+  <data name="Set_OneLoud_Desc" xml:space="preserve"><value>Два вікна деінсталяторів одночасно плутають і можуть перехоплювати кліки.</value></data>
+  <data name="Set_RestorePoint" xml:space="preserve"><value>Точка відновлення системи</value></data>
+  <data name="Set_RestorePoint_Desc" xml:space="preserve"><value>Перед видаленням. «Питати» показує перемикач у вікні видалення. Windows створює не більше однієї за 24 години.</value></data>
+  <data name="RestorePoint_Ask" xml:space="preserve"><value>Питати</value></data>
+  <data name="RestorePoint_Always" xml:space="preserve"><value>Завжди</value></data>
+  <data name="RestorePoint_Never" xml:space="preserve"><value>Ніколи</value></data>
+  <data name="Set_PreventSleep" xml:space="preserve"><value>Не давати ПК заснути під час видалення</value></data>
+  <data name="Set_PreventSleep_Desc" xml:space="preserve"><value>Сон блокується, доки не завершиться останній деінсталятор.</value></data>
+  <data name="Set_IgnoreProtection" xml:space="preserve"><value>Дозволити видаляти захищені системні записи</value></data>
+  <data name="Set_IgnoreProtection_Desc" xml:space="preserve"><value>Ядро позначає деякі компоненти Windows як захищені й пропускає їх. Вмикайте, лише якщо знаєте, що видаляєте.</value></data>
+  <data name="Set_Simulate" xml:space="preserve"><value>Симуляція (нічого не видаляється)</value></data>
+  <data name="Set_Simulate_Desc" xml:space="preserve"><value>Проходить увесь процес видалення й залишків, не запускаючи деінсталятори й нічого не видаляючи.</value></data>
+  <data name="Set_SearchAfter" xml:space="preserve"><value>Шукати залишки після видалення</value></data>
+  <data name="Set_SearchAfter_Desc" xml:space="preserve"><value>Файли, папки й записи реєстру, які лишив деінсталятор. Ви переглядаєте їх до видалення.</value></data>
+  <data name="Set_Preselect" xml:space="preserve"><value>Автоматично позначати залишки від</value></data>
+  <data name="Set_Preselect_Desc" xml:space="preserve"><value>Елементи з такою або вищою певністю позначаються одразу; решту позначаєте самі.</value></data>
+  <data name="Set_ShowRisky" xml:space="preserve"><value>Показувати малоймовірні залишки</value></data>
+  <data name="Set_ShowRisky_Desc" xml:space="preserve"><value>Елементи, яким пошук майже не довіряє, показуються (ніколи не позначені) за перемикачем «Показати малоймовірні».</value></data>
+  <data name="Set_BackupRegistry" xml:space="preserve"><value>Експортувати залишки реєстру перед видаленням</value></data>
+  <data name="Set_BackupRegistry_Desc" xml:space="preserve"><value>Зберігає .reg-файли, які можна відновити подвійним кліком. Файли й папки завжди йдуть у Кошик.</value></data>
+  <data name="Set_BackupFolder" xml:space="preserve"><value>Папка резервних копій</value></data>
+  <data name="Set_BackupFolder_Desc" xml:space="preserve"><value>Куди йдуть .reg-експорти (окрема підпапка для кожного видалення).</value></data>
+  <data name="Set_BackupFolder_Default" xml:space="preserve"><value>Типово: папка даних застосунку</value></data>
+  <data name="Set_Protection_Intro" xml:space="preserve"><value>Залишки в цих папках ніколи не пропонуються й не видаляються. Папки Vortex знаходяться за їхнім файлом-маркером, де б вони не були.</value></data>
+  <data name="Set_AddProtectedFolder" xml:space="preserve"><value>Додати захищену папку</value></data>
+  <data name="Set_RunCommands" xml:space="preserve"><value>Запускати мої команди до й після видалення</value></data>
+  <data name="Set_RunCommands_Desc" xml:space="preserve"><value>Наприклад, зупинити синхронізацію перед видаленням і запустити після. Кожна команда чекає на попередню.</value></data>
+  <data name="Set_BeforeCommands" xml:space="preserve"><value>Перед першим деінсталятором</value></data>
+  <data name="Set_BeforeCommands_Desc" xml:space="preserve"><value>Одна команда на рядок: шлях до програми з аргументами.</value></data>
+  <data name="Set_AfterCommands" xml:space="preserve"><value>Після останнього деінсталятора</value></data>
+  <data name="Set_AfterCommands_Desc" xml:space="preserve"><value>Виконується перед пошуком залишків.</value></data>
+  <data name="RestorePoint" xml:space="preserve"><value>Точка відновлення</value></data>
+  <data name="RestorePoint_Tip" xml:space="preserve"><value>Створити точку відновлення системи перед видаленням</value></data>
+  <data name="Wizard_RestorePoint" xml:space="preserve"><value>Створюю точку відновлення...</value></data>
+  <data name="Wizard_BeforeCommands" xml:space="preserve"><value>Виконую ваші команди...</value></data>
+  <data name="Wizard_AfterCommands" xml:space="preserve"><value>Виконую ваші команди...</value></data>
+  <data name="Wizard_Finishing" xml:space="preserve"><value>Завершую...</value></data>
+  <data name="Summary_RestorePointFailed" xml:space="preserve"><value>Без точки відновлення: {0}</value></data>
+  <data name="Summary_CommandFailed" xml:space="preserve"><value>Команда не вдалася: {0}</value></data>
 </root>

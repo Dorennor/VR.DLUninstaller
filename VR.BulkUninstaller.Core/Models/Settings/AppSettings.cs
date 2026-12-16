@@ -43,20 +43,24 @@ namespace VR.BulkUninstaller.Core.Models.Settings
         /// </summary>
         public List<string> DisabledBuiltInProtectedPaths { get; set; } = [];
 
-        /// <summary>
-        /// Use the uninstaller's quiet mode when it has one.
-        /// </summary>
-        public bool PreferQuietUninstall { get; set; } = true;
+        public ScanSettings Scan { get; set; } = new();
 
-        /// <summary>
-        /// Test mode (set by hand in Settings.json): uninstallers are not started and leftovers are not deleted, only reported.
-        /// </summary>
-        public bool SimulateRemoval { get; set; }
+        public UninstallSettings Uninstall { get; set; } = new();
+
+        public LeftoverSettings Leftovers { get; set; } = new();
 
         public void Normalize()
         {
             this.Window ??= new();
             this.Filters ??= new();
+            this.Scan ??= new();
+            this.Scan.CustomProgramFolders ??= [];
+            this.Uninstall ??= new();
+            this.Uninstall.BeforeCommands ??= string.Empty;
+            this.Uninstall.AfterCommands ??= string.Empty;
+            this.Uninstall.MaxConcurrent = Math.Clamp(this.Uninstall.MaxConcurrent, 1, 8);
+            this.Leftovers ??= new();
+            this.Leftovers.BackupDirectory ??= string.Empty;
             this.Filters.HiddenSources ??= [];
             this.Columns ??= [];
             this.SortColumn ??= "Name";

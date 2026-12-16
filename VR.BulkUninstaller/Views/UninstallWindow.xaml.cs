@@ -34,7 +34,8 @@ namespace VR.BulkUninstaller.Views
         {
             var step = this.viewModel.Step;
 
-            if (step is UninstallStep.Uninstalling or UninstallStep.Searching or UninstallStep.Removing)
+            if (step is UninstallStep.Preparing or UninstallStep.Uninstalling or UninstallStep.Finishing or UninstallStep.Searching
+                or UninstallStep.Removing)
             {
                 e.Cancel = true;
                 MessageBox.Show(this, Loc.Get("Wizard_WaitStep"), this.Title,

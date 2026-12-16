@@ -1,0 +1,177 @@
+using System.Collections.ObjectModel;
+using System.Text.Json;
+
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+
+using Microsoft.Win32;
+
+using VR.BulkUninstaller.Core.Interfaces;
+using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BulkUninstaller.Core.Models.Settings;
+using VR.BulkUninstaller.Helpers;
+using VR.BulkUninstaller.Models;
+
+namespace VR.BulkUninstaller.ViewModels
+{
+    /// <summary>
+    /// Settings window: edits copies of the settings sections; Save puts them into <see cref="AppSettings"/> and stores them.
+    /// </summary>
+    public partial class SettingsViewModel : ObservableObject
+    {
+        private readonly AppSettings settings;
+        private readonly ISettingsStore settingsStore;
+
+        public SettingsViewModel(AppSettings settings, ISettingsStore settingsStore, IProtectedPaths protectedPaths)
+        {
+            this.settings = settings;
+            this.settingsStore = settingsStore;
+
+            this.Scan = Copy(settings.Scan);
+            this.Uninstall = Copy(settings.Uninstall);
+            this.Leftovers = Copy(settings.Leftovers);
+            this.CustomProgramFolders = [.. settings.Scan.CustomProgramFolders];
+            this.ProtectedFolders = [.. settings.ProtectedPaths];
+            this.BuiltInProtected = [.. protectedPaths.BuiltIn.Select(pair => new BuiltInProtectedFolder(pair.Key, pair.Value,
+                !settings.DisabledBuiltInProtectedPaths.Contains(pair.Key, StringComparer.OrdinalIgnoreCase)))];
+
+            this.RestorePointOptions =
+            [
+                new(AskMode.Ask, Loc.Get("RestorePoint_Ask")),
+                new(AskMode.Always, Loc.Get("RestorePoint_Always")),
+                new(AskMode.Never, Loc.Get("RestorePoint_Never")),
+            ];
+            this.ConfidenceOptions =
+            [
+                new(LeftoverConfidence.VeryGood, Loc.Get("Confidence_VeryGood")),
+                new(LeftoverConfidence.Good, Loc.Get("Confidence_Good")),
+                new(LeftoverConfidence.Questionable, Loc.Get("Confidence_Questionable")),
+            ];
+        }
+
+        public ScanSettings Scan { get; }
+
+        public UninstallSettings Uninstall { get; }
+
+        public LeftoverSettings Leftovers { get; }
+
+        public ObservableCollection<string> CustomProgramFolders { get; }
+
+        public ObservableCollection<string> ProtectedFolders { get; }
+
+        public IReadOnlyList<BuiltInProtectedFolder> BuiltInProtected { get; }
+
+        public IReadOnlyList<ChoiceOption<AskMode>> RestorePointOptions { get; }
+
+        public IReadOnlyList<ChoiceOption<LeftoverConfidence>> ConfidenceOptions { get; }
+
+        /// <summary>
+        /// True after Save when a scan setting changed: the list should be scanned again.
+        /// </summary>
+        public bool ScanChanged { get; private set; }
+
+        /// <summary>
+        /// Asks the window to close; the argument is true when the settings were saved.
+        /// </summary>
+        public event EventHandler<bool>? CloseRequested;
+
+        [RelayCommand]
+        private void AddProgramFolder()
+        {
+            if (PickFolder() is { } folder && !this.CustomProgramFolders.Contains(folder, StringComparer.OrdinalIgnoreCase))
+                this.CustomProgramFolders.Add(folder);
+        }
+
+        [RelayCommand]
+        private void RemoveProgramFolder(string? folder)
+        {
+            if (folder is not null)
+                this.CustomProgramFolders.Remove(folder);
+        }
+
+        [RelayCommand]
+        private void AddProtectedFolder()
+        {
+            if (PickFolder() is { } folder && !this.ProtectedFolders.Contains(folder, StringComparer.OrdinalIgnoreCase))
+                this.ProtectedFolders.Add(folder);
+        }
+
+        [RelayCommand]
+        private void RemoveProtectedFolder(string? folder)
+        {
+            if (folder is not null)
+                this.ProtectedFolders.Remove(folder);
+        }
+
+        [RelayCommand]
+        private void PickBackupFolder()
+        {
+            if (PickFolder() is { } folder)
+            {
+                this.Leftovers.BackupDirectory = folder;
+                this.OnPropertyChanged(nameof(this.Leftovers));
+            }
+        }
+
+        [RelayCommand]
+        private void Save()
+        {
+            this.Scan.CustomProgramFolders = [.. this.CustomProgramFolders];
+            this.ScanChanged = JsonSerializer.Serialize(this.Scan) != JsonSerializer.Serialize(this.settings.Scan);
+
+            this.settings.Scan = this.Scan;
+            this.settings.Uninstall = this.Uninstall;
+            this.settings.Leftovers = this.Leftovers;
+            this.settings.ProtectedPaths = [.. this.ProtectedFolders];
+            this.settings.DisabledBuiltInProtectedPaths = [.. this.BuiltInProtected.Where(item => !item.IsEnabled).Select(item => item.Path)];
+            this.settings.Normalize();
+            this.settingsStore.Save(this.settings);
+
+            this.CloseRequested?.Invoke(this, true);
+        }
+
+        [RelayCommand]
+        private void Cancel()
+        {
+            this.CloseRequested?.Invoke(this, false);
+        }
+
+        [RelayCommand]
+        private void ResetToDefaults()
+        {
+            this.CopyInto(new ScanSettings(), this.Scan);
+            this.CopyInto(new UninstallSettings(), this.Uninstall);
+            this.CopyInto(new LeftoverSettings(), this.Leftovers);
+            this.CustomProgramFolders.Clear();
+
+            foreach (var item in this.BuiltInProtected)
+                item.IsEnabled = true;
+
+            // The sections are plain objects: re-raise so every binding reads them again.
+            this.OnPropertyChanged(nameof(this.Scan));
+            this.OnPropertyChanged(nameof(this.Uninstall));
+            this.OnPropertyChanged(nameof(this.Leftovers));
+        }
+
+        private static T Copy<T>(T value)
+        {
+            return JsonSerializer.Deserialize<T>(JsonSerializer.Serialize(value))!;
+        }
+
+        private static string? PickFolder()
+        {
+            var dialog = new OpenFolderDialog();
+
+            if (dialog.ShowDialog() == true)
+                return dialog.FolderName;
+
+            return null;
+        }
+
+        private void CopyInto<T>(T source, T target)
+        {
+            foreach (var property in typeof(T).GetProperties().Where(property => property.CanWrite))
+                property.SetValue(target, property.GetValue(source));
+        }
+    }
+}

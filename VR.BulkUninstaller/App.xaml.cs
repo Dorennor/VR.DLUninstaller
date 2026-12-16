@@ -54,7 +54,10 @@ namespace VR.BulkUninstaller
             services.AddSingleton<IProtectedPaths, ProtectedPaths>();
             services.AddSingleton<ILeftoverService, BcuLeftoverService>();
             services.AddSingleton<IUninstallRunner, BcuUninstallRunner>();
+            services.AddTransient<IUninstallHooks, UninstallHooks>();
             services.AddSingleton<IUninstallDialogService, UninstallDialogService>();
+            services.AddSingleton<ISettingsDialogService, SettingsDialogService>();
+            services.AddTransient<SettingsViewModel>();
             services.AddTransient<UninstallViewModel>();
             services.AddSingleton<MainViewModel>();
             services.AddSingleton<MainWindow>();

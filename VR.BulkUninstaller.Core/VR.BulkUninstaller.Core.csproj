@@ -5,6 +5,8 @@
     <!--  UninstallTools is built against the Windows Desktop framework (it has a few WinForms helpers).  -->
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- LibraryImport (source-generated P/Invoke) needs it. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <!--  WinForms implicit usings would clash with WPF names in consumers; we don't use WinForms here.  -->

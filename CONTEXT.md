@@ -24,14 +24,13 @@ per-step `[Timing]` and per-info-adder `[Performance]` lines:
 - Done: Windows updates (KB) load separately and join the list later (WinUpdateHelper once took 27.6 s and blocked the
   list — looked like a hang); MSI component lookup from Installer registry data (3–3.8 s → 1.4 s, identical result on
   68 243 components; commit 9df476b); MaxThreadsPerDrive 2 → 8 (set by reflection in BcuAppCatalog).
-- NEXT: `MsiInfoAdder` (≈6.5 s summed over threads, ≈1.8 s wall in "info for registry entries"): it calls
-  MsiGetComponentPath per component (GetInstalledComponentPaths) — the paths are the value data of the same
-  Installer\UserData\<SID>\Components keys we now read; verify equality vs the API like the lookup (temporary explicit
-  test comparing both, then delete it), plus MsiGetProductInfo/IsInstalled calls.
-- Then: duplicate merge (1.5 s, ApplicationUninstallerFactory.MergeResults — compares each entry with each);
-  `UninstallerTypeAdder` (1.7 s summed) and `FastSizeGenerator` (0.8 s summed) in the second info pass.
-- After speed: Settings page (port all of BCU's top settings panel, extend), then the rest of PLAN.md stage 2/3
-  (Steam module is high priority: start Steam, wait for login, uninstall reliably).
+- Done 2026-12-16: MsiInfoAdder takes component paths from the registry (commit 04ef636), parallel merge scoring (d4771d7),
+  NSIS marker byte search (9c20017). Full scan output compared old vs new core: identical. BCU scan ≈ 5.4 s (was ≈ 9.9 s,
+  both measured while the user played a game). Remaining: FastSizeGenerator (real folder sizes, keep), MSI lookup ≈ 1.9 s.
+- Settings window done 2026-12-16 (header button "Settings"; see PLAN.md). Restore point uses Windows' 24 h rule (no
+  system setting changed, unlike BCU). Click-through automatizer is ON by default (as in BCU).
+- NEXT: the rest of PLAN.md stage 2/3 — Steam module is high priority (start Steam, wait for login, uninstall reliably);
+  the user still has to test a real uninstall with the wizard.
 
 Small known issues: "Оновлення Windows" is cut in the filter pane (Ukrainian); size units stay MB/GB in Ukrainian.
 
