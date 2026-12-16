@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.IO;
+using System.Runtime.InteropServices;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -29,11 +30,14 @@ namespace VR.BulkUninstaller.ViewModels
 
         public bool IsListActive => this.ActiveList is not null;
 
+        private static string AppTitle { get; } = CreateAppTitle();
+
         public string ApplicationTitle
         {
             get
             {
-                const string title = "Bulk Uninstaller";
+                // Like BCU: name, version and architecture ("Bulk Crap Uninstaller v6.3 x64").
+                var title = AppTitle;
 
                 if (this.ActiveList is not { } list)
                     return title;
@@ -45,6 +49,14 @@ namespace VR.BulkUninstaller.ViewModels
 
                 return $"{title} [{list.FileName}{dirty}]";
             }
+        }
+
+        private static string CreateAppTitle()
+        {
+            var version = typeof(MainViewModel).Assembly.GetName().Version ?? new Version(0, 0);
+            var architecture = RuntimeInformation.ProcessArchitecture.ToString().ToLowerInvariant();
+
+            return $"Bulk Uninstaller v{version.ToString(3)} {architecture}";
         }
 
         private ListEditorOptions ListOptions => this.listOptions ??= new ListEditorOptions(this.listService.Targets);

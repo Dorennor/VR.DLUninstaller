@@ -1,5 +1,5 @@
-// Renders the Bulk Uninstaller icon (BCU's octagon "stop" sign with a B, redone as a filled, rounded tile in the app's
-// accent blue) with WPF and writes a multi-size .ico (PNG frames) plus a 256 px preview PNG.
+// Renders the Bulk Uninstaller icon (BCU's octagon sign with a B, redone as a stop sign: dark edge, white band, blue face)
+// with WPF and writes a multi-size .ico (PNG frames) plus a 256 px preview PNG.
 // Usage: dotnet run -- <out.ico> <preview.png>
 using System.Globalization;
 using System.IO;
@@ -61,7 +61,8 @@ static Geometry Octagon(double radius)
 
 static byte[] Render(int px)
 {
-    // Design space 256x256. Small sizes get a bolder letter and no inner ring, so the shape survives 16 px.
+    // Design space 256x256, layered like a stop sign: dark edge (BCU's black outline), white band, blue face, white B.
+    // Small sizes drop the white band and use a bigger letter, so the shape survives 16 px.
     var small = px <= 24;
     var visual = new DrawingVisual();
 
@@ -69,33 +70,30 @@ static byte[] Render(int px)
     {
         dc.PushTransform(new ScaleTransform(px / 256.0, px / 256.0));
 
-        // Filled octagon; a thick round-joined stroke of the same brush rounds its corners.
-        var fill = new LinearGradientBrush(Color.FromRgb(0x4F, 0x9B, 0xFF), Color.FromRgb(0x1D, 0x4E, 0xD8), 90);
-        var outline = new Pen(fill, small ? 26 : 30) { LineJoin = PenLineJoin.Round };
-        var radius = small ? 112 : 108;
-        dc.DrawGeometry(fill, outline, Octagon(radius));
+        var dark = new SolidColorBrush(Color.FromRgb(0x14, 0x1B, 0x2D));
+        var face = new LinearGradientBrush(Color.FromRgb(0x4C, 0x9A, 0xFF), Color.FromRgb(0x1A, 0x48, 0xC8), 90);
 
-        // Thin light ring inside: the outline of BCU's original sign.
-        if (!small)
+        // Dark edge: a round-joined stroke rounds the corners slightly, BCU's octagon stays recognisable.
+        dc.DrawGeometry(dark, new Pen(dark, 12) { LineJoin = PenLineJoin.Round }, Octagon(116));
+
+        if (small)
         {
-            var ring = new Pen(new SolidColorBrush(Color.FromArgb(0x70, 0xFF, 0xFF, 0xFF)), 7) { LineJoin = PenLineJoin.Round };
-            dc.DrawGeometry(null, ring, Octagon(radius - 22));
+            dc.DrawGeometry(face, new Pen(face, 6) { LineJoin = PenLineJoin.Round }, Octagon(88));
+        }
+        else
+        {
+            dc.DrawGeometry(Brushes.White, new Pen(Brushes.White, 6) { LineJoin = PenLineJoin.Round }, Octagon(101));
+            dc.DrawGeometry(face, new Pen(face, 6) { LineJoin = PenLineJoin.Round }, Octagon(87));
         }
 
         var typeface = new Typeface(new FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.Black, FontStretches.Normal);
-        var letter = new FormattedText("B", CultureInfo.InvariantCulture, FlowDirection.LeftToRight, typeface, small ? 196 : 164, Brushes.White, 1.0);
+        var letter = new FormattedText("B", CultureInfo.InvariantCulture, FlowDirection.LeftToRight, typeface, small ? 176 : 150, Brushes.White, 1.0);
         var glyph = letter.BuildGeometry(new Point(0, 0));
         var bounds = glyph.Bounds;
         dc.PushTransform(new TranslateTransform(128 - (bounds.Width / 2) - bounds.X, 128 - (bounds.Height / 2) - bounds.Y));
 
-        // Soft shadow under the letter for depth at large sizes.
-        if (!small)
-        {
-            dc.PushTransform(new TranslateTransform(0, 6));
-            dc.DrawGeometry(new SolidColorBrush(Color.FromArgb(0x40, 0x0B, 0x1E, 0x5B)), null, glyph);
-            dc.Pop();
-        }
-
+        // Dark rim around the letter keeps it crisp on the blue at every size.
+        dc.DrawGeometry(Brushes.White, new Pen(dark, small ? 10 : 7) { LineJoin = PenLineJoin.Round }, glyph);
         dc.DrawGeometry(Brushes.White, null, glyph);
         dc.Pop();
     }
