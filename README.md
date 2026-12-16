@@ -28,8 +28,11 @@ Without BCU none of this would exist — all credit for the core goes to its aut
 | `VR.BcuReforged.UI` | WPF app `BCU Reforged.exe`: windows, controls, WPF services, help pages, icon. |
 | `VR.BcuReforged.Cli` | `BCUR-console.exe`. |
 | `VR.BcuReforged.Tests` | NUnit tests. |
-| `Bcu/` | The original BCU projects we use (core + helper exes), with its licence; see [Bcu/README.md](Bcu/README.md). |
-| `Documentation/` | Project context, BCU feature checklist, plan, analysis. |
+| `VR.BcuReforged.Core`, `.Core.Tools`, `.Core.Shared` | The original BCU core (UninstallTools, KlocTools, HelperTools): finds apps, uninstalls, searches leftovers. |
+| `VR.BcuReforged.Helpers.*` | The original BCU helper exes: Steam, Store apps, Windows Update, Oculus, Script, Automatizer, UniversalUninstaller. |
+| `VR.BcuReforged.ThirdParty.ObjectListView` | List control bundled by BCU, used by the UniversalUninstaller helper. |
+| `Licenses/` | BCU licence and NOTICE. |
+| `Documentation/` | Project context, BCU feature checklist, origin of the BCU code ([BCU_Origin.md](Documentation/BCU_Origin.md)), plan, analysis. |
 | `tools/IconGen` | Renders the app icon. |
 
 ## Build
@@ -44,9 +47,9 @@ rights at start, like BCU. Output: `VR.BcuReforged.UI\bin\<configuration>\net10.
 
 ## Credits and licences
 
-- **Bulk Crap Uninstaller** (`Bcu/`) — Apache License 2.0, © Marcin Szeniak. Licence and NOTICE: `Bcu/Licence.txt`,
-  `Bcu/NOTICE`, shipped as `BCU-Licence.txt` / `BCU-NOTICE.txt`. Changed files are listed in
-  [Bcu/README.md](Bcu/README.md) and marked in their headers.
+- **Bulk Crap Uninstaller** (`VR.BcuReforged.Core*`, `VR.BcuReforged.Helpers.*`) — Apache License 2.0, © Marcin Szeniak.
+  Licence and NOTICE: `Licenses/`, shipped as `BCU-Licence.txt` / `BCU-NOTICE.txt`. Changed files are listed in
+  [Documentation/BCU_Origin.md](Documentation/BCU_Origin.md) and marked in their headers.
 - **ObjectListView** (bundled by BCU, used only by its `UniversalUninstaller.exe` helper) — GPL-3.0-or-later, © Phillip Piper.
 - **es.exe** (Everything command line, bundled by BCU) — MIT, © voidtools.
 - **WPF-UI** — MIT, © lepo.co. **CommunityToolkit.Mvvm**, **Microsoft.Extensions.DependencyInjection** — MIT, © .NET Foundation.

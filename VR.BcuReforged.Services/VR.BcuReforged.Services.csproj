@@ -19,8 +19,8 @@
   <ItemGroup>
     <ProjectReference Include="..\VR.BcuReforged.Interfaces\VR.BcuReforged.Interfaces.csproj" />
     <ProjectReference Include="..\VR.BcuReforged.Models\VR.BcuReforged.Models.csproj" />
-    <ProjectReference Include="..\Bcu\UninstallTools\UninstallTools.csproj" />
-    <ProjectReference Include="..\Bcu\KlocTools\KlocTools.csproj" />
+    <ProjectReference Include="..\VR.BcuReforged.Core\VR.BcuReforged.Core.csproj" />
+    <ProjectReference Include="..\VR.BcuReforged.Core.Tools\VR.BcuReforged.Core.Tools.csproj" />
   </ItemGroup>
 
 </Project>

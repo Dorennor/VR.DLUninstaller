@@ -4,9 +4,9 @@ A personal, unofficial rework of Bulk Crap Uninstaller: a new WPF interface on i
 This product includes Bulk Crap Uninstaller
   Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
   https://github.com/Klocman/Bulk-Crap-Uninstaller
-  Licensed under the Apache License, Version 2.0 (Bcu/Licence.txt);
-  its NOTICE is kept in Bcu/NOTICE. Both are shipped next to the program as BCU-Licence.txt and BCU-NOTICE.txt.
-Files of the BCU source changed here carry a notice in their header; the list is in Bcu/README.md.
+  Licensed under the Apache License, Version 2.0 (Licenses/BCU-Licence.txt);
+  its NOTICE is kept in Licenses/BCU-NOTICE.txt. Both are shipped next to the program as BCU-Licence.txt and BCU-NOTICE.txt.
+Files of the BCU source changed here carry a notice in their header; the list is in Documentation/BCU_Origin.md.
 
 This is NOT an official release of Bulk Crap Uninstaller. Please do not report problems with BCU Reforged to the
 Bulk Crap Uninstaller project.
@@ -17,4 +17,4 @@ Other components:
   Microsoft.Extensions.DependencyInjection - MIT, (c) .NET Foundation
   es.exe (Everything command line) - MIT, (c) voidtools; bundled by BCU
   ObjectListView - GPL-3.0-or-later, (c) 2006-2015 Phillip Piper; bundled by BCU and used only by its separate
-    UniversalUninstaller.exe helper (Bcu/ObjectListView, licence text in its source headers)
+    UniversalUninstaller.exe helper (VR.BcuReforged.ThirdParty.ObjectListView, licence text in its source headers)

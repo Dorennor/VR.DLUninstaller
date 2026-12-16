@@ -39,10 +39,8 @@
     <Content Include="Help\*.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="..\NOTICE" Link="NOTICE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <!--  Apache-2.0 section 4: the original's licence and NOTICE travel with every copy.  -->
-    <Content Include="..\Bcu\Licence.txt" Link="BCU-Licence.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="..\Bcu\NOTICE" Link="BCU-NOTICE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <!--  Everything command line (voidtools, MIT), shipped by BCU: UninstallTools uses it for fast folder sizes when Everything runs.  -->
-    <Content Include="..\Bcu\es.exe" Link="es.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\Licenses\BCU-Licence.txt" Link="BCU-Licence.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\Licenses\BCU-NOTICE.txt" Link="BCU-NOTICE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
@@ -58,17 +56,17 @@
   </ItemGroup>
 
   <!--
-    BCU helper exes: UninstallTools starts them from its own folder, so they are built and copied next to our exe
+    BCU helper exes: the core (VR.BcuReforged.Core) starts them from its own folder, so they are built and copied next to our exe
     (Steam, Store apps, Windows updates, Oculus, scripts, click-through automation, folder-only uninstalls).
   -->
   <ItemGroup>
-    <ProjectReference Include="..\Bcu\OculusHelper\OculusHelper.csproj" />
-    <ProjectReference Include="..\Bcu\ScriptHelper\ScriptHelper.csproj" />
-    <ProjectReference Include="..\Bcu\SteamHelper\SteamHelper.csproj" />
-    <ProjectReference Include="..\Bcu\StoreAppHelper\StoreAppHelper.csproj" />
-    <ProjectReference Include="..\Bcu\UninstallerAutomatizer\UninstallerAutomatizer.csproj" />
-    <ProjectReference Include="..\Bcu\UniversalUninstaller\UniversalUninstaller.csproj" />
-    <ProjectReference Include="..\Bcu\WinUpdateHelper\WinUpdateHelper.csproj" />
+    <ProjectReference Include="..\VR.BcuReforged.Helpers.Oculus\VR.BcuReforged.Helpers.Oculus.csproj" />
+    <ProjectReference Include="..\VR.BcuReforged.Helpers.Script\VR.BcuReforged.Helpers.Script.csproj" />
+    <ProjectReference Include="..\VR.BcuReforged.Helpers.Steam\VR.BcuReforged.Helpers.Steam.csproj" />
+    <ProjectReference Include="..\VR.BcuReforged.Helpers.StoreApps\VR.BcuReforged.Helpers.StoreApps.csproj" />
+    <ProjectReference Include="..\VR.BcuReforged.Helpers.Automatizer\VR.BcuReforged.Helpers.Automatizer.csproj" />
+    <ProjectReference Include="..\VR.BcuReforged.Helpers.UniversalUninstaller\VR.BcuReforged.Helpers.UniversalUninstaller.csproj" />
+    <ProjectReference Include="..\VR.BcuReforged.Helpers.WindowsUpdate\VR.BcuReforged.Helpers.WindowsUpdate.csproj" />
   </ItemGroup>
 
 </Project>

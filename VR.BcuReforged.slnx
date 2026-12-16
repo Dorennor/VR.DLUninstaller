@@ -8,24 +8,30 @@
   <Folder Name="/Solution Items/Documentation/">
     <File Path="Documentation/Project_Context.md" />
     <File Path="Documentation/BCU_Features.md" />
+    <File Path="Documentation/BCU_Origin.md" />
     <File Path="Documentation/Plan.md" />
     <File Path="Documentation/Analysis.md" />
   </Folder>
-  <Folder Name="/BCU core (original, Apache-2.0)/">
-    <File Path="Bcu/README.md" />
-    <File Path="Bcu/Directory.Build.props" />
-    <Project Path="Bcu/KlocTools/KlocTools.csproj" />
-    <Project Path="Bcu/UninstallTools/UninstallTools.csproj" />
-    <Project Path="Bcu/ObjectListView/ObjectListView.csproj" />
+  <Folder Name="/Solution Items/Licenses/">
+    <File Path="Licenses/BCU-Licence.txt" />
+    <File Path="Licenses/BCU-NOTICE.txt" />
   </Folder>
-  <Folder Name="/BCU core (original, Apache-2.0)/Helpers/">
-    <Project Path="Bcu/OculusHelper/OculusHelper.csproj" />
-    <Project Path="Bcu/ScriptHelper/ScriptHelper.csproj" />
-    <Project Path="Bcu/SteamHelper/SteamHelper.csproj" />
-    <Project Path="Bcu/StoreAppHelper/StoreAppHelper.csproj" />
-    <Project Path="Bcu/UninstallerAutomatizer/UninstallerAutomatizer.csproj" />
-    <Project Path="Bcu/UniversalUninstaller/UniversalUninstaller.csproj" />
-    <Project Path="Bcu/WinUpdateHelper/WinUpdateHelper.csproj" />
+  <Folder Name="/Core (from BCU)/">
+    <Project Path="VR.BcuReforged.Core/VR.BcuReforged.Core.csproj" />
+    <Project Path="VR.BcuReforged.Core.Tools/VR.BcuReforged.Core.Tools.csproj" />
+    <Project Path="VR.BcuReforged.Core.Shared/VR.BcuReforged.Core.Shared.shproj" />
+  </Folder>
+  <Folder Name="/Core (from BCU)/Helpers/">
+    <Project Path="VR.BcuReforged.Helpers.Automatizer/VR.BcuReforged.Helpers.Automatizer.csproj" />
+    <Project Path="VR.BcuReforged.Helpers.Oculus/VR.BcuReforged.Helpers.Oculus.csproj" />
+    <Project Path="VR.BcuReforged.Helpers.Script/VR.BcuReforged.Helpers.Script.csproj" />
+    <Project Path="VR.BcuReforged.Helpers.Steam/VR.BcuReforged.Helpers.Steam.csproj" />
+    <Project Path="VR.BcuReforged.Helpers.StoreApps/VR.BcuReforged.Helpers.StoreApps.csproj" />
+    <Project Path="VR.BcuReforged.Helpers.UniversalUninstaller/VR.BcuReforged.Helpers.UniversalUninstaller.csproj" />
+    <Project Path="VR.BcuReforged.Helpers.WindowsUpdate/VR.BcuReforged.Helpers.WindowsUpdate.csproj" />
+  </Folder>
+  <Folder Name="/Core (from BCU)/ThirdParty/">
+    <Project Path="VR.BcuReforged.ThirdParty.ObjectListView/VR.BcuReforged.ThirdParty.ObjectListView.csproj" />
   </Folder>
   <Project Path="VR.BcuReforged.Models/VR.BcuReforged.Models.csproj" />
   <Project Path="VR.BcuReforged.Interfaces/VR.BcuReforged.Interfaces.csproj" />

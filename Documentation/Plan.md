@@ -1,7 +1,7 @@
 # BCU Reforged (ex VR.BulkUninstaller) — implementation plan
 
 > Historical plan written while the project was VR.BulkUninstaller; paths like `external/BCU` and `VR.BulkUninstaller.Core`
-> now are `Bcu/` and the `VR.BcuReforged.*` projects (see README "Solution layout").
+> now are the `VR.BcuReforged.*` projects (see README "Solution layout").
 
 Working title. Status markers: [ ] todo, [~] in progress, [x] done.
 

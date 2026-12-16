@@ -9,9 +9,12 @@ fork of BCU + upstream PRs in a separate repo (following the author's docs/stand
 ## Current status and next steps (resume here)
 
 2026-12-17 restructure: solution `VR.BcuReforged.slnx`, projects split like Universal Backup Tool (see README "Solution
-layout"); the needed BCU projects live in `Bcu/` and build with plain `dotnet build` (COM references replaced by late
-binding); everything else of BCU's source was removed. Scan after the restructure: same 671 apps incl. Steam, Store,
+layout"); the needed BCU projects are ordinary solution projects `VR.BcuReforged.Core*` / `.Helpers.*` /
+`.ThirdParty.ObjectListView` (BCU code inside unchanged in namespaces and style; see Documentation/BCU_Origin.md) and
+build with plain `dotnet build` (COM references replaced by late binding); everything else of BCU's source was removed. Scan after the restructure: same 671 apps incl. Steam, Store,
 Windows updates. Build + analyzers clean, 165 tests pass.
+Next for the BCU code (user, 2026-12-17): cover it with tests as far as possible, then refresh it step by step into our
+conventions until it is ours like the rest.
 - WAITING FOR THE USER: they run their formatter and check everything; only then push and make the repo public
   (rename the GitHub repo to VR.BcuReforged at the same time).
 - Then: deep practical testing (real uninstalls with our own Inno test app), our own features/improvements (first the
@@ -28,8 +31,8 @@ scroll bar with arrow buttons instead.
 
 User rules for this project:
 - No caches that can show stale data — every scan shows the real installed state (BCU InfoCache stays off).
-- Changes to the code in `Bcu/` are separate commits touching only `Bcu/`, each changed file marked in its header and
-  listed in Bcu/README.md.
+- Changes to the original BCU code are separate commits touching only those projects, each changed file marked in its
+  header and listed in Documentation/BCU_Origin.md.
 - Do not uninstall/delete anything on the user's PC while developing; the user tests real uninstalls.
 - Side by side with the installed original BCU 6.3 (D:\Programs\BCUninstaller): nothing shared (own names, own folder,
   no associations; the core's temp registry export file is unique per call).
@@ -52,15 +55,16 @@ dotnet build VR.BcuReforged.slnx -p:EnforceCodeStyleInBuild=true
 dotnet test VR.BcuReforged.Tests
 ```
 
-- `Bcu/` — original BCU projects (UninstallTools, KlocTools, HelperTools, ObjectListView, helper exes), base upstream
-  30da6093 (v6.3); own `Directory.Build.props` (.NET 10, self-contained win-x64) and `.editorconfig` (our analyzers off).
-  See Bcu/README.md for what was removed and changed.
+- BCU code: `VR.BcuReforged.Core` (UninstallTools), `.Core.Tools` (KlocTools), `.Core.Shared` (HelperTools shared
+  project + `BcuCode.props`: their settings, imported last in each of their csproj; analyzers off), `.Helpers.*` (exes
+  keep BCU file names: the core starts them by name), `.ThirdParty.ObjectListView`; base upstream 30da6093 (v6.3).
+  `.editorconfig` has a section turning our rules off for them. See Documentation/BCU_Origin.md.
 - `VR.BcuReforged.Models` → `Interfaces` → `Services` → `ViewModels` (WPF library: ICollectionView grouping, brushes,
-  WPF-UI symbols) → `UI` (WinExe "BCU Reforged", self-contained win-x64, NOT single-file: UninstallTools finds its helper
+  WPF-UI symbols) → `UI` (WinExe "BCU Reforged", self-contained win-x64, NOT single-file: the core finds its helper
   exes next to itself). The UI project references the BCU helper exe projects so they are built and copied next to it,
-  plus `VR.BcuReforged.Cli` (BCUR-console.exe). Models reference UninstallTools (InstalledApp wraps BCU's entry).
+  plus `VR.BcuReforged.Cli` (BCUR-console.exe). Models reference VR.BcuReforged.Core (InstalledApp wraps BCU's entry).
 - `VR.BcuReforged.Tests` — NUnit; references Services, ViewModels and Cli.
-- Root Directory.Build.props holds TFM/version for our projects; MSBuild picks `Bcu/Directory.Build.props` for BCU's.
+- Root Directory.Build.props holds TFM/version for all projects; BcuCode.props adds the BCU-code settings.
 - Release manifest = requireAdministrator.
 
 
