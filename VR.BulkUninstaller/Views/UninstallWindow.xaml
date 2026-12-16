@@ -252,6 +252,11 @@
                         ToolTip="{helpers:Tr Quiet_Tip}" />
                     <ui:ToggleSwitch
                         Margin="20,0,0,0"
+                        Content="{helpers:Tr Wizard_Concurrent}"
+                        IsChecked="{Binding RunConcurrently}"
+                        ToolTip="{Binding ConcurrentTip}" />
+                    <ui:ToggleSwitch
+                        Margin="20,0,0,0"
                         Content="{helpers:Tr RestorePoint}"
                         IsChecked="{Binding CreateRestorePoint}"
                         ToolTip="{helpers:Tr RestorePoint_Tip}"

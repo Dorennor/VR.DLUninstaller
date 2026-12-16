@@ -734,4 +734,6 @@
   <data name="Wizard_DragHint" xml:space="preserve"><value>Drag to change the order (uninstallers run top to bottom); right-click for more.</value></data>
   <data name="View_Treemap" xml:space="preserve"><value>Show treemap</value></data>
   <data name="Help_Open" xml:space="preserve"><value>Open help</value></data>
+  <data name="Wizard_Concurrent" xml:space="preserve"><value>Several at once</value></data>
+  <data name="Wizard_Concurrent_Tip" xml:space="preserve"><value>Run up to {0} quiet uninstallers at the same time (ones with their own window still go one by one). Same as Settings → Uninstalling.</value></data>
 </root>

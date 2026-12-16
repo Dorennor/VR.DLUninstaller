@@ -152,8 +152,8 @@ Advanced operations:
   - [x] Confirmation list: [x] per app "Uninstall" and [x] "Quiet" checkboxes, [x] drag to reorder (handle) + right-click move up/down/top/bottom,
         [x] "Intelligent sort" (setting, default on; applied when the list opens, so it can be rearranged) (simple deletes last, loud before quiet, updates/system/protected later, big first, MSI first).
   - [x] Running apps page (see above); goes on by itself when all are closed.
-  - [~] Settings page: quiet, concurrent, restore point (have quiet + restore point toggles).
-  - [~] Final page (ours: one summary line on the confirm step, count + size; flags are the toggles next to it): summary (count, total size, quiet/concurrent/restore point flags, "files still used" warning),
+  - [x] Settings page: quiet, concurrent, restore point (toggles on the confirm step; concurrent = the Settings value).
+  - [x] Final page (ours: one summary line on the confirm step, count + size; flags are the toggles next to it): summary (count, total size, quiet/concurrent/restore point flags, "files still used" warning),
         "BEGIN UNINSTALLATION".
 - [x] Restore point (Ask/Always/Never), before/after commands, keep awake (done 2026-12-16).
 - [x] "Ask to remove loud uninstallers from a quiet task" (ours: notice on the confirm step with "Leave them out"): when quiet is requested but some apps have no
@@ -165,7 +165,7 @@ Advanced operations:
 - [x] Skip current (have) + per row (right-click menu): [x] Skip, [x] Terminate (asks first), [x] Run uninstaller again (waiting / failed / skipped one
       queued again with its window), [x] Uninstall manually (held back, leftovers wizard; done if removed), [x] Open install directory, [x] Properties.
 - [x] "Put PC to sleep when done" (30 s cancellable countdown once the run and leftover search are over; leftover review waits).
-- [~] Cancel / stop after current (have stop after current).
+- [x] Cancel / stop after current (BCU Cancel = task Aborted = our "Stop after current").
 - [x] Retry failed quiet once, kill stuck quiet, click-through automatizer (settings done).
 - [x] Generate missing quiet uninstallers if possible = BCU QuietAutomatization = our "click through uninstallers" setting.
 - [-] Disable collision prevention when running uninstallers manually (dropped: BCU only stores the setting, its core never reads it).
