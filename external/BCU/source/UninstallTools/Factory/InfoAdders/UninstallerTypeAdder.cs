@@ -52,6 +52,32 @@ namespace UninstallTools.Factory.InfoAdders
         // Let other adders run first in case they add uninstall strings
         public InfoAdderPriority Priority { get; } = InfoAdderPriority.RunLast;
 
+        private static readonly byte[] NullsoftMarker = Encoding.ASCII.GetBytes("Nullsoft");
+
+        /// <summary>
+        /// Byte search for an ASCII marker. Same result as reading the file as ASCII lines and checking each line (the marker
+        /// has no line breaks), without decoding the whole uninstaller into strings.
+        /// </summary>
+        private static bool FileContainsAscii(string path, byte[] marker)
+        {
+            using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite, 1, FileOptions.SequentialScan);
+            var buffer = new byte[1024 * 1024];
+            var carried = 0;
+            int read;
+            while ((read = stream.Read(buffer, carried, buffer.Length - carried)) > 0)
+            {
+                var filled = carried + read;
+                if (buffer.AsSpan(0, filled).IndexOf(marker) >= 0)
+                    return true;
+
+                // Keep the tail so a marker split between two reads is still found.
+                carried = Math.Min(marker.Length - 1, filled);
+                Array.Copy(buffer, filled - carried, buffer, 0, carried);
+            }
+
+            return false;
+        }
+
         public static UninstallerType GetUninstallerType(string uninstallString)
         {
             // Detect MSI / Windows installer based on the uninstall string
@@ -88,15 +114,8 @@ namespace UninstallTools.Factory.InfoAdders
                     }
 
                     // Detect NSIS Nullsoft.NSIS. Slow, but there's no other way than to scan the file
-                    using (var reader = new StreamReader(ps.FileName!, Encoding.ASCII))
-                    {
-                        string line;
-                        while ((line = reader.ReadLine()) != null)
-                        {
-                            if (line.Contains("Nullsoft", StringComparison.Ordinal))
-                                return UninstallerType.Nsis;
-                        }
-                    }
+                    if (FileContainsAscii(ps.FileName!, NullsoftMarker))
+                        return UninstallerType.Nsis;
 
                     /* Unused/unnecessary
                     if (result.Contains("InstallShield"))
