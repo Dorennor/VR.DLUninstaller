@@ -13,10 +13,13 @@
     <SelfContained>true</SelfContained>
   </PropertyGroup>
 
-  <!--  Uninstalling and leftover removal (HKLM, Program Files) need admin rights, like BCU. Debug runs without, for UI work.  -->
+  <!--  Uninstalling and leftover removal (HKLM, Program Files) need admin rights: Windows asks (UAC) at start, like BCU.  -->
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <PublishReadyToRun>true</PublishReadyToRun>
-    <ApplicationManifest>app.manifest</ApplicationManifest>
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 

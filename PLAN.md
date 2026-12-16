@@ -105,5 +105,76 @@ Main window (WPF-UI FluentWindow, own solid "graphite" palette instead of Mica, 
 - [x] Theme "Like Windows" + Windows accent by default.
 - [x] Size range slider (min/max) and install date From/To filters next to the preset chips.
 - [x] Localization: resource-based UI strings, English default, Ukrainian, switch in Appearance (restart to apply); the BCU core follows the app language (its progress texts came in the Windows language).
-- [ ] Settings: port everything from BCU's top settings panel and extend it with more options.
-- [~] Speed up the BCU core (source bundled in our private repo instead of a fork, 2026-12-15): parallel MSI component lookup, faster duplicate merge (now each entry vs each entry). Measured scan ~8 s: registry 1.9, missing info 3.0 (waits on MSI lookup ~3), merge 1.2, info for merged 1.3; Windows updates 4.8 now run in parallel. Candidates for upstream PRs.
+- [x] Settings: port everything from BCU's settings (Settings window, 2026-12-16).
+- [x] Speed up the BCU core (done 2026-12-16, scan ≈9.9 → ≈5.4 s; source bundled in our private repo instead of a fork, 2026-12-15): parallel MSI component lookup, faster duplicate merge (now each entry vs each entry). Measured scan ~8 s: registry 1.9, missing info 3.0 (waits on MSI lookup ~3), merge 1.2, info for merged 1.3; Windows updates 4.8 now run in parallel. Candidates for upstream PRs.
+
+## Full BCU parity — requested 2026-12-17 (do ALL of it, then add more on top)
+
+User: "we must reproduce the functionality COMPLETELY, literally EVERYTHING, then add more on top; now it is cut down.
+First finish the UI and the whole base, testing with real uninstalls comes after."
+
+Order: UI + base first → then the test app (see "Uninstall test app") → only then real uninstall tests.
+
+### Elevation
+- [x] Admin manifest in every build (Windows asks via UAC at start, like BCU). Before: only Release had it.
+
+### Columns (BCU has 20; all must be addable from the header menu, hidden ones off by default)
+- [ ] Name, Publisher, Version, Install date, Size, Source (have)
+- [ ] Certificate (signer + valid/invalid, BCU "AdvancedTestCertificates"), User rating (BCU online ratings — decide: likely drop,
+      service is BCU's), Startup (has autostart entries), 64-bit, Uninstall command (have), Quiet uninstall command,
+      About URL, Install source, Install location (have), Uninstaller kind (MSI / NSIS / Inno / Steam / Store...),
+      System component, Integrity (uninstaller valid / missing), Protected, Registry key (have), Product code (GUID),
+      Custom note (user's own note per app, stored in our settings).
+- [ ] Extras on top: Uninstaller location, Display icon path, Install date source, Last used (later), Leftover risk.
+
+### Context menu on a row (BCU's, all of it)
+- [ ] Uninstall / Uninstall quietly / Uninstall manually (just delete files+registry entry, for broken uninstallers)
+- [ ] MSI submenu: Install or configure (/I), Uninstall (/X), Quiet uninstall (/X /qb), Uninstall using MsiExec...
+- [ ] Modify (runs ModifyPath)
+- [ ] Copy to clipboard: Full information, Program name, Product code, Full registry path, Uninstall string, Advanced...
+      (template editor, BCU AdvancedClipboardCopy)
+- [ ] Open in Explorer: Install location, Uninstaller location, Source location
+- [ ] Open web page (About URL); Search online: Google, AlternativeTo, Slant, FossHub, SourceForge, GitHub, FileHippo
+- [ ] Registry: Open key in Regedit, Create backup (.reg), Delete registry entry, Rename (display name), Take ownership
+- [ ] Disable autostart (entries of this app)
+- [ ] Exclude / Include (hide from list, BCU "Exclude"), custom note
+- [ ] Run... (start the app's main executable), Properties
+- [ ] Rate... (BCU ratings — decide)
+
+### Double-click and keyboard
+- [ ] Double-click action setting: Do nothing / Properties / Uninstall (BCU) + ours: Toggle check, Open install folder.
+- [ ] Del = uninstall checked, Shift+Del = quiet, Enter = properties, Space = toggle check, Ctrl+A/Ctrl+Shift+A/Ctrl+I select
+      all / none / invert, Ctrl+C copy name.
+
+### Main menu (BCU File / View / Quick filters / Basic ops / Advanced ops / Tools / Help) → our header "More" menu
+- [ ] File: Reload, Open uninstall list (.bcul / our json), Export data of selected (xml/csv/json), Export batch uninstall script,
+      Create PowerShell remove script for Store apps.
+- [ ] View: color legend, auto-resize columns, panes (have), theme (have).
+- [ ] Quick filters: Default, Only basic apps, Only system components, Everything, Only autostart, Only web browsers,
+      View Tweaks / Unregistered (orphans) / Updates / Invalid / Windows features / Store apps.
+- [ ] Selection: Select all / Deselect all / Invert selection (toolbar buttons in BCU).
+- [ ] Tools: Startup manager window (all autostart entries, enable/disable/delete — BCU StartupManagerWindow), Clean up
+      "Program Files" folders (BCU ProgramFilesOrphans), Uninstall by window / folder / file (crosshair target, BCU
+      TargetWindow + "Uninstall from directory"), Troubleshoot uninstall problems (MS troubleshooter link), Start Disk Cleanup,
+      Install .NET 3.5 feature, Create restore point now, Open "Programs and Features", Open System Restore.
+- [ ] Help: About (licences incl. BCU Apache-2.0), open logs folder, reset settings. (No update check / feedback / stats.)
+
+### Windows / dialogs
+- [ ] Properties window (all entry fields, certificate, registry values, startup entries, executables found) — BCU PropertiesWindow.
+- [ ] Advanced filtering (rule editor: field / contains / regex / exclude, saved filter presets) — BCU FilterEditor +
+      UninstallListEditor (.bcul lists), our search stays on top.
+- [ ] Uninstall confirmation: related apps suggestion ("also remove updates / add-ons of X", BCU RelatedUninstallerAdder),
+      intelligent order (BCU AdvancedIntelligentUninstallerSorting), loud/quiet per item.
+- [ ] Color coding like BCU legend (orphan, invalid, protected, system, Store, update...) in our palette + legend popup.
+- [ ] Status bar info (counts / size / selected) — have in header; check parity.
+- [ ] Command line (BCU-console args: /uninstall list, /quiet, /simulate ...) — later.
+
+### Uninstall test app (before any real uninstall test)
+- [ ] `tests/UninstallTestApp`: tiny exe + Inno Setup script (our usual Inno flow), own AppId, installs to Program Files,
+      writes leftovers on purpose (AppData, LocalLow\Publisher\Product, registry HKCU\Software\Publisher, a startup entry,
+      an empty publisher folder), so uninstall + leftover search can be tested repeatedly. Install it, uninstall it with our app,
+      check leftovers; repeat for quiet / loud / click-through.
+
+### Sources explained (user question 2026-12-17)
+- "MSI" = Windows Installer packages (.msi setup files, e.g. Visual C++ runtimes, many corporate apps), NOT Microsoft Store.
+  Store apps are their own source ("Store").
