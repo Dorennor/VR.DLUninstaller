@@ -59,6 +59,10 @@ namespace VR.BulkUninstaller.Core.Models.Settings
         public void Normalize()
         {
             this.Window ??= new();
+
+            // The old default pane width, never dragged: move to the new, wider default.
+            if (this.Window.FilterPaneWidth == 230)
+                this.Window.FilterPaneWidth = WindowPlacementSettings.DefaultFilterPaneWidth;
             this.Filters ??= new();
             this.Notes ??= [];
             this.Interface ??= new();

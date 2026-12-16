@@ -6,6 +6,11 @@ namespace VR.BulkUninstaller.Core.Models.Settings
     /// </summary>
     public class WindowPlacementSettings
     {
+        /// <summary>
+        /// Wide enough for the size fields and unit lists; was 230 before 2026-12-16.
+        /// </summary>
+        public const double DefaultFilterPaneWidth = 260;
+
         public double? Left { get; set; }
 
         public double? Top { get; set; }
@@ -16,7 +21,7 @@ namespace VR.BulkUninstaller.Core.Models.Settings
 
         public bool IsMaximized { get; set; } = true;
 
-        public double FilterPaneWidth { get; set; } = 230;
+        public double FilterPaneWidth { get; set; } = WindowPlacementSettings.DefaultFilterPaneWidth;
 
         public double DetailsPaneWidth { get; set; } = 340;
     }

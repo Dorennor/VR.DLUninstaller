@@ -667,4 +667,8 @@
   <data name="Sources_All_Tip" xml:space="preserve"><value>Check every source</value></data>
   <data name="Sources_Invert_Tip" xml:space="preserve"><value>Invert: checked sources become unchecked and the other way round</value></data>
   <data name="Sources_Reset_Tip" xml:space="preserve"><value>Reset all filters to the defaults</value></data>
+  <data name="SizeBox_FromPlaceholder" xml:space="preserve"><value>0</value></data>
+  <data name="SizeBox_ToPlaceholder" xml:space="preserve"><value>no limit</value></data>
+  <data name="SizeBox_Tip" xml:space="preserve"><value>A size like 150, 150 MB, 1,5 GB or 2 TB (a plain number is megabytes). Empty: no limit.</value></data>
+  <data name="SizeUnit_Tip" xml:space="preserve"><value>Unit for a plain number; a unit typed in the field wins</value></data>
 </root>

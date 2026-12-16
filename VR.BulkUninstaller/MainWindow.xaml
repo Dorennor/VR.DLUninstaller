@@ -1030,7 +1030,7 @@
                         </ItemsControl>
 
                         <TextBlock
-                            Margin="6,16,0,8"
+                            Margin="6,28,0,8"
                             Style="{StaticResource PaneHeader}"
                             Text="{helpers:Tr SizeHeader}" />
                         <ListBox
@@ -1040,21 +1040,90 @@
                             SelectedItem="{Binding SelectedSizeFilter}"
                             Style="{StaticResource ChipList}" />
 
-                        <DockPanel Margin="6,6,4,0">
+                        <!--  Exact bounds typed by hand ("150 MB", "1,5 GB"); the slider follows them.  -->
+                        <Grid Margin="6,10,4,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
                             <TextBlock
+                                Margin="0,0,10,0"
+                                VerticalAlignment="Center"
                                 FontSize="12"
                                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                Text="{Binding SizeRangeText}" />
-                        </DockPanel>
+                                Text="{helpers:Tr From}" />
+                            <ui:TextBox
+                                Grid.Column="1"
+                                Margin="0,0,0,6"
+                                ClearButtonEnabled="False"
+                                PlaceholderText="{helpers:Tr SizeBox_FromPlaceholder}"
+                                Text="{Binding SizeFromText, UpdateSourceTrigger=PropertyChanged}"
+                                ToolTip="{helpers:Tr SizeBox_Tip}">
+                                <ui:TextBox.Style>
+                                    <Style BasedOn="{StaticResource {x:Type ui:TextBox}}" TargetType="ui:TextBox">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsSizeFromInvalid}" Value="True">
+                                                <Setter Property="BorderBrush" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ui:TextBox.Style>
+                            </ui:TextBox>
+                            <ComboBox
+                                Grid.Column="2"
+                                MinWidth="64"
+                                Margin="6,0,0,6"
+                                ItemsSource="{Binding SizeUnits}"
+                                SelectedItem="{Binding SizeFromUnit}"
+                                ToolTip="{helpers:Tr SizeUnit_Tip}" />
+                            <TextBlock
+                                Grid.Row="1"
+                                Margin="0,0,10,0"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                Text="{helpers:Tr To}" />
+                            <ui:TextBox
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Margin="0"
+                                ClearButtonEnabled="False"
+                                PlaceholderText="{helpers:Tr SizeBox_ToPlaceholder}"
+                                Text="{Binding SizeToText, UpdateSourceTrigger=PropertyChanged}"
+                                ToolTip="{helpers:Tr SizeBox_Tip}">
+                                <ui:TextBox.Style>
+                                    <Style BasedOn="{StaticResource {x:Type ui:TextBox}}" TargetType="ui:TextBox">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsSizeToInvalid}" Value="True">
+                                                <Setter Property="BorderBrush" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ui:TextBox.Style>
+                            </ui:TextBox>
+                            <ComboBox
+                                Grid.Row="1"
+                                Grid.Column="2"
+                                MinWidth="64"
+                                Margin="6,0,0,0"
+                                ItemsSource="{Binding SizeUnits}"
+                                SelectedItem="{Binding SizeToUnit}"
+                                ToolTip="{helpers:Tr SizeUnit_Tip}" />
+                        </Grid>
                         <controls:RangeSlider
-                            Margin="0,6,0,0"
+                            Margin="0,10,0,0"
                             LowerValue="{Binding SizeLowerPosition}"
                             Maximum="{Binding SizeSliderMaximum}"
                             Minimum="0"
                             UpperValue="{Binding SizeUpperPosition}" />
 
                         <TextBlock
-                            Margin="6,16,0,8"
+                            Margin="6,28,0,8"
                             Style="{StaticResource PaneHeader}"
                             Text="{helpers:Tr InstalledHeader}" />
                         <ListBox
@@ -1097,7 +1166,7 @@
                         </Grid>
 
                         <TextBlock
-                            Margin="6,16,0,6"
+                            Margin="6,28,0,6"
                             Style="{StaticResource PaneHeader}"
                             Text="{helpers:Tr AlsoShow}" />
                         <CheckBox
@@ -1135,7 +1204,7 @@
                             Style="{StaticResource FilterRow}" />
 
                         <TextBlock
-                            Margin="6,16,0,6"
+                            Margin="6,28,0,6"
                             Style="{StaticResource PaneHeader}"
                             Text="{helpers:Tr Pane_ListView}" />
                         <CheckBox
@@ -1155,7 +1224,7 @@
                             </StackPanel>
                         </CheckBox>
                         <TextBlock
-                            Margin="6,16,0,6"
+                            Margin="6,28,0,6"
                             Style="{StaticResource PaneHeader}"
                             Text="{helpers:Tr Pane_Highlight}" />
                         <CheckBox

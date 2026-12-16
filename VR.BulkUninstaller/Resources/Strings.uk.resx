@@ -667,4 +667,8 @@
   <data name="Sources_All_Tip" xml:space="preserve"><value>Позначити всі джерела</value></data>
   <data name="Sources_Invert_Tip" xml:space="preserve"><value>Інвертувати: позначені джерела стають знятими й навпаки</value></data>
   <data name="Sources_Reset_Tip" xml:space="preserve"><value>Скинути всі фільтри до типових</value></data>
+  <data name="SizeBox_FromPlaceholder" xml:space="preserve"><value>0</value></data>
+  <data name="SizeBox_ToPlaceholder" xml:space="preserve"><value>без обмежень</value></data>
+  <data name="SizeBox_Tip" xml:space="preserve"><value>Розмір на кшталт 150, 150 MB, 1,5 GB або 2 TB (просто число — мегабайти). Порожньо — без обмежень.</value></data>
+  <data name="SizeUnit_Tip" xml:space="preserve"><value>Одиниця для простого числа; одиниця, вписана в поле, має перевагу</value></data>
 </root>

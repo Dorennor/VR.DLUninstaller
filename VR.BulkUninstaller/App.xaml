@@ -206,9 +206,9 @@
 
             <Style x:Key="PaneHeader" TargetType="TextBlock">
                 <Setter Property="Margin" Value="0,14,0,6" />
-                <Setter Property="FontSize" Value="10.5" />
+                <Setter Property="FontSize" Value="12.5" />
                 <Setter Property="FontWeight" Value="Bold" />
-                <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
             </Style>
 
             <!--  Header stats.  -->

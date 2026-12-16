@@ -606,6 +606,9 @@ namespace VR.BulkUninstaller.ViewModels
         {
             this.isApplyingRange = true;
 
+            this.exactSizeMin = min;
+            this.exactSizeMax = max;
+
             try
             {
                 this.SizeUpperPosition = SizeScale.ToPosition(max, SizeScale.MaxPosition);
@@ -639,6 +642,12 @@ namespace VR.BulkUninstaller.ViewModels
         /// </summary>
         private void OnSizeRangeEdited()
         {
+            if (!this.isApplyingRange)
+            {
+                this.exactSizeMin = SizeScale.ToMinBytes(this.SizeLowerPosition);
+                this.exactSizeMax = SizeScale.ToMaxBytes(this.SizeUpperPosition);
+            }
+
             this.UpdateSizeRangeText();
 
             if (this.isApplyingRange)
@@ -663,8 +672,14 @@ namespace VR.BulkUninstaller.ViewModels
 
         private void UpdateSizeRangeText()
         {
-            var min = SizeScale.ToMinBytes(this.SizeLowerPosition);
-            var max = SizeScale.ToMaxBytes(this.SizeUpperPosition);
+            this.UpdateSizeTexts(this.exactSizeMin, this.exactSizeMax);
+            this.UpdateSizeRangeCaption();
+        }
+
+        private void UpdateSizeRangeCaption()
+        {
+            var min = this.exactSizeMin;
+            var max = this.exactSizeMax;
             var from = SizeFormatter.Format(min ?? 0);
             var to = Loc.Get("NoLimit");
 
@@ -766,8 +781,8 @@ namespace VR.BulkUninstaller.ViewModels
             filters.ShowProtected = this.ShowProtected;
             filters.Size = this.SelectedSizeFilter.Value;
             filters.InstallDate = this.SelectedDateFilter.Value;
-            filters.SizeMinBytes = SizeScale.ToMinBytes(this.SizeLowerPosition);
-            filters.SizeMaxBytes = SizeScale.ToMaxBytes(this.SizeUpperPosition);
+            filters.SizeMinBytes = this.exactSizeMin;
+            filters.SizeMaxBytes = this.exactSizeMax;
             filters.DateFrom = this.DateFrom;
             filters.DateTo = this.DateTo;
             filters.HiddenSources = [.. this.SourceFilters.Where(f => !f.IsChecked).Select(f => f.Source)];
