@@ -3,10 +3,14 @@
 Own bulk uninstaller on .NET WPF + WPF UI, built on the core of Bulk Crap Uninstaller (БЦУ = BCU).
 Repo: private `Dorennor/VR.BulkUninstaller` (pushed). App name "Bulk Crap Uninstaller" (as the original, user decision 2026-12-16); projects/repo keep VR.BulkUninstaller.
 
-## Current status and next steps (paused 2026-12-16, resume here)
+## Current status and next steps (resume here)
 
-2026-12-17 (later): menus, context menu, Properties window, new details pane, search options + Quick filters done
-(see BCU-FEATURES.md ticks). Next: .bcul uninstall lists, toolbar, File exports, Tools, Help.
+2026-12-17: BCU-FEATURES.md has NO open items left (GUI parity done: column filters, uninstall progress row actions, sleep
+when done, leftover copy/export, Advanced copy, setup wizard, reorder, treemap, F1 help pages, BCU-console.exe CLI,
+extra columns). 165 tests pass, analyzers clean. Next: own Inno test app for real uninstall tests (the user tests),
+then Steam module; then improvements beyond BCU. Unverified by me (no input injection into the elevated app):
+progress-page row actions, sleep countdown, leftover menu/export, real drag-drop, treemap clicks, CLI uninstall /N with a
+matching list.
 DECIDED: the app stays requireAdministrator. Running unelevated was tried: BCU helpers (OculusHelper, SteamHelper,
 ...) need elevation and the scan hangs on an error dialog. Side effect: G HUB tilt-wheel does not reach elevated
 windows (verified on Games Progress Tracker), so the list has a wide horizontal scroll bar with arrow buttons instead.
