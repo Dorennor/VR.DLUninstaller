@@ -1,7 +1,7 @@
 /*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for DLU (a fork): Scripting.FileSystemObject is late-bound (no COM reference, builds with dotnet build).
+    Modified in 2026 by Dorennor for Dorennor's Leftovers Uninstaller (a fork): Scripting.FileSystemObject is late-bound (no COM reference, builds with dotnet build).
 */
 
 using System;

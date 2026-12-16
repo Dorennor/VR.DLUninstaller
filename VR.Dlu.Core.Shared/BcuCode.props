@@ -6,7 +6,7 @@
     (Documentation/BCU_Origin.md); our conventions and analyzers apply to the files we change, not to the rest.
   -->
   <PropertyGroup>
-    <Authors>Marcin Szeniak (Bulk Crap Uninstaller); changes for DLU: Dorennor</Authors>
+    <Authors>Marcin Szeniak (Bulk Crap Uninstaller); changes for Dorennor's Leftovers Uninstaller: Dorennor</Authors>
     <Copyright>Copyright © Marcin Szeniak, Apache License 2.0 (https://github.com/Klocman/Bulk-Crap-Uninstaller)</Copyright>
 
     <!--  BCU's code is WinForms-based, not nullable-annotated and relies on explicit usings.  -->

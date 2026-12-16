@@ -1,5 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-	<!--  Modified in 2026 by Dorennor for DLU (a fork): moved and renamed into the DLU solution, shared settings from BcuCode.props.  -->
+	<!--  Modified in 2026 by Dorennor for Dorennor's Leftovers Uninstaller (a fork): moved and renamed into the Dorennor's Leftovers Uninstaller solution, shared settings from BcuCode.props.  -->
 	<PropertyGroup>
 		<OutputType>Library</OutputType>
 		<RootNamespace>Klocman</RootNamespace>

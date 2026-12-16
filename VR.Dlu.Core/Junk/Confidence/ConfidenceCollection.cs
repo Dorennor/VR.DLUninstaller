@@ -1,7 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for DLU (a fork): Add(ConfidenceRecord) made public.
+    Modified in 2026 by Dorennor for Dorennor's Leftovers Uninstaller (a fork): Add(ConfidenceRecord) made public.
 */
 
 using System.Collections;
