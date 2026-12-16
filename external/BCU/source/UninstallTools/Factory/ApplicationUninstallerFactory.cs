@@ -204,16 +204,28 @@ namespace UninstallTools.Factory
             ICollection<ApplicationUninstallerEntry> newResults, ListGenerationProgress.ListGenerationCallback progressCallback)
         {
             var newToAdd = new List<ApplicationUninstallerEntry>();
+            var baseList = baseEntries as IList<ApplicationUninstallerEntry> ?? baseEntries.ToList();
             var progress = 0;
             foreach (var entry in newResults)
             {
                 progressCallback?.Invoke(new ListGenerationProgress(progress++, newResults.Count, null));
 
-                var matchedEntry = baseEntries.Select(x => new { x, score = ApplicationEntryTools.AreEntriesRelated(x, entry) })
-                    .Where(x => x.score >= 1)
-                    .OrderByDescending(x => x.score)
-                    .Select(x => x.x)
-                    .FirstOrDefault();
+                // Scores are computed in parallel (AreEntriesRelated only reads); the pick is the same as before: the highest
+                // score >= 1, the first base entry on a tie. Entries still merge one after another, so a merge that fills in
+                // information is seen by the next entry exactly as before.
+                var scores = new int[baseList.Count];
+                Parallel.For(0, baseList.Count, i => scores[i] = ApplicationEntryTools.AreEntriesRelated(baseList[i], entry));
+
+                ApplicationUninstallerEntry matchedEntry = null;
+                var bestScore = 0;
+                for (var i = 0; i < scores.Length; i++)
+                {
+                    if (scores[i] > bestScore)
+                    {
+                        bestScore = scores[i];
+                        matchedEntry = baseList[i];
+                    }
+                }
 
                 if (matchedEntry != null)
                 {
