@@ -29,7 +29,17 @@ namespace VR.BulkUninstaller
             var services = new ServiceCollection();
             ConfigureServices(services);
             this.serviceProvider = services.BuildServiceProvider();
-            ApplyLanguage(this.serviceProvider.GetRequiredService<AppSettings>().Language);
+            var settings = this.serviceProvider.GetRequiredService<AppSettings>();
+            AppLanguages.Apply(settings.Language);
+
+            // BCU first start: the setup wizard comes before the main window (which must not be the wizard: the app
+            // would quit when it closes).
+            if (!settings.SetupDone)
+            {
+                this.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+                this.serviceProvider.GetRequiredService<ISetupDialogService>().Show(true);
+                this.ShutdownMode = ShutdownMode.OnMainWindowClose;
+            }
 
             this.MainWindow = this.serviceProvider.GetRequiredService<MainWindow>();
             this.MainWindow.Show();
@@ -54,6 +64,7 @@ namespace VR.BulkUninstaller
             services.AddSingleton<IAppPropertiesReader, AppPropertiesReader>();
             services.AddSingleton<IPropertiesDialogService, PropertiesDialogService>();
             services.AddSingleton<ICopyPatternDialogService, CopyPatternDialogService>();
+            services.AddSingleton<ISetupDialogService, SetupDialogService>();
             services.AddSingleton<IUninstallListService, UninstallListService>();
             services.AddSingleton<IAppExporter, AppExporter>();
             services.AddSingleton<ISystemTools, SystemTools>();
@@ -87,17 +98,6 @@ namespace VR.BulkUninstaller
         /// UI culture only: dates and numbers keep the Windows format. Set as the default for all threads, so the BCU
         /// core (it runs on worker threads) reports progress in the same language.
         /// </summary>
-        private static void ApplyLanguage(AppLanguage language)
-        {
-            var culture = CultureInfo.GetCultureInfo("en");
-
-            if (language == AppLanguage.Ukrainian)
-                culture = CultureInfo.GetCultureInfo("uk");
-
-            CultureInfo.DefaultThreadCurrentUICulture = culture;
-            CultureInfo.CurrentUICulture = culture;
-        }
-
         private static void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
             MessageBox.Show(e.Exception.ToString(), Loc.Get("Error_Title"), MessageBoxButton.OK, MessageBoxImage.Error);

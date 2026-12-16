@@ -17,6 +17,11 @@ namespace VR.BulkUninstaller.Core.Models.Settings
         public AccentPreset Accent { get; set; } = AccentPreset.Windows;
 
         /// <summary>
+        /// The first-run setup wizard was finished or skipped (BCU FirstStartBox); Help → Setup wizard opens it again.
+        /// </summary>
+        public bool SetupDone { get; set; }
+
+        /// <summary>
         /// App list columns: visibility, width and order. Columns missing here use their defaults.
         /// </summary>
         public List<ColumnSettings> Columns { get; set; } = [];

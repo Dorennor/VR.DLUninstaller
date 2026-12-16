@@ -709,4 +709,22 @@
   <data name="CopyPattern_Unescape_Tip" xml:space="preserve"><value>Turn \n, \t, \&quot; and the like into real line breaks, tabs and quotes.</value></data>
   <data name="CopyPattern_Preview" xml:space="preserve"><value>Result</value></data>
   <data name="CopyPattern_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Help_SetupWizard" xml:space="preserve"><value>Setup wizard…</value></data>
+  <data name="Setup_Title" xml:space="preserve"><value>Setup</value></data>
+  <data name="Setup_Page" xml:space="preserve"><value>Step {0} of {1}</value></data>
+  <data name="Setup_Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Setup_Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Setup_Finish" xml:space="preserve"><value>Finish</value></data>
+  <data name="Setup_Skip" xml:space="preserve"><value>Skip</value></data>
+  <data name="Setup_Skip_Tip" xml:space="preserve"><value>Keep the current settings; everything can be changed later in Settings.</value></data>
+  <data name="Setup_WelcomeTitle" xml:space="preserve"><value>Welcome to Bulk Crap Uninstaller</value></data>
+  <data name="Setup_WelcomeText" xml:space="preserve"><value>A few choices before the first scan. Everything here can be changed later in Settings (Ctrl+P).</value></data>
+  <data name="Setup_RestartNote" xml:space="preserve"><value>The new language applies after a restart.</value></data>
+  <data name="Setup_ListTitle" xml:space="preserve"><value>What the list shows</value></data>
+  <data name="Setup_ListText" xml:space="preserve"><value>Some entries are hidden by default because removing them can break Windows or other apps. Show them only if you know what they are.</value></data>
+  <data name="Setup_IgnoreProtection" xml:space="preserve"><value>Allow uninstalling protected apps</value></data>
+  <data name="Setup_IgnoreProtection_Desc" xml:space="preserve"><value>BCU protects drivers, runtimes and Windows parts from uninstalling. Turn this on only if you need to remove one of them.</value></data>
+  <data name="Setup_ViewTitle" xml:space="preserve"><value>How the list looks</value></data>
+  <data name="Setup_ViewText" xml:space="preserve"><value>Check boxes or plain selection, groups, and which apps get coloured names.</value></data>
+  <data name="Setup_DoneText" xml:space="preserve"><value>That&apos;s it. Finish starts the scan.</value></data>
 </root>

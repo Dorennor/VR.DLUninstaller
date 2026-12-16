@@ -87,6 +87,27 @@ namespace VR.BulkUninstaller.Services
             resources["RowSelectedBrush"] = Solid(0x24, 0x2A, 0x34);
         }
 
+        public void Preview(AppTheme theme, AccentPreset accent)
+        {
+            this.accent = accent;
+
+            if (theme == AppTheme.System)
+            {
+                ApplicationThemeManager.ApplySystemTheme(false);
+                this.ApplyAccent();
+
+                return;
+            }
+
+            var applicationTheme = ApplicationTheme.Dark;
+
+            if (theme == AppTheme.Light)
+                applicationTheme = ApplicationTheme.Light;
+
+            ApplicationThemeManager.Apply(applicationTheme, WindowBackdropType.None, false);
+            this.ApplyAccent();
+        }
+
         public void SetColorBlind(bool colorBlind)
         {
             this.colorBlind = colorBlind;

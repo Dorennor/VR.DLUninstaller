@@ -51,29 +51,10 @@ namespace VR.BulkUninstaller.ViewModels
             ];
 
             // BCU Settings → General → Filtering: the same switches as the filter pane, as defaults.
-            this.FilterToggles =
-            [
-                new(Loc.Get("Set_F_HideMicrosoft"), () => this.Filters.HideMicrosoft, value => this.Filters.HideMicrosoft = value),
-                this.SourceToggle("Set_F_Unregistered", AppSource.Orphan),
-                new(Loc.Get("Set_F_SystemComponents"), () => this.Filters.ShowSystemComponents, value => this.Filters.ShowSystemComponents = value),
-                new(Loc.Get("Set_F_Protected"), () => this.Filters.ShowProtected, value => this.Filters.ShowProtected = value),
-                new(Loc.Get("Set_F_Tweaks"), () => this.Filters.ShowTweaks, value => this.Filters.ShowTweaks = value),
-                new(Loc.Get("Set_F_Updates"), () => this.Filters.ShowUpdates, value => this.Filters.ShowUpdates = value),
-                this.SourceToggle("Set_F_Features", AppSource.WindowsFeature),
-                this.SourceToggle("Set_F_Store", AppSource.Store),
-                new(Loc.Get("Set_F_Invalid"), () => this.Filters.ShowInvalid, value => this.Filters.ShowInvalid = value),
-            ];
+            this.FilterToggles = SettingToggles.ForFilters(this.Filters);
 
             // BCU "List view settings", also in the side pane.
-            this.ListViewToggles =
-            [
-                new(Loc.Get("ListView_Checkboxes"), () => this.Interface.UseCheckboxes, value => this.Interface.UseCheckboxes = value),
-                new(Loc.Get("ListView_Groups"), () => this.Interface.ShowGroups, value => this.Interface.ShowGroups = value),
-                new(Loc.Get("ListView_Certified"), () => this.Interface.HighlightCertified, value => this.Interface.HighlightCertified = value),
-                new(Loc.Get("ListView_Missing"), () => this.Interface.HighlightMissing, value => this.Interface.HighlightMissing = value),
-                new(Loc.Get("ListView_Special"), () => this.Interface.HighlightSpecial, value => this.Interface.HighlightSpecial = value),
-                new(Loc.Get("ListView_ColorBlind"), () => this.Interface.ColorBlindMode, value => this.Interface.ColorBlindMode = value),
-            ];
+            this.ListViewToggles = SettingToggles.ForListView(this.Interface);
 
             this.AskOptions =
             [
@@ -263,17 +244,6 @@ namespace VR.BulkUninstaller.ViewModels
             this.OnPropertyChanged(nameof(this.Scan));
             this.OnPropertyChanged(nameof(this.Uninstall));
             this.OnPropertyChanged(nameof(this.Leftovers));
-        }
-
-        private SettingToggle SourceToggle(string titleKey, AppSource source)
-        {
-            return new(Loc.Get(titleKey), () => !this.Filters.HiddenSources.Contains(source), value =>
-            {
-                this.Filters.HiddenSources.Remove(source);
-
-                if (!value)
-                    this.Filters.HiddenSources.Add(source);
-            });
         }
 
         private static T Copy<T>(T value)

@@ -709,4 +709,22 @@
   <data name="CopyPattern_Unescape_Tip" xml:space="preserve"><value>Перетворити \n, \t, \&quot; тощо на справжні переноси рядків, табуляції й лапки.</value></data>
   <data name="CopyPattern_Preview" xml:space="preserve"><value>Результат</value></data>
   <data name="CopyPattern_Copy" xml:space="preserve"><value>Копіювати</value></data>
+  <data name="Help_SetupWizard" xml:space="preserve"><value>Майстер налаштування…</value></data>
+  <data name="Setup_Title" xml:space="preserve"><value>Налаштування</value></data>
+  <data name="Setup_Page" xml:space="preserve"><value>Крок {0} з {1}</value></data>
+  <data name="Setup_Back" xml:space="preserve"><value>Назад</value></data>
+  <data name="Setup_Next" xml:space="preserve"><value>Далі</value></data>
+  <data name="Setup_Finish" xml:space="preserve"><value>Готово</value></data>
+  <data name="Setup_Skip" xml:space="preserve"><value>Пропустити</value></data>
+  <data name="Setup_Skip_Tip" xml:space="preserve"><value>Залишити поточні налаштування; усе можна змінити пізніше в Налаштуваннях.</value></data>
+  <data name="Setup_WelcomeTitle" xml:space="preserve"><value>Ласкаво просимо до Bulk Crap Uninstaller</value></data>
+  <data name="Setup_WelcomeText" xml:space="preserve"><value>Кілька виборів перед першим скануванням. Усе це можна змінити пізніше в Налаштуваннях (Ctrl+P).</value></data>
+  <data name="Setup_RestartNote" xml:space="preserve"><value>Нова мова застосується після перезапуску.</value></data>
+  <data name="Setup_ListTitle" xml:space="preserve"><value>Що показує список</value></data>
+  <data name="Setup_ListText" xml:space="preserve"><value>Деякі записи приховані за замовчуванням, бо їх видалення може зламати Windows чи інші програми. Показуйте їх, лише якщо знаєте, що це.</value></data>
+  <data name="Setup_IgnoreProtection" xml:space="preserve"><value>Дозволити видаляти захищені програми</value></data>
+  <data name="Setup_IgnoreProtection_Desc" xml:space="preserve"><value>BCU захищає драйвери, середовища виконання й частини Windows від видалення. Вмикайте, лише якщо треба прибрати щось із них.</value></data>
+  <data name="Setup_ViewTitle" xml:space="preserve"><value>Вигляд списку</value></data>
+  <data name="Setup_ViewText" xml:space="preserve"><value>Чекбокси чи звичайне виділення, групи і які програми мають кольорові назви.</value></data>
+  <data name="Setup_DoneText" xml:space="preserve"><value>Це все. «Готово» запускає сканування.</value></data>
 </root>

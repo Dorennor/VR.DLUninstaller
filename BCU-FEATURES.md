@@ -17,9 +17,9 @@ Order of work: UI + base first (everything below except real uninstall tests), t
 - [x] Runs as administrator (UAC prompt at start; manifest `requireAdministrator`, in every build since 2026-12-17).
 - [x] Splash/loading while the first scan runs (ours: progress text + core step).
 - [x] Window position, size and maximized state remembered.
-- [ ] First-start setup wizard (BCU FirstStartBox, 6 pages): language, show system components / protected / unregistered,
+- [x] First-start setup wizard (BCU FirstStartBox, 6 pages → ours 3): language, show system components / protected / unregistered,
       disable protection, checkboxes vs selection, groups, certificate highlighting, network options.
-      ours: a short first-run page with the same visibility choices (no network page).
+      ours: 1 look (language reopens the wizard in it, theme + accent previewed), 2 what the list shows + allow protected, 3 list look; no network page. Skip keeps defaults. Help → Setup wizard.
       User 2026-12-17: the first run must also offer language, accent colour and theme (as BCU did); later.
 - [x] Header: Settings and Appearance buttons removed (Settings is in Tools, Ctrl+P); theme / accent / language moved
       to Settings → Appearance (language asks to restart on save). User 2026-12-17.
@@ -181,7 +181,7 @@ Advanced operations:
 - [x] Backup: registry .reg export (setting), files to Recycle Bin. [x] BCU "Backup before leftover removal":
       Always / Ask each time / Never (registry export; folder setting).
 - [x] Simulation mode.
-- [ ] Leftover scanners — BCU core already runs all of them (keep): install location, uninstaller location, common
+- [x] Leftover scanners — BCU core already runs all of them (kept): install location, uninstaller location, common
       drive folders (AppData/ProgramData/Documents...), Prefetch, WER reports, specific uninstaller kinds,
       shortcuts, startup entries; registry: Software keys, uninstaller keys, registered applications, COM, AppCompat
       flags, audio policy, debug tracing, tracing, event log, firewall rules, heap leak detection, installer folders,
@@ -216,7 +216,7 @@ Advanced operations:
   [x] Uninstall from directory, [-] Troubleshoot uninstallation problems (dropped: Microsoft retired that troubleshooter; the .diagcab is not shipped),
   [x] Start Disk Cleanup (cleanmgr), [x] Install .NET 3.5 (DISM enable NetFx3, asks first), [x] Create a new restore point (frequency set to 0 only while it is made, then restored — BCU leaves it at 0),
   [x] Open "Programs and Features", [x] Open "System Recovery", [x] Settings (Ctrl+P).
-- Help: [ ] Open help, [ ] Start setup wizard, [-] Check for updates, [-] Submit feedback, [x] Reset settings,
+- Help: [ ] Open help, [x] Start setup wizard, [-] Check for updates, [-] Submit feedback, [x] Reset settings,
   [x] Uninstall this app (Inno unins000.exe), [x] About (version, licences), [x] Open debug window
   → ours: open logs folder.
 

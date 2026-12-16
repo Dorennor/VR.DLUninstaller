@@ -28,6 +28,7 @@ namespace VR.BulkUninstaller.ViewModels
         private readonly IDialogService dialogService;
         private readonly IPropertiesDialogService propertiesDialogService;
         private readonly ICopyPatternDialogService copyPatternDialogService;
+        private readonly ISetupDialogService setupDialogService;
         private readonly IUninstallListService listService;
         private readonly IAppExporter appExporter;
         private readonly ISystemTools systemTools;
@@ -158,6 +159,7 @@ namespace VR.BulkUninstaller.ViewModels
             IDialogService dialogService,
             IPropertiesDialogService propertiesDialogService,
             ICopyPatternDialogService copyPatternDialogService,
+            ISetupDialogService setupDialogService,
             IUninstallListService listService,
             IAppExporter appExporter,
             ISystemTools systemTools,
@@ -177,6 +179,7 @@ namespace VR.BulkUninstaller.ViewModels
             this.dialogService = dialogService;
             this.propertiesDialogService = propertiesDialogService;
             this.copyPatternDialogService = copyPatternDialogService;
+            this.setupDialogService = setupDialogService;
             this.listService = listService;
             this.appExporter = appExporter;
             this.systemTools = systemTools;
@@ -405,6 +408,25 @@ namespace VR.BulkUninstaller.ViewModels
 
             if (rescan)
                 await this.ReloadAsync();
+        }
+
+        /// <summary>
+        /// Help → Setup wizard (BCU "Start setup wizard"): the same pages as on the first run.
+        /// </summary>
+        [RelayCommand]
+        private void RunSetupWizard()
+        {
+            if (!this.setupDialogService.Show(false))
+            {
+                this.OnPropertyChanged(nameof(this.SelectedTheme));
+
+                return;
+            }
+
+            this.ApplyAppearanceFromSettings();
+            this.OnPropertyChanged(nameof(this.SelectedTheme));
+            this.RestoreFromSettings();
+            this.RefreshView();
         }
 
         /// <summary>
