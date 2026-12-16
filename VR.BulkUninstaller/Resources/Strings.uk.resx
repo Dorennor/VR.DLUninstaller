@@ -658,4 +658,13 @@
   <data name="Pane_ColorBlind" xml:space="preserve"><value>Кольори для дальтоніків</value></data>
   <data name="Pane_Checkboxes_Tip" xml:space="preserve"><value>Вибирати програми галочками. Вимкнено: операції діють на виділені рядки (Ctrl / Shift + клік).</value></data>
   <data name="Pane_Groups_Tip" xml:space="preserve"><value>Групувати список за колонкою, за якою він відсортований.</value></data>
+  <data name="Group_NoPublisher" xml:space="preserve"><value>Без видавця</value></data>
+  <data name="Group_NoVersion" xml:space="preserve"><value>Без версії</value></data>
+  <data name="Group_Version" xml:space="preserve"><value>Версія {0}</value></data>
+  <data name="Sources_None" xml:space="preserve"><value>Жодного</value></data>
+  <data name="Sources_None_Tip" xml:space="preserve"><value>Зняти всі джерела, щоб потім позначити лише потрібні</value></data>
+  <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + клік вибирає кілька джерел, Shift + клік — діапазон; клік по галочці вибраного джерела діє на всі вибрані.</value></data>
+  <data name="Sources_All_Tip" xml:space="preserve"><value>Позначити всі джерела</value></data>
+  <data name="Sources_Invert_Tip" xml:space="preserve"><value>Інвертувати: позначені джерела стають знятими й навпаки</value></data>
+  <data name="Sources_Reset_Tip" xml:space="preserve"><value>Скинути всі фільтри до типових</value></data>
 </root>

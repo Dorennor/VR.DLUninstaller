@@ -44,6 +44,8 @@ namespace VR.BulkUninstaller
             this.AttachHeaderMenu();
             this.AttachListInteraction();
             this.AttachListView();
+            this.AttachSourceSelection();
+            this.AttachAdaptiveHeader();
 
             this.Loaded += this.OnLoaded;
             this.StateChanged += this.OnStateChanged;

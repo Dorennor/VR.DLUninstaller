@@ -658,4 +658,13 @@
   <data name="Pane_ColorBlind" xml:space="preserve"><value>Color-blind colors</value></data>
   <data name="Pane_Checkboxes_Tip" xml:space="preserve"><value>Select apps with check boxes. Off: operations act on the selected rows (Ctrl / Shift + click).</value></data>
   <data name="Pane_Groups_Tip" xml:space="preserve"><value>Group the list by the column it is sorted by.</value></data>
+  <data name="Group_NoPublisher" xml:space="preserve"><value>No publisher</value></data>
+  <data name="Group_NoVersion" xml:space="preserve"><value>No version</value></data>
+  <data name="Group_Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="Sources_None" xml:space="preserve"><value>None</value></data>
+  <data name="Sources_None_Tip" xml:space="preserve"><value>Uncheck every source, then check only the ones you need</value></data>
+  <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + click picks several sources, Shift + click a range; a check box click on a picked source then applies to all picked ones.</value></data>
+  <data name="Sources_All_Tip" xml:space="preserve"><value>Check every source</value></data>
+  <data name="Sources_Invert_Tip" xml:space="preserve"><value>Invert: checked sources become unchecked and the other way round</value></data>
+  <data name="Sources_Reset_Tip" xml:space="preserve"><value>Reset all filters to the defaults</value></data>
 </root>

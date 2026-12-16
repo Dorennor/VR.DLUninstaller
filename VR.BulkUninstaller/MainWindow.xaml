@@ -582,9 +582,13 @@
         </Menu>
 
         <!--  Header: stats on the left, toolbar on the right.  -->
-        <DockPanel Grid.Row="2" Margin="20,0,20,16">
+        <DockPanel
+            x:Name="HeaderBar"
+            Grid.Row="2"
+            Margin="20,0,20,16">
             <!--  Toolbar (BCU's icon strip): main actions with text, the rest icon-only with a tooltip.  -->
             <StackPanel
+                x:Name="HeaderToolbar"
                 VerticalAlignment="Center"
                 DockPanel.Dock="Right"
                 Orientation="Horizontal">
@@ -594,8 +598,8 @@
                     Style="{StaticResource FlatButton}"
                     ToolTip="{helpers:Tr Rescan_Tip}">
                     <StackPanel Orientation="Horizontal">
-                        <ui:SymbolIcon Margin="0,0,8,0" Symbol="ArrowClockwise24" />
-                        <TextBlock Text="{helpers:Tr Rescan}" />
+                        <ui:SymbolIcon Symbol="ArrowClockwise24" />
+                        <TextBlock Margin="8,0,0,0" Text="{helpers:Tr Rescan}" />
                     </StackPanel>
                 </Button>
                 <Border
@@ -609,8 +613,8 @@
                     Style="{StaticResource FlatButton}"
                     ToolTip="{helpers:Tr Target_Menu}">
                     <StackPanel Orientation="Horizontal">
-                        <ui:SymbolIcon Margin="0,0,8,0" Symbol="Target24" />
-                        <TextBlock Text="{helpers:Tr Tb_Target}" />
+                        <ui:SymbolIcon Symbol="Target24" />
+                        <TextBlock Margin="8,0,0,0" Text="{helpers:Tr Tb_Target}" />
                     </StackPanel>
                 </Button>
                 <Button
@@ -619,8 +623,8 @@
                     Style="{StaticResource FlatButton}"
                     ToolTip="{helpers:Tr Tb_Uninstall_Tip}">
                     <StackPanel Orientation="Horizontal">
-                        <ui:SymbolIcon Margin="0,0,8,0" Symbol="Delete24" />
-                        <TextBlock Text="{helpers:Tr Op_Uninstall}" />
+                        <ui:SymbolIcon Symbol="Delete24" />
+                        <TextBlock Margin="8,0,0,0" Text="{helpers:Tr Op_Uninstall}" />
                     </StackPanel>
                 </Button>
                 <Button
@@ -629,8 +633,8 @@
                     Style="{StaticResource FlatButton}"
                     ToolTip="{helpers:Tr Tb_UninstallQuietly_Tip}">
                     <StackPanel Orientation="Horizontal">
-                        <ui:SymbolIcon Margin="0,0,8,0" Symbol="DeleteLines20" />
-                        <TextBlock Text="{helpers:Tr Op_UninstallQuietly}" />
+                        <ui:SymbolIcon Symbol="DeleteLines20" />
+                        <TextBlock Margin="8,0,0,0" Text="{helpers:Tr Op_UninstallQuietly}" />
                     </StackPanel>
                 </Button>
                 <Button
@@ -647,8 +651,8 @@
                     Style="{StaticResource FlatButton}"
                     ToolTip="{helpers:Tr Tb_Properties_Tip}">
                     <StackPanel Orientation="Horizontal">
-                        <ui:SymbolIcon Margin="0,0,8,0" Symbol="DocumentBulletList24" />
-                        <TextBlock Text="{helpers:Tr Op_Properties}" />
+                        <ui:SymbolIcon Symbol="DocumentBulletList24" />
+                        <TextBlock Margin="8,0,0,0" Text="{helpers:Tr Op_Properties}" />
                     </StackPanel>
                 </Button>
                 <Border
@@ -673,7 +677,7 @@
             </StackPanel>
 
             <!--  Stats: big numbers with small captions, split by hairlines.  -->
-            <StackPanel Orientation="Horizontal">
+            <StackPanel x:Name="HeaderStats" Orientation="Horizontal">
                 <StackPanel Margin="0,0,28,0">
                     <TextBlock Style="{StaticResource StatValue}">
                         <Run Text="{Binding ShownCount, Mode=OneWay}" />
@@ -943,21 +947,63 @@
                     <StackPanel>
                         <DockPanel>
                             <Button
-                                Margin="0,8,0,0"
-                                Padding="8,2"
+                                Margin="4,8,0,0"
+                                Padding="6,4"
                                 Command="{Binding ResetFiltersCommand}"
-                                Content="{helpers:Tr Reset}"
                                 DockPanel.Dock="Right"
-                                FontSize="12"
-                                Style="{StaticResource FlatButton}" />
+                                Style="{StaticResource FlatButton}"
+                                ToolTip="{helpers:Tr Sources_Reset_Tip}">
+                                <ui:SymbolIcon FontSize="14" Symbol="ArrowReset24" />
+                            </Button>
+                            <Button
+                                Margin="4,8,0,0"
+                                Padding="6,4"
+                                Command="{Binding InvertSourcesCommand}"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource FlatButton}"
+                                ToolTip="{helpers:Tr Sources_Invert_Tip}">
+                                <ui:SymbolIcon FontSize="14" Symbol="ArrowSwap24" />
+                            </Button>
+                            <Button
+                                Margin="4,8,0,0"
+                                Padding="6,4"
+                                Command="{Binding UncheckAllSourcesCommand}"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource FlatButton}"
+                                ToolTip="{helpers:Tr Sources_None_Tip}">
+                                <ui:SymbolIcon FontSize="14" Symbol="CheckboxUnchecked24" />
+                            </Button>
+                            <Button
+                                Margin="0,8,0,0"
+                                Padding="6,4"
+                                Command="{Binding CheckAllSourcesCommand}"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource FlatButton}"
+                                ToolTip="{helpers:Tr Sources_All_Tip}">
+                                <ui:SymbolIcon FontSize="14" Symbol="CheckboxChecked24" />
+                            </Button>
                             <TextBlock
                                 Margin="6,14,0,6"
                                 Style="{StaticResource PaneHeader}"
-                                Text="{helpers:Tr Sources}" />
+                                Text="{helpers:Tr Sources}"
+                                ToolTip="{helpers:Tr Sources_Multi_Tip}" />
                         </DockPanel>
-                        <ItemsControl ItemsSource="{Binding SourceFilters}">
+                        <!--  Ctrl / Shift + click picks several sources; a check box click on a picked one applies to all (MainWindow.Sources.cs).  -->
+                        <ItemsControl
+                            x:Name="SourceList"
+                            ItemsSource="{Binding SourceFilters}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate DataType="{x:Type vm:SourceFilterViewModel}">
+                                    <Border CornerRadius="4">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                        <Setter Property="Background" Value="{DynamicResource RowSelectedBrush}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
                                     <CheckBox IsChecked="{Binding IsChecked}" Tag="{Binding Brush}">
                                         <CheckBox.Style>
                                             <Style BasedOn="{StaticResource FilterRow}" TargetType="CheckBox">
@@ -978,6 +1024,7 @@
                                             <TextBlock Text="{Binding Name}" />
                                         </DockPanel>
                                     </CheckBox>
+                                    </Border>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>

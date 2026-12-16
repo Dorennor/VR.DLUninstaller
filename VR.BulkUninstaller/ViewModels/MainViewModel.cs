@@ -432,6 +432,59 @@ namespace VR.BulkUninstaller.ViewModels
             this.ApplyQuickFilter(QuickFilter.Default);
         }
 
+        /// <summary>
+        /// Unchecks every source, so one or two can then be checked alone.
+        /// </summary>
+        [RelayCommand]
+        private void CheckAllSources()
+        {
+            this.SetSourcesChecked(this.SourceFilters, true);
+        }
+
+        [RelayCommand]
+        private void UncheckAllSources()
+        {
+            this.SetSourcesChecked(this.SourceFilters, false);
+        }
+
+        [RelayCommand]
+        private void InvertSources()
+        {
+            this.isRestoringFilters = true;
+
+            try
+            {
+                foreach (var filter in this.SourceFilters)
+                    filter.IsChecked = !filter.IsChecked;
+            }
+            finally
+            {
+                this.isRestoringFilters = false;
+            }
+
+            this.OnFilterChanged();
+        }
+
+        /// <summary>
+        /// Checks or unchecks several sources with one list refresh.
+        /// </summary>
+        public void SetSourcesChecked(IEnumerable<SourceFilterViewModel> filters, bool value)
+        {
+            this.isRestoringFilters = true;
+
+            try
+            {
+                foreach (var filter in filters)
+                    filter.IsChecked = value;
+            }
+            finally
+            {
+                this.isRestoringFilters = false;
+            }
+
+            this.OnFilterChanged();
+        }
+
         [RelayCommand]
         private void OpenInstallFolder(AppItemViewModel? app)
         {

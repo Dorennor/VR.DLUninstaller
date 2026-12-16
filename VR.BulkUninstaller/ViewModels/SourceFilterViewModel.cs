@@ -18,6 +18,12 @@ namespace VR.BulkUninstaller.ViewModels
         [ObservableProperty]
         private int count;
 
+        /// <summary>
+        /// Picked with Ctrl / Shift + click; a check box click on a picked source then applies to all picked ones.
+        /// </summary>
+        [ObservableProperty]
+        private bool isSelected;
+
         public SourceFilterViewModel(AppSource source)
         {
             this.Source = source;

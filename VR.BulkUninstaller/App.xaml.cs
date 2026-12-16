@@ -23,6 +23,7 @@ namespace VR.BulkUninstaller
         protected override void OnStartup(StartupEventArgs e)
         {
             this.DispatcherUnhandledException += OnUnhandledException;
+            WindowFit.Register();
             base.OnStartup(e);
 
             var services = new ServiceCollection();

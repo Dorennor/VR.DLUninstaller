@@ -13,12 +13,24 @@ namespace VR.BulkUninstaller.Helpers
         private const long MB = 1024L * 1024;
         private const long GB = 1024 * MB;
 
+        private static readonly HashSet<string> CompanySuffixes = new(StringComparer.OrdinalIgnoreCase)
+        {
+            "Inc", "Incorporated", "Corp", "Corporation", "Co", "Company", "Ltd", "Limited", "LLC", "GmbH", "AG", "SA", "SAS",
+            "BV", "AB", "Oy", "SRL", "Pty", "PLC", "LP", "KG", "S", "A",
+        };
+
         public static string Get(AppItemViewModel app, string sortPath)
         {
             switch (sortPath)
             {
                 case "Name":
                     return GetInitial(app.Name);
+
+                case "Publisher":
+                    return GetCompany(app.Publisher);
+
+                case "Version":
+                    return GetMajorVersion(app.Version);
 
                 case "SizeBytes":
                     return GetSizeRange(app.App.SizeBytes);
@@ -42,6 +54,34 @@ namespace VR.BulkUninstaller.Helpers
                 return "#";
 
             return char.ToUpper(text[0], CultureInfo.CurrentCulture).ToString();
+        }
+
+        /// <summary>
+        /// BCU-style company key: "ASUSTeK COMPUTER INC." and "ASUSTek Computer Inc." land in one group.
+        /// </summary>
+        private static string GetCompany(string publisher)
+        {
+            var words = publisher.Split([' ', ',', '.'], StringSplitOptions.RemoveEmptyEntries).ToList();
+
+            while (words.Count > 1 && CompanySuffixes.Contains(words[^1]))
+                words.RemoveAt(words.Count - 1);
+
+            if (words.Count == 0)
+                return Loc.Get("Group_NoPublisher");
+
+            var name = string.Join(' ', words).ToLower(CultureInfo.CurrentCulture);
+
+            return CultureInfo.CurrentCulture.TextInfo.ToTitleCase(name);
+        }
+
+        private static string GetMajorVersion(string version)
+        {
+            var major = new string([.. version.Trim().TakeWhile(char.IsDigit)]);
+
+            if (major.Length == 0)
+                return Loc.Get("Group_NoVersion");
+
+            return Loc.Format("Group_Version", major);
         }
 
         private static string GetSizeRange(long? size)
