@@ -1,0 +1,43 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="NOTICE" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Solution Items/Documentation/">
+    <File Path="Documentation/Project_Context.md" />
+    <File Path="Documentation/BCU_Features.md" />
+    <File Path="Documentation/BCU_Origin.md" />
+    <File Path="Documentation/Plan.md" />
+    <File Path="Documentation/Analysis.md" />
+  </Folder>
+  <Folder Name="/Solution Items/Licenses/">
+    <File Path="Licenses/BCU-Licence.txt" />
+    <File Path="Licenses/BCU-NOTICE.txt" />
+  </Folder>
+  <Folder Name="/Core (from BCU)/">
+    <Project Path="VR.Dlu.Core/VR.Dlu.Core.csproj" />
+    <Project Path="VR.Dlu.Core.Tools/VR.Dlu.Core.Tools.csproj" />
+    <Project Path="VR.Dlu.Core.Shared/VR.Dlu.Core.Shared.shproj" />
+  </Folder>
+  <Folder Name="/Core (from BCU)/Helpers/">
+    <Project Path="VR.Dlu.Helpers.Automatizer/VR.Dlu.Helpers.Automatizer.csproj" />
+    <Project Path="VR.Dlu.Helpers.Oculus/VR.Dlu.Helpers.Oculus.csproj" />
+    <Project Path="VR.Dlu.Helpers.Script/VR.Dlu.Helpers.Script.csproj" />
+    <Project Path="VR.Dlu.Helpers.Steam/VR.Dlu.Helpers.Steam.csproj" />
+    <Project Path="VR.Dlu.Helpers.StoreApps/VR.Dlu.Helpers.StoreApps.csproj" />
+    <Project Path="VR.Dlu.Helpers.UniversalUninstaller/VR.Dlu.Helpers.UniversalUninstaller.csproj" />
+    <Project Path="VR.Dlu.Helpers.WindowsUpdate/VR.Dlu.Helpers.WindowsUpdate.csproj" />
+  </Folder>
+  <Folder Name="/Core (from BCU)/ThirdParty/">
+    <Project Path="VR.Dlu.ThirdParty.ObjectListView/VR.Dlu.ThirdParty.ObjectListView.csproj" />
+  </Folder>
+  <Project Path="VR.Dlu.Models/VR.Dlu.Models.csproj" />
+  <Project Path="VR.Dlu.Interfaces/VR.Dlu.Interfaces.csproj" />
+  <Project Path="VR.Dlu.Services/VR.Dlu.Services.csproj" />
+  <Project Path="VR.Dlu.ViewModels/VR.Dlu.ViewModels.csproj" />
+  <Project Path="VR.Dlu.UI/VR.Dlu.UI.csproj" />
+  <Project Path="VR.Dlu.Cli/VR.Dlu.Cli.csproj" />
+  <Project Path="VR.Dlu.Tests/VR.Dlu.Tests.csproj" />
+</Solution>

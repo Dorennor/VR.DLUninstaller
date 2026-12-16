@@ -1,22 +1,23 @@
-# BCU Reforged — project context
+# DLU — project context
 
 Own rework of Bulk Crap Uninstaller (БЦУ = BCU) on .NET 10 WPF + WPF-UI, built on BCU's own core.
-Repo `Dorennor/VR.BcuReforged` (was `VR.BulkUninstaller`). App "BCU Reforged" (exe `BCU Reforged.exe`, console
-`BCUR-console.exe`), forged-steel octagon icon (tools/IconGen). User decisions 2026-12-17: personal test rework for now,
+Name (final, user 2026-12-17): **DLU — Dorennor's Leftovers Uninstaller** (exe `DLU.exe`, console `DLU-console.exe`,
+projects `VR.Dlu.*`; was "VR Bulk Uninstaller", then "BCU Reforged"). GitHub repo still `Dorennor/VR.BulkUninstaller`
+(rename to `VR.Dlu` with the local folder at push time). Icon: new concepts in tools/IconGen/Concepts.cs, user picks one. User decisions 2026-12-17: personal test rework for now,
 always credit the original (About, Help → Credits, NOTICE, README, headers of changed BCU files); later maybe a proper
 fork of BCU + upstream PRs in a separate repo (following the author's docs/standards/icons there).
 
 ## Current status and next steps (resume here)
 
-2026-12-17 restructure: solution `VR.BcuReforged.slnx`, projects split like Universal Backup Tool (see README "Solution
-layout"); the needed BCU projects are ordinary solution projects `VR.BcuReforged.Core*` / `.Helpers.*` /
+2026-12-17 restructure: solution `VR.Dlu.slnx`, projects split like Universal Backup Tool (see README "Solution
+layout"); the needed BCU projects are ordinary solution projects `VR.Dlu.Core*` / `.Helpers.*` /
 `.ThirdParty.ObjectListView` (BCU code inside unchanged in namespaces and style; see Documentation/BCU_Origin.md) and
 build with plain `dotnet build` (COM references replaced by late binding); everything else of BCU's source was removed. Scan after the restructure: same 671 apps incl. Steam, Store,
 Windows updates. Build + analyzers clean, 165 tests pass.
 Next for the BCU code (user, 2026-12-17): cover it with tests as far as possible, then refresh it step by step into our
 conventions until it is ours like the rest.
 - WAITING FOR THE USER: they run their formatter and check everything; only then push and make the repo public
-  (rename the GitHub repo to VR.BcuReforged at the same time).
+  (rename the GitHub repo to VR.Dlu at the same time).
 - Then: deep practical testing (real uninstalls with our own Inno test app), our own features/improvements (first the
   ones already noted: Plan.md stage 3 scanners, Steam module, ...), then more.
 - Lost on 2026-12-17 by the restructure (my mistake): the user's dev Settings.json/Default.bcul/Logs that lived in the
@@ -43,7 +44,7 @@ data, parallel merge scoring and the NSIS byte search; Windows updates load sepa
 
 Small known issues: "Оновлення Windows" is cut in the filter pane (Ukrainian); size units stay MB/GB in Ukrainian.
 
-Working notes: strings live in VR.BcuReforged.ViewModels/Resources/Strings(.uk).resx (XAML `{helpers:Tr Key}`, code
+Working notes: strings live in VR.Dlu.ViewModels/Resources/Strings(.uk).resx (XAML `{helpers:Tr Key}`, code
 `Loc.Get/Format`); column layout keys = attached `helpers:ColumnLayout.Key`. Screenshots for checks: copy the output
 folder to a temp folder with `{"SetupDone": true}` Settings.json, run it there, CopyFromScreen. Close only the app
 instance you started.
@@ -51,19 +52,19 @@ instance you started.
 ## Build & layout
 
 ```
-dotnet build VR.BcuReforged.slnx -p:EnforceCodeStyleInBuild=true
-dotnet test VR.BcuReforged.Tests
+dotnet build VR.Dlu.slnx -p:EnforceCodeStyleInBuild=true
+dotnet test VR.Dlu.Tests
 ```
 
-- BCU code: `VR.BcuReforged.Core` (UninstallTools), `.Core.Tools` (KlocTools), `.Core.Shared` (HelperTools shared
+- BCU code: `VR.Dlu.Core` (UninstallTools), `.Core.Tools` (KlocTools), `.Core.Shared` (HelperTools shared
   project + `BcuCode.props`: their settings, imported last in each of their csproj; analyzers off), `.Helpers.*` (exes
   keep BCU file names: the core starts them by name), `.ThirdParty.ObjectListView`; base upstream 30da6093 (v6.3).
   `.editorconfig` has a section turning our rules off for them. See Documentation/BCU_Origin.md.
-- `VR.BcuReforged.Models` → `Interfaces` → `Services` → `ViewModels` (WPF library: ICollectionView grouping, brushes,
-  WPF-UI symbols) → `UI` (WinExe "BCU Reforged", self-contained win-x64, NOT single-file: the core finds its helper
+- `VR.Dlu.Models` → `Interfaces` → `Services` → `ViewModels` (WPF library: ICollectionView grouping, brushes,
+  WPF-UI symbols) → `UI` (WinExe "DLU", self-contained win-x64, NOT single-file: the core finds its helper
   exes next to itself). The UI project references the BCU helper exe projects so they are built and copied next to it,
-  plus `VR.BcuReforged.Cli` (BCUR-console.exe). Models reference VR.BcuReforged.Core (InstalledApp wraps BCU's entry).
-- `VR.BcuReforged.Tests` — NUnit; references Services, ViewModels and Cli.
+  plus `VR.Dlu.Cli` (DLU-console.exe). Models reference VR.Dlu.Core (InstalledApp wraps BCU's entry).
+- `VR.Dlu.Tests` — NUnit; references Services, ViewModels and Cli.
 - Root Directory.Build.props holds TFM/version for all projects; BcuCode.props adds the BCU-code settings.
 - Release manifest = requireAdministrator.
 

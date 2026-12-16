@@ -1,0 +1,16 @@
+namespace VR.Dlu.Models.Enums
+{
+    /// <summary>
+    /// Why a Properties tab has nothing to show.
+    /// </summary>
+    public enum PropertyPageProblem
+    {
+        None,
+        NoUninstaller,
+        UninstallerMissing,
+        MsiUninstaller,
+        NotInRegistry,
+        NoCertificate,
+        Failed,
+    }
+}

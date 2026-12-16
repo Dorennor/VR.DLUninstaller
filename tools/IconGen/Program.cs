@@ -1,4 +1,4 @@
-// Renders the BCU Reforged icon: BCU's octagon (a nod to the original) as dark forged steel with an ember rim and a
+// Renders the DLU icon: BCU's octagon (a nod to the original) as dark forged steel with an ember rim and a
 // glowing B; sparks at large sizes. WPF, written as a multi-size .ico (PNG frames) plus a 256 px preview PNG.
 // Usage: dotnet run -- <out.ico> <preview.png> [title.png] [sheet.png]
 using System.Globalization;
@@ -8,6 +8,16 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
 int[] sizes = [16, 20, 24, 32, 40, 48, 64, 128, 256];
+
+// "concepts <sheet.png>": every new concept at a few sizes, dark and light background, one row each (A, B, C).
+if (args[0] == "concepts")
+{
+    File.WriteAllBytes(args[1], ConceptSheet(args[2]));
+    Console.WriteLine("ok");
+
+    return;
+}
+
 var frames = sizes.Select(size => (Size: size, Png: Render(size))).ToList();
 
 using (var ico = new BinaryWriter(File.Create(args[0])))
@@ -162,4 +172,49 @@ static byte[] Encode(Visual visual, int px, int? height = null)
     encoder.Save(stream);
 
     return stream.ToArray();
+}
+
+static byte[] RenderConcept(int px, char concept)
+{
+    var visual = new DrawingVisual();
+
+    using (var dc = visual.RenderOpen())
+        Concepts.Paint(dc, px, px <= 32, concept);
+
+    return Encode(visual, px);
+}
+
+static byte[] ConceptSheet(string concepts)
+{
+    int[] shown = [256, 64, 48, 32, 24, 16];
+    var half = shown.Sum() + (16 * (shown.Length + 1));
+    var rowHeight = 256 + 32;
+    var visual = new DrawingVisual();
+
+    using (var dc = visual.RenderOpen())
+    {
+        for (var row = 0; row < concepts.Length; row++)
+        {
+            for (var side = 0; side < 2; side++)
+            {
+                var background = Color.FromRgb(0x20, 0x20, 0x20);
+
+                if (side == 1)
+                    background = Color.FromRgb(0xF3, 0xF3, 0xF3);
+
+                var left = side * half;
+                dc.DrawRectangle(new SolidColorBrush(background), null, new Rect(left, row * rowHeight, half, rowHeight));
+                var x = left + 16.0;
+
+                foreach (var size in shown)
+                {
+                    var image = BitmapFrame.Create(new MemoryStream(RenderConcept(size, concepts[row])));
+                    dc.DrawImage(image, new Rect(x, (row * rowHeight) + 16 + ((256 - size) / 2), size, size));
+                    x += size + 16;
+                }
+            }
+        }
+    }
+
+    return Encode(visual, half * 2, rowHeight * concepts.Length);
 }

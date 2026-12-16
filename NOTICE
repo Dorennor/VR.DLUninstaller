@@ -1,4 +1,4 @@
-BCU Reforged
+DLU
 A personal, unofficial rework of Bulk Crap Uninstaller: a new WPF interface on its core.
 
 This product includes Bulk Crap Uninstaller
@@ -8,7 +8,7 @@ This product includes Bulk Crap Uninstaller
   its NOTICE is kept in Licenses/BCU-NOTICE.txt. Both are shipped next to the program as BCU-Licence.txt and BCU-NOTICE.txt.
 Files of the BCU source changed here carry a notice in their header; the list is in Documentation/BCU_Origin.md.
 
-This is NOT an official release of Bulk Crap Uninstaller. Please do not report problems with BCU Reforged to the
+This is NOT an official release of Bulk Crap Uninstaller. Please do not report problems with DLU to the
 Bulk Crap Uninstaller project.
 
 Other components:
@@ -19,4 +19,4 @@ Other components:
   Microsoft troubleshooters (Resources\*.diagcab: "Program Install and Uninstall", shipped by BCU, and
   "Show or hide updates", wushowhide) - (c) Microsoft Corporation, signed by Microsoft, unmodified
   ObjectListView - GPL-3.0-or-later, (c) 2006-2015 Phillip Piper; bundled by BCU and used only by its separate
-    UniversalUninstaller.exe helper (VR.BcuReforged.ThirdParty.ObjectListView, licence text in its source headers)
+    UniversalUninstaller.exe helper (VR.Dlu.ThirdParty.ObjectListView, licence text in its source headers)
