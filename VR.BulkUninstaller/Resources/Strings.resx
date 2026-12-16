@@ -736,4 +736,8 @@
   <data name="Help_Open" xml:space="preserve"><value>Open help</value></data>
   <data name="Wizard_Concurrent" xml:space="preserve"><value>Several at once</value></data>
   <data name="Wizard_Concurrent_Tip" xml:space="preserve"><value>Run up to {0} quiet uninstallers at the same time (ones with their own window still go one by one). Same as Settings → Uninstalling.</value></data>
+  <data name="Col_DisplayIcon" xml:space="preserve"><value>Display icon</value></data>
+  <data name="Col_DateSource" xml:space="preserve"><value>Install date source</value></data>
+  <data name="DateSource_Reported" xml:space="preserve"><value>Installer</value></data>
+  <data name="DateSource_FileTime" xml:space="preserve"><value>File times</value></data>
 </root>

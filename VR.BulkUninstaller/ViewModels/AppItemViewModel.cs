@@ -169,6 +169,13 @@ namespace VR.BulkUninstaller.ViewModels
 
         public string Comment => this.App.Comment;
 
+        public string DisplayIcon => this.App.DisplayIcon;
+
+        /// <summary>
+        /// Where the install date comes from: what the installer wrote, or the creation time of the files.
+        /// </summary>
+        public string InstallDateSourceText => GetInstallDateSourceText(this.App.InstallDateSource);
+
         /// <summary>
         /// "2" or "1 of 2" when some autostart entries are disabled; empty without any.
         /// </summary>
@@ -239,6 +246,17 @@ namespace VR.BulkUninstaller.ViewModels
                 return RowHighlight.Special;
 
             return RowHighlight.None;
+        }
+
+        private static string GetInstallDateSourceText(InstallDateSource source)
+        {
+            if (source == InstallDateSource.Reported)
+                return Loc.Get("DateSource_Reported");
+
+            if (source == InstallDateSource.FileTime)
+                return Loc.Get("DateSource_FileTime");
+
+            return Loc.Get("Unknown");
         }
 
         private static string GetInstallDateDetails(InstalledApp app)

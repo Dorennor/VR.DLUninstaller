@@ -736,4 +736,8 @@
   <data name="Help_Open" xml:space="preserve"><value>Відкрити довідку</value></data>
   <data name="Wizard_Concurrent" xml:space="preserve"><value>Кілька одночасно</value></data>
   <data name="Wizard_Concurrent_Tip" xml:space="preserve"><value>Запускати до {0} тихих деінсталяторів одночасно (ті, що мають власне вікно, все одно йдуть по одному). Те саме, що Налаштування → Видалення.</value></data>
+  <data name="Col_DisplayIcon" xml:space="preserve"><value>Іконка (шлях)</value></data>
+  <data name="Col_DateSource" xml:space="preserve"><value>Джерело дати встановлення</value></data>
+  <data name="DateSource_Reported" xml:space="preserve"><value>Інсталятор</value></data>
+  <data name="DateSource_FileTime" xml:space="preserve"><value>Час створення файлів</value></data>
 </root>

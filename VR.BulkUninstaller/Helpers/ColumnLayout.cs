@@ -21,7 +21,7 @@ namespace VR.BulkUninstaller.Helpers
         [
             "InstallFolder", "UninstallCommand", "RegistryKey", "QuietCommand", "UninstallerKind", "Architecture", "Startup",
             "Certificate", "Integrity", "SystemComponent", "Protected", "ProductCode", "AboutUrl", "InstallSource",
-            "UninstallerLocation", "ModifyCommand", "Comment", "Note",
+            "UninstallerLocation", "ModifyCommand", "Comment", "Note", "DisplayIcon", "DateSource",
         ];
 
         private static readonly HashSet<string> AlwaysVisible = ["Name"];

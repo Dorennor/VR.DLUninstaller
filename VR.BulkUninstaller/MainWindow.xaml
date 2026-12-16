@@ -1999,6 +1999,21 @@
                                     helpers:ColumnLayout.Key="Comment"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
+                                    Width="220"
+                                    Binding="{Binding DisplayIcon, Mode=OneWay}"
+                                    ElementStyle="{StaticResource CellTextSecondary}"
+                                    Header="{helpers:Tr Col_DisplayIcon}"
+                                    helpers:ColumnLayout.Key="DisplayIcon"
+                                    IsReadOnly="True" />
+                                <DataGridTextColumn
+                                    Width="150"
+                                    Binding="{Binding InstallDateSourceText, Mode=OneWay}"
+                                    ElementStyle="{StaticResource CellTextSecondary}"
+                                    Header="{helpers:Tr Col_DateSource}"
+                                    helpers:ColumnFilter.IsEnabled="True"
+                                    helpers:ColumnLayout.Key="DateSource"
+                                    IsReadOnly="True" />
+                                <DataGridTextColumn
                                     Width="200"
                                     Binding="{Binding Note, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
