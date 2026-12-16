@@ -1,0 +1,59 @@
+# Code from the original Bulk Crap Uninstaller
+
+BCU Reforged is built on [Bulk Crap Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller) (BCU) by
+Marcin Szeniak. Licence: Apache License 2.0 — [Licenses/BCU-Licence.txt](../Licenses/BCU-Licence.txt) and
+[Licenses/BCU-NOTICE.txt](../Licenses/BCU-NOTICE.txt), both shipped next to the program.
+
+Base: upstream commit `30da609384c98ba6e35c6530129541ea4ff3970a` (v6.3).
+
+## Where it lives in our solution
+
+The BCU projects we use are ordinary projects of `VR.BcuReforged.slnx` (solution folder "Core (from BCU)"):
+
+| Our project | Original | Output | Role |
+| --- | --- | --- | --- |
+| `VR.BcuReforged.Core` | `UninstallTools` | `VR.BcuReforged.Core.dll` | Finds installed apps, runs uninstallers, searches leftovers, startup entries, uninstall lists. |
+| `VR.BcuReforged.Core.Tools` | `KlocTools` | `VR.BcuReforged.Core.Tools.dll` | BCU's general helpers (registry, MSI, files, processes). |
+| `VR.BcuReforged.Core.Shared` | `HelperTools` (+ `GlobalAssemblyInfo.cs`, `app.manifest`) | compiled into each project | Logging, Win32 results, console output; `BcuCode.props` = shared settings of these projects. |
+| `VR.BcuReforged.Helpers.Oculus` | `OculusHelper` | `OculusHelper.exe` | Oculus apps. |
+| `VR.BcuReforged.Helpers.Script` | `ScriptHelper` | `ScriptHelper.exe` | Script-defined entries. |
+| `VR.BcuReforged.Helpers.Steam` | `SteamHelper` | `SteamHelper.exe` | Steam games. |
+| `VR.BcuReforged.Helpers.StoreApps` | `StoreAppHelper` | `StoreAppHelper.exe` | Microsoft Store apps. |
+| `VR.BcuReforged.Helpers.WindowsUpdate` | `WinUpdateHelper` | `WinUpdateHelper.exe` | Windows updates. |
+| `VR.BcuReforged.Helpers.Automatizer` | `UninstallerAutomatizer` | `UninstallerAutomatizer.exe` | Clicks through uninstaller windows. |
+| `VR.BcuReforged.Helpers.UniversalUninstaller` | `UniversalUninstaller` | `UniversalUninstaller.exe` | Removes apps that have no uninstaller (folder-only entries). |
+| `VR.BcuReforged.ThirdParty.ObjectListView` | `ObjectListView` | `ObjectListView.dll` | WinForms list control by Phillip Piper (GPL-3.0-or-later, see its headers), bundled by BCU; used only by `UniversalUninstaller.exe`. |
+| `VR.BcuReforged.Core/es.exe` | `es.exe` | `es.exe` | Everything command line 1.1.0.30 (voidtools, MIT): fast folder sizes when the Everything service runs. |
+
+The helper exes keep their original file names: the core starts them by name from its own folder, which is the app's
+output folder. Inside, the code keeps BCU's namespaces (`UninstallTools`, `Klocman`, ...) and style, so it can still
+be compared with upstream; our conventions and analyzers are off for it (`.editorconfig` section, `BcuCode.props`).
+
+Plan (user, 2026-12-17): cover this code with tests as far as possible, then refresh it step by step (our conventions,
+namespaces, nullable) until it is ours like the rest of the solution.
+
+## Left out (not used by BCU Reforged)
+
+BCU's WinForms program (`BulkCrapUninstaller`), `BCU-console` (ours is `VR.BcuReforged.Cli`), `BCU-launcher`, tests,
+`NBug_custom`, `NetSettingBinder`, `PortableSettingsProvider`, `SimpleTreeMap` (+ test app), the WinForms editors in
+`UninstallTools/Controls` and `UninstallTools/Dialogs`, the Microsoft install/uninstall troubleshooter (.diagcab:
+retired by Microsoft), the installer, docs and build scripts. They are all in the upstream repository.
+
+## Our changes (Apache-2.0 section 4b: every changed file says so in its header)
+
+| File | Change |
+| --- | --- |
+| All project files | Moved and renamed into our solution; shared settings from `BcuCode.props` (.NET 10, self-contained win-x64 helpers). |
+| `VR.BcuReforged.Core.csproj` | No COM reference, no ObjectListView / WinForms editors, no explicit Microsoft.VisualBasic package; ships `es.exe`. |
+| `UninstallTools/Factory/InfoAdders/FastSizeGenerator.cs` | `Scripting.FileSystemObject` late-bound instead of a COM reference. |
+| `UniversalUninstaller/TargetList.cs` (+ csproj) | The same for its folder sizes. |
+| `WinUpdateHelper/UpdateManager.cs` (+ csproj) | Windows Update Agent API late-bound instead of the WUApiLib COM reference; same calls. |
+| `KlocTools/IO/MsiTools.cs` | MSI component lookup built from the Installer registry data (faster scan). |
+| `KlocTools/Tools/RegistryTools.cs` | A unique temp file for each registry export (no clash with a running BCU). |
+| `UninstallTools/Factory/ApplicationUninstallerFactory.cs` | Duplicate candidates scored in parallel; timing trace. |
+| `UninstallTools/Factory/InfoAdders/InfoAdderManager.cs` | Time spent in each info adder traced. |
+| `UninstallTools/Factory/InfoAdders/UninstallerTypeAdder.cs` | NSIS marker found with a byte search. |
+| `UninstallTools/Junk/Confidence/ConfidenceCollection.cs` | `Add(ConfidenceRecord)` made public. |
+| `HelperTools` shared project | Also carries `GlobalAssemblyInfo.cs`; `BcuCode.props` replaces BCU's `Directory.Build.props`. |
+
+(File paths in the left column are the original BCU paths; in our solution they sit under the projects above.)

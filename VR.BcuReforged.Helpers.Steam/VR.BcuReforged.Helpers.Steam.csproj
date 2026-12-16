@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--  Modified in 2026 by Dorennor for BCU Reforged (a fork): moved and renamed into the BCU Reforged solution, shared settings from BcuCode.props.  -->
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<RootNamespace>SteamHelper</RootNamespace>
+		<AssemblyName>SteamHelper</AssemblyName>
+
+		<AssemblyTitle>Utility for discovering and uninstalling games and apps installed through Steam</AssemblyTitle>
+
+		<ApplicationIcon>steam.ico</ApplicationIcon>
+		<StartupObject>SteamHelper.Program</StartupObject>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\VR.BcuReforged.Core.Tools\VR.BcuReforged.Core.Tools.csproj" />
+	</ItemGroup>
+
+	<Import Project="..\VR.BcuReforged.Core.Shared\BcuCode.props" />
+</Project>

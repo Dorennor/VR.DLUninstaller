@@ -9,6 +9,7 @@
     <Import_RootNamespace>Klocman</Import_RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)GlobalAssemblyInfo.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)HelperTools.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)LogWriter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ResultWin32.cs" />

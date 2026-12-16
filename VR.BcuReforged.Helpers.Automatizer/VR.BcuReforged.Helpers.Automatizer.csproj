@@ -1,6 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--  Modified in 2026 by Dorennor for BCU Reforged (a fork): moved and renamed into the BCU Reforged solution, shared settings from BcuCode.props.  -->
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
+		<RootNamespace>UninstallerAutomatizer</RootNamespace>
+		<AssemblyName>UninstallerAutomatizer</AssemblyName>
 
 		<AssemblyTitle>Utility for automating uninstallers by simulating button presses</AssemblyTitle>
 
@@ -9,8 +12,8 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\KlocTools\KlocTools.csproj" />
-		<ProjectReference Include="..\UninstallTools\UninstallTools.csproj" />
+		<ProjectReference Include="..\VR.BcuReforged.Core.Tools\VR.BcuReforged.Core.Tools.csproj" />
+		<ProjectReference Include="..\VR.BcuReforged.Core\VR.BcuReforged.Core.csproj" />
 	</ItemGroup>
 
 
@@ -36,4 +39,6 @@
 	    <LastGenOutput>Localization.Designer.cs</LastGenOutput>
 	  </EmbeddedResource>
 	</ItemGroup>
+
+	<Import Project="..\VR.BcuReforged.Core.Shared\BcuCode.props" />
 </Project>

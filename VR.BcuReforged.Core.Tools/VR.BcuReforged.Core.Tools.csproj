@@ -1,7 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--  Modified in 2026 by Dorennor for BCU Reforged (a fork): moved and renamed into the BCU Reforged solution, shared settings from BcuCode.props.  -->
 	<PropertyGroup>
 		<OutputType>Library</OutputType>
 		<RootNamespace>Klocman</RootNamespace>
+		<AssemblyName>VR.BcuReforged.Core.Tools</AssemblyName>
 
 		<AssemblyTitle>Common utility methods</AssemblyTitle>
 	</PropertyGroup>
@@ -37,4 +39,6 @@
 	    <LastGenOutput>Resources.Designer.cs</LastGenOutput>
 	  </EmbeddedResource>
 	</ItemGroup>
+
+	<Import Project="..\VR.BcuReforged.Core.Shared\BcuCode.props" />
 </Project>
