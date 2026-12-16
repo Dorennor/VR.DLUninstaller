@@ -802,6 +802,16 @@ namespace VR.BulkUninstaller.ViewModels
 
         private void RefreshView()
         {
+            // A row left in edit mode by the grid (e.g. after a click on its check box) blocks Refresh.
+            if (this.AppsView is IEditableCollectionView editable)
+            {
+                if (editable.IsAddingNew)
+                    editable.CommitNew();
+
+                if (editable.IsEditingItem)
+                    editable.CommitEdit();
+            }
+
             this.AppsView.Refresh();
 
             var shown = this.AppsView.Cast<AppItemViewModel>().ToList();

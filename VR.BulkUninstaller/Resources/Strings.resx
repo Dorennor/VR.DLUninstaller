@@ -624,4 +624,8 @@
   <data name="Backup_AskTitle" xml:space="preserve"><value>Export registry entries first?</value></data>
   <data name="Backup_AskText" xml:space="preserve"><value>Save the checked registry entries to .reg files before removing them? Double-click such a file to bring the entries back.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Export</value></data>
+  <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>Uninstall the checked apps, or the selected one (Del)</value></data>
+  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Uninstall without the uninstallers&apos; own windows where possible (Shift+Del)</value></data>
+  <data name="Tb_Properties_Tip" xml:space="preserve"><value>Everything known about the selected app (Alt+Enter)</value></data>
+  <data name="Tb_Settings_Tip" xml:space="preserve"><value>Settings (Ctrl+P)</value></data>
 </root>

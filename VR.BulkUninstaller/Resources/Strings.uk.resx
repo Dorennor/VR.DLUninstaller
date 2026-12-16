@@ -624,4 +624,8 @@
   <data name="Backup_AskTitle" xml:space="preserve"><value>Спершу експортувати записи реєстру?</value></data>
   <data name="Backup_AskText" xml:space="preserve"><value>Зберегти позначені записи реєстру у .reg-файли перед видаленням? Подвійний клік по такому файлу поверне записи.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Експортувати</value></data>
+  <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>Видалити позначені програми або вибрану (Del)</value></data>
+  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Видалити без власних вікон деінсталяторів, де можливо (Shift+Del)</value></data>
+  <data name="Tb_Properties_Tip" xml:space="preserve"><value>Усе, що відомо про вибрану програму (Alt+Enter)</value></data>
+  <data name="Tb_Settings_Tip" xml:space="preserve"><value>Налаштування (Ctrl+P)</value></data>
 </root>

@@ -573,13 +573,15 @@
             </MenuItem>
         </Menu>
 
-        <!--  Header: stats on the left, rescan on the right (settings and appearance are in Tools → Settings).  -->
+        <!--  Header: stats on the left, toolbar on the right.  -->
         <DockPanel Grid.Row="2" Margin="20,0,20,16">
+            <!--  Toolbar (BCU's icon strip): main actions with text, the rest icon-only with a tooltip.  -->
             <StackPanel
                 VerticalAlignment="Center"
                 DockPanel.Dock="Right"
                 Orientation="Horizontal">
                 <Button
+                    Margin="4,0,0,0"
                     Command="{Binding ReloadCommand}"
                     Style="{StaticResource FlatButton}"
                     ToolTip="{helpers:Tr Rescan_Tip}">
@@ -587,6 +589,75 @@
                         <ui:SymbolIcon Margin="0,0,8,0" Symbol="ArrowClockwise24" />
                         <TextBlock Text="{helpers:Tr Rescan}" />
                     </StackPanel>
+                </Button>
+                <Border
+                    Width="1"
+                    Height="22"
+                    Margin="10,0,6,0"
+                    Background="{DynamicResource SurfaceBorderBrush}" />
+                <Button
+                    Margin="4,0,0,0"
+                    Command="{Binding UninstallByTargetCommand}"
+                    Style="{StaticResource FlatButton}"
+                    ToolTip="{helpers:Tr Target_Menu}">
+                    <ui:SymbolIcon Symbol="Target24" />
+                </Button>
+                <Button
+                    Margin="4,0,0,0"
+                    Command="{Binding UninstallTargetsCommand}"
+                    Style="{StaticResource FlatButton}"
+                    ToolTip="{helpers:Tr Tb_Uninstall_Tip}">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Margin="0,0,8,0" Symbol="Delete24" />
+                        <TextBlock Text="{helpers:Tr Op_Uninstall}" />
+                    </StackPanel>
+                </Button>
+                <Button
+                    Margin="4,0,0,0"
+                    Command="{Binding UninstallTargetsQuietlyCommand}"
+                    Style="{StaticResource FlatButton}"
+                    ToolTip="{helpers:Tr Tb_UninstallQuietly_Tip}">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Margin="0,0,8,0" Symbol="DeleteLines20" />
+                        <TextBlock Text="{helpers:Tr Op_UninstallQuietly}" />
+                    </StackPanel>
+                </Button>
+                <Button
+                    Margin="4,0,0,0"
+                    Command="{Binding ModifyCommand}"
+                    IsEnabled="{Binding CanModify}"
+                    Style="{StaticResource FlatButton}"
+                    ToolTip="{helpers:Tr Op_Modify}">
+                    <ui:SymbolIcon Symbol="Wrench24" />
+                </Button>
+                <Button
+                    Margin="4,0,0,0"
+                    Command="{Binding ShowPropertiesCommand}"
+                    Style="{StaticResource FlatButton}"
+                    ToolTip="{helpers:Tr Tb_Properties_Tip}">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Margin="0,0,8,0" Symbol="DocumentBulletList24" />
+                        <TextBlock Text="{helpers:Tr Op_Properties}" />
+                    </StackPanel>
+                </Button>
+                <Border
+                    Width="1"
+                    Height="22"
+                    Margin="10,0,6,0"
+                    Background="{DynamicResource SurfaceBorderBrush}" />
+                <Button
+                    Margin="4,0,0,0"
+                    Command="{Binding OpenSettingsCommand}"
+                    Style="{StaticResource FlatButton}"
+                    ToolTip="{helpers:Tr Tb_Settings_Tip}">
+                    <ui:SymbolIcon Symbol="Settings24" />
+                </Button>
+                <Button
+                    Margin="4,0,0,0"
+                    Command="{Binding ShowAboutCommand}"
+                    Style="{StaticResource FlatButton}"
+                    ToolTip="{helpers:Tr About_Title}">
+                    <ui:SymbolIcon Symbol="Info24" />
                 </Button>
             </StackPanel>
 
