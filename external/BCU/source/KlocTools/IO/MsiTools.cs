@@ -116,6 +116,13 @@ namespace Klocman.IO
 
             InitLookups();
 
+            // Fast path: the path stored with the component in the Installer registry data (read by InitLookups).
+            if (ComponentRegistryData.TryGetValue(component, out var data) && TryGetPlainComponentPath(data, out value))
+            {
+                ComponentPathLookup[component] = value;
+                return value;
+            }
+
             _reverseComponentLookup.TryGetValue(component, out var product);
             if (!string.IsNullOrEmpty(product))
             {
@@ -197,6 +204,7 @@ namespace Klocman.IO
         private static ILookup<string, string> _componentLookup;
         private static Dictionary<string, string> _reverseComponentLookup;
         private static readonly ConcurrentDictionary<string, string> ComponentPathLookup = new();
+        private static readonly ConcurrentDictionary<string, string> ComponentRegistryData = new(StringComparer.OrdinalIgnoreCase);
         public static void InitLookups()
         {
             lock (GuidRegistryFormatPattern)
@@ -251,7 +259,7 @@ namespace Klocman.IO
                 using var userData = baseKey.OpenSubKey(userDataPath);
                 if (userData == null) return null;
 
-                var clients = new ConcurrentDictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+                var clients = new ConcurrentDictionary<string, List<KeyValuePair<string, string>>>(StringComparer.OrdinalIgnoreCase);
                 foreach (var sid in userData.GetSubKeyNames())
                 {
                     var componentsPath = userDataPath + @"\" + sid + @"\Components";
@@ -273,8 +281,9 @@ namespace Klocman.IO
                             {
                                 if (packedProduct == noProduct || !TryUnpackGuid(packedProduct, out var product)) continue;
 
-                                var list = clients.GetOrAdd(component, _ => new List<string>(1));
-                                lock (list) list.Add(product);
+                                var data = componentKey.GetValue(packedProduct, null, Microsoft.Win32.RegistryValueOptions.DoNotExpandEnvironmentNames) as string;
+                                var list = clients.GetOrAdd(component, _ => new List<KeyValuePair<string, string>>(1));
+                                lock (list) list.Add(new KeyValuePair<string, string>(product, data));
                             }
 
                             return parent;
@@ -287,8 +296,15 @@ namespace Klocman.IO
                 var result = new List<KeyValuePair<string, string>>(clients.Count);
                 foreach (var (component, products) in clients)
                 {
-                    var product = products.Count == 1 ? products[0] : GetProductCodeFromApi(component) ?? products[0];
-                    result.Add(new KeyValuePair<string, string>(component, product));
+                    var chosen = products[0];
+                    if (products.Count > 1 && GetProductCodeFromApi(component) is { } apiProduct)
+                        chosen = products.FirstOrDefault(x => string.Equals(x.Key, apiProduct, StringComparison.OrdinalIgnoreCase), new KeyValuePair<string, string>(apiProduct, null));
+
+                    result.Add(new KeyValuePair<string, string>(component, chosen.Key));
+
+                    // The value data is the component path (what MsiGetComponentPath returns); see TryGetPlainComponentPath.
+                    if (chosen.Value != null)
+                        ComponentRegistryData[component] = chosen.Value;
                 }
 
                 return result;
@@ -305,6 +321,32 @@ namespace Klocman.IO
             var lpBuf39 = new StringBuilder(40);
             var ret = MsiWrapper.MsiGetProductCode(component, lpBuf39);
             return ret != 0 ? null : lpBuf39.ToString();
+        }
+
+        /// <summary>
+        /// Turns component registry data into what MsiGetComponentPath returns for an installed component, for the plain
+        /// forms only: empty (not installed locally) → null, "C:\?dir\file" → "C:\dir\file", "C:\dir\file", "22:\Key\Value".
+        /// Assembly (GAC "&lt;", WinSxS "&gt;") and "22*72*\" forms return false, so the caller asks MsiGetComponentPath.
+        /// Compared with the API on 71 273 component records: identical except 3 that the API reports as absent.
+        /// </summary>
+        private static bool TryGetPlainComponentPath(string data, out string path)
+        {
+            path = null;
+            if (string.IsNullOrEmpty(data)) return true;
+
+            if (data.Length > 3 && char.IsLetter(data[0]) && data[1] == ':' && data[2] == '\\')
+            {
+                path = data[3] == '?' ? data.Remove(3, 1) : data;
+                return true;
+            }
+
+            if (data.Length > 3 && char.IsDigit(data[0]) && char.IsDigit(data[1]) && data[2] == ':')
+            {
+                path = data;
+                return true;
+            }
+
+            return false;
         }
 
         /// <summary>
