@@ -144,21 +144,21 @@ Advanced operations:
 
 ### 4.1 Start
 - [x] Protected apps warning; skipped unless "Disable protection" (setting done).
-- [ ] Running processes check before uninstall (BCU ProcessWaiter): lists processes that use files in the app folders,
+- [x] Running processes check before uninstall (BCU ProcessWaiter): lists processes that use files in the app folders,
       Kill all / wait / ignore; Steam is never killed for Steam games.
 - [x] Uninstall wizard, BCU pages:
-  - [ ] Related applications ("you might also want to uninstall": updates, add-ons, other apps of the same
+  - [x] Related applications ("you might also want to uninstall": updates, add-ons, other apps of the same
         install folder/publisher — BCU RelatedUninstallerAdder), check to add.
-  - [~] Confirmation list: [ ] per app "Uninstall" and "Quiet" checkboxes, [ ] drag to reorder,
+  - [~] Confirmation list: [x] per app "Uninstall" and "Quiet" checkboxes, [ ] drag to reorder,
         [ ] "Intelligent sort" (simple deletes last, loud before quiet, updates/system/protected later, big first, MSI first).
-  - [ ] Running apps page (see above).
+  - [x] Running apps page (see above); goes on by itself when all are closed.
   - [~] Settings page: quiet, concurrent, restore point (have quiet + restore point toggles).
-  - [ ] Final page: summary (count, total size, quiet/concurrent/restore point flags, "files still used" warning),
+  - [~] Final page (ours: one summary line on the confirm step, count + size; flags are the toggles next to it): summary (count, total size, quiet/concurrent/restore point flags, "files still used" warning),
         "BEGIN UNINSTALLATION".
 - [x] Restore point (Ask/Always/Never), before/after commands, keep awake (done 2026-12-16).
 - [ ] "Ask to remove loud uninstallers from a quiet task" (setting): when quiet is requested but some apps have no
       quiet mode, ask whether to run them loud or drop them.
-- [ ] Uninstall lock: only one uninstall task at a time; main window locked while it runs (BCU hides it).
+- [x] Uninstall lock (ours: the wizard is modal): only one uninstall task at a time; main window locked while it runs (BCU hides it).
 
 ### 4.2 Progress window (BCU UninstallProgressWindow)
 - [x] List with status per app; [ ] Id column, [ ] Quiet column.
@@ -176,7 +176,7 @@ Advanced operations:
 - [x] List: item path, confidence, uninstaller name; preselect by confidence; hide bad confidence toggle.
 - [ ] Item context menu: Open (location), Copy to clipboard, Details (confidence reasons — we show reasons inline).
 - [ ] Export... the leftover list to a text file.
-- [ ] Running processes check before removing (files in use).
+- [x] Running processes check before removing (files in use).
 - [x] Order: commands first, startup/services next, then files and registry.
 - [x] Backup: registry .reg export (setting), files to Recycle Bin. [ ] BCU "Backup before leftover removal":
       Always ask / Never / Create automatically in directory — ours has the folder; add "ask" mode.
