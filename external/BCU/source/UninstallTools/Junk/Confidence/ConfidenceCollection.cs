@@ -59,7 +59,10 @@ namespace UninstallTools.Junk.Confidence
             _items.Add(new ConfidenceRecord(value));
         }
 
-        internal void Add(ConfidenceRecord value)
+        /// <summary>
+        /// Public so a host app can score its own junk results (VR.BulkUninstaller orphan search).
+        /// </summary>
+        public void Add(ConfidenceRecord value)
         {
             _items.Add(value);
         }
