@@ -28,5 +28,10 @@ namespace VR.BulkUninstaller.Core.Models.Settings
         /// Folder for the .reg backups; empty = the app's data folder.
         /// </summary>
         public string BackupDirectory { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Where Tools → Find orphaned folders looks (remembered between runs).
+        /// </summary>
+        public OrphanLocations OrphanLocations { get; set; } = OrphanLocations.All;
     }
 }

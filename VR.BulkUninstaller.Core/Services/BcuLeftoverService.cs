@@ -11,6 +11,7 @@ using VR.BulkUninstaller.Core.Models;
 using VR.BulkUninstaller.Core.Models.Enums;
 using VR.BulkUninstaller.Core.Models.Settings;
 using VR.BulkUninstaller.Core.Models.Storage;
+using VR.BulkUninstaller.Core.Services.Orphans;
 
 namespace VR.BulkUninstaller.Core.Services
 {
@@ -23,9 +24,12 @@ namespace VR.BulkUninstaller.Core.Services
         private readonly AppPaths appPaths;
         private readonly AppSettings settings;
         private readonly TimeProvider timeProvider;
+        private readonly ITextProvider texts;
 
-        public BcuLeftoverService(IProtectedPaths protectedPaths, AppPaths appPaths, AppSettings settings, TimeProvider timeProvider)
+        public BcuLeftoverService(IProtectedPaths protectedPaths, AppPaths appPaths, AppSettings settings, TimeProvider timeProvider,
+            ITextProvider texts)
         {
+            this.texts = texts;
             this.protectedPaths = protectedPaths;
             this.appPaths = appPaths;
             this.settings = settings;
@@ -38,14 +42,20 @@ namespace VR.BulkUninstaller.Core.Services
             return Task.Run(() => this.Find(targets, allApps, progress, cancellationToken), cancellationToken);
         }
 
-        public Task<LeftoverSearchResult> FindProgramFilesOrphansAsync(IReadOnlyList<InstalledApp> allApps, CancellationToken cancellationToken)
+        public Task<LeftoverSearchResult> FindOrphansAsync(IReadOnlyList<InstalledApp> allApps, OrphanLocations locations, CancellationToken cancellationToken)
         {
             return Task.Run(() =>
             {
-                // As BCU: only apps whose registry key still exists count as installed.
-                var installed = allApps.Select(app => app.Entry).Where(entry => entry.RegKeyStillExists()).ToList();
+                var junk = new List<IJunkResult>();
 
-                return this.ToResult(JunkManager.FindProgramFilesJunk(installed));
+                // As BCU: only apps whose registry key still exists count as installed.
+                if (locations.HasFlag(OrphanLocations.ProgramFiles))
+                    junk.AddRange(JunkManager.FindProgramFilesJunk([.. allApps.Select(app => app.Entry).Where(entry => entry.RegKeyStillExists())]));
+
+                var scanner = new OrphanFolderScanner(this.texts, cancellationToken);
+                junk.AddRange(scanner.Find([.. allApps.Select(app => app.Entry)], locations));
+
+                return this.ToResult(junk);
             }, cancellationToken);
         }
 
@@ -174,7 +184,8 @@ namespace VR.BulkUninstaller.Core.Services
 
                 items.Add(new(result)
                 {
-                    AppName = result.Application?.DisplayName ?? string.Empty,
+                    // Orphans belong to no app: they are grouped by where they were found.
+                    AppName = result.Application?.DisplayName ?? result.Source?.CategoryName ?? string.Empty,
                     Location = location,
                     Category = result.Source?.CategoryName ?? string.Empty,
                     Kind = GetKind(result),

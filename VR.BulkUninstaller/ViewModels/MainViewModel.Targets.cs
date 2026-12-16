@@ -67,12 +67,18 @@ namespace VR.BulkUninstaller.ViewModels
         }
 
         /// <summary>
-        /// BCU "Clean up Program Files": folders there that no installed app uses.
+        /// BCU "Clean up Program Files", extended: the user picks the locations (remembered), then reviews what was found.
         /// </summary>
         [RelayCommand]
-        private async Task CleanUpProgramFilesAsync()
+        private async Task FindOrphanedFoldersAsync()
         {
-            if (this.uninstallDialogService.RunProgramFilesCleanup(this.AllApps))
+            if (this.orphanScopeDialogService.Pick(this.Settings.Leftovers.OrphanLocations) is not { } locations)
+                return;
+
+            this.Settings.Leftovers.OrphanLocations = locations;
+            this.settingsStore.Save(this.Settings);
+
+            if (this.uninstallDialogService.RunOrphanCleanup(this.AllApps, locations))
                 await this.ReloadAsync();
         }
 

@@ -555,4 +555,26 @@
   <data name="Op_Manual" xml:space="preserve"><value>Uninstall manually</value></data>
   <data name="Summary_CleanupDone" xml:space="preserve"><value>Cleanup finished</value></data>
   <data name="Summary_NothingFound" xml:space="preserve"><value>No leftovers were found.</value></data>
+  <data name="Orphan_Title" xml:space="preserve"><value>Find orphaned folders</value></data>
+  <data name="Orphan_Menu" xml:space="preserve"><value>Find orphaned folders…</value></data>
+  <data name="Orphan_Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Orphan_Intro" xml:space="preserve"><value>Looks for folders left behind by removed programs. Nothing is removed without your review; files go to the Recycle Bin.</value></data>
+  <data name="Orphan_Cat_ProgramFiles" xml:space="preserve"><value>Program Files</value></data>
+  <data name="Orphan_Cat_ProgramData" xml:space="preserve"><value>ProgramData</value></data>
+  <data name="Orphan_Cat_AppDataRoaming" xml:space="preserve"><value>AppData\Roaming</value></data>
+  <data name="Orphan_Cat_AppDataLocal" xml:space="preserve"><value>AppData\Local</value></data>
+  <data name="Orphan_Cat_AppDataLocalLow" xml:space="preserve"><value>AppData\LocalLow</value></data>
+  <data name="Orphan_Cat_GameSaves" xml:space="preserve"><value>Game saves (Saved Games, My Games)</value></data>
+  <data name="Orphan_Cat_SteamLibraries" xml:space="preserve"><value>Steam libraries</value></data>
+  <data name="Orphan_Note_ProgramFiles" xml:space="preserve"><value>Program folders with no installed program (as in BCU).</value></data>
+  <data name="Orphan_Note_ProgramData" xml:space="preserve"><value>Shared data of programs. Only empty folders are checked for removal.</value></data>
+  <data name="Orphan_Note_AppDataRoaming" xml:space="preserve"><value>Your program settings. Only empty folders are checked; review the rest.</value></data>
+  <data name="Orphan_Note_AppDataLocal" xml:space="preserve"><value>Caches and local data. Only empty folders are checked; review the rest.</value></data>
+  <data name="Orphan_Note_AppDataLocalLow" xml:space="preserve"><value>Mostly game and browser-plugin data. Only empty folders are checked.</value></data>
+  <data name="Orphan_Note_GameSaves" xml:space="preserve"><value>Saves of games that are no longer installed. Never checked for removal.</value></data>
+  <data name="Orphan_Note_SteamLibraries" xml:space="preserve"><value>Game, workshop and shader-cache folders that no installed Steam game uses.</value></data>
+  <data name="Orphan_Reason_NoApp" xml:space="preserve"><value>No installed program has this name</value></data>
+  <data name="Orphan_Reason_Recent" xml:space="preserve"><value>Changed in the last 30 days: something may still use it</value></data>
+  <data name="Orphan_Reason_Saves" xml:space="preserve"><value>Game saves: review by hand</value></data>
+  <data name="Orphan_Reason_NoManifest" xml:space="preserve"><value>No installed Steam game uses this folder</value></data>
 </root>

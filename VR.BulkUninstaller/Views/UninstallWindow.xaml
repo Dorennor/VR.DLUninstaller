@@ -303,6 +303,7 @@
             <ListView
                 Background="Transparent"
                 BorderThickness="0"
+                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                 ItemContainerStyle="{StaticResource FlatListItem}"
                 ItemsSource="{Binding LeftoversView}"
                 MouseDoubleClick="OnLeftoverDoubleClick"

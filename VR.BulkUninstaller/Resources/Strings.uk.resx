@@ -555,4 +555,26 @@
   <data name="Op_Manual" xml:space="preserve"><value>Видалити вручну</value></data>
   <data name="Summary_CleanupDone" xml:space="preserve"><value>Очищення завершено</value></data>
   <data name="Summary_NothingFound" xml:space="preserve"><value>Залишків не знайдено.</value></data>
+  <data name="Orphan_Title" xml:space="preserve"><value>Пошук осиротілих папок</value></data>
+  <data name="Orphan_Menu" xml:space="preserve"><value>Пошук осиротілих папок…</value></data>
+  <data name="Orphan_Search" xml:space="preserve"><value>Шукати</value></data>
+  <data name="Orphan_Intro" xml:space="preserve"><value>Шукає папки, що залишилися від видалених програм. Нічого не видаляється без вашого перегляду; файли йдуть у Кошик.</value></data>
+  <data name="Orphan_Cat_ProgramFiles" xml:space="preserve"><value>Program Files</value></data>
+  <data name="Orphan_Cat_ProgramData" xml:space="preserve"><value>ProgramData</value></data>
+  <data name="Orphan_Cat_AppDataRoaming" xml:space="preserve"><value>AppData\Roaming</value></data>
+  <data name="Orphan_Cat_AppDataLocal" xml:space="preserve"><value>AppData\Local</value></data>
+  <data name="Orphan_Cat_AppDataLocalLow" xml:space="preserve"><value>AppData\LocalLow</value></data>
+  <data name="Orphan_Cat_GameSaves" xml:space="preserve"><value>Збереження ігор (Saved Games, My Games)</value></data>
+  <data name="Orphan_Cat_SteamLibraries" xml:space="preserve"><value>Бібліотеки Steam</value></data>
+  <data name="Orphan_Note_ProgramFiles" xml:space="preserve"><value>Папки програм без встановленої програми (як у БЦУ).</value></data>
+  <data name="Orphan_Note_ProgramData" xml:space="preserve"><value>Спільні дані програм. Для видалення позначаються лише порожні папки.</value></data>
+  <data name="Orphan_Note_AppDataRoaming" xml:space="preserve"><value>Налаштування програм. Позначаються лише порожні папки; решту перегляньте самі.</value></data>
+  <data name="Orphan_Note_AppDataLocal" xml:space="preserve"><value>Кеші та локальні дані. Позначаються лише порожні папки; решту перегляньте самі.</value></data>
+  <data name="Orphan_Note_AppDataLocalLow" xml:space="preserve"><value>Переважно дані ігор і плагінів браузерів. Позначаються лише порожні папки.</value></data>
+  <data name="Orphan_Note_GameSaves" xml:space="preserve"><value>Збереження ігор, яких уже немає. Ніколи не позначаються автоматично.</value></data>
+  <data name="Orphan_Note_SteamLibraries" xml:space="preserve"><value>Папки ігор, Workshop і кешу шейдерів, які не використовує жодна встановлена гра Steam.</value></data>
+  <data name="Orphan_Reason_NoApp" xml:space="preserve"><value>Жодна встановлена програма не має такої назви</value></data>
+  <data name="Orphan_Reason_Recent" xml:space="preserve"><value>Змінювалася за останні 30 днів: можливо, ще використовується</value></data>
+  <data name="Orphan_Reason_Saves" xml:space="preserve"><value>Збереження ігор: перегляньте вручну</value></data>
+  <data name="Orphan_Reason_NoManifest" xml:space="preserve"><value>Жодна встановлена гра Steam не використовує цю папку</value></data>
 </root>

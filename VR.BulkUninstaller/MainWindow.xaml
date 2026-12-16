@@ -510,7 +510,7 @@
                     </MenuItem.Icon>
                 </MenuItem>
                 <Separator />
-                <MenuItem Command="{Binding CleanUpProgramFilesCommand}" Header="{helpers:Tr ProgramFiles_Title}">
+                <MenuItem Command="{Binding FindOrphanedFoldersCommand}" Header="{helpers:Tr Orphan_Menu}">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="Broom24" />
                     </MenuItem.Icon>

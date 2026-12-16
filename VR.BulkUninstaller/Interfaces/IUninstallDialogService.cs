@@ -1,4 +1,5 @@
 using VR.BulkUninstaller.Core.Models;
+using VR.BulkUninstaller.Core.Models.Enums;
 
 namespace VR.BulkUninstaller.Interfaces
 {
@@ -16,8 +17,8 @@ namespace VR.BulkUninstaller.Interfaces
         bool RunManual(IReadOnlyList<InstalledApp> targets, IReadOnlyList<InstalledApp> allApps);
 
         /// <summary>
-        /// Clean up Program Files: folders there that belong to no installed app.
+        /// Orphaned folders (Program Files, data folders, saves, Steam libraries) that belong to no installed app.
         /// </summary>
-        bool RunProgramFilesCleanup(IReadOnlyList<InstalledApp> allApps);
+        bool RunOrphanCleanup(IReadOnlyList<InstalledApp> allApps, OrphanLocations locations);
     }
 }

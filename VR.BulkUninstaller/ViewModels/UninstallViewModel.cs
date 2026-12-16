@@ -168,13 +168,13 @@ namespace VR.BulkUninstaller.ViewModels
         }
 
         /// <summary>
-        /// BCU "Clean up Program Files": folders there that belong to no installed app.
+        /// BCU "Clean up Program Files", extended to data folders, game saves and Steam libraries.
         /// </summary>
-        public void InitializeProgramFilesCleanup(IReadOnlyList<InstalledApp> allApps)
+        public void InitializeOrphanCleanup(IReadOnlyList<InstalledApp> allApps, OrphanLocations locations)
         {
             this.allApps = allApps;
-            this.leftoversOnlySearch = _ => this.leftoverService.FindProgramFilesOrphansAsync(allApps, CancellationToken.None);
-            this.titleOverride = Loc.Get("ProgramFiles_Title");
+            this.leftoversOnlySearch = _ => this.leftoverService.FindOrphansAsync(allApps, locations, CancellationToken.None);
+            this.titleOverride = Loc.Get("Orphan_Title");
             this.OnPropertyChanged(nameof(this.Title));
         }
 

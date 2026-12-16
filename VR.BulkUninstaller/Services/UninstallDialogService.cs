@@ -3,6 +3,7 @@ using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
 
 using VR.BulkUninstaller.Core.Models;
+using VR.BulkUninstaller.Core.Models.Enums;
 using VR.BulkUninstaller.Interfaces;
 using VR.BulkUninstaller.ViewModels;
 using VR.BulkUninstaller.Views;
@@ -28,9 +29,9 @@ namespace VR.BulkUninstaller.Services
             return this.Show(viewModel => viewModel.InitializeManual(targets, allApps));
         }
 
-        public bool RunProgramFilesCleanup(IReadOnlyList<InstalledApp> allApps)
+        public bool RunOrphanCleanup(IReadOnlyList<InstalledApp> allApps, OrphanLocations locations)
         {
-            return this.Show(viewModel => viewModel.InitializeProgramFilesCleanup(allApps));
+            return this.Show(viewModel => viewModel.InitializeOrphanCleanup(allApps, locations));
         }
 
         private bool Show(Action<UninstallViewModel> initialize)

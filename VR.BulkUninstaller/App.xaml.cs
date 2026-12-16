@@ -58,6 +58,8 @@ namespace VR.BulkUninstaller
             services.AddSingleton<IStartupService, StartupService>();
             services.AddSingleton<IStartupManagerDialogService, StartupManagerDialogService>();
             services.AddSingleton<ITargetDialogService, TargetDialogService>();
+            services.AddSingleton<IOrphanScopeDialogService, OrphanScopeDialogService>();
+            services.AddSingleton<ITextProvider, LocTextProvider>();
             services.AddTransient<StartupManagerViewModel>();
             services.AddTransient<PropertiesViewModel>();
             services.AddSingleton<IFileTimes, FileTimes>();
