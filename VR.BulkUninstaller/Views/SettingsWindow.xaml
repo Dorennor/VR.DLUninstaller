@@ -433,6 +433,15 @@
                                 </StackPanel>
                             </DockPanel>
                         </Border>
+                        <Border Style="{StaticResource SettingCard}">
+                            <DockPanel>
+                                <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding Uninstall.IntelligentSort}" />
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_IntelligentSort}" />
+                                    <TextBlock Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_IntelligentSort_Desc}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
                         <TextBlock Style="{StaticResource SettingGroup}" Text="{helpers:Tr Set_GroupSafety}" />
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>

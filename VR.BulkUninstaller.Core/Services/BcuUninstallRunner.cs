@@ -18,11 +18,12 @@ namespace VR.BulkUninstaller.Core.Services
             this.settings = settings;
         }
 
-        public IUninstallSession Start(IReadOnlyList<InstalledApp> targets, bool preferQuiet)
+        public IUninstallSession Start(IReadOnlyList<UninstallRequest> requests)
         {
             var items = new List<UninstallTaskItem>();
+            var options = this.settings.Uninstall;
 
-            foreach (var app in targets)
+            foreach (var (app, wantQuiet) in requests)
             {
                 var entry = app.Entry;
                 var status = UninstallStatus.Waiting;
@@ -32,13 +33,20 @@ namespace VR.BulkUninstaller.Core.Services
                 else if (entry.IsProtected && !this.settings.Uninstall.IgnoreBcuProtection)
                     status = UninstallStatus.Protected;
 
-                var quiet = preferQuiet && entry.QuietUninstallPossible;
+                var quiet = wantQuiet && entry.QuietUninstallPossible;
                 items.Add(new(app, new BulkUninstallEntry(entry, quiet, status)));
             }
 
-            var configuration = new BulkUninstallConfiguration(false, preferQuiet, this.settings.Uninstall.Simulate, true, true);
+            var configuration = new BulkUninstallConfiguration(options.IgnoreBcuProtection, requests.Any(request => request.Quiet), options.Simulate,
+                options.KillStuckQuiet, options.RetryFailedQuiet);
             var task = UninstallManager.CreateBulkUninstallTask([.. items.Select(item => item.Entry)], configuration);
+
+            // As BCU: several at a time when allowed, but never two that show their own windows.
+            task.OneLoudLimit = options.OneLoudAtATime;
             task.ConcurrentUninstallerCount = 1;
+
+            if (options.RunConcurrently)
+                task.ConcurrentUninstallerCount = options.MaxConcurrent;
 
             var session = new BcuUninstallSession(task, items);
             task.Start();

@@ -591,4 +591,12 @@
   <data name="Processes_Waiting" xml:space="preserve"><value>Очікування закриття програм…</value></data>
   <data name="Processes_StillRunning" xml:space="preserve"><value>Продовжено, поки працювали: {0}</value></data>
   <data name="Processes_KillFailed" xml:space="preserve"><value>Не вдалося завершити {0}: {1}</value></data>
+  <data name="Wizard_RowQuiet" xml:space="preserve"><value>Тихо</value></data>
+  <data name="Wizard_RowLoud" xml:space="preserve"><value>Покаже своє вікно</value></data>
+  <data name="Wizard_RowLoud_Tip" xml:space="preserve"><value>Ця програма не має тихого деінсталятора: відкриється її власне вікно видалення, яке може ставити запитання.</value></data>
+  <data name="Wizard_LoudTitle" xml:space="preserve"><value>Не все можна видалити тихо</value></data>
+  <data name="Wizard_LoudNotice" xml:space="preserve"><value>Без тихого деінсталятора: {0}. Відкриються їхні власні вікна видалення; їх можна пропустити й видалити пізніше.</value></data>
+  <data name="Wizard_LeaveOutLoud" xml:space="preserve"><value>Не видаляти їх</value></data>
+  <data name="Set_IntelligentSort" xml:space="preserve"><value>Розумний порядок видалення</value></data>
+  <data name="Set_IntelligentSort_Desc" xml:space="preserve"><value>Спершу програми з власними вікнами, великі й MSI раніше, оновлення та прості видалення папок наприкінці (як у БЦУ).</value></data>
 </root>

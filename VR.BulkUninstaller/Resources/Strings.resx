@@ -591,4 +591,12 @@
   <data name="Processes_Waiting" xml:space="preserve"><value>Waiting for the programs to close…</value></data>
   <data name="Processes_StillRunning" xml:space="preserve"><value>Continued while still running: {0}</value></data>
   <data name="Processes_KillFailed" xml:space="preserve"><value>Could not end {0}: {1}</value></data>
+  <data name="Wizard_RowQuiet" xml:space="preserve"><value>Quiet</value></data>
+  <data name="Wizard_RowLoud" xml:space="preserve"><value>Shows its own window</value></data>
+  <data name="Wizard_RowLoud_Tip" xml:space="preserve"><value>This program has no quiet uninstaller: its own uninstall window will open and may ask questions.</value></data>
+  <data name="Wizard_LoudTitle" xml:space="preserve"><value>Not everything can run quietly</value></data>
+  <data name="Wizard_LoudNotice" xml:space="preserve"><value>Without a quiet uninstaller: {0}. Their own uninstall windows will open; you can leave them out and remove them later.</value></data>
+  <data name="Wizard_LeaveOutLoud" xml:space="preserve"><value>Leave them out</value></data>
+  <data name="Set_IntelligentSort" xml:space="preserve"><value>Smart uninstall order</value></data>
+  <data name="Set_IntelligentSort_Desc" xml:space="preserve"><value>Programs with their own windows first, big ones and MSI early, updates and simple folder deletes last (as BCU).</value></data>
 </root>

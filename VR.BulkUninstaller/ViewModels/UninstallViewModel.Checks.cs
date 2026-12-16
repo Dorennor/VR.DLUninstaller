@@ -6,6 +6,7 @@ using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using VR.BulkUninstaller.Core.Helpers;
 using VR.BulkUninstaller.Core.Models;
 using VR.BulkUninstaller.Core.Models.Enums;
 using VR.BulkUninstaller.Helpers;
@@ -32,11 +33,17 @@ namespace VR.BulkUninstaller.ViewModels
         [ObservableProperty]
         private bool hasIncludedRows = true;
 
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasLoudNotice))]
+        private string loudNotice = string.Empty;
+
         public ObservableCollection<AppItemViewModel> Related { get; } = [];
 
         public ObservableCollection<RunningProcess> RunningProcesses { get; } = [];
 
         public bool HasRelated => this.Related.Count > 0;
+
+        public bool HasLoudNotice => this.LoudNotice.Length > 0;
 
         public bool IsRunningAppsStep => this.Step == UninstallStep.RunningApps;
 
@@ -51,6 +58,9 @@ namespace VR.BulkUninstaller.ViewModels
             // The session reports by position, so the list must hold exactly what runs.
             foreach (var row in this.Rows.Except(included).ToList())
                 this.Rows.Remove(row);
+
+            if (this.settings.Uninstall.IntelligentSort)
+                this.SortRows();
 
             this.OnPropertyChanged(nameof(this.Title));
 
@@ -198,6 +208,37 @@ namespace VR.BulkUninstaller.ViewModels
             await next();
         }
 
+        [RelayCommand]
+        private void LeaveOutLoud()
+        {
+            foreach (var row in this.Rows.Where(row => !row.CanBeQuiet))
+                row.IsIncluded = false;
+        }
+
+        /// <summary>
+        /// The main toggle sets every row; a row can still be switched on its own afterwards.
+        /// </summary>
+        partial void OnPreferQuietChanged(bool value)
+        {
+            foreach (var row in this.Rows)
+                row.WantQuiet = value && row.CanBeQuiet;
+
+            this.UpdateConfirmSummary();
+        }
+
+        private void SortRows()
+        {
+            var order = UninstallOrder.Sort(this.Rows.Select(row => new UninstallRequest(row.App, row.WantQuiet)));
+
+            for (var index = 0; index < order.Count; index++)
+            {
+                var current = this.Rows.IndexOf(this.Rows.First(row => row.App == order[index].App));
+
+                if (current != index)
+                    this.Rows.Move(current, index);
+            }
+        }
+
         private void TryKill(RunningProcess process)
         {
             try
@@ -221,7 +262,10 @@ namespace VR.BulkUninstaller.ViewModels
         private void OnRowsChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             foreach (var row in e.NewItems?.OfType<UninstallRowViewModel>() ?? [])
+            {
+                row.WantQuiet = this.PreferQuiet && row.CanBeQuiet;
                 row.PropertyChanged += this.OnRowPropertyChanged;
+            }
 
             foreach (var row in e.OldItems?.OfType<UninstallRowViewModel>() ?? [])
                 row.PropertyChanged -= this.OnRowPropertyChanged;
@@ -231,7 +275,7 @@ namespace VR.BulkUninstaller.ViewModels
 
         private void OnRowPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(UninstallRowViewModel.IsIncluded))
+            if (e.PropertyName is nameof(UninstallRowViewModel.IsIncluded) or nameof(UninstallRowViewModel.WantQuiet))
                 this.UpdateConfirmSummary();
         }
 
@@ -248,6 +292,13 @@ namespace VR.BulkUninstaller.ViewModels
                 sizeText = "—";
 
             this.HasIncludedRows = included.Count > 0;
+
+            // BCU asks when a quiet task holds apps without a quiet uninstaller; here it is a notice with "leave them out".
+            var loud = included.Count(row => !row.CanBeQuiet);
+            this.LoudNotice = string.Empty;
+
+            if (this.PreferQuiet && loud > 0)
+                this.LoudNotice = Loc.Format("Wizard_LoudNotice", loud);
             this.ConfirmSummary = Loc.Format("Wizard_Summary", included.Count, sizeText);
         }
     }

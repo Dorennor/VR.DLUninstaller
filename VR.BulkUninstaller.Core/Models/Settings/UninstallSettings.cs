@@ -35,6 +35,11 @@ namespace VR.BulkUninstaller.Core.Models.Settings
         public bool OneLoudAtATime { get; set; } = true;
 
         /// <summary>
+        /// BCU "intelligent uninstaller sorting": loud first, simple deletes and updates last, big apps and MSI early.
+        /// </summary>
+        public bool IntelligentSort { get; set; } = true;
+
+        /// <summary>
         /// Keeps the PC awake while uninstallers run.
         /// </summary>
         public bool PreventSleep { get; set; } = true;

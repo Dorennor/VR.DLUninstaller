@@ -135,6 +135,11 @@ namespace VR.BulkUninstaller.Core.Models
         /// It has a real uninstaller to run (not just "delete the folder"); BCU's "uninstall from directory" runs these and
         /// removes the rest manually.
         /// </summary>
+        /// <summary>
+        /// BCU can run it without its own window (a quiet command, MSI, or an uninstaller BCU knows the switches of).
+        /// </summary>
+        public bool CanUninstallQuietly => this.Entry.QuietUninstallPossible;
+
         public bool HasRealUninstaller => this.Entry.UninstallPossible && this.Entry.UninstallerKind != UninstallerType.SimpleDelete;
     }
 }

@@ -49,10 +49,27 @@
                         DockPanel.Dock="Left"
                         IsChecked="{Binding IsIncluded}"
                         Visibility="{Binding DataContext.IsConfirmStep, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVisibility}}" />
+                    <!--  Confirm step: quiet on / off per app instead of the state pill.  -->
+                    <StackPanel
+                        VerticalAlignment="Center"
+                        DockPanel.Dock="Right"
+                        Visibility="{Binding DataContext.IsConfirmStep, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVisibility}}">
+                        <ui:ToggleSwitch
+                            Content="{helpers:Tr Wizard_RowQuiet}"
+                            IsChecked="{Binding WantQuiet}"
+                            Visibility="{Binding CanBeQuiet, Converter={StaticResource BoolToVisibility}}" />
+                        <TextBlock
+                            FontSize="12"
+                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                            Text="{helpers:Tr Wizard_RowLoud}"
+                            ToolTip="{helpers:Tr Wizard_RowLoud_Tip}"
+                            Visibility="{Binding CanBeQuiet, Converter={StaticResource InverseBoolToVisibility}}" />
+                    </StackPanel>
                     <Border
                         BorderBrush="{Binding StateBrush}"
                         DockPanel.Dock="Right"
-                        Style="{StaticResource Pill}">
+                        Style="{StaticResource Pill}"
+                        Visibility="{Binding DataContext.IsConfirmStep, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource InverseBoolToVisibility}}">
                         <StackPanel Orientation="Horizontal">
                             <ui:ProgressRing
                                 Width="12"
@@ -139,6 +156,40 @@
                 IsOpen="{Binding IsSimulation}"
                 Message="{helpers:Tr Wizard_SimText}"
                 Severity="Informational" />
+            <!--  BCU asks this in a message box; here it is a notice with the "leave them out" choice.  -->
+            <Border
+                Margin="0,0,0,12"
+                Padding="16,12"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource SurfaceBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                DockPanel.Dock="Top"
+                Visibility="{Binding HasLoudNotice, Converter={StaticResource BoolToVisibility}}">
+                <DockPanel>
+                    <Button
+                        Margin="12,0,0,0"
+                        VerticalAlignment="Center"
+                        Command="{Binding LeaveOutLoudCommand}"
+                        Content="{helpers:Tr Wizard_LeaveOutLoud}"
+                        DockPanel.Dock="Right"
+                        Style="{StaticResource FlatButton}" />
+                    <ui:SymbolIcon
+                        Margin="0,2,12,0"
+                        VerticalAlignment="Top"
+                        DockPanel.Dock="Left"
+                        Foreground="{DynamicResource AccentFillColorDefaultBrush}"
+                        Symbol="Info24" />
+                    <StackPanel>
+                        <TextBlock FontWeight="SemiBold" Text="{helpers:Tr Wizard_LoudTitle}" />
+                        <TextBlock
+                            Margin="0,2,0,0"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="{Binding LoudNotice}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
             <ui:InfoBar
                 Title="{helpers:Tr Wizard_ProtTitle}"
                 Margin="0,0,0,12"

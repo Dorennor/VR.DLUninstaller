@@ -258,7 +258,7 @@ namespace VR.BulkUninstaller.ViewModels
 
             this.Step = UninstallStep.Uninstalling;
 
-            this.session = this.runner.Start([.. this.Rows.Select(row => row.App)], this.PreferQuiet);
+            this.session = this.runner.Start([.. this.Rows.Select(row => new UninstallRequest(row.App, row.WantQuiet))]);
             this.session.Changed += this.OnSessionChanged;
             this.UpdateRows();
         }

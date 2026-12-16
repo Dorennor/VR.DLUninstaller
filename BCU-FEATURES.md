@@ -149,14 +149,14 @@ Advanced operations:
 - [x] Uninstall wizard, BCU pages:
   - [x] Related applications ("you might also want to uninstall": updates, add-ons, other apps of the same
         install folder/publisher — BCU RelatedUninstallerAdder), check to add.
-  - [~] Confirmation list: [x] per app "Uninstall" and "Quiet" checkboxes, [ ] drag to reorder,
-        [ ] "Intelligent sort" (simple deletes last, loud before quiet, updates/system/protected later, big first, MSI first).
+  - [~] Confirmation list: [x] per app "Uninstall" and [x] "Quiet" checkboxes, [ ] drag to reorder,
+        [x] "Intelligent sort" (setting, default on) (simple deletes last, loud before quiet, updates/system/protected later, big first, MSI first).
   - [x] Running apps page (see above); goes on by itself when all are closed.
   - [~] Settings page: quiet, concurrent, restore point (have quiet + restore point toggles).
   - [~] Final page (ours: one summary line on the confirm step, count + size; flags are the toggles next to it): summary (count, total size, quiet/concurrent/restore point flags, "files still used" warning),
         "BEGIN UNINSTALLATION".
 - [x] Restore point (Ask/Always/Never), before/after commands, keep awake (done 2026-12-16).
-- [ ] "Ask to remove loud uninstallers from a quiet task" (setting): when quiet is requested but some apps have no
+- [x] "Ask to remove loud uninstallers from a quiet task" (ours: notice on the confirm step with "Leave them out"): when quiet is requested but some apps have no
       quiet mode, ask whether to run them loud or drop them.
 - [x] Uninstall lock (ours: the wizard is modal): only one uninstall task at a time; main window locked while it runs (BCU hides it).
 

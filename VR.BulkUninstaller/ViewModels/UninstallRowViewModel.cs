@@ -29,6 +29,12 @@ namespace VR.BulkUninstaller.ViewModels
         [ObservableProperty]
         private bool isIncluded = true;
 
+        /// <summary>
+        /// Confirm step: run this one quietly (only offered when it can be).
+        /// </summary>
+        [ObservableProperty]
+        private bool wantQuiet;
+
         public UninstallRowViewModel(InstalledApp app)
         {
             this.App = app;
@@ -36,6 +42,8 @@ namespace VR.BulkUninstaller.ViewModels
         }
 
         public InstalledApp App { get; }
+
+        public bool CanBeQuiet => this.App.CanUninstallQuietly;
 
         public AppItemViewModel Display { get; }
 
