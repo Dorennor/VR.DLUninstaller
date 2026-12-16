@@ -52,16 +52,25 @@ Order of work: UI + base first (everything below except real uninstall tests), t
 - [x] Custom note (user's own note, edited from the context menu; stored per app)
 - ours extra: [x] Source badge, [x] Uninstaller location, [ ] Display icon, [ ] Install date source, [x] Comment,
   [x] Modify command.
-- [ ] "Auto-resize all columns" command.
+- [x] "Auto-resize all columns" command (View menu).
 - [x] Column chooser in the header context menu; layout + sort remembered.
 
 ### 2.2 Grouping and selection
 - [ ] Show items in groups (group by the sorted column, smart keys per column — BCU "UninstallerListUseGroups").
 - [~] Select using checkboxes (we always use checkboxes) — [ ] setting to switch to plain multi-selection like BCU.
-- [ ] Select all / Deselect all / Invert selection (BCU toolbar buttons).
-- [ ] Right-click on an unchecked row checks it (BCU) — decide; ours: right-click acts on the row under the mouse +
-      checked rows.
-- [ ] Type-to-find: typing letters jumps to the matching app (BCU SelectItemFromKeystroke).
+- [x] Select all / Deselect all / Invert selection (BCU toolbar buttons).
+- [x] Right-click: DECIDED (2026-12-17) — operations act on the checked apps; a right-click on an unchecked row acts on
+      that row alone without checking it (BCU checks it); nothing checked → the selected row(s).
+- [x] Type-to-find: typing letters jumps to the matching app (BCU SelectItemFromKeystroke).
+- [x] Double-click: setting (Settings → Interface): Check/uncheck (default), Uninstall (this row only), Open install
+      folder, Do nothing; [ ] Open properties once the Properties window exists.
+- [x] Menu (Apps) key opens the context menu; the context menu does not open when nothing is selected.
+- [x] Context menu items are enabled per selection (Modify/MSI only for one app with ModifyPath/product code; Open
+      folder / web page / Run only when known).
+
+### 2.2a Toolbar (BCU toolStrip, in this order)
+- [ ] Reload uninstallers | Select all, Deselect all, Invert selection | Uninstall by window/directory/file (target) |
+      Uninstall, Uninstall quietly, Modify | Properties | Settings, Help.
 
 ### 2.3 Colors / highlighting (BCU legend; setting "Highlight special uninstallers", "Highlight missing",
 "Highlight certified", color-blind palette)
@@ -101,31 +110,31 @@ Order of work: UI + base first (everything below except real uninstall tests), t
 
 Basic operations:
 - [x] Uninstall (Del) — via our wizard.
-- [ ] Uninstall quietly (Shift+Del).
-- [ ] Modify (runs the app's ModifyPath; enabled only for one app that has it).
-- [ ] Copy to clipboard: Full information (Ctrl+C), Program name, Product code/GUID, Full registry path,
-      Uninstall string, Advanced... (pattern window: `{PropertyName}` placeholders for every property, insert list,
+- [x] Uninstall quietly (Shift+Del).
+- [x] Modify (runs the app's ModifyPath; enabled only for one app that has it).
+- [x] Copy to clipboard: Full information (Ctrl+C), Program name, Product code/GUID, Full registry path,
+      Uninstall string; [ ] Advanced... (pattern window: `{PropertyName}` placeholders for every property, insert list,
       "Unescape" option, live preview, Copy all).
-- [ ] Open in Explorer: Install location, Uninstaller location, Source location (each enabled only when known).
-- [ ] Open web page (About URL).
-- [ ] Search online: Google, AlternativeTo, Slant, FossHub, SourceForge, GitHub, FileHippo.
+- [x] Open in Explorer: Install location, Uninstaller location, Source location (each enabled only when known).
+- [x] Open web page (About URL).
+- [x] Search online: Google, AlternativeTo, Slant, FossHub, SourceForge, GitHub, FileHippo.
 - [-] Rate... (see 2.6).
-- [ ] Run... submenu: the app's executables found in its folder (sorted best first), click starts one.
+- [x] Run... submenu: the app's executables found in its folder (sorted best first), click starts one.
 - [ ] Show properties (Alt+Enter) — Properties window (section 5).
-- [ ] Custom note... (one or many apps).
+- [x] Custom note... (one or many apps).
 - [ ] Include / Exclude (only while an uninstall list is active, section 2.4).
 
 Advanced operations:
 - [ ] Uninstall manually (Ctrl+Shift+Del) = leftover search + removal without running the uninstaller (for broken
       or missing uninstallers, unregistered apps).
-- [ ] MSI: Install or configure (/I), Uninstall (/X), Quiet uninstall (/X /qb) — "Uninstall using MsiExec" submenu,
+- [x] MSI: Install or configure (/I), Uninstall (/X), Quiet uninstall (/X /qb) — "Uninstall using MsiExec" submenu,
       one app with a product code.
-- [ ] Rename... (changes DisplayName in the registry; registered apps only; protected blocked unless protection is off).
-- [ ] Disable autostart (all autostart entries of the selected apps).
-- [ ] Delete registry key (uninstall entry only; confirmation; protected warning).
-- [ ] Create backup... (Ctrl+B) — export the uninstall registry keys to a .reg file.
-- [ ] Open key in Regedit (Ctrl+R).
-- [ ] Take ownership (submenu with the app's folders: takeown + icacls).
+- [x] Rename... (changes DisplayName in the registry; registered apps only; protected blocked unless protection is off).
+- [x] Disable autostart (all autostart entries of the selected apps).
+- [x] Delete registry key (uninstall entry only; confirmation; protected warning).
+- [x] Create backup... (Ctrl+B) — export the uninstall registry keys to a .reg file.
+- [x] Open key in Regedit (Ctrl+R).
+- [x] Take ownership (submenu with the app's folders: takeown + icacls).
 - [x] ours already: Open install folder, Open registry key (details pane buttons).
 
 ## 4. Uninstalling
@@ -187,7 +196,11 @@ Advanced operations:
       uninstall key), Certificate (signer details), plus startup entries; Copy to clipboard, Save to file...
       ours: our details pane stays; the window shows everything.
 
-## 6. Main menu (BCU menu bar) → our header "Menu" button
+## 6. Main menu (BCU menu bar) → a real menu bar under the title, 1:1 with BCU (user 2026-12-17: "усі ті менюшки теж
+   багацько опцій мають"); Basic / Advanced operations are disabled while nothing is selected.
+- [x] Menu bar exists (2026-12-17): File (Reload, Exit), View (panes, Search, Auto-resize columns), Selection (check all,
+      uncheck all, invert), Basic / Advanced operations (same items as the context menu), Tools (Settings). Items below
+      get added as their features land.
 - File: [x] Reload (F5), [ ] Open uninstall list (Ctrl+O), [ ] Export data of selected (XML; ours also JSON/CSV),
   [ ] Export to a batch uninstall script (.bat: quiet command if possible, else loud), [ ] Create PowerShell remove
   script for Store apps (.ps1), [x] Exit (Alt+F4).
@@ -216,7 +229,7 @@ Advanced operations:
 - [x] Scan sources, program folders, removable drives, auto-detect folders.
 - [x] Quiet / retry / kill stuck / click-through / daemon / concurrency / one loud / restore point / simulate /
       ignore protection / before+after commands / leftover options / protected folders.
-- [ ] Double-click action: Do nothing / Open properties / Uninstall (ours + Toggle check, Open folder).
+- [~] Double-click action: [x] Do nothing / Uninstall / Toggle check / Open folder, [ ] Open properties.
 - [ ] Interface: checkboxes vs selection, groups, highlight special / missing / certified, color-blind mode,
       [-] DPI-aware (WPF always is), [x] language.
 - [ ] Message boxes: "Search for junk after uninstalling" Ask/Always/Never (ours: on/off → add Ask),
@@ -230,9 +243,9 @@ Advanced operations:
 - [x] ours: theme/accent, protected folders with Vortex markers.
 
 ## 9. Keyboard shortcuts (BCU SetupHotkeys)
-- [x] F5 reload; [x] Ctrl+F search; [ ] F3 search; [ ] Ctrl+O open uninstall list; [ ] Alt+F4 exit (Windows does it);
-  [ ] Del uninstall; [ ] Shift+Del quiet uninstall; [ ] Ctrl+Shift+Del uninstall manually; [ ] Ctrl+C copy full info;
-  [ ] Alt+Enter properties; [ ] Ctrl+B registry backup; [ ] Ctrl+R open in Regedit; [ ] Ctrl+P settings;
+- [x] F5 reload; [x] Ctrl+F search; [x] F3 search; [ ] Ctrl+O open uninstall list; [x] Alt+F4 exit (Windows does it);
+  [x] Del uninstall; [x] Shift+Del quiet uninstall; [ ] Ctrl+Shift+Del uninstall manually; [x] Ctrl+C copy full info;
+  [ ] Alt+Enter properties; [x] Ctrl+B registry backup; [x] Ctrl+R open in Regedit; [x] Ctrl+P settings;
   ours: [ ] Space toggle check, [ ] Ctrl+A / Ctrl+Shift+A / Ctrl+I select all/none/invert, [x] Esc clears search.
 
 ## 10. Import / export formats

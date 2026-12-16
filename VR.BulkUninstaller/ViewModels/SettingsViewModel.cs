@@ -27,6 +27,7 @@ namespace VR.BulkUninstaller.ViewModels
             this.settings = settings;
             this.settingsStore = settingsStore;
 
+            this.Interface = Copy(settings.Interface);
             this.Scan = Copy(settings.Scan);
             this.Uninstall = Copy(settings.Uninstall);
             this.Leftovers = Copy(settings.Leftovers);
@@ -34,6 +35,14 @@ namespace VR.BulkUninstaller.ViewModels
             this.ProtectedFolders = [.. settings.ProtectedPaths];
             this.BuiltInProtected = [.. protectedPaths.BuiltIn.Select(pair => new BuiltInProtectedFolder(pair.Key, pair.Value,
                 !settings.DisabledBuiltInProtectedPaths.Contains(pair.Key, StringComparer.OrdinalIgnoreCase)))];
+
+            this.DoubleClickOptions =
+            [
+                new(DoubleClickAction.ToggleCheck, Loc.Get("DoubleClick_ToggleCheck")),
+                new(DoubleClickAction.Uninstall, Loc.Get("DoubleClick_Uninstall")),
+                new(DoubleClickAction.OpenInstallFolder, Loc.Get("DoubleClick_OpenFolder")),
+                new(DoubleClickAction.DoNothing, Loc.Get("DoubleClick_Nothing")),
+            ];
 
             this.RestorePointOptions =
             [
@@ -48,6 +57,10 @@ namespace VR.BulkUninstaller.ViewModels
                 new(LeftoverConfidence.Questionable, Loc.Get("Confidence_Questionable")),
             ];
         }
+
+        public InterfaceSettings Interface { get; }
+
+        public IReadOnlyList<ChoiceOption<DoubleClickAction>> DoubleClickOptions { get; }
 
         public ScanSettings Scan { get; }
 
@@ -119,6 +132,7 @@ namespace VR.BulkUninstaller.ViewModels
             this.Scan.CustomProgramFolders = [.. this.CustomProgramFolders];
             this.ScanChanged = JsonSerializer.Serialize(this.Scan) != JsonSerializer.Serialize(this.settings.Scan);
 
+            this.settings.Interface = this.Interface;
             this.settings.Scan = this.Scan;
             this.settings.Uninstall = this.Uninstall;
             this.settings.Leftovers = this.Leftovers;
@@ -139,6 +153,7 @@ namespace VR.BulkUninstaller.ViewModels
         [RelayCommand]
         private void ResetToDefaults()
         {
+            this.CopyInto(new InterfaceSettings(), this.Interface);
             this.CopyInto(new ScanSettings(), this.Scan);
             this.CopyInto(new UninstallSettings(), this.Uninstall);
             this.CopyInto(new LeftoverSettings(), this.Leftovers);
@@ -148,6 +163,7 @@ namespace VR.BulkUninstaller.ViewModels
                 item.IsEnabled = true;
 
             // The sections are plain objects: re-raise so every binding reads them again.
+            this.OnPropertyChanged(nameof(this.Interface));
             this.OnPropertyChanged(nameof(this.Scan));
             this.OnPropertyChanged(nameof(this.Uninstall));
             this.OnPropertyChanged(nameof(this.Leftovers));

@@ -166,6 +166,8 @@ namespace VR.BulkUninstaller.Core.Services
                 IsRegistered = entry.IsRegistered,
                 HasStartupEntries = entry.StartupEntries?.Any() == true,
                 AboutUrl = entry.AboutUrl ?? string.Empty,
+                AboutUri = entry.GetAboutUri(),
+                TrimmedName = entry.DisplayNameTrimmed ?? string.Empty,
                 InstallSource = entry.InstallSource ?? string.Empty,
                 ModifyPath = entry.ModifyPath ?? string.Empty,
                 UninstallerLocation = entry.UninstallerLocation ?? string.Empty,

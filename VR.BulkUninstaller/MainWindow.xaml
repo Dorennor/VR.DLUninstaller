@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:enums="clr-namespace:VR.BulkUninstaller.Core.Models.Enums;assembly=VR.BulkUninstaller.Core"
     xmlns:helpers="clr-namespace:VR.BulkUninstaller.Helpers"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:controls="clr-namespace:VR.BulkUninstaller.Controls"
@@ -27,21 +28,252 @@
             Command="{Binding FocusSearchCommand, RelativeSource={RelativeSource AncestorType=Window}}"
             Modifiers="Control" />
         <KeyBinding Key="F5" Command="{Binding ReloadCommand}" />
+        <KeyBinding
+            Key="F3"
+            Command="{Binding FocusSearchCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+        <KeyBinding
+            Key="P"
+            Command="{Binding OpenSettingsCommand}"
+            Modifiers="Control" />
     </ui:FluentWindow.InputBindings>
 
+    <ui:FluentWindow.Resources>
+        <!--  BCU "Basic operations": shared by the menu bar and the list's context menu (x:Shared=False gives each a copy).  -->
+        <x:Array
+            x:Key="BasicOperationItems"
+            x:Shared="False"
+            Type="{x:Type Control}">
+            <MenuItem
+                Command="{Binding UninstallTargetsCommand}"
+                Header="{helpers:Tr Op_Uninstall}"
+                InputGestureText="Del">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="Delete24" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem
+                Command="{Binding UninstallTargetsQuietlyCommand}"
+                Header="{helpers:Tr Op_UninstallQuietly}"
+                InputGestureText="Shift+Del">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="DeleteLines20" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem
+                Command="{Binding ModifyCommand}"
+                Header="{helpers:Tr Op_Modify}"
+                IsEnabled="{Binding CanModify}">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="Wrench24" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <Separator />
+            <MenuItem Header="{helpers:Tr Op_Copy}">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="Copy24" />
+                </MenuItem.Icon>
+                <MenuItem
+                    Command="{Binding CopyFullInfoCommand}"
+                    Header="{helpers:Tr Op_CopyFull}"
+                    InputGestureText="Ctrl+C" />
+                <MenuItem Command="{Binding CopyNameCommand}" Header="{helpers:Tr Op_CopyName}" />
+                <MenuItem
+                    Command="{Binding CopyProductCodeCommand}"
+                    Header="{helpers:Tr Op_CopyProductCode}"
+                    IsEnabled="{Binding CanCopyProductCode}" />
+                <MenuItem
+                    Command="{Binding CopyRegistryPathCommand}"
+                    Header="{helpers:Tr Op_CopyRegistryPath}"
+                    IsEnabled="{Binding CanUseRegistry}" />
+                <MenuItem Command="{Binding CopyUninstallStringCommand}" Header="{helpers:Tr Op_CopyUninstallString}" />
+            </MenuItem>
+            <MenuItem Header="{helpers:Tr Op_OpenInExplorer}">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="FolderOpen24" />
+                </MenuItem.Icon>
+                <MenuItem
+                    Command="{Binding OpenTargetInstallFoldersCommand}"
+                    Header="{helpers:Tr Op_OpenInstallFolder}"
+                    IsEnabled="{Binding CanOpenInstallFolder}" />
+                <MenuItem
+                    Command="{Binding OpenTargetUninstallerFoldersCommand}"
+                    Header="{helpers:Tr Op_OpenUninstallerFolder}"
+                    IsEnabled="{Binding CanOpenUninstallerFolder}" />
+                <MenuItem
+                    Command="{Binding OpenTargetSourceFoldersCommand}"
+                    Header="{helpers:Tr Op_OpenSourceFolder}"
+                    IsEnabled="{Binding CanOpenSourceFolder}" />
+            </MenuItem>
+            <MenuItem
+                Command="{Binding OpenWebPagesCommand}"
+                Header="{helpers:Tr Op_OpenWebPage}"
+                IsEnabled="{Binding CanOpenWebPage}">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="Globe24" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="{helpers:Tr Op_SearchOnline}">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="Search24" />
+                </MenuItem.Icon>
+                <MenuItem
+                    Command="{Binding SearchOnlineCommand}"
+                    CommandParameter="{x:Static enums:SearchSite.Google}"
+                    Header="Google" />
+                <MenuItem
+                    Command="{Binding SearchOnlineCommand}"
+                    CommandParameter="{x:Static enums:SearchSite.AlternativeTo}"
+                    Header="AlternativeTo" />
+                <MenuItem
+                    Command="{Binding SearchOnlineCommand}"
+                    CommandParameter="{x:Static enums:SearchSite.Slant}"
+                    Header="Slant" />
+                <Separator />
+                <MenuItem
+                    Command="{Binding SearchOnlineCommand}"
+                    CommandParameter="{x:Static enums:SearchSite.FossHub}"
+                    Header="FossHub" />
+                <MenuItem
+                    Command="{Binding SearchOnlineCommand}"
+                    CommandParameter="{x:Static enums:SearchSite.SourceForge}"
+                    Header="SourceForge" />
+                <MenuItem
+                    Command="{Binding SearchOnlineCommand}"
+                    CommandParameter="{x:Static enums:SearchSite.GitHub}"
+                    Header="GitHub" />
+                <MenuItem
+                    Command="{Binding SearchOnlineCommand}"
+                    CommandParameter="{x:Static enums:SearchSite.FileHippo}"
+                    Header="FileHippo" />
+            </MenuItem>
+            <MenuItem
+                Header="{helpers:Tr Op_Run}"
+                IsEnabled="{Binding HasExecutables}"
+                ItemsSource="{Binding TargetExecutables}"
+                Tag="Run">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="Play24" />
+                </MenuItem.Icon>
+                <MenuItem.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" />
+                    </DataTemplate>
+                </MenuItem.ItemTemplate>
+            </MenuItem>
+            <Separator />
+            <MenuItem Command="{Binding EditNoteCommand}" Header="{helpers:Tr Op_Note}">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="Note24" />
+                </MenuItem.Icon>
+            </MenuItem>
+        </x:Array>
+
+        <!--  BCU "Advanced operations".  -->
+        <x:Array
+            x:Key="AdvancedOperationItems"
+            x:Shared="False"
+            Type="{x:Type Control}">
+            <MenuItem Header="{helpers:Tr Op_MsiExec}" IsEnabled="{Binding CanUseMsiExec}">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="Box24" />
+                </MenuItem.Icon>
+                <MenuItem
+                    Command="{Binding RunMsiExecCommand}"
+                    CommandParameter="{x:Static enums:MsiAction.Configure}"
+                    Header="{helpers:Tr Op_MsiConfigure}" />
+                <MenuItem
+                    Command="{Binding RunMsiExecCommand}"
+                    CommandParameter="{x:Static enums:MsiAction.Uninstall}"
+                    Header="{helpers:Tr Op_MsiUninstall}" />
+                <MenuItem
+                    Command="{Binding RunMsiExecCommand}"
+                    CommandParameter="{x:Static enums:MsiAction.QuietUninstall}"
+                    Header="{helpers:Tr Op_MsiQuiet}" />
+            </MenuItem>
+            <MenuItem
+                Command="{Binding RenameCommand}"
+                Header="{helpers:Tr Op_Rename}"
+                IsEnabled="{Binding CanRename}">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="Rename24" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem
+                Command="{Binding DisableAutostartCommand}"
+                Header="{helpers:Tr Op_DisableAutostart}"
+                IsEnabled="{Binding CanDisableAutostart}">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="Power24" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <Separator />
+            <MenuItem
+                Command="{Binding DeleteRegistryKeysCommand}"
+                Header="{helpers:Tr Op_DeleteKey}"
+                IsEnabled="{Binding CanUseRegistry}">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="DismissCircle24" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem
+                Command="{Binding BackupRegistryCommand}"
+                Header="{helpers:Tr Op_Backup}"
+                InputGestureText="Ctrl+B"
+                IsEnabled="{Binding CanUseRegistry}">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="Save24" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem
+                Command="{Binding OpenTargetRegistryKeyCommand}"
+                Header="{helpers:Tr Op_Regedit}"
+                InputGestureText="Ctrl+R"
+                IsEnabled="{Binding CanUseRegistry}">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="Key24" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <Separator />
+            <MenuItem
+                Header="{helpers:Tr Op_TakeOwnership}"
+                IsEnabled="{Binding HasOwnershipFolders}"
+                ItemsSource="{Binding OwnershipFolders}"
+                Tag="Ownership">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="ShieldPerson20" />
+                </MenuItem.Icon>
+                <MenuItem.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" />
+                    </DataTemplate>
+                </MenuItem.ItemTemplate>
+            </MenuItem>
+        </x:Array>
+
+        <ContextMenu x:Key="AppListContextMenu" x:Shared="False">
+            <ContextMenu.ItemsSource>
+                <CompositeCollection>
+                    <CollectionContainer Collection="{StaticResource BasicOperationItems}" />
+                    <Separator />
+                    <CollectionContainer Collection="{StaticResource AdvancedOperationItems}" />
+                </CompositeCollection>
+            </ContextMenu.ItemsSource>
+        </ContextMenu>
+    </ui:FluentWindow.Resources>
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Border Grid.RowSpan="3" Background="{DynamicResource AppBackgroundBrush}" />
+        <Border Grid.RowSpan="4" Background="{DynamicResource AppBackgroundBrush}" />
 
         <!--  Soft accent glow behind the title bar and header.  -->
         <Border
             Grid.Row="0"
-            Grid.RowSpan="2"
+            Grid.RowSpan="3"
             Background="{DynamicResource AccentFillColorDefaultBrush}"
             IsHitTestVisible="False"
             Opacity="0.16">
@@ -55,8 +287,73 @@
 
         <ui:TitleBar Title="{Binding ApplicationTitle}" Grid.Row="0" />
 
+        <!--  Menu bar (BCU: File, View, Quick filters, Basic / Advanced operations, Tools, Help).  -->
+        <Menu
+            x:Name="MainMenu"
+            Grid.Row="1"
+            Margin="12,0,20,6"
+            Background="Transparent"
+            FontSize="13">
+            <MenuItem Header="{helpers:Tr Menu_File}">
+                <MenuItem
+                    Command="{Binding ReloadCommand}"
+                    Header="{helpers:Tr Menu_Reload}"
+                    InputGestureText="F5">
+                    <MenuItem.Icon>
+                        <ui:SymbolIcon Symbol="ArrowClockwise24" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator />
+                <MenuItem
+                    Click="OnExitClick"
+                    Header="{helpers:Tr Menu_Exit}"
+                    InputGestureText="Alt+F4" />
+            </MenuItem>
+            <MenuItem Header="{helpers:Tr Menu_View}">
+                <MenuItem
+                    Header="{helpers:Tr Pane_Filters}"
+                    IsCheckable="True"
+                    IsChecked="{Binding ShowFilterPane}" />
+                <MenuItem
+                    Header="{helpers:Tr Pane_Details}"
+                    IsCheckable="True"
+                    IsChecked="{Binding ShowDetailsPane}" />
+                <Separator />
+                <MenuItem
+                    Command="{Binding FocusSearchCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                    Header="{helpers:Tr Menu_Search}"
+                    InputGestureText="Ctrl+F" />
+                <MenuItem Click="OnAutoResizeColumnsClick" Header="{helpers:Tr Menu_AutoResize}" />
+            </MenuItem>
+            <MenuItem Header="{helpers:Tr Menu_Selection}">
+                <MenuItem Command="{Binding CheckAllShownCommand}" Header="{helpers:Tr CheckAllShown}" />
+                <MenuItem Command="{Binding UncheckAllCommand}" Header="{helpers:Tr UncheckAll}" />
+                <MenuItem Command="{Binding InvertChecksCommand}" Header="{helpers:Tr InvertChecks}" />
+            </MenuItem>
+            <MenuItem
+                Header="{helpers:Tr Menu_BasicOps}"
+                IsEnabled="{Binding HasTargets}"
+                ItemsSource="{StaticResource BasicOperationItems}"
+                SubmenuOpened="OnOperationsMenuOpened" />
+            <MenuItem
+                Header="{helpers:Tr Menu_AdvancedOps}"
+                IsEnabled="{Binding HasTargets}"
+                ItemsSource="{StaticResource AdvancedOperationItems}"
+                SubmenuOpened="OnOperationsMenuOpened" />
+            <MenuItem Header="{helpers:Tr Menu_Tools}">
+                <MenuItem
+                    Command="{Binding OpenSettingsCommand}"
+                    Header="{helpers:Tr Settings}"
+                    InputGestureText="Ctrl+P">
+                    <MenuItem.Icon>
+                        <ui:SymbolIcon Symbol="Settings24" />
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+        </Menu>
+
         <!--  Header: stats on the left, actions and appearance on the right.  -->
-        <DockPanel Grid.Row="1" Margin="20,0,20,16">
+        <DockPanel Grid.Row="2" Margin="20,0,20,16">
             <StackPanel
                 VerticalAlignment="Center"
                 DockPanel.Dock="Right"
@@ -181,7 +478,7 @@
             </StackPanel>
         </DockPanel>
 
-        <Grid Grid.Row="2" Margin="20,0,20,20">
+        <Grid Grid.Row="3" Margin="20,0,20,20">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition x:Name="FilterColumn" Width="230" />
                 <ColumnDefinition x:Name="FilterSplitterColumn" Width="12" />
@@ -358,6 +655,13 @@
                             <ui:SymbolIcon Symbol="CheckboxUnchecked24" />
                         </Button>
                         <Button
+                            Margin="4,0,0,0"
+                            Command="{Binding InvertChecksCommand}"
+                            Style="{StaticResource FlatButton}"
+                            ToolTip="{helpers:Tr InvertChecks}">
+                            <ui:SymbolIcon Symbol="ArrowSwap24" />
+                        </Button>
+                        <Button
                             x:Name="ColumnsButton"
                             Margin="4,0,0,0"
                             Click="OnColumnsButtonClick"
@@ -434,11 +738,30 @@
                             ItemsSource="{Binding AppsView}"
                             RowHeight="42"
                             SelectedItem="{Binding SelectedApp}"
-                            SelectionMode="Single"
+                            SelectionMode="Extended"
                             SelectionUnit="FullRow"
                             VirtualizingPanel.IsVirtualizing="True"
                             VirtualizingPanel.ScrollUnit="Pixel"
                             VirtualizingPanel.VirtualizationMode="Recycling">
+                            <DataGrid.InputBindings>
+                                <KeyBinding Key="Delete" Command="{Binding UninstallTargetsCommand}" />
+                                <KeyBinding
+                                    Key="Delete"
+                                    Command="{Binding UninstallTargetsQuietlyCommand}"
+                                    Modifiers="Shift" />
+                                <KeyBinding
+                                    Key="C"
+                                    Command="{Binding CopyFullInfoCommand}"
+                                    Modifiers="Control" />
+                                <KeyBinding
+                                    Key="B"
+                                    Command="{Binding BackupRegistryCommand}"
+                                    Modifiers="Control" />
+                                <KeyBinding
+                                    Key="R"
+                                    Command="{Binding OpenTargetRegistryKeyCommand}"
+                                    Modifiers="Control" />
+                            </DataGrid.InputBindings>
                             <DataGrid.Style>
                                 <Style BasedOn="{StaticResource {x:Type DataGrid}}" TargetType="DataGrid">
                                     <Style.Triggers>
@@ -826,7 +1149,8 @@
                     <StackPanel
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
-                        Opacity="0.7">
+                        Opacity="0.7"
+                        Visibility="{Binding SelectedApp, Converter={StaticResource NullToVisible}}">
                         <ui:SymbolIcon
                             HorizontalAlignment="Center"
                             FontSize="40"
@@ -958,7 +1282,7 @@
 
         <!--  Selection action bar: floats in over the bottom of the list when something is checked.  -->
         <Border
-            Grid.Row="2"
+            Grid.Row="3"
             MinWidth="680"
             Margin="20,0,20,36"
             Padding="18,10,12,10"

@@ -248,4 +248,74 @@
   <data name="StartupPartly" xml:space="preserve"><value>{0} of {1}</value></data>
   <data name="Cert_Verified" xml:space="preserve"><value>✓ {0}</value></data>
   <data name="Cert_Unverified" xml:space="preserve"><value>{0} (not verified)</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Set_TabInterface" xml:space="preserve"><value>Interface</value></data>
+  <data name="Set_GroupAppList" xml:space="preserve"><value>App list</value></data>
+  <data name="Set_DoubleClick" xml:space="preserve"><value>Double-click on an app</value></data>
+  <data name="Set_DoubleClick_Desc" xml:space="preserve"><value>What happens when you double-click a row in the list.</value></data>
+  <data name="DoubleClick_ToggleCheck" xml:space="preserve"><value>Check / uncheck</value></data>
+  <data name="DoubleClick_Uninstall" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="DoubleClick_OpenFolder" xml:space="preserve"><value>Open install folder</value></data>
+  <data name="DoubleClick_Nothing" xml:space="preserve"><value>Do nothing</value></data>
+  <data name="InvertChecks" xml:space="preserve"><value>Invert checks of shown apps</value></data>
+  <data name="Action_ErrorTitle" xml:space="preserve"><value>Something went wrong</value></data>
+  <data name="Action_Protected" xml:space="preserve"><value>&quot;{0}&quot; is protected (marked as not removable). Turn off BCU protection in Settings → Uninstall to change it.</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>Search online</value></data>
+  <data name="Search_Confirm" xml:space="preserve"><value>Open {0} search pages on {1}?</value></data>
+  <data name="Search_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Note_Title" xml:space="preserve"><value>My note</value></data>
+  <data name="Note_MessageOne" xml:space="preserve"><value>Note for &quot;{0}&quot; (shown in the &quot;My note&quot; column; empty removes it):</value></data>
+  <data name="Note_Message" xml:space="preserve"><value>Note for {0} apps (empty removes it):</value></data>
+  <data name="Rename_Title" xml:space="preserve"><value>Rename</value></data>
+  <data name="Rename_Message" xml:space="preserve"><value>New name for &quot;{0}&quot;. Only the name in the uninstall list changes (registry DisplayName); the app itself is not touched.</value></data>
+  <data name="Rename_Invalid" xml:space="preserve"><value>The name is empty or has characters that are not allowed.</value></data>
+  <data name="Autostart_Title" xml:space="preserve"><value>Autostart</value></data>
+  <data name="Autostart_Done" xml:space="preserve"><value>Disabled {0} autostart entries. They can be enabled again in the Startup manager.</value></data>
+  <data name="DeleteKey_Title" xml:space="preserve"><value>Delete registry entry</value></data>
+  <data name="DeleteKey_Confirm" xml:space="preserve"><value>Delete the uninstall registry entry of {0} apps? They disappear from the list of installed programs, but their files stay on disk and their uninstallers will no longer be listed. Make a backup first (Ctrl+B) if unsure.</value></data>
+  <data name="DeleteKey_Skipped" xml:space="preserve"><value>{0} protected apps are skipped.</value></data>
+  <data name="DeleteKey_Ok" xml:space="preserve"><value>Delete entries</value></data>
+  <data name="Backup_Title" xml:space="preserve"><value>Back up registry entries</value></data>
+  <data name="Backup_Filter" xml:space="preserve"><value>Registry file (*.reg)|*.reg</value></data>
+  <data name="Backup_Nothing" xml:space="preserve"><value>Nothing was exported: the selected apps have no registry entries.</value></data>
+  <data name="Ownership_Title" xml:space="preserve"><value>Take ownership</value></data>
+  <data name="Ownership_Confirm" xml:space="preserve"><value>Make Administrators the owner of this folder and give them full access? Use it when a folder can&apos;t be deleted because of permissions.</value></data>
+  <data name="Ownership_Ok" xml:space="preserve"><value>Take ownership</value></data>
+  <data name="Op_Uninstall" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="Op_UninstallQuietly" xml:space="preserve"><value>Uninstall quietly</value></data>
+  <data name="Op_Modify" xml:space="preserve"><value>Modify</value></data>
+  <data name="Op_Copy" xml:space="preserve"><value>Copy to clipboard</value></data>
+  <data name="Op_CopyFull" xml:space="preserve"><value>Full information</value></data>
+  <data name="Op_CopyName" xml:space="preserve"><value>Program name</value></data>
+  <data name="Op_CopyProductCode" xml:space="preserve"><value>Product code (GUID)</value></data>
+  <data name="Op_CopyRegistryPath" xml:space="preserve"><value>Full registry path</value></data>
+  <data name="Op_CopyUninstallString" xml:space="preserve"><value>Uninstall command</value></data>
+  <data name="Op_OpenInExplorer" xml:space="preserve"><value>Open in Explorer</value></data>
+  <data name="Op_OpenInstallFolder" xml:space="preserve"><value>Install location</value></data>
+  <data name="Op_OpenUninstallerFolder" xml:space="preserve"><value>Uninstaller location</value></data>
+  <data name="Op_OpenSourceFolder" xml:space="preserve"><value>Install source</value></data>
+  <data name="Op_OpenWebPage" xml:space="preserve"><value>Open web page</value></data>
+  <data name="Op_SearchOnline" xml:space="preserve"><value>Search online</value></data>
+  <data name="Op_Run" xml:space="preserve"><value>Run</value></data>
+  <data name="Op_Note" xml:space="preserve"><value>My note…</value></data>
+  <data name="Op_MsiExec" xml:space="preserve"><value>Uninstall using MsiExec</value></data>
+  <data name="Op_MsiConfigure" xml:space="preserve"><value>Install or configure (/I)</value></data>
+  <data name="Op_MsiUninstall" xml:space="preserve"><value>Uninstall (/X)</value></data>
+  <data name="Op_MsiQuiet" xml:space="preserve"><value>Uninstall quietly (/X /qb)</value></data>
+  <data name="Op_Rename" xml:space="preserve"><value>Rename…</value></data>
+  <data name="Op_DisableAutostart" xml:space="preserve"><value>Disable autostart</value></data>
+  <data name="Op_DeleteKey" xml:space="preserve"><value>Delete registry entry…</value></data>
+  <data name="Op_Backup" xml:space="preserve"><value>Back up registry entry…</value></data>
+  <data name="Op_Regedit" xml:space="preserve"><value>Open in Regedit</value></data>
+  <data name="Op_TakeOwnership" xml:space="preserve"><value>Take ownership</value></data>
+  <data name="Menu_File" xml:space="preserve"><value>File</value></data>
+  <data name="Menu_Reload" xml:space="preserve"><value>Reload apps</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="Menu_View" xml:space="preserve"><value>View</value></data>
+  <data name="Menu_Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Menu_AutoResize" xml:space="preserve"><value>Auto-resize columns</value></data>
+  <data name="Menu_Selection" xml:space="preserve"><value>Selection</value></data>
+  <data name="Menu_BasicOps" xml:space="preserve"><value>Basic operations</value></data>
+  <data name="Menu_AdvancedOps" xml:space="preserve"><value>Advanced operations</value></data>
+  <data name="Menu_Tools" xml:space="preserve"><value>Tools</value></data>
 </root>

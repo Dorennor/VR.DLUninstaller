@@ -42,6 +42,7 @@ namespace VR.BulkUninstaller
             ColumnLayout.Apply(this.AppGrid, settings.Columns);
             this.ApplySort();
             this.AttachHeaderMenu();
+            this.AttachListInteraction();
 
             this.Loaded += this.OnLoaded;
             this.StateChanged += this.OnStateChanged;

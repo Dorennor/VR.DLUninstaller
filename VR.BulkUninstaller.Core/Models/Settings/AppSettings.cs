@@ -48,6 +48,8 @@ namespace VR.BulkUninstaller.Core.Models.Settings
         /// </summary>
         public Dictionary<string, string> Notes { get; set; } = [];
 
+        public InterfaceSettings Interface { get; set; } = new();
+
         public ScanSettings Scan { get; set; } = new();
 
         public UninstallSettings Uninstall { get; set; } = new();
@@ -59,6 +61,7 @@ namespace VR.BulkUninstaller.Core.Models.Settings
             this.Window ??= new();
             this.Filters ??= new();
             this.Notes ??= [];
+            this.Interface ??= new();
             this.Scan ??= new();
             this.Scan.CustomProgramFolders ??= [];
             this.Uninstall ??= new();

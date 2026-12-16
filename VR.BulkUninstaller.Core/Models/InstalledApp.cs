@@ -60,6 +60,16 @@ namespace VR.BulkUninstaller.Core.Models
 
         public string AboutUrl { get; init; } = string.Empty;
 
+        /// <summary>
+        /// <see cref="AboutUrl"/> as a web address (BCU adds http:// to "www." links); null when it is not one.
+        /// </summary>
+        public Uri? AboutUri { get; init; }
+
+        /// <summary>
+        /// Name without version numbers (BCU DisplayNameTrimmed), for online searches.
+        /// </summary>
+        public string TrimmedName { get; init; } = string.Empty;
+
         public string InstallSource { get; init; } = string.Empty;
 
         public string ModifyPath { get; init; } = string.Empty;

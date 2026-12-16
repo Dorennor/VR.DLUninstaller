@@ -140,6 +140,20 @@
                     </DockPanel>
                 </ControlTemplate>
             </TabControl.Template>
+            <TabItem Header="{helpers:Tr Set_TabInterface}">
+                <ScrollViewer Padding="0,0,12,0" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4,0,0,16">
+                        <TextBlock Style="{StaticResource SettingGroup}" Text="{helpers:Tr Set_GroupAppList}" />
+                        <Border Style="{StaticResource SettingCard}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_DoubleClick}" />
+                                <TextBlock Margin="0,0,0,8" Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_DoubleClick_Desc}" />
+                                <ListBox DisplayMemberPath="Label" ItemsSource="{Binding DoubleClickOptions}" SelectedValue="{Binding Interface.DoubleClick}" SelectedValuePath="Value" Style="{StaticResource ChipList}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
             <TabItem Header="{helpers:Tr Set_TabScan}">
                 <ScrollViewer Padding="0,0,12,0" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="4,0,0,16">

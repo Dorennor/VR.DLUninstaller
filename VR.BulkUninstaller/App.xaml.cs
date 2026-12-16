@@ -48,6 +48,8 @@ namespace VR.BulkUninstaller
             services.AddSingleton(provider => provider.GetRequiredService<ISettingsStore>().Load());
             services.AddSingleton<IThemeService, ThemeService>();
             services.AddSingleton<IShellService, ShellService>();
+            services.AddSingleton<IDialogService, DialogService>();
+            services.AddSingleton<IAppActions, AppActions>();
             services.AddSingleton<IFileTimes, FileTimes>();
             services.AddSingleton<IInstallDateResolver, InstallDateResolver>();
             services.AddSingleton<IAppCatalog, BcuAppCatalog>();

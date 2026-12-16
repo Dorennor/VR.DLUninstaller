@@ -16,6 +16,7 @@
             <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
             <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility" />
             <converters:NullToVisibilityConverter x:Key="NullToCollapsed" />
+            <converters:NullToVisibilityConverter x:Key="NullToVisible" Invert="True" />
             <converters:RatioToWidthConverter x:Key="RatioToWidth" />
             <converters:EmptyToCollapsedConverter x:Key="EmptyToCollapsed" />
             <converters:LocFormatConverter x:Key="Format" />
