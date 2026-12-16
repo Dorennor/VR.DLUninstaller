@@ -20,7 +20,7 @@ namespace VR.BulkUninstaller.Tests.Services
             Assert.That(lines, Is.EqualTo((string[])
             [
                 "@echo off",
-                "echo Bulk Crap Uninstaller generated batch uninstall script",
+                "echo VR Bulk Uninstaller generated batch uninstall script",
                 @"""C:\A\unins.exe"" /S",
                 @"""C:\B\unins.exe""",
                 "pause",

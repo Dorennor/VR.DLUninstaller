@@ -36,7 +36,7 @@ namespace VR.BulkUninstaller.ViewModels
         {
             get
             {
-                // Like BCU: name, version and architecture ("Bulk Crap Uninstaller v6.3 x64").
+                // Like BCU: name, version and architecture (BCU: "Bulk Crap Uninstaller v6.3 x64"; ours has its own name so the two never get mixed up).
                 var title = AppTitle;
 
                 if (this.ActiveList is not { } list)
@@ -56,7 +56,7 @@ namespace VR.BulkUninstaller.ViewModels
             var version = typeof(MainViewModel).Assembly.GetName().Version ?? new Version(0, 0);
             var architecture = RuntimeInformation.ProcessArchitecture.ToString().ToLowerInvariant();
 
-            return $"Bulk Crap Uninstaller v{version.ToString(3)} {architecture}";
+            return $"VR Bulk Uninstaller v{version.ToString(3)} {architecture}";
         }
 
         private ListEditorOptions ListOptions => this.listOptions ??= new ListEditorOptions(this.listService.Targets);

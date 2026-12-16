@@ -3,17 +3,17 @@ namespace VR.BulkUninstaller.Cli
     public static class CliHelp
     {
         public const string Text = """
-            BCU-console [help | /?] - Show help (this screen)
+            VRBU-console [help | /?] - Show help (this screen)
 
-            BCU-console uninstall [drive:][path]filename [/Q] [/U] [/V] [/N] [/J=<Level>] - Uninstall applications.
+            VRBU-console uninstall [drive:][path]filename [/Q] [/U] [/V] [/N] [/J=<Level>] - Uninstall applications.
              filename       - The .bcul uninstall list that says which applications to uninstall
-                              (save one in Bulk Crap Uninstaller: File > Save uninstall list).
+                              (save one in VR Bulk Uninstaller: File > Save uninstall list).
 
-            BCU-console export [drive:][path]filename [/V] [/F=<Format>] - Export installed application data to a file.
+            VRBU-console export [drive:][path]filename [/V] [/F=<Format>] - Export installed application data to a file.
              filename       - Where to save the data (xml by default, json when /F=json is passed or the name ends
                               with .json).
 
-            BCU-console list [/V] [/F=<Format>] - Display a list of installed applications.
+            VRBU-console list [/V] [/F=<Format>] - Display a list of installed applications.
 
             Switches:
              /Q             - Use quiet uninstallers wherever possible (by default only use loud).
@@ -29,7 +29,7 @@ namespace VR.BulkUninstaller.Cli
              /F=<Format>    - json or xml. list writes only the document to standard output (messages go to
                               standard error). "--format=<Format>" is also accepted.
 
-            Settings (scan sources, protected folders, simulation...) are read from Settings.json next to this program.
+            Lists are BCU-compatible .bcul files. Settings (scan sources, protected folders, simulation...) are read from Settings.json next to this program.
 
             Return codes:
              0      - The operation completed successfully.
