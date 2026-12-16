@@ -204,8 +204,8 @@ Advanced operations:
 - [x] Menu bar exists (2026-12-17): File (Reload, Exit), View (panes, Search, Auto-resize columns), Selection (check all,
       uncheck all, invert), Basic / Advanced operations (same items as the context menu), Tools (Settings). Items below
       get added as their features land.
-- File: [x] Reload (F5), [x] Open uninstall list (Ctrl+O), [ ] Export data of selected (XML; ours also JSON/CSV),
-  [ ] Export to a batch uninstall script (.bat: quiet command if possible, else loud), [ ] Create PowerShell remove
+- File: [x] Reload (F5), [x] Open uninstall list (Ctrl+O), [x] Export data of selected (XML in BCU format; ours also JSON/CSV),
+  [x] Export to a batch uninstall script (.bat: quiet command if possible, else loud), [x] Create PowerShell remove
   script for Store apps (.ps1), [x] Exit (Alt+F4).
 - View: [ ] Show toolbar, [x] panes (our filter/details panes = BCU settings sidebar), [-] status bar toggle,
   [ ] Show treemap, [ ] Show color legend, [x] theme ("Use system theme" → our Appearance), [ ] Auto-resize columns,

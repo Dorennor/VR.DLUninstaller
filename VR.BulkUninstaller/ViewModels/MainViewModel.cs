@@ -27,6 +27,7 @@ namespace VR.BulkUninstaller.ViewModels
         private readonly IDialogService dialogService;
         private readonly IPropertiesDialogService propertiesDialogService;
         private readonly IUninstallListService listService;
+        private readonly IAppExporter appExporter;
         private readonly TimeProvider timeProvider;
         private bool isRestoringFilters;
         private int scanNumber;
@@ -142,6 +143,7 @@ namespace VR.BulkUninstaller.ViewModels
             IDialogService dialogService,
             IPropertiesDialogService propertiesDialogService,
             IUninstallListService listService,
+            IAppExporter appExporter,
             TimeProvider timeProvider)
         {
             this.appCatalog = appCatalog;
@@ -154,6 +156,7 @@ namespace VR.BulkUninstaller.ViewModels
             this.dialogService = dialogService;
             this.propertiesDialogService = propertiesDialogService;
             this.listService = listService;
+            this.appExporter = appExporter;
             this.timeProvider = timeProvider;
 
             this.AppsView = CollectionViewSource.GetDefaultView(this.Apps);

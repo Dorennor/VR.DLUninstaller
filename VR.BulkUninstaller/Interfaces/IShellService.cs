@@ -12,6 +12,11 @@ namespace VR.BulkUninstaller.Interfaces
         /// <summary>
         /// Opens a web page (or any URL) in the default browser.
         /// </summary>
+        /// <summary>
+        /// Opens the file's folder in Explorer with the file selected.
+        /// </summary>
+        void SelectInExplorer(string filePath);
+
         void OpenUrl(string url);
 
         /// <summary>

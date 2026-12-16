@@ -57,6 +57,9 @@ namespace VR.BulkUninstaller.ViewModels
         private bool canDisableAutostart;
 
         [ObservableProperty]
+        private bool canExportStoreScript;
+
+        [ObservableProperty]
         private bool hasExecutables;
 
         [ObservableProperty]
@@ -94,6 +97,7 @@ namespace VR.BulkUninstaller.ViewModels
             this.CanUseRegistry = targets.Any(app => app.App.IsRegistered && !string.IsNullOrEmpty(app.RegistryPath));
             this.CanRename = single && first!.App.IsRegistered;
             this.CanDisableAutostart = targets.Any(app => app.App.EnabledStartupEntryCount > 0);
+            this.CanExportStoreScript = targets.Any(app => app.App.Source == AppSource.Store);
 
             this.TargetExecutables.Clear();
             if (single)

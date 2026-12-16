@@ -19,6 +19,14 @@ namespace VR.BulkUninstaller.Services
             Process.Start(new ProcessStartInfo("explorer.exe", $"\"{path}\"") { UseShellExecute = true });
         }
 
+        public void SelectInExplorer(string filePath)
+        {
+            if (!File.Exists(filePath))
+                return;
+
+            Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{filePath}\"") { UseShellExecute = true });
+        }
+
         public void OpenUrl(string url)
         {
             if (string.IsNullOrWhiteSpace(url))

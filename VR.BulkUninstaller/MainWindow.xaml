@@ -336,7 +336,7 @@
             Margin="12,0,20,6"
             Background="Transparent"
             FontSize="13">
-            <MenuItem Header="{helpers:Tr Menu_File}">
+            <MenuItem Header="{helpers:Tr Menu_File}" SubmenuOpened="OnOperationsMenuOpened">
                 <MenuItem
                     Command="{Binding ReloadCommand}"
                     Header="{helpers:Tr Menu_Reload}"
@@ -374,6 +374,23 @@
                     Command="{Binding CloseListCommand}"
                     Header="{helpers:Tr List_Close}"
                     IsEnabled="{Binding IsListActive}" />
+                <Separator />
+                <MenuItem
+                    Command="{Binding ExportDataCommand}"
+                    Header="{helpers:Tr Export_Data}"
+                    IsEnabled="{Binding HasTargets}">
+                    <MenuItem.Icon>
+                        <ui:SymbolIcon Symbol="ArrowExportLtr24" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem
+                    Command="{Binding ExportBatchScriptCommand}"
+                    Header="{helpers:Tr Export_Batch}"
+                    IsEnabled="{Binding HasTargets}" />
+                <MenuItem
+                    Command="{Binding ExportStoreScriptCommand}"
+                    Header="{helpers:Tr Export_Store}"
+                    IsEnabled="{Binding CanExportStoreScript}" />
                 <Separator />
                 <MenuItem
                     Click="OnExitClick"

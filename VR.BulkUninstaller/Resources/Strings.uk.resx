@@ -476,4 +476,14 @@
   <data name="Set_Theme" xml:space="preserve"><value>Тема</value></data>
   <data name="Set_Accent" xml:space="preserve"><value>Колір акценту</value></data>
   <data name="Set_Language" xml:space="preserve"><value>Мова</value></data>
+  <data name="Export_Data" xml:space="preserve"><value>Експортувати дані вибраних програм…</value></data>
+  <data name="Export_Batch" xml:space="preserve"><value>Експортувати в батч-скрипт видалення…</value></data>
+  <data name="Export_Store" xml:space="preserve"><value>Створити PowerShell-скрипт видалення Store-програм…</value></data>
+  <data name="Export_DataTitle" xml:space="preserve"><value>Експорт даних програм</value></data>
+  <data name="Export_DataFilter" xml:space="preserve"><value>XML, формат БЦУ (*.xml)|*.xml|CSV для Excel (*.csv)|*.csv|JSON (*.json)|*.json</value></data>
+  <data name="Export_BatchTitle" xml:space="preserve"><value>Експорт батч-скрипту видалення</value></data>
+  <data name="Export_BatchFilter" xml:space="preserve"><value>Батч-файл (*.bat)|*.bat</value></data>
+  <data name="Export_StoreTitle" xml:space="preserve"><value>Створити PowerShell-скрипт видалення</value></data>
+  <data name="Export_StoreFilter" xml:space="preserve"><value>Скрипт PowerShell (*.ps1)|*.ps1</value></data>
+  <data name="Export_Error" xml:space="preserve"><value>Не вдалося експортувати</value></data>
 </root>

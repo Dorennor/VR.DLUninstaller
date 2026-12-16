@@ -476,4 +476,14 @@
   <data name="Set_Theme" xml:space="preserve"><value>Theme</value></data>
   <data name="Set_Accent" xml:space="preserve"><value>Accent colour</value></data>
   <data name="Set_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Export_Data" xml:space="preserve"><value>Export data of selected apps…</value></data>
+  <data name="Export_Batch" xml:space="preserve"><value>Export to a batch uninstall script…</value></data>
+  <data name="Export_Store" xml:space="preserve"><value>Create PowerShell remove script for Store apps…</value></data>
+  <data name="Export_DataTitle" xml:space="preserve"><value>Export app data</value></data>
+  <data name="Export_DataFilter" xml:space="preserve"><value>XML, BCU format (*.xml)|*.xml|CSV for Excel (*.csv)|*.csv|JSON (*.json)|*.json</value></data>
+  <data name="Export_BatchTitle" xml:space="preserve"><value>Export batch uninstall script</value></data>
+  <data name="Export_BatchFilter" xml:space="preserve"><value>Batch file (*.bat)|*.bat</value></data>
+  <data name="Export_StoreTitle" xml:space="preserve"><value>Create PowerShell remove script</value></data>
+  <data name="Export_StoreFilter" xml:space="preserve"><value>PowerShell script (*.ps1)|*.ps1</value></data>
+  <data name="Export_Error" xml:space="preserve"><value>Could not export</value></data>
 </root>
