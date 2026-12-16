@@ -504,4 +504,33 @@
   <data name="About_Title" xml:space="preserve"><value>Про Bulk Uninstaller</value></data>
   <data name="About_Text" xml:space="preserve"><value>Bulk Uninstaller {0}\nВидаляє багато програм за раз, разом із залишками. Побудовано на ядрі Bulk Crap Uninstaller від Marcin Szeniak.</value></data>
   <data name="About_Licences" xml:space="preserve"><value>Ядро Bulk Crap Uninstaller (UninstallTools, KlocTools) — Apache License 2.0, © Marcin Szeniak\nWPF-UI — MIT, © lepo.co\nCommunityToolkit.Mvvm — MIT, © .NET Foundation\nMicrosoft.Extensions.DependencyInjection — MIT, © .NET Foundation</value></data>
+  <data name="Startup_Title" xml:space="preserve"><value>Менеджер автозапуску</value></data>
+  <data name="Startup_OpenFile" xml:space="preserve"><value>Відкрити розташування файлу</value></data>
+  <data name="Startup_OpenDefinition" xml:space="preserve"><value>Відкрити, де його задано (реєстр, папка, Планувальник)</value></data>
+  <data name="Startup_Run" xml:space="preserve"><value>Виконати команду</value></data>
+  <data name="Startup_Copy" xml:space="preserve"><value>Копіювати дані</value></data>
+  <data name="Startup_Backup" xml:space="preserve"><value>Створити резервну копію…</value></data>
+  <data name="Startup_MoveToRegistry" xml:space="preserve"><value>Перенести в реєстр</value></data>
+  <data name="Startup_AllUsers" xml:space="preserve"><value>Запускати для всіх користувачів</value></data>
+  <data name="Startup_Enabled" xml:space="preserve"><value>Увімкнено</value></data>
+  <data name="Startup_Delete" xml:space="preserve"><value>Видалити</value></data>
+  <data name="Startup_Export" xml:space="preserve"><value>Експортувати…</value></data>
+  <data name="Startup_Export_Tip" xml:space="preserve"><value>Зберегти вибрані записи (або всі показані) у текстовий файл</value></data>
+  <data name="Startup_Search" xml:space="preserve"><value>Пошук записів</value></data>
+  <data name="Startup_On" xml:space="preserve"><value>Увімк.</value></data>
+  <data name="Startup_Kind" xml:space="preserve"><value>Тип</value></data>
+  <data name="Startup_Location" xml:space="preserve"><value>Розташування</value></data>
+  <data name="Startup_Command" xml:space="preserve"><value>Команда</value></data>
+  <data name="Startup_Count" xml:space="preserve"><value>Записів: {0}, увімкнено: {1}</value></data>
+  <data name="StartupKind_All" xml:space="preserve"><value>Усі</value></data>
+  <data name="StartupKind_Startup" xml:space="preserve"><value>Автозапуск</value></data>
+  <data name="StartupKind_ScheduledTask" xml:space="preserve"><value>Завдання планувальника</value></data>
+  <data name="StartupKind_Service" xml:space="preserve"><value>Служба</value></data>
+  <data name="StartupKind_BrowserHelper" xml:space="preserve"><value>Надбудова браузера</value></data>
+  <data name="Startup_DeleteTitle" xml:space="preserve"><value>Видалити записи автозапуску</value></data>
+  <data name="Startup_DeleteQuestion" xml:space="preserve"><value>Видалити ці записи назавжди? Зазвичай достатньо вимкнути; якщо не впевнені — спершу створіть резервну копію.</value></data>
+  <data name="Startup_BackupTitle" xml:space="preserve"><value>Папка для резервної копії</value></data>
+  <data name="Startup_ExportTitle" xml:space="preserve"><value>Експорт записів автозапуску</value></data>
+  <data name="Startup_ExportFilter" xml:space="preserve"><value>Текстовий файл (*.txt)|*.txt</value></data>
+  <data name="Startup_Error" xml:space="preserve"><value>Не вдалося змінити запис автозапуску</value></data>
 </root>

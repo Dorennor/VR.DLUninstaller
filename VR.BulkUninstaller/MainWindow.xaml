@@ -496,6 +496,12 @@
                 ItemsSource="{StaticResource AdvancedOperationItems}"
                 SubmenuOpened="OnOperationsMenuOpened" />
             <MenuItem Header="{helpers:Tr Menu_Tools}">
+                <MenuItem Command="{Binding OpenStartupManagerCommand}" Header="{helpers:Tr Startup_Title}">
+                    <MenuItem.Icon>
+                        <ui:SymbolIcon Symbol="Rocket24" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator />
                 <MenuItem
                     Command="{Binding CreateRestorePointCommand}"
                     Header="{helpers:Tr Tools_RestorePoint}"

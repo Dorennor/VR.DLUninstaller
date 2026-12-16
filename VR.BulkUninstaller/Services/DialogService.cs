@@ -89,6 +89,16 @@ namespace VR.BulkUninstaller.Services
             return dialog.FileName;
         }
 
+        public string? PickFolder(string title)
+        {
+            var dialog = new OpenFolderDialog { Title = title };
+
+            if (dialog.ShowDialog(Application.Current.MainWindow) != true)
+                return null;
+
+            return dialog.FolderName;
+        }
+
         public SaveChoice AskSave(string title, string message)
         {
             var window = Create(title, message);

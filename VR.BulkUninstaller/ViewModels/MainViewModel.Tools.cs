@@ -31,6 +31,16 @@ namespace VR.BulkUninstaller.ViewModels
 
         private string SelfUninstallerPath => Path.Combine(this.appPaths.BaseDirectory, "unins000.exe");
 
+        /// <summary>
+        /// After a change the list is scanned again, so the Startup column never shows the old state.
+        /// </summary>
+        [RelayCommand]
+        private async Task OpenStartupManagerAsync()
+        {
+            if (this.startupManagerDialogService.Show())
+                await this.ReloadAsync();
+        }
+
         [RelayCommand]
         private async Task CreateRestorePointAsync()
         {

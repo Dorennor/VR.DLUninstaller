@@ -220,13 +220,13 @@ Advanced operations:
   [x] Uninstall this app (Inno unins000.exe), [x] About (version, licences), [x] Open debug window
   → ours: open logs folder.
 
-## 7. Startup manager (BCU StartupManagerWindow)
-- [ ] All autostart entries: Run/RunOnce registry keys (user + machine, 32/64), Startup folders, services,
+## 7. Startup manager (BCU StartupManagerWindow) — done 2026-12-16 (Tools → Startup manager)
+- [x] All autostart entries: Run/RunOnce registry keys (user + machine, 32/64), Startup folders, services,
       scheduled tasks, browser helper objects.
-- [ ] Columns: Program name, Enabled, Publisher, Location, Command.
-- [ ] Actions: Enable/Disable, Delete, Run command, Open executable location, Open link location, Copy, Create backup,
+- [x] Columns: Program name, Enabled (toggle), Publisher, Type, Location, Command; type chips + search (ours).
+- [x] Actions: Enable/Disable, Delete, Run command, Open executable location, Open link location, Copy, Create backup,
       Move to registry, Run for all users, Refresh, Export...
-- [ ] After closing, the app list's Startup column is refreshed.
+- [x] After closing (if anything changed), the app list's Startup column is refreshed.
 
 ## 8. Settings (BCU SettingsWindow + sidebars) — ported 2026-12-16, remaining:
 - [x] Scan sources, program folders, removable drives, auto-detect folders.
@@ -240,7 +240,7 @@ Advanced operations:
       [-] "Never ask for feedback".
 - [ ] Intelligent uninstaller sorting (setting), Generate missing quiet uninstallers, Disable collision prevention,
       Prevent shutdown.
-- [ ] Auto-load Default.bcul.
+- [x] Auto-load Default.bcul.
 - [-] Caches (certificate cache, info cache, "Clear caches") — user rule: never show stale data.
 - [-] Update check, usage statistics, user ratings (BCU services).
 - [x] ours: theme/accent, protected folders with Vortex markers.

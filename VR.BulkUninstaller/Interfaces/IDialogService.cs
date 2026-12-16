@@ -35,5 +35,10 @@ namespace VR.BulkUninstaller.Interfaces
         /// Save / Don't save / Cancel question about unsaved changes.
         /// </summary>
         SaveChoice AskSave(string title, string message);
+
+        /// <summary>
+        /// Folder picker; null when cancelled.
+        /// </summary>
+        string? PickFolder(string title);
     }
 }
