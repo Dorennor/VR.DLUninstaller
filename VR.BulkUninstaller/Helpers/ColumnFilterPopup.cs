@@ -38,13 +38,23 @@ namespace VR.BulkUninstaller.Helpers
                 return;
 
             var title = Convert.ToString(column.Header, System.Globalization.CultureInfo.CurrentCulture) ?? string.Empty;
+            var panel = new ColumnFilterPanel { DataContext = new ColumnFilterViewModel(source, column.SortMemberPath, title) };
+
+            // Columns in the right half open the panel leftwards from the funnel, so it stays inside the window; the rest
+            // open to the right (Windows still moves a popup back on screen if needed).
+            var offset = 0.0;
+
+            if (Window.GetWindow(button) is { } window && button.TranslatePoint(default, window).X > window.ActualWidth / 2)
+                offset = button.ActualWidth - panel.Width;
+
             var popup = new Popup
             {
                 PlacementTarget = button,
                 Placement = PlacementMode.Bottom,
+                HorizontalOffset = offset,
                 StaysOpen = false,
                 AllowsTransparency = true,
-                Child = new ColumnFilterPanel { DataContext = new ColumnFilterViewModel(source, column.SortMemberPath, title) },
+                Child = panel,
             };
 
             popup.IsOpen = true;

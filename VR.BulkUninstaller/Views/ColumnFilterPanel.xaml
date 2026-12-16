@@ -54,7 +54,8 @@
                 </StackPanel>
             </DockPanel>
             <ScrollViewer MaxHeight="340" VerticalScrollBarVisibility="Auto">
-                <ItemsControl ItemsSource="{Binding ValuesView}">
+                <!--  Right margin: room for the scroll bar, so it never covers the counts.  -->
+                <ItemsControl Margin="0,0,14,0" ItemsSource="{Binding ValuesView}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate DataType="{x:Type vm:ColumnFilterValueViewModel}">
                             <CheckBox IsChecked="{Binding IsChecked}" Style="{StaticResource FilterRow}">
