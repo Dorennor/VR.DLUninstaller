@@ -600,7 +600,10 @@
                     Command="{Binding UninstallByTargetCommand}"
                     Style="{StaticResource FlatButton}"
                     ToolTip="{helpers:Tr Target_Menu}">
-                    <ui:SymbolIcon Symbol="Target24" />
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Margin="0,0,8,0" Symbol="Target24" />
+                        <TextBlock Text="{helpers:Tr Tb_Target}" />
+                    </StackPanel>
                 </Button>
                 <Button
                     Margin="4,0,0,0"

@@ -628,4 +628,5 @@
   <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Видалити без власних вікон деінсталяторів, де можливо (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Усе, що відомо про вибрану програму (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Налаштування (Ctrl+P)</value></data>
+  <data name="Tb_Target" xml:space="preserve"><value>Видалити за ціллю</value></data>
 </root>
