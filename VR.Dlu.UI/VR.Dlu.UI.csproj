@@ -7,8 +7,12 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <UseWPF>true</UseWPF>
     <RootNamespace>VR.Dlu.UI</RootNamespace>
-    <!--  No apostrophe: WPF rejects it in an assembly name (pack URIs), so the exe is "Dorennors ..."; the shown name keeps it.  -->
-    <AssemblyName>Dorennors Leftovers Uninstaller</AssemblyName>
+    <!--
+      Short exe name like BCU's BCUninstaller.exe, so shortcuts read "DLUninstaller" (an apostrophe is not even allowed here:
+      WPF rejects it in an assembly name). The full name is the file description (Task Manager, file properties).
+    -->
+    <AssemblyName>DLUninstaller</AssemblyName>
+    <AssemblyTitle>Dorennor's Leftovers Uninstaller</AssemblyTitle>
     <!--
       Always self-contained win-x64: the BCU helper exes copied next to ours are self-contained too and share these runtime files.
       Not single-file: BCU looks for its helpers in the folder of UninstallTools.dll.
@@ -44,6 +48,7 @@
     <None Include="Resources\MicrosoftProgram_Install_and_Uninstall.meta.diagcab" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <!--  Microsoft "Show or hide updates" (wushowhide), signed by Microsoft; our addition (Tools menu).  -->
     <None Include="Resources\wushowhide.diagcab" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="..\Licenses\BCU-Licence.txt" Link="BCU-Licence.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="..\Licenses\BCU-NOTICE.txt" Link="BCU-NOTICE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>

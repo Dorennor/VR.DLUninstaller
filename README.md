@@ -25,7 +25,7 @@ Without BCU none of this would exist — all credit for the core goes to its aut
 | `VR.Dlu.Interfaces` | Service interfaces. |
 | `VR.Dlu.Services` | Services on the BCU core (catalogue, uninstall runner, leftovers, startup, settings store) and their helpers. |
 | `VR.Dlu.ViewModels` | View models, presentation models, UI service interfaces and the UI strings (`Resources/Strings*.resx`). |
-| `VR.Dlu.UI` | WPF app `Dorennors Leftovers Uninstaller.exe`: windows, controls, WPF services, help pages, icon. |
+| `VR.Dlu.UI` | WPF app `DLUninstaller.exe`: windows, controls, WPF services, help pages, icon. |
 | `VR.Dlu.Cli` | `DLU-console.exe`. |
 | `VR.Dlu.Tests` | NUnit tests. |
 | `VR.Dlu.Core`, `.Core.Tools`, `.Core.Shared` | The original BCU core (UninstallTools, KlocTools, HelperTools): finds apps, uninstalls, searches leftovers. |
@@ -47,6 +47,7 @@ rights at start, like BCU. Output: `VR.Dlu.UI\bin\<configuration>\net10.0-window
 
 ## Credits and licences
 
+- **Dorennor's Leftovers Uninstaller** (our code) — Apache License 2.0, the same licence as BCU: [LICENSE](LICENSE).
 - **Bulk Crap Uninstaller** (`VR.Dlu.Core*`, `VR.Dlu.Helpers.*`) — Apache License 2.0, © Marcin Szeniak.
   Licence and NOTICE: `Licenses/`, shipped as `BCU-Licence.txt` / `BCU-NOTICE.txt`. Changed files are listed in
   [Documentation/BCU_Origin.md](Documentation/BCU_Origin.md) and marked in their headers.

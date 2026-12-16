@@ -2,8 +2,10 @@
 
 Own rework of Bulk Crap Uninstaller (БЦУ = BCU) on .NET 10 WPF + WPF-UI, built on BCU's own core.
 Name (final, user 2026-12-17): **Dorennor's Leftovers Uninstaller** — the full name everywhere the full name was used
-before (exe `Dorennors Leftovers Uninstaller.exe` — no apostrophe, WPF rejects it in an assembly name; title, About, Help, README); the abbreviation DLU only where BCUR was
-(console `DLU-console.exe`); projects `VR.Dlu.*` (user's choice). Earlier names: "VR Bulk Uninstaller", then "BCU Reforged". GitHub repo still `Dorennor/VR.BulkUninstaller`
+before (title, About, Help, README); the abbreviation DLU only where BCUR was
+(console `DLU-console.exe`); projects `VR.Dlu.*` (user's choice). Exe `DLUninstaller.exe` like BCU's `BCUninstaller.exe`
+(user 2026-12-17: shortcuts on the desktop / in Start must read "DLUninstaller" — a future installer names them so);
+file description = the full name. Licence of our code: Apache-2.0 like BCU (root LICENSE). Earlier names: "VR Bulk Uninstaller", then "BCU Reforged". GitHub repo still `Dorennor/VR.BulkUninstaller`
 (rename to `VR.Dlu` with the local folder at push time). Icon (user pick 2026-12-17, concept "I"): dark rounded plate with a blue rim, apps falling into an open bin, sparkles and orange leftover crumbs; drawn by tools/IconGen/IconArt.cs (concepts A-I in its git history). User decisions 2026-12-17: personal test rework for now,
 always credit the original (About, Help → Credits, NOTICE, README, headers of changed BCU files); later maybe a proper
 fork of BCU + upstream PRs in a separate repo (following the author's docs/standards/icons there).
