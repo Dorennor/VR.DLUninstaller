@@ -577,4 +577,18 @@
   <data name="Orphan_Reason_Recent" xml:space="preserve"><value>Змінювалася за останні 30 днів: можливо, ще використовується</value></data>
   <data name="Orphan_Reason_Saves" xml:space="preserve"><value>Збереження ігор: перегляньте вручну</value></data>
   <data name="Orphan_Reason_NoManifest" xml:space="preserve"><value>Жодна встановлена гра Steam не використовує цю папку</value></data>
+  <data name="Back" xml:space="preserve"><value>Назад</value></data>
+  <data name="Wizard_Summary" xml:space="preserve"><value>До видалення: {0} · {1}</value></data>
+  <data name="Wizard_RelatedTitle" xml:space="preserve"><value>Можливо, варто видалити й це</value></data>
+  <data name="Wizard_RelatedText" xml:space="preserve"><value>Програми, пов&apos;язані з вибраними (та сама родина продуктів, оновлення, доповнення). Нічого звідси не видаляється, доки ви це не додасте.</value></data>
+  <data name="Wizard_AddRelated" xml:space="preserve"><value>Додати</value></data>
+  <data name="Processes_Title" xml:space="preserve"><value>Закрийте запущені програми</value></data>
+  <data name="Processes_Text" xml:space="preserve"><value>Ці програми використовують файли, які зараз будуть видалені. Закрийте їх, щоб видалення пройшло чисто; майстер продовжить сам, щойно їх буде закрито.</value></data>
+  <data name="Processes_Continue" xml:space="preserve"><value>Продовжити все одно</value></data>
+  <data name="Processes_KillAll" xml:space="preserve"><value>Завершити всі</value></data>
+  <data name="Processes_Close" xml:space="preserve"><value>Закрити</value></data>
+  <data name="Processes_Close_Tip" xml:space="preserve"><value>Просить програму закритися (вона може запитати про збереження); програму без вікна буде завершено.</value></data>
+  <data name="Processes_Waiting" xml:space="preserve"><value>Очікування закриття програм…</value></data>
+  <data name="Processes_StillRunning" xml:space="preserve"><value>Продовжено, поки працювали: {0}</value></data>
+  <data name="Processes_KillFailed" xml:space="preserve"><value>Не вдалося завершити {0}: {1}</value></data>
 </root>

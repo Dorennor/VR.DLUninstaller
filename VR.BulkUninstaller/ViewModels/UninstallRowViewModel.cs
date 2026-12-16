@@ -23,6 +23,12 @@ namespace VR.BulkUninstaller.ViewModels
         [ObservableProperty]
         private bool isQuiet;
 
+        /// <summary>
+        /// Confirm step: unchecked rows are dropped when the uninstall starts (BCU's confirmation list).
+        /// </summary>
+        [ObservableProperty]
+        private bool isIncluded = true;
+
         public UninstallRowViewModel(InstalledApp app)
         {
             this.App = app;

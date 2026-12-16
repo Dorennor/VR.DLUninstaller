@@ -5,6 +5,7 @@ using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using VR.BulkUninstaller.Core.Helpers;
 using VR.BulkUninstaller.Core.Interfaces;
 using VR.BulkUninstaller.Core.Models;
 using VR.BulkUninstaller.Core.Models.Enums;
@@ -25,6 +26,7 @@ namespace VR.BulkUninstaller.ViewModels
         private readonly IShellService shellService;
         private readonly AppSettings settings;
         private readonly IUninstallHooks hooks;
+        private readonly IProcessInspector processInspector;
         private IDisposable? keepAwake;
         private IReadOnlyList<InstalledApp> allApps = [];
         private IUninstallSession? session;
@@ -38,7 +40,7 @@ namespace VR.BulkUninstaller.ViewModels
         private string titleOverride = string.Empty;
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(IsConfirmStep), nameof(IsUninstallingStep), nameof(IsBusyStep), nameof(IsLeftoversStep), nameof(IsDoneStep))]
+        [NotifyPropertyChangedFor(nameof(IsConfirmStep), nameof(IsUninstallingStep), nameof(IsBusyStep), nameof(IsLeftoversStep), nameof(IsDoneStep), nameof(IsRunningAppsStep))]
         private UninstallStep step = UninstallStep.Confirm;
 
         [ObservableProperty]
@@ -75,8 +77,10 @@ namespace VR.BulkUninstaller.ViewModels
         private string backupDirectory = string.Empty;
 
         public UninstallViewModel(IUninstallRunner runner, ILeftoverService leftoverService, IShellService shellService,
-            AppSettings settings, IUninstallHooks hooks)
+            AppSettings settings, IUninstallHooks hooks, IProcessInspector processInspector)
         {
+            this.processInspector = processInspector;
+            this.Rows.CollectionChanged += this.OnRowsChanged;
             this.hooks = hooks;
             this.runner = runner;
             this.leftoverService = leftoverService;
@@ -147,6 +151,9 @@ namespace VR.BulkUninstaller.ViewModels
             foreach (var app in targets)
                 this.Rows.Add(new(app));
 
+            foreach (var related in RelatedApps.Find(targets, allApps))
+                this.Related.Add(new(related));
+
             this.OnPropertyChanged(nameof(this.Title));
             this.OnPropertyChanged(nameof(this.HasProtectedTargets));
         }
@@ -208,6 +215,7 @@ namespace VR.BulkUninstaller.ViewModels
 
             if (disposing)
             {
+                this.processTimer.Stop();
                 this.keepAwake?.Dispose();
                 this.hooks.EndRestorePoint();
             }
@@ -215,8 +223,10 @@ namespace VR.BulkUninstaller.ViewModels
             this.isDisposed = true;
         }
 
-        [RelayCommand]
-        private async Task StartAsync()
+        /// <summary>
+        /// After the confirm step and the running-apps check: restore point, commands, then the uninstallers.
+        /// </summary>
+        private async Task BeginUninstallAsync()
         {
             this.uiContext = SynchronizationContext.Current;
             this.ChangedAnything = true;
@@ -265,8 +275,7 @@ namespace VR.BulkUninstaller.ViewModels
             this.session?.StopAfterCurrent();
         }
 
-        [RelayCommand]
-        private async Task RemoveLeftoversAsync()
+        private async Task RemoveCheckedLeftoversAsync()
         {
             var items = this.Leftovers.Where(row => row.IsChecked).Select(row => row.Item).ToList();
 

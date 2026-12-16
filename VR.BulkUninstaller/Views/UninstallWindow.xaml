@@ -41,6 +41,14 @@
                 BorderThickness="1"
                 CornerRadius="6">
                 <DockPanel>
+                    <!--  Confirm step only: untick to leave an app out (BCU confirmation list).  -->
+                    <CheckBox
+                        MinWidth="0"
+                        Margin="0,0,4,0"
+                        VerticalAlignment="Center"
+                        DockPanel.Dock="Left"
+                        IsChecked="{Binding IsIncluded}"
+                        Visibility="{Binding DataContext.IsConfirmStep, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVisibility}}" />
                     <Border
                         BorderBrush="{Binding StateBrush}"
                         DockPanel.Dock="Right"
@@ -148,6 +156,7 @@
                         Content="{helpers:Tr Cancel}" />
                     <Button
                         Command="{Binding StartCommand}"
+                        IsEnabled="{Binding HasIncludedRows}"
                         Style="{StaticResource AccentButton}">
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon Margin="0,0,8,0" Symbol="Delete24" />
@@ -155,6 +164,12 @@
                         </StackPanel>
                     </Button>
                 </StackPanel>
+                <TextBlock
+                    Margin="0,0,20,0"
+                    VerticalAlignment="Center"
+                    DockPanel.Dock="Left"
+                    FontWeight="SemiBold"
+                    Text="{Binding ConfirmSummary}" />
                 <StackPanel Orientation="Horizontal">
                     <ui:ToggleSwitch
                         Content="{helpers:Tr QuietWhenPossible}"
@@ -169,7 +184,146 @@
                 </StackPanel>
             </DockPanel>
             <ScrollViewer Padding="0,0,14,0" VerticalScrollBarVisibility="Auto">
-                <ItemsControl ItemTemplate="{StaticResource AppRowTemplate}" ItemsSource="{Binding Rows}" />
+                <StackPanel>
+                    <ItemsControl ItemTemplate="{StaticResource AppRowTemplate}" ItemsSource="{Binding Rows}" />
+
+                    <!--  BCU "you might also want to uninstall": related apps, added on request.  -->
+                    <StackPanel Margin="0,14,0,0" Visibility="{Binding HasRelated, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock FontSize="15" FontWeight="SemiBold" Text="{helpers:Tr Wizard_RelatedTitle}" />
+                        <TextBlock
+                            Margin="0,2,0,8"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="{helpers:Tr Wizard_RelatedText}"
+                            TextWrapping="Wrap" />
+                        <ItemsControl ItemsSource="{Binding Related}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:AppItemViewModel}">
+                                    <Border
+                                        Margin="0,0,0,6"
+                                        Padding="12,6"
+                                        BorderBrush="{DynamicResource SurfaceBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="6">
+                                        <DockPanel>
+                                            <Button
+                                                Command="{Binding DataContext.AddRelatedCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}"
+                                                DockPanel.Dock="Right"
+                                                Style="{StaticResource FlatButton}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <ui:SymbolIcon Margin="0,0,6,0" Symbol="Add24" />
+                                                    <TextBlock Text="{helpers:Tr Wizard_AddRelated}" />
+                                                </StackPanel>
+                                            </Button>
+                                            <Image
+                                                Width="22"
+                                                Height="22"
+                                                Margin="0,0,10,0"
+                                                DockPanel.Dock="Left"
+                                                Source="{Binding Icon}" />
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock
+                                                    FontSize="12"
+                                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                                    TextTrimming="CharacterEllipsis">
+                                                    <Run Text="{Binding Publisher, Mode=OneWay}" />
+                                                    <Run Text="·" />
+                                                    <Run Text="{Binding SizeText, Mode=OneWay}" />
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+
+        <!--  1b. Programs that still use the files.  -->
+        <DockPanel
+            Grid.Row="1"
+            Margin="24,4,24,20"
+            Visibility="{Binding IsRunningAppsStep, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock
+                DockPanel.Dock="Top"
+                FontSize="22"
+                FontWeight="SemiBold"
+                Text="{helpers:Tr Processes_Title}" />
+            <TextBlock
+                Margin="0,4,0,14"
+                DockPanel.Dock="Top"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                Text="{helpers:Tr Processes_Text}"
+                TextWrapping="Wrap" />
+            <DockPanel Margin="0,14,0,0" DockPanel.Dock="Bottom">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button
+                        Margin="0,0,8,0"
+                        Command="{Binding BackFromProcessesCommand}"
+                        Content="{helpers:Tr Back}"
+                        Style="{StaticResource FlatButton}" />
+                    <Button
+                        Margin="0,0,8,0"
+                        Command="{Binding ContinueAnywayCommand}"
+                        Content="{helpers:Tr Processes_Continue}"
+                        Style="{StaticResource FlatButton}" />
+                    <Button Command="{Binding KillAllProcessesCommand}" Style="{StaticResource AccentButton}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Margin="0,0,8,0" Symbol="DismissCircle24" />
+                            <TextBlock Text="{helpers:Tr Processes_KillAll}" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <ui:ProgressRing
+                        Width="14"
+                        Height="14"
+                        Margin="0,0,8,0"
+                        IsIndeterminate="True" />
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Text="{helpers:Tr Processes_Waiting}" />
+                </StackPanel>
+            </DockPanel>
+            <ScrollViewer Padding="0,0,14,0" VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding RunningProcesses}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Margin="0,0,0,6"
+                                Padding="12,8"
+                                Background="{DynamicResource SurfaceBrush}"
+                                BorderBrush="{DynamicResource SurfaceBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6">
+                                <DockPanel>
+                                    <Button
+                                        Command="{Binding DataContext.CloseProcessCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                        CommandParameter="{Binding}"
+                                        Content="{helpers:Tr Processes_Close}"
+                                        DockPanel.Dock="Right"
+                                        Style="{StaticResource FlatButton}"
+                                        ToolTip="{helpers:Tr Processes_Close_Tip}" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock FontWeight="SemiBold">
+                                            <Run Text="{Binding Name, Mode=OneWay}" />
+                                            <Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding WindowTitle, Mode=OneWay}" />
+                                        </TextBlock>
+                                        <TextBlock
+                                            FontSize="12"
+                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                            Text="{Binding Path}"
+                                            TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
             </ScrollViewer>
         </DockPanel>
 

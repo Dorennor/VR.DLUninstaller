@@ -577,4 +577,18 @@
   <data name="Orphan_Reason_Recent" xml:space="preserve"><value>Changed in the last 30 days: something may still use it</value></data>
   <data name="Orphan_Reason_Saves" xml:space="preserve"><value>Game saves: review by hand</value></data>
   <data name="Orphan_Reason_NoManifest" xml:space="preserve"><value>No installed Steam game uses this folder</value></data>
+  <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Wizard_Summary" xml:space="preserve"><value>{0} to remove · {1}</value></data>
+  <data name="Wizard_RelatedTitle" xml:space="preserve"><value>You might also want to remove</value></data>
+  <data name="Wizard_RelatedText" xml:space="preserve"><value>Programs related to the ones above (same product family, updates, add-ons). Nothing here is removed unless you add it.</value></data>
+  <data name="Wizard_AddRelated" xml:space="preserve"><value>Add</value></data>
+  <data name="Processes_Title" xml:space="preserve"><value>Close running programs</value></data>
+  <data name="Processes_Text" xml:space="preserve"><value>These programs use files that are about to be removed. Close them so the removal can finish cleanly; the wizard goes on by itself once they are closed.</value></data>
+  <data name="Processes_Continue" xml:space="preserve"><value>Continue anyway</value></data>
+  <data name="Processes_KillAll" xml:space="preserve"><value>End all</value></data>
+  <data name="Processes_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Processes_Close_Tip" xml:space="preserve"><value>Asks the program to close (it may ask to save); a program without a window is ended.</value></data>
+  <data name="Processes_Waiting" xml:space="preserve"><value>Waiting for the programs to close…</value></data>
+  <data name="Processes_StillRunning" xml:space="preserve"><value>Continued while still running: {0}</value></data>
+  <data name="Processes_KillFailed" xml:space="preserve"><value>Could not end {0}: {1}</value></data>
 </root>

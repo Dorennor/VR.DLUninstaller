@@ -3,6 +3,11 @@ namespace VR.BulkUninstaller.Models
     public enum UninstallStep
     {
         Confirm,
+
+        /// <summary>
+        /// Programs that use the files about to be removed are still running.
+        /// </summary>
+        RunningApps,
         Preparing,
         Uninstalling,
         Finishing,
