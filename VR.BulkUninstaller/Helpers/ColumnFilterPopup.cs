@@ -38,7 +38,8 @@ namespace VR.BulkUninstaller.Helpers
                 return;
 
             var title = Convert.ToString(column.Header, System.Globalization.CultureInfo.CurrentCulture) ?? string.Empty;
-            var panel = new ColumnFilterPanel { DataContext = new ColumnFilterViewModel(source, column.SortMemberPath, title) };
+            var filter = new ColumnFilterViewModel(source, column.SortMemberPath, title);
+            var panel = new ColumnFilterPanel { DataContext = filter, Width = GetPanelWidth(filter) };
 
             // Columns in the right half open the panel leftwards from the funnel, so it stays inside the window; the rest
             // open to the right (Windows still moves a popup back on screen if needed).
@@ -59,6 +60,16 @@ namespace VR.BulkUninstaller.Helpers
 
             popup.IsOpen = true;
             UpdateIndicators(grid, source);
+        }
+
+        /// <summary>
+        /// Wide enough for the longest value (folder paths), within 280..480.
+        /// </summary>
+        private static double GetPanelWidth(ColumnFilterViewModel filter)
+        {
+            var longest = filter.Values.Select(value => value.Text.Length).DefaultIfEmpty(0).Max();
+
+            return Math.Clamp(110 + (longest * 7.2), 280, 480);
         }
 
         private static void UpdateIndicators(DataGrid grid, IColumnFilterSource source)

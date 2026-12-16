@@ -5,7 +5,6 @@
     xmlns:helpers="clr-namespace:VR.BulkUninstaller.Helpers"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:vm="clr-namespace:VR.BulkUninstaller.ViewModels"
-    Width="280"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}">
     <!--  Excel / Vortex style value filter of one column (opened from the funnel in the column header).  -->
     <Border
