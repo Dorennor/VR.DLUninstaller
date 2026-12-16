@@ -1,0 +1,44 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--  Modified in 2026 by Dorennor for DLU (a fork): moved and renamed into the DLU solution, shared settings from BcuCode.props.  -->
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<RootNamespace>UninstallerAutomatizer</RootNamespace>
+		<AssemblyName>UninstallerAutomatizer</AssemblyName>
+
+		<AssemblyTitle>Utility for automating uninstallers by simulating button presses</AssemblyTitle>
+
+		<ApplicationIcon>icon.ico</ApplicationIcon>
+		<StartupObject>UninstallerAutomatizer.Program</StartupObject>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\VR.Dlu.Core.Tools\VR.Dlu.Core.Tools.csproj" />
+		<ProjectReference Include="..\VR.Dlu.Core\VR.Dlu.Core.csproj" />
+	</ItemGroup>
+
+
+	<ItemGroup>
+		<PackageReference Include="FlaUI.Adapter.White" Version="0.2.1" />
+		<PackageReference Include="FlaUI.UIA3" Version="5.0.0" />
+		<PackageReference Include="System.Drawing.Common" Version="[8.*,9)" />
+	</ItemGroup>
+
+
+	<ItemGroup>
+	  <Compile Update="Properties\Localization.Designer.cs">
+	    <DesignTime>True</DesignTime>
+	    <AutoGen>True</AutoGen>
+	    <DependentUpon>Localization.resx</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+
+
+	<ItemGroup>
+	  <EmbeddedResource Update="Properties\Localization.resx">
+	    <Generator>ResXFileCodeGenerator</Generator>
+	    <LastGenOutput>Localization.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	</ItemGroup>
+
+	<Import Project="..\VR.Dlu.Core.Shared\BcuCode.props" />
+</Project>
