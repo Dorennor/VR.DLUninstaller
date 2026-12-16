@@ -38,6 +38,17 @@ namespace VR.BulkUninstaller.Core.Services
             return Task.Run(() => this.Find(targets, allApps, progress, cancellationToken), cancellationToken);
         }
 
+        public Task<LeftoverSearchResult> FindProgramFilesOrphansAsync(IReadOnlyList<InstalledApp> allApps, CancellationToken cancellationToken)
+        {
+            return Task.Run(() =>
+            {
+                // As BCU: only apps whose registry key still exists count as installed.
+                var installed = allApps.Select(app => app.Entry).Where(entry => entry.RegKeyStillExists()).ToList();
+
+                return this.ToResult(JunkManager.FindProgramFilesJunk(installed));
+            }, cancellationToken);
+        }
+
         public Task<LeftoverRemovalResult> RemoveAsync(IReadOnlyList<LeftoverItem> items, IProgress<CatalogProgress>? progress,
             CancellationToken cancellationToken)
         {
@@ -138,6 +149,11 @@ namespace VR.BulkUninstaller.Core.Services
                 progress?.Report(new(report.Message ?? string.Empty, report.Inner?.Message, report.CurrentCount, report.TotalCount));
             });
 
+            return this.ToResult(junk);
+        }
+
+        private LeftoverSearchResult ToResult(IEnumerable<IJunkResult> junk)
+        {
             var items = new List<LeftoverItem>();
             var skipped = new List<string>();
 

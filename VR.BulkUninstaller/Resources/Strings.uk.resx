@@ -533,4 +533,26 @@
   <data name="Startup_ExportTitle" xml:space="preserve"><value>Експорт записів автозапуску</value></data>
   <data name="Startup_ExportFilter" xml:space="preserve"><value>Текстовий файл (*.txt)|*.txt</value></data>
   <data name="Startup_Error" xml:space="preserve"><value>Не вдалося змінити запис автозапуску</value></data>
+  <data name="Target_Title" xml:space="preserve"><value>Видалення за вікном, ярликом або файлом</value></data>
+  <data name="Target_Menu" xml:space="preserve"><value>Видалити за вікном, ярликом або файлом…</value></data>
+  <data name="Target_Intro" xml:space="preserve"><value>Вкажіть програму, яку хочете видалити: у її папці будуть знайдені встановлені програми, і їх буде передано в майстер видалення.</value></data>
+  <data name="Target_Drag" xml:space="preserve"><value>Перетягніть це на вікно програми</value></data>
+  <data name="Target_DragHint" xml:space="preserve"><value>Затисніть ліву кнопку, наведіть на вікно, відпустіть</value></data>
+  <data name="Target_PickFile" xml:space="preserve"><value>Вибрати файл або ярлик…</value></data>
+  <data name="Target_PickFolder" xml:space="preserve"><value>Вибрати папку…</value></data>
+  <data name="Target_DropHint" xml:space="preserve"><value>…або перетягніть сюди файли, ярлики чи папки</value></data>
+  <data name="Target_FileFilter" xml:space="preserve"><value>Програми та ярлики (*.exe;*.lnk)|*.exe;*.lnk|Усі файли (*.*)|*.*</value></data>
+  <data name="Target_NoFolder" xml:space="preserve"><value>Ці цілі не ведуть до придатної папки (системні та користувацькі папки пропускаються).</value></data>
+  <data name="FromDir_Menu" xml:space="preserve"><value>Видалити з папки…</value></data>
+  <data name="FromDir_Pick" xml:space="preserve"><value>Папка програми, яку треба видалити</value></data>
+  <data name="FromDir_Searching" xml:space="preserve"><value>Пошук програм у папці…</value></data>
+  <data name="FromDir_NothingTitle" xml:space="preserve"><value>Нічого видаляти</value></data>
+  <data name="FromDir_Nothing" xml:space="preserve"><value>У цій папці не знайдено встановленої програми чи деінсталятора.</value></data>
+  <data name="FromDir_SomeNothing" xml:space="preserve"><value>У цих папках нічого не знайдено; решта обробляється далі.</value></data>
+  <data name="ProgramFiles_Title" xml:space="preserve"><value>Очистити Program Files</value></data>
+  <data name="Manual_TitleOne" xml:space="preserve"><value>Ручне видалення: {0}</value></data>
+  <data name="Manual_TitleMany" xml:space="preserve"><value>Ручне видалення: програм — {0}</value></data>
+  <data name="Op_Manual" xml:space="preserve"><value>Видалити вручну</value></data>
+  <data name="Summary_CleanupDone" xml:space="preserve"><value>Очищення завершено</value></data>
+  <data name="Summary_NothingFound" xml:space="preserve"><value>Залишків не знайдено.</value></data>
 </root>

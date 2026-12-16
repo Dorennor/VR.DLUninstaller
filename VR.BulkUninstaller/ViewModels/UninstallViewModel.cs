@@ -31,6 +31,12 @@ namespace VR.BulkUninstaller.ViewModels
         private SynchronizationContext? uiContext;
         private bool isDisposed;
 
+        /// <summary>
+        /// Set in the leftovers-only modes (manual uninstall, Program Files cleanup): the wizard starts with this search.
+        /// </summary>
+        private Func<IProgress<CatalogProgress>, Task<LeftoverSearchResult>>? leftoversOnlySearch;
+        private string titleOverride = string.Empty;
+
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsConfirmStep), nameof(IsUninstallingStep), nameof(IsBusyStep), nameof(IsLeftoversStep), nameof(IsDoneStep))]
         private UninstallStep step = UninstallStep.Confirm;
@@ -120,6 +126,9 @@ namespace VR.BulkUninstaller.ViewModels
         {
             get
             {
+                if (this.titleOverride.Length > 0)
+                    return this.titleOverride;
+
                 var count = this.Rows.Count;
 
                 if (count == 1)
@@ -140,6 +149,44 @@ namespace VR.BulkUninstaller.ViewModels
 
             this.OnPropertyChanged(nameof(this.Title));
             this.OnPropertyChanged(nameof(this.HasProtectedTargets));
+        }
+
+        /// <summary>
+        /// BCU "Uninstall manually": no uninstaller runs, the leftovers of the apps are searched and offered for removal.
+        /// </summary>
+        public void InitializeManual(IReadOnlyList<InstalledApp> targets, IReadOnlyList<InstalledApp> allApps)
+        {
+            this.Initialize(targets, allApps, false);
+            this.leftoversOnlySearch = progress => this.leftoverService.FindAsync(targets, allApps, progress, CancellationToken.None);
+
+            if (targets.Count == 1)
+                this.titleOverride = Loc.Format("Manual_TitleOne", targets[0].Name);
+            else
+                this.titleOverride = Loc.Format("Manual_TitleMany", targets.Count);
+
+            this.OnPropertyChanged(nameof(this.Title));
+        }
+
+        /// <summary>
+        /// BCU "Clean up Program Files": folders there that belong to no installed app.
+        /// </summary>
+        public void InitializeProgramFilesCleanup(IReadOnlyList<InstalledApp> allApps)
+        {
+            this.allApps = allApps;
+            this.leftoversOnlySearch = _ => this.leftoverService.FindProgramFilesOrphansAsync(allApps, CancellationToken.None);
+            this.titleOverride = Loc.Get("ProgramFiles_Title");
+            this.OnPropertyChanged(nameof(this.Title));
+        }
+
+        public bool IsLeftoversOnly => this.leftoversOnlySearch is not null;
+
+        /// <summary>
+        /// Called when the window is shown: the leftovers-only modes start searching at once.
+        /// </summary>
+        public async Task BeginAsync()
+        {
+            if (this.leftoversOnlySearch is { } search)
+                await this.RunLeftoverSearchAsync(search);
         }
 
         public void Dispose()
@@ -230,6 +277,7 @@ namespace VR.BulkUninstaller.ViewModels
                 return;
             }
 
+            this.ChangedAnything = true;
             this.Step = UninstallStep.Removing;
             this.BusyText = Loc.Get("Wizard_Removing");
             this.BusyDetail = string.Empty;
@@ -350,12 +398,17 @@ namespace VR.BulkUninstaller.ViewModels
                 return;
             }
 
+            await this.RunLeftoverSearchAsync(progress => this.leftoverService.FindAsync(targets, this.allApps, progress, CancellationToken.None));
+        }
+
+        private async Task RunLeftoverSearchAsync(Func<IProgress<CatalogProgress>, Task<LeftoverSearchResult>> search)
+        {
             this.Step = UninstallStep.Searching;
             this.BusyText = Loc.Get("Wizard_Searching");
             this.BusyDetail = string.Empty;
 
             var progress = new Progress<CatalogProgress>(report => this.BusyDetail = report.Detail ?? report.Message);
-            var result = await this.leftoverService.FindAsync(targets, this.allApps, progress, CancellationToken.None);
+            var result = await search(progress);
 
             foreach (var skipped in result.ProtectedSkipped)
                 this.SummaryDetails.Add(Loc.Format("Summary_ProtectedSkipped", skipped));
@@ -402,6 +455,9 @@ namespace VR.BulkUninstaller.ViewModels
 
             this.SummaryTitle = Loc.Format("Summary_Done", done, this.Rows.Count);
 
+            if (this.IsLeftoversOnly)
+                this.SummaryTitle = Loc.Get("Summary_CleanupDone");
+
             if (this.IsSimulation)
                 this.SummaryTitle = Loc.Format("Summary_Simulation", this.SummaryTitle);
 
@@ -414,6 +470,10 @@ namespace VR.BulkUninstaller.ViewModels
 
                 foreach (var failure in removal.Failed)
                     this.SummaryDetails.Add(Loc.Format("Summary_NotRemoved", failure));
+            }
+            else if (this.IsLeftoversOnly && this.Leftovers.Count == 0)
+            {
+                lines.Add(Loc.Get("Summary_NothingFound"));
             }
             else
             {

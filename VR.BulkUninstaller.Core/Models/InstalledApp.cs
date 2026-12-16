@@ -130,5 +130,11 @@ namespace VR.BulkUninstaller.Core.Models
         /// The app icon BCU extracted (from DisplayIcon or the main exe), null when it found none.
         /// </summary>
         public System.Drawing.Icon? Icon => this.Entry.GetIcon();
+
+        /// <summary>
+        /// It has a real uninstaller to run (not just "delete the folder"); BCU's "uninstall from directory" runs these and
+        /// removes the rest manually.
+        /// </summary>
+        public bool HasRealUninstaller => this.Entry.UninstallPossible && this.Entry.UninstallerKind != UninstallerType.SimpleDelete;
     }
 }

@@ -31,6 +31,7 @@ namespace VR.BulkUninstaller.ViewModels
         private readonly IAppExporter appExporter;
         private readonly ISystemTools systemTools;
         private readonly IStartupManagerDialogService startupManagerDialogService;
+        private readonly ITargetDialogService targetDialogService;
         private readonly AppPaths appPaths;
         private readonly TimeProvider timeProvider;
         private bool isRestoringFilters;
@@ -150,6 +151,7 @@ namespace VR.BulkUninstaller.ViewModels
             IAppExporter appExporter,
             ISystemTools systemTools,
             IStartupManagerDialogService startupManagerDialogService,
+            ITargetDialogService targetDialogService,
             AppPaths appPaths,
             TimeProvider timeProvider)
         {
@@ -166,6 +168,7 @@ namespace VR.BulkUninstaller.ViewModels
             this.appExporter = appExporter;
             this.systemTools = systemTools;
             this.startupManagerDialogService = startupManagerDialogService;
+            this.targetDialogService = targetDialogService;
             this.appPaths = appPaths;
             this.timeProvider = timeProvider;
 

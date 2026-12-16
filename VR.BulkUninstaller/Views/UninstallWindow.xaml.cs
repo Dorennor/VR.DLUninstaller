@@ -21,6 +21,7 @@ namespace VR.BulkUninstaller.Views
 
             viewModel.CloseRequested += this.OnCloseRequested;
             this.Closing += this.OnClosing;
+            this.Loaded += async (_, _) => await viewModel.BeginAsync();
         }
 
         private void OnCloseRequested(object? sender, EventArgs e)

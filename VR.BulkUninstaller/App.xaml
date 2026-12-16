@@ -51,6 +51,34 @@
                 ShadowDepth="6"
                 Color="Black" />
 
+            <!--  Rows of plain lists (leftovers): theme colours instead of the system's white list and blue selection.  -->
+            <Style x:Key="FlatListItem" TargetType="ListViewItem">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListViewItem">
+                            <Border
+                                Margin="0,1"
+                                Padding="8,2"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="4">
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource RowHoverBrush}" />
+                    </Trigger>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource RowSelectedBrush}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
             <Style x:Key="PaneCard" TargetType="Border">
                 <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
                 <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorderBrush}" />

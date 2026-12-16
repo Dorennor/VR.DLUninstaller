@@ -10,6 +10,11 @@ namespace VR.BulkUninstaller.Core.Interfaces
             IProgress<CatalogProgress>? progress, CancellationToken cancellationToken);
 
         /// <summary>
+        /// BCU "Clean up Program Files": folders in Program Files that belong to no installed app.
+        /// </summary>
+        Task<LeftoverSearchResult> FindProgramFilesOrphansAsync(IReadOnlyList<InstalledApp> allApps, CancellationToken cancellationToken);
+
+        /// <summary>
         /// Backs up (registry → .reg) and deletes the items. Protected paths are checked again right before each deletion.
         /// </summary>
         Task<LeftoverRemovalResult> RemoveAsync(IReadOnlyList<LeftoverItem> items, IProgress<CatalogProgress>? progress,

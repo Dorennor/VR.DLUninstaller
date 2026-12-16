@@ -533,4 +533,26 @@
   <data name="Startup_ExportTitle" xml:space="preserve"><value>Export autostart entries</value></data>
   <data name="Startup_ExportFilter" xml:space="preserve"><value>Text file (*.txt)|*.txt</value></data>
   <data name="Startup_Error" xml:space="preserve"><value>The autostart entry could not be changed</value></data>
+  <data name="Target_Title" xml:space="preserve"><value>Uninstall by window, shortcut or file</value></data>
+  <data name="Target_Menu" xml:space="preserve"><value>Uninstall by window, shortcut or file…</value></data>
+  <data name="Target_Intro" xml:space="preserve"><value>Point at the program you want to remove: its folder is searched for installed apps, which then go to the uninstall wizard.</value></data>
+  <data name="Target_Drag" xml:space="preserve"><value>Drag this onto the program&apos;s window</value></data>
+  <data name="Target_DragHint" xml:space="preserve"><value>Hold the left button, move over a window, release</value></data>
+  <data name="Target_PickFile" xml:space="preserve"><value>Pick a file or shortcut…</value></data>
+  <data name="Target_PickFolder" xml:space="preserve"><value>Pick a folder…</value></data>
+  <data name="Target_DropHint" xml:space="preserve"><value>…or drop files, shortcuts or folders here</value></data>
+  <data name="Target_FileFilter" xml:space="preserve"><value>Programs and shortcuts (*.exe;*.lnk)|*.exe;*.lnk|All files (*.*)|*.*</value></data>
+  <data name="Target_NoFolder" xml:space="preserve"><value>These targets point to no usable folder (system and user folders are skipped).</value></data>
+  <data name="FromDir_Menu" xml:space="preserve"><value>Uninstall from directory…</value></data>
+  <data name="FromDir_Pick" xml:space="preserve"><value>Folder of the program to remove</value></data>
+  <data name="FromDir_Searching" xml:space="preserve"><value>Looking for programs in the folder…</value></data>
+  <data name="FromDir_NothingTitle" xml:space="preserve"><value>Nothing to uninstall</value></data>
+  <data name="FromDir_Nothing" xml:space="preserve"><value>No installed program or uninstaller was found in this folder.</value></data>
+  <data name="FromDir_SomeNothing" xml:space="preserve"><value>Nothing was found in these folders; the others go on.</value></data>
+  <data name="ProgramFiles_Title" xml:space="preserve"><value>Clean up Program Files</value></data>
+  <data name="Manual_TitleOne" xml:space="preserve"><value>Manual uninstall: {0}</value></data>
+  <data name="Manual_TitleMany" xml:space="preserve"><value>Manual uninstall: {0} programs</value></data>
+  <data name="Op_Manual" xml:space="preserve"><value>Uninstall manually</value></data>
+  <data name="Summary_CleanupDone" xml:space="preserve"><value>Cleanup finished</value></data>
+  <data name="Summary_NothingFound" xml:space="preserve"><value>No leftovers were found.</value></data>
 </root>

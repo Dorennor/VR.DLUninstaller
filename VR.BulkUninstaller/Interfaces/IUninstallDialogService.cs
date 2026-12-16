@@ -9,5 +9,15 @@ namespace VR.BulkUninstaller.Interfaces
         /// </summary>
         /// <returns>True when something was removed, so the app list should be reloaded.</returns>
         bool Run(IReadOnlyList<InstalledApp> targets, IReadOnlyList<InstalledApp> allApps, bool preferQuiet);
+
+        /// <summary>
+        /// Manual uninstall: only the leftover search and removal, no uninstaller is run.
+        /// </summary>
+        bool RunManual(IReadOnlyList<InstalledApp> targets, IReadOnlyList<InstalledApp> allApps);
+
+        /// <summary>
+        /// Clean up Program Files: folders there that belong to no installed app.
+        /// </summary>
+        bool RunProgramFilesCleanup(IReadOnlyList<InstalledApp> allApps);
     }
 }

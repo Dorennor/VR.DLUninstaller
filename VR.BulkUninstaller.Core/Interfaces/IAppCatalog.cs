@@ -17,5 +17,11 @@ namespace VR.BulkUninstaller.Core.Interfaces
         /// own, so the app list does not wait for them.
         /// </summary>
         Task<IReadOnlyList<InstalledApp>> LoadWindowsUpdatesAsync(CancellationToken cancellationToken);
+
+        /// <summary>
+        /// BCU "uninstall by target / from directory": registered apps installed in the folders, else entries created from
+        /// the folder contents (its executables and uninstallers).
+        /// </summary>
+        Task<FolderAppsResult> FindInFoldersAsync(IReadOnlyList<InstalledApp> allApps, IReadOnlyList<string> folders);
     }
 }

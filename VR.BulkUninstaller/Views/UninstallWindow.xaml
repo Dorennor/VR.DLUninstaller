@@ -301,6 +301,9 @@
                     Text="{helpers:Tr DoubleClickHint}" />
             </DockPanel>
             <ListView
+                Background="Transparent"
+                BorderThickness="0"
+                ItemContainerStyle="{StaticResource FlatListItem}"
                 ItemsSource="{Binding LeftoversView}"
                 MouseDoubleClick="OnLeftoverDoubleClick"
                 SelectedItem="{Binding SelectedLeftover}"
@@ -310,10 +313,12 @@
                     <GroupStyle>
                         <GroupStyle.HeaderTemplate>
                             <DataTemplate>
+                                <!--  Program Files cleanup: the leftovers belong to no app, so there is no header.  -->
                                 <TextBlock
                                     Margin="4,12,0,4"
                                     FontSize="14"
-                                    FontWeight="SemiBold">
+                                    FontWeight="SemiBold"
+                                    Visibility="{Binding Name, Converter={StaticResource EmptyToCollapsed}}">
                                     <Run Text="{Binding Name, Mode=OneWay}" />
                                     <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding ItemCount, Mode=OneWay}" />
                                 </TextBlock>

@@ -198,6 +198,14 @@
             x:Key="AdvancedOperationItems"
             x:Shared="False"
             Type="{x:Type Control}">
+            <MenuItem
+                Command="{Binding UninstallManuallyCommand}"
+                Header="{helpers:Tr Op_Manual}"
+                InputGestureText="Ctrl+Shift+Del">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="Broom24" />
+                </MenuItem.Icon>
+            </MenuItem>
             <MenuItem Header="{helpers:Tr Op_MsiExec}" IsEnabled="{Binding CanUseMsiExec}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Box24" />
@@ -499,6 +507,22 @@
                 <MenuItem Command="{Binding OpenStartupManagerCommand}" Header="{helpers:Tr Startup_Title}">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="Rocket24" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator />
+                <MenuItem Command="{Binding CleanUpProgramFilesCommand}" Header="{helpers:Tr ProgramFiles_Title}">
+                    <MenuItem.Icon>
+                        <ui:SymbolIcon Symbol="Broom24" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Command="{Binding UninstallByTargetCommand}" Header="{helpers:Tr Target_Menu}">
+                    <MenuItem.Icon>
+                        <ui:SymbolIcon Symbol="Target24" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Command="{Binding UninstallFromDirectoryCommand}" Header="{helpers:Tr FromDir_Menu}">
+                    <MenuItem.Icon>
+                        <ui:SymbolIcon Symbol="FolderArrowRight24" />
                     </MenuItem.Icon>
                 </MenuItem>
                 <Separator />
@@ -1213,6 +1237,10 @@
                                     Key="Delete"
                                     Command="{Binding UninstallTargetsQuietlyCommand}"
                                     Modifiers="Shift" />
+                                <KeyBinding
+                                    Key="Delete"
+                                    Command="{Binding UninstallManuallyCommand}"
+                                    Modifiers="Control+Shift" />
                                 <KeyBinding
                                     Key="C"
                                     Command="{Binding CopyFullInfoCommand}"

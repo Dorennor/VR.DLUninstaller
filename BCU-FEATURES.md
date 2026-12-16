@@ -128,7 +128,7 @@ Basic operations:
 - [x] Include / Exclude (only while an uninstall list is active, section 2.4).
 
 Advanced operations:
-- [ ] Uninstall manually (Ctrl+Shift+Del) = leftover search + removal without running the uninstaller (for broken
+- [x] Uninstall manually (Ctrl+Shift+Del) = leftover search + removal without running the uninstaller (for broken
       or missing uninstallers, unregistered apps).
 - [x] MSI: Install or configure (/I), Uninstall (/X), Quiet uninstall (/X /qb) — "Uninstall using MsiExec" submenu,
       one app with a product code.
@@ -188,10 +188,10 @@ Advanced operations:
       UserAssist. ours on top: Stage 3 scanners in PLAN.md.
 
 ### 4.4 Other uninstall entry points
-- [ ] Uninstall by window, shortcut or file (Target window: crosshair drag onto a window, or pick a .lnk/.exe, or an
+- [x] Uninstall by window, shortcut or file (Target window: crosshair drag onto a window, or pick a .lnk/.exe, or an
       install folder; can select a folder with many apps) → uninstall quietly.
-- [ ] Uninstall from directory... (pick a folder → find its uninstaller or registered apps there → offer to run them).
-- [ ] Clean up "Program Files" folders (BCU ProgramFilesOrphans: folders in Program Files with no app → leftover window).
+- [x] Uninstall from directory... (pick a folder → find its uninstaller or registered apps there → offer to run them).
+- [x] Clean up "Program Files" folders (BCU ProgramFilesOrphans: folders in Program Files with no app → leftover window).
 - [-] Uninstall BCUninstaller (self) — ours: "Uninstall Bulk Uninstaller" in Help menu runs our Inno uninstaller.
 
 ## 5. Properties window (BCU PropertiesWindow)

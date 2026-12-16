@@ -2,6 +2,8 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
+    <!-- LibraryImport (window targeting) generates unsafe marshalling code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <UseWPF>true</UseWPF>
     <RootNamespace>VR.BulkUninstaller</RootNamespace>
     <AssemblyName>Bulk Uninstaller</AssemblyName>

@@ -6,6 +6,7 @@ using Klocman.Tools;
 
 using UninstallTools;
 using UninstallTools.Factory;
+using UninstallTools.Factory.InfoAdders;
 
 using VR.BulkUninstaller.Core.Helpers;
 using VR.BulkUninstaller.Core.Interfaces;
@@ -137,6 +138,50 @@ namespace VR.BulkUninstaller.Core.Services
             var helpers = typeof(ApplicationUninstallerFactory).Assembly.GetType("UninstallTools.Factory.FactoryThreadedHelpers");
             var field = helpers?.GetField("MaxThreadsPerDrive", BindingFlags.Public | BindingFlags.Static);
             field?.SetValue(null, MaxThreadsPerDrive);
+        }
+
+        public Task<FolderAppsResult> FindInFoldersAsync(IReadOnlyList<InstalledApp> allApps, IReadOnlyList<string> folders)
+        {
+            return Task.Run(() => this.FindInFolders(allApps, folders));
+        }
+
+        private FolderAppsResult FindInFolders(IReadOnlyList<InstalledApp> allApps, IReadOnlyList<string> folders)
+        {
+            this.ConfigureCore();
+
+            var apps = new List<InstalledApp>();
+            var empty = new List<string>();
+            var existing = allApps.Select(app => app.Entry).Where(entry => !string.IsNullOrEmpty(entry.InstallLocation)).ToList();
+            var infoAdder = new InfoAdderManager();
+
+            foreach (var folder in folders)
+            {
+                var registered = allApps.Where(app => TargetFolders.IsInside(folder, app.InstallLocation)).ToList();
+
+                if (registered.Count > 0)
+                {
+                    apps.AddRange(registered.Where(app => !apps.Contains(app)));
+
+                    continue;
+                }
+
+                var created = DirectoryFactory.TryCreateFromDirectory(new DirectoryInfo(folder), existing).ToList();
+
+                if (created.Count == 0)
+                {
+                    empty.Add(folder);
+
+                    continue;
+                }
+
+                foreach (var entry in created)
+                {
+                    infoAdder.AddMissingInformation(entry);
+                    apps.Add(this.Map(entry));
+                }
+            }
+
+            return new(apps, empty);
         }
 
         private InstalledApp Map(ApplicationUninstallerEntry entry)
