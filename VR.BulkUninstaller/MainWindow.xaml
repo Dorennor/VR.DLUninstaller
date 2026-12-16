@@ -590,8 +590,10 @@
                                     helpers:ColumnLayout.Key="Version"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
-                                    Width="105"
-                                    Binding="{Binding InstallDate, Mode=OneWay, StringFormat=yyyy-MM-dd}"
+                                    Width="130"
+                                    MinWidth="125"
+                                    Binding="{Binding InstallDateText, Mode=OneWay}"
+                                    SortMemberPath="InstallDate"
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{helpers:Tr Col_Installed}"
                                     helpers:ColumnLayout.Key="Installed"
@@ -665,6 +667,111 @@
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{helpers:Tr Col_RegistryKey}"
                                     helpers:ColumnLayout.Key="RegistryKey"
+                                    IsReadOnly="True" />
+                                <DataGridTextColumn
+                                    Width="260"
+                                    Binding="{Binding QuietUninstallString, Mode=OneWay}"
+                                    ElementStyle="{StaticResource CellTextSecondary}"
+                                    Header="{helpers:Tr Col_QuietCommand}"
+                                    helpers:ColumnLayout.Key="QuietCommand"
+                                    IsReadOnly="True" />
+                                <DataGridTextColumn
+                                    Width="110"
+                                    Binding="{Binding UninstallerKind, Mode=OneWay}"
+                                    ElementStyle="{StaticResource CellTextSecondary}"
+                                    Header="{helpers:Tr Col_UninstallerKind}"
+                                    helpers:ColumnLayout.Key="UninstallerKind"
+                                    IsReadOnly="True" />
+                                <DataGridTextColumn
+                                    Width="70"
+                                    Binding="{Binding Architecture, Mode=OneWay}"
+                                    ElementStyle="{StaticResource CellTextSecondary}"
+                                    Header="{helpers:Tr Col_Architecture}"
+                                    helpers:ColumnLayout.Key="Architecture"
+                                    IsReadOnly="True" />
+                                <DataGridTextColumn
+                                    Width="80"
+                                    Binding="{Binding StartupText, Mode=OneWay}"
+                                    ElementStyle="{StaticResource CellTextSecondary}"
+                                    Header="{helpers:Tr Col_Startup}"
+                                    helpers:ColumnLayout.Key="Startup"
+                                    IsReadOnly="True" />
+                                <DataGridTextColumn
+                                    Width="200"
+                                    Binding="{Binding CertificateText, Mode=OneWay}"
+                                    ElementStyle="{StaticResource CellTextSecondary}"
+                                    Header="{helpers:Tr Col_Certificate}"
+                                    helpers:ColumnLayout.Key="Certificate"
+                                    IsReadOnly="True" />
+                                <DataGridTextColumn
+                                    Width="90"
+                                    Binding="{Binding IntegrityText, Mode=OneWay}"
+                                    ElementStyle="{StaticResource CellTextSecondary}"
+                                    Header="{helpers:Tr Col_Integrity}"
+                                    helpers:ColumnLayout.Key="Integrity"
+                                    IsReadOnly="True" />
+                                <DataGridTextColumn
+                                    Width="90"
+                                    Binding="{Binding SystemComponentText, Mode=OneWay}"
+                                    ElementStyle="{StaticResource CellTextSecondary}"
+                                    Header="{helpers:Tr Col_SystemComponent}"
+                                    helpers:ColumnLayout.Key="SystemComponent"
+                                    IsReadOnly="True" />
+                                <DataGridTextColumn
+                                    Width="80"
+                                    Binding="{Binding ProtectedText, Mode=OneWay}"
+                                    ElementStyle="{StaticResource CellTextSecondary}"
+                                    Header="{helpers:Tr Col_Protected}"
+                                    helpers:ColumnLayout.Key="Protected"
+                                    IsReadOnly="True" />
+                                <DataGridTextColumn
+                                    Width="280"
+                                    Binding="{Binding ProductCode, Mode=OneWay}"
+                                    ElementStyle="{StaticResource CellTextSecondary}"
+                                    Header="{helpers:Tr Col_ProductCode}"
+                                    helpers:ColumnLayout.Key="ProductCode"
+                                    IsReadOnly="True" />
+                                <DataGridTextColumn
+                                    Width="200"
+                                    Binding="{Binding AboutUrl, Mode=OneWay}"
+                                    ElementStyle="{StaticResource CellTextSecondary}"
+                                    Header="{helpers:Tr Col_AboutUrl}"
+                                    helpers:ColumnLayout.Key="AboutUrl"
+                                    IsReadOnly="True" />
+                                <DataGridTextColumn
+                                    Width="220"
+                                    Binding="{Binding InstallSource, Mode=OneWay}"
+                                    ElementStyle="{StaticResource CellTextSecondary}"
+                                    Header="{helpers:Tr Col_InstallSource}"
+                                    helpers:ColumnLayout.Key="InstallSource"
+                                    IsReadOnly="True" />
+                                <DataGridTextColumn
+                                    Width="220"
+                                    Binding="{Binding UninstallerLocation, Mode=OneWay}"
+                                    ElementStyle="{StaticResource CellTextSecondary}"
+                                    Header="{helpers:Tr Col_UninstallerLocation}"
+                                    helpers:ColumnLayout.Key="UninstallerLocation"
+                                    IsReadOnly="True" />
+                                <DataGridTextColumn
+                                    Width="220"
+                                    Binding="{Binding ModifyPath, Mode=OneWay}"
+                                    ElementStyle="{StaticResource CellTextSecondary}"
+                                    Header="{helpers:Tr Col_ModifyCommand}"
+                                    helpers:ColumnLayout.Key="ModifyCommand"
+                                    IsReadOnly="True" />
+                                <DataGridTextColumn
+                                    Width="200"
+                                    Binding="{Binding Comment, Mode=OneWay}"
+                                    ElementStyle="{StaticResource CellTextSecondary}"
+                                    Header="{helpers:Tr Col_Comment}"
+                                    helpers:ColumnLayout.Key="Comment"
+                                    IsReadOnly="True" />
+                                <DataGridTextColumn
+                                    Width="200"
+                                    Binding="{Binding Note, Mode=OneWay}"
+                                    ElementStyle="{StaticResource CellTextSecondary}"
+                                    Header="{helpers:Tr Col_Note}"
+                                    helpers:ColumnLayout.Key="Note"
                                     IsReadOnly="True" />
                             </DataGrid.Columns>
                         </DataGrid>

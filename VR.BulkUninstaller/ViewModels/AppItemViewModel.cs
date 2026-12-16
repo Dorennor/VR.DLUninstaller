@@ -23,6 +23,18 @@ namespace VR.BulkUninstaller.ViewModels
         [ObservableProperty]
         private double sizeRatio;
 
+        /// <summary>
+        /// The user's note (BCU "Custom note").
+        /// </summary>
+        [ObservableProperty]
+        private string note = string.Empty;
+
+        /// <summary>
+        /// Signer of the uninstaller, filled in the background after the scan (checking signatures is slow).
+        /// </summary>
+        [ObservableProperty]
+        private string certificateText = string.Empty;
+
         private ImageSource? icon;
         private bool isIconLoaded;
 
@@ -84,6 +96,23 @@ namespace VR.BulkUninstaller.ViewModels
         public DateTime? InstallDate => this.App.InstallDate;
 
         /// <summary>
+        /// "2026-12-17 14:05", or only the day when the time is not known.
+        /// </summary>
+        public string InstallDateText
+        {
+            get
+            {
+                if (this.App.InstallDate is not { } date)
+                    return string.Empty;
+
+                if (this.App.InstallDateHasTime)
+                    return date.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+
+                return date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            }
+        }
+
+        /// <summary>
         /// Date with where it came from, for the details pane.
         /// </summary>
         public string InstallDateDetails { get; }
@@ -107,9 +136,65 @@ namespace VR.BulkUninstaller.ViewModels
 
         public string RegistryPath => this.App.RegistryPath;
 
+        public string AboutUrl => this.App.AboutUrl;
+
+        public string InstallSource => this.App.InstallSource;
+
+        public string UninstallerLocation => this.App.UninstallerLocation;
+
+        public string ModifyPath => this.App.ModifyPath;
+
+        public string ProductCode => this.App.ProductCode;
+
+        public string UninstallerKind => this.App.UninstallerKind;
+
+        public string Architecture => this.App.Architecture;
+
+        public string Comment => this.App.Comment;
+
+        /// <summary>
+        /// "2" or "1 of 2" when some autostart entries are disabled; empty without any.
+        /// </summary>
+        public string StartupText
+        {
+            get
+            {
+                if (this.App.StartupEntryCount == 0)
+                    return string.Empty;
+
+                if (this.App.EnabledStartupEntryCount == this.App.StartupEntryCount)
+                    return this.App.StartupEntryCount.ToString(CultureInfo.CurrentCulture);
+
+                return Loc.Format("StartupPartly", this.App.EnabledStartupEntryCount, this.App.StartupEntryCount);
+            }
+        }
+
+        public string SystemComponentText => YesOrEmpty(this.App.IsSystemComponent);
+
+        public string ProtectedText => YesOrEmpty(this.App.IsProtected);
+
+        public string IntegrityText
+        {
+            get
+            {
+                if (this.App.IsValid)
+                    return Loc.Get("Integrity_Ok");
+
+                return Loc.Get("Integrity_Missing");
+            }
+        }
+
         public bool HasInstallLocation => !string.IsNullOrEmpty(this.App.InstallLocation);
 
         public bool HasRegistryPath => !string.IsNullOrEmpty(this.App.RegistryPath);
+
+        private static string YesOrEmpty(bool value)
+        {
+            if (value)
+                return Loc.Get("Yes");
+
+            return string.Empty;
+        }
 
         private static string GetInstallDateDetails(InstalledApp app)
         {
@@ -117,6 +202,8 @@ namespace VR.BulkUninstaller.ViewModels
                 return Loc.Get("Unknown");
 
             var text = date.ToString("d", CultureInfo.CurrentCulture);
+            if (app.InstallDateHasTime)
+                text = date.ToString("g", CultureInfo.CurrentCulture);
 
             if (app.InstallDateSource == InstallDateSource.FileTime)
                 return Loc.Format("DateFromFiles", text);

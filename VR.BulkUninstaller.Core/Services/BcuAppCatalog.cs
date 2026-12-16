@@ -141,8 +141,9 @@ namespace VR.BulkUninstaller.Core.Services
 
         private InstalledApp Map(ApplicationUninstallerEntry entry)
         {
-            var rawDate = ReadRawInstallDate(entry.RegistryPath);
-            var date = this.installDateResolver.Resolve(entry.InstallDate, rawDate, entry.UninstallerFullFilename, entry.InstallLocation);
+            var (rawDate, keyWriteTime) = ReadInstallDateValues(entry.RegistryPath);
+            var date = this.installDateResolver.Resolve(entry.InstallDate, rawDate, entry.UninstallerFullFilename, entry.InstallLocation,
+                keyWriteTime);
 
             return new(entry)
             {
@@ -151,6 +152,7 @@ namespace VR.BulkUninstaller.Core.Services
                 Version = entry.DisplayVersion ?? string.Empty,
                 InstallDate = date.Date,
                 InstallDateSource = date.Source,
+                InstallDateHasTime = date.HasTime,
                 SizeBytes = GetSizeBytes(entry.EstimatedSize),
                 Source = AppSourceMapper.Map(entry.UninstallerKind, entry.IsOrphaned, entry.IsRegistered, entry.UninstallString),
                 InstallLocation = entry.InstallLocation ?? string.Empty,
@@ -163,7 +165,45 @@ namespace VR.BulkUninstaller.Core.Services
                 IsUpdate = entry.IsUpdate,
                 IsRegistered = entry.IsRegistered,
                 HasStartupEntries = entry.StartupEntries?.Any() == true,
+                AboutUrl = entry.AboutUrl ?? string.Empty,
+                InstallSource = entry.InstallSource ?? string.Empty,
+                ModifyPath = entry.ModifyPath ?? string.Empty,
+                UninstallerLocation = entry.UninstallerLocation ?? string.Empty,
+                DisplayIcon = entry.DisplayIcon ?? string.Empty,
+                Comment = entry.Comment ?? string.Empty,
+                ProductCode = GetProductCode(entry.BundleProviderKey),
+                UninstallerKind = UninstallerKindNames.Get(entry.UninstallerKind),
+                IsValid = entry.IsValid,
+                IsOrphaned = entry.IsOrphaned,
+                IsWebBrowser = entry.IsWebBrowser,
+                IsTweak = entry.IsScriptTweak,
+                Architecture = GetArchitecture(entry.Is64Bit),
+                StartupEntryCount = entry.StartupEntries?.Count() ?? 0,
+                EnabledStartupEntryCount = entry.StartupEntries?.Count(startup => !startup.Disabled) ?? 0,
             };
+        }
+
+        private static string GetArchitecture(MachineType type)
+        {
+            switch (type)
+            {
+                case MachineType.X64:
+                    return "x64";
+                case MachineType.X86:
+                    return "x86";
+                case MachineType.ARM64:
+                    return "ARM64";
+                default:
+                    return string.Empty;
+            }
+        }
+
+        private static string GetProductCode(Guid code)
+        {
+            if (code == Guid.Empty)
+                return string.Empty;
+
+            return code.ToString("B").ToUpperInvariant();
         }
 
         private static long? GetSizeBytes(FileSize size)
@@ -174,20 +214,25 @@ namespace VR.BulkUninstaller.Core.Services
             return size.GetKbSize() * 1024;
         }
 
-        private static string? ReadRawInstallDate(string? registryPath)
+        /// <summary>
+        /// The raw InstallDate value and when the uninstall key was last written (gives the install time of day).
+        /// </summary>
+        private static (string? Raw, DateTime? KeyWriteTime) ReadInstallDateValues(string? registryPath)
         {
             if (string.IsNullOrEmpty(registryPath))
-                return null;
+                return (null, null);
 
             try
             {
                 using var key = RegistryTools.OpenRegistryKey(registryPath, false, true);
+                if (key is null)
+                    return (null, null);
 
-                return key?.GetValue(InstallDateValueName) as string;
+                return (key.GetValue(InstallDateValueName) as string, RegistryKeyTimes.GetLastWriteTime(key));
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException or ArgumentException)
             {
-                return null;
+                return (null, null);
             }
         }
     }

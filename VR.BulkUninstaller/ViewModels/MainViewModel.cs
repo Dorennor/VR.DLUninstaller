@@ -269,7 +269,33 @@ namespace VR.BulkUninstaller.ViewModels
                 this.IsLoading = false;
             }
 
+            var certificatesTask = this.LoadCertificatesAsync(scan);
             await this.AddWindowsUpdatesAsync(updatesTask, scan);
+            await certificatesTask;
+        }
+
+        /// <summary>
+        /// Certificates take a while (signature chain checks), so they fill the Certificate column after the list shows.
+        /// </summary>
+        private async Task LoadCertificatesAsync(int scan)
+        {
+            var items = this.Apps.ToList();
+            var results = await Task.Run(() => items.AsParallel().Select(item => (item, info: AppCertificates.Read(item.App))).ToList());
+
+            if (scan != this.scanNumber)
+                return;
+
+            foreach (var (item, info) in results)
+            {
+                if (info is null)
+                    continue;
+
+                var key = "Cert_Unverified";
+                if (info.IsValid)
+                    key = "Cert_Verified";
+
+                item.CertificateText = Loc.Format(key, info.Signer);
+            }
         }
 
         private async Task AddWindowsUpdatesAsync(Task<IReadOnlyList<InstalledApp>> updatesTask, int scan)
@@ -680,6 +706,9 @@ namespace VR.BulkUninstaller.ViewModels
         private AppItemViewModel CreateItem(InstalledApp app)
         {
             var item = new AppItemViewModel(app);
+            if (this.Settings.Notes.TryGetValue(app.Key, out var note))
+                item.Note = note;
+
             item.PropertyChanged += this.OnItemPropertyChanged;
 
             return item;

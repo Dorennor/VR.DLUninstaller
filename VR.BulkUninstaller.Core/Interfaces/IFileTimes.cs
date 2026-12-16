@@ -8,5 +8,7 @@ namespace VR.BulkUninstaller.Core.Interfaces
         DateTime? GetFileCreationTime(string? path);
 
         DateTime? GetDirectoryCreationTime(string? path);
+
+        DateTime? GetDirectoryLastWriteTime(string? path);
     }
 }

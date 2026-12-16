@@ -22,20 +22,38 @@ namespace VR.BulkUninstaller.Core.Services
             this.timeProvider = timeProvider;
         }
 
-        public InstallDateResult Resolve(DateTime reported, string? rawRegistryValue, string? uninstallerPath, string? installLocation)
+        public InstallDateResult Resolve(DateTime reported, string? rawRegistryValue, string? uninstallerPath, string? installLocation,
+            DateTime? registryKeyWriteTime = null)
         {
-            if (this.IsPlausible(reported) && !IsGuessedRegistryValue(rawRegistryValue))
-                return new(reported, InstallDateSource.Reported);
-
-            var fromUninstaller = this.fileTimes.GetFileCreationTime(uninstallerPath);
-
-            if (fromUninstaller is { } uninstallerTime && this.IsPlausible(uninstallerTime))
-                return new(uninstallerTime, InstallDateSource.FileTime);
-
             var fromFolder = this.fileTimes.GetDirectoryCreationTime(installLocation);
 
+            // An uninstaller outside the app's folder is a shared one (Steam games: steam.exe); its creation time says when
+            // that tool was installed, not the app.
+            DateTime? fromUninstaller = null;
+            if (string.IsNullOrEmpty(installLocation) || IsInside(uninstallerPath, installLocation))
+                fromUninstaller = this.fileTimes.GetFileCreationTime(uninstallerPath);
+
+            if (this.IsPlausible(reported) && !IsGuessedRegistryValue(rawRegistryValue) && !this.IsBcuGuess(reported, rawRegistryValue, uninstallerPath, installLocation))
+            {
+                if (reported.TimeOfDay != TimeSpan.Zero)
+                    return new(reported, InstallDateSource.Reported, true);
+
+                // The registry value has only the day. A time stamp from the same day (uninstall key written, uninstaller or
+                // folder created) gives the time, so apps installed on one day sort in install order.
+                foreach (var candidate in new[] { registryKeyWriteTime, fromUninstaller, fromFolder })
+                {
+                    if (candidate is { } time && time.Date == reported.Date)
+                        return new(time, InstallDateSource.Reported, true);
+                }
+
+                return new(reported, InstallDateSource.Reported);
+            }
+
+            if (fromUninstaller is { } uninstallerTime && this.IsPlausible(uninstallerTime))
+                return new(uninstallerTime, InstallDateSource.FileTime, true);
+
             if (fromFolder is { } folderTime && this.IsPlausible(folderTime))
-                return new(folderTime, InstallDateSource.FileTime);
+                return new(folderTime, InstallDateSource.FileTime, true);
 
             return InstallDateResult.Unknown;
         }
@@ -51,6 +69,33 @@ namespace VR.BulkUninstaller.Core.Services
             var month = int.Parse(raw.AsSpan(4, 2));
 
             return month is < 1 or > 12;
+        }
+
+        private static bool IsInside(string? path, string folder)
+        {
+            if (string.IsNullOrEmpty(path))
+                return false;
+
+            var root = folder.TrimEnd('\\') + "\\";
+
+            return path.StartsWith(root, StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>
+        /// Without an InstallDate value BCU fills in the folder's LAST WRITE time (changes with every update/patch: all Steam
+        /// games showed the day of their last update) or the creation time of a shared uninstaller. Neither is an install
+        /// date; the folder creation time is used instead.
+        /// </summary>
+        private bool IsBcuGuess(DateTime reported, string? rawRegistryValue, string? uninstallerPath, string? installLocation)
+        {
+            if (!string.IsNullOrEmpty(rawRegistryValue))
+                return false;
+
+            if (this.fileTimes.GetDirectoryLastWriteTime(installLocation) == reported)
+                return true;
+
+            return !string.IsNullOrEmpty(installLocation) && !IsInside(uninstallerPath, installLocation)
+                && this.fileTimes.GetFileCreationTime(uninstallerPath) == reported;
         }
 
         private bool IsPlausible(DateTime date)

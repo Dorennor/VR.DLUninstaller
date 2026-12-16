@@ -11,6 +11,7 @@ namespace VR.BulkUninstaller.Core.Interfaces
         /// <param name="rawRegistryValue">The raw InstallDate registry string, if any (to catch values BCU had to guess, like YYYYDDMM).</param>
         /// <param name="uninstallerPath">Uninstaller executable, if known.</param>
         /// <param name="installLocation">Install folder, if known.</param>
-        InstallDateResult Resolve(DateTime reported, string? rawRegistryValue, string? uninstallerPath, string? installLocation);
+        InstallDateResult Resolve(DateTime reported, string? rawRegistryValue, string? uninstallerPath, string? installLocation,
+            DateTime? registryKeyWriteTime = null);
     }
 }

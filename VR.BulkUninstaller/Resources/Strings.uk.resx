@@ -227,4 +227,25 @@
   <data name="Wizard_Finishing" xml:space="preserve"><value>Завершую...</value></data>
   <data name="Summary_RestorePointFailed" xml:space="preserve"><value>Без точки відновлення: {0}</value></data>
   <data name="Summary_CommandFailed" xml:space="preserve"><value>Команда не вдалася: {0}</value></data>
+  <data name="Col_QuietCommand" xml:space="preserve"><value>Команда тихого видалення</value></data>
+  <data name="Col_UninstallerKind" xml:space="preserve"><value>Інсталятор</value></data>
+  <data name="Col_Architecture" xml:space="preserve"><value>Розрядність</value></data>
+  <data name="Col_Startup" xml:space="preserve"><value>Автозапуск</value></data>
+  <data name="Col_Certificate" xml:space="preserve"><value>Сертифікат</value></data>
+  <data name="Col_Integrity" xml:space="preserve"><value>Деінсталятор</value></data>
+  <data name="Col_SystemComponent" xml:space="preserve"><value>Системний компонент</value></data>
+  <data name="Col_Protected" xml:space="preserve"><value>Захищено</value></data>
+  <data name="Col_ProductCode" xml:space="preserve"><value>Код продукту</value></data>
+  <data name="Col_AboutUrl" xml:space="preserve"><value>Сайт</value></data>
+  <data name="Col_InstallSource" xml:space="preserve"><value>Джерело встановлення</value></data>
+  <data name="Col_UninstallerLocation" xml:space="preserve"><value>Папка деінсталятора</value></data>
+  <data name="Col_ModifyCommand" xml:space="preserve"><value>Команда зміни</value></data>
+  <data name="Col_Comment" xml:space="preserve"><value>Коментар</value></data>
+  <data name="Col_Note" xml:space="preserve"><value>Моя нотатка</value></data>
+  <data name="Yes" xml:space="preserve"><value>Так</value></data>
+  <data name="Integrity_Ok" xml:space="preserve"><value>Є</value></data>
+  <data name="Integrity_Missing" xml:space="preserve"><value>Відсутній</value></data>
+  <data name="StartupPartly" xml:space="preserve"><value>{0} з {1}</value></data>
+  <data name="Cert_Verified" xml:space="preserve"><value>✓ {0}</value></data>
+  <data name="Cert_Unverified" xml:space="preserve"><value>{0} (не перевірено)</value></data>
 </root>

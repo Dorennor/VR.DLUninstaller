@@ -27,6 +27,11 @@ namespace VR.BulkUninstaller.Core.Models
         public InstallDateSource InstallDateSource { get; init; }
 
         /// <summary>
+        /// The time of day of <see cref="InstallDate"/> is known (not just the day).
+        /// </summary>
+        public bool InstallDateHasTime { get; init; }
+
+        /// <summary>
         /// Size in bytes, null when unknown.
         /// </summary>
         public long? SizeBytes { get; init; }
@@ -52,6 +57,62 @@ namespace VR.BulkUninstaller.Core.Models
         public bool IsRegistered { get; init; }
 
         public bool HasStartupEntries { get; init; }
+
+        public string AboutUrl { get; init; } = string.Empty;
+
+        public string InstallSource { get; init; } = string.Empty;
+
+        public string ModifyPath { get; init; } = string.Empty;
+
+        public string UninstallerLocation { get; init; } = string.Empty;
+
+        public string DisplayIcon { get; init; } = string.Empty;
+
+        public string Comment { get; init; } = string.Empty;
+
+        /// <summary>
+        /// MSI product code (or bundle GUID); empty when there is none.
+        /// </summary>
+        public string ProductCode { get; init; } = string.Empty;
+
+        /// <summary>
+        /// Installer technology as BCU detects it (MSI, NSIS, Inno Setup, Steam...).
+        /// </summary>
+        public string UninstallerKind { get; init; } = string.Empty;
+
+        /// <summary>
+        /// The uninstaller exists and can run (BCU "Integrity").
+        /// </summary>
+        public bool IsValid { get; init; }
+
+        public bool IsOrphaned { get; init; }
+
+        public bool IsWebBrowser { get; init; }
+
+        public bool IsTweak { get; init; }
+
+        /// <summary>
+        /// x64, x86, ARM64 or empty when unknown.
+        /// </summary>
+        public string Architecture { get; init; } = string.Empty;
+
+        public int StartupEntryCount { get; init; }
+
+        public int EnabledStartupEntryCount { get; init; }
+
+        /// <summary>
+        /// Stable id for per-app user data (notes, hidden apps): the registry key, else name + folder.
+        /// </summary>
+        public string Key
+        {
+            get
+            {
+                if (!string.IsNullOrEmpty(this.RegistryPath))
+                    return this.RegistryPath;
+
+                return this.Name + "|" + this.InstallLocation;
+            }
+        }
 
         /// <summary>
         /// The app icon BCU extracted (from DisplayIcon or the main exe), null when it found none.

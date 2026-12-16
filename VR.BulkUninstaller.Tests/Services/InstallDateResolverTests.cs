@@ -83,6 +83,57 @@ namespace VR.BulkUninstaller.Tests.Services
             Assert.That(result.Date, Is.Null);
         }
 
+        [Test]
+        public void ReportedDayGetsTimeFromSameDayKeyWrite()
+        {
+            this.fileTimes.Files[Uninstaller] = new(2026, 12, 10, 9, 0, 0);
+            var keyWritten = new DateTime(2026, 12, 10, 14, 5, 30);
+
+            var result = this.resolver.Resolve(new(2026, 12, 10), "20261210", Uninstaller, Folder, keyWritten);
+
+            Assert.That(result.Date, Is.EqualTo(keyWritten));
+            Assert.That(result.Source, Is.EqualTo(InstallDateSource.Reported));
+            Assert.That(result.HasTime, Is.True);
+        }
+
+        [Test]
+        public void KeyWrittenOnAnotherDayIsSkippedForFileTime()
+        {
+            // An update rewrote the key later; the uninstaller file was created on the install day.
+            this.fileTimes.Files[Uninstaller] = new(2026, 12, 10, 9, 15, 0);
+
+            var result = this.resolver.Resolve(new(2026, 12, 10), "20261210", Uninstaller, Folder, new DateTime(2026, 12, 14, 8, 0, 0));
+
+            Assert.That(result.Date, Is.EqualTo(new DateTime(2026, 12, 10, 9, 15, 0)));
+            Assert.That(result.HasTime, Is.True);
+        }
+
+        [Test]
+        public void NoSameDayTimeKeepsDayOnly()
+        {
+            var result = this.resolver.Resolve(new(2026, 12, 10), "20261210", Uninstaller, Folder, new DateTime(2026, 12, 14, 8, 0, 0));
+
+            Assert.That(result.Date, Is.EqualTo(new DateTime(2026, 12, 10)));
+            Assert.That(result.HasTime, Is.False);
+        }
+
+        [Test]
+        public void SteamGameUsesFolderCreationNotLastWriteOrSteamExe()
+        {
+            const string game = @"D:\Games\SteamLibrary\steamapps\common\ELDEN RING";
+            const string steam = @"C:\Program Files (x86)\Steam\steam.exe";
+            var lastPatch = new DateTime(2026, 12, 16, 21, 3, 0);
+            this.fileTimes.LastWrites[game] = lastPatch;
+            this.fileTimes.Directories[game] = new(2025, 6, 1, 18, 40, 0);
+            this.fileTimes.Files[steam] = new(2019, 2, 2);
+
+            // No InstallDate value: BCU reported the folder's last write time.
+            var result = this.resolver.Resolve(lastPatch, null, steam, game);
+
+            Assert.That(result.Date, Is.EqualTo(new DateTime(2025, 6, 1, 18, 40, 0)));
+            Assert.That(result.Source, Is.EqualTo(InstallDateSource.FileTime));
+        }
+
         [TestCase("20261210", ExpectedResult = false)]
         [TestCase("20262912", ExpectedResult = true)]
         [TestCase("20260012", ExpectedResult = true)]

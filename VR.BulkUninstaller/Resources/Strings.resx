@@ -227,4 +227,25 @@
   <data name="Wizard_Finishing" xml:space="preserve"><value>Finishing...</value></data>
   <data name="Summary_RestorePointFailed" xml:space="preserve"><value>No restore point: {0}</value></data>
   <data name="Summary_CommandFailed" xml:space="preserve"><value>Command failed: {0}</value></data>
+  <data name="Col_QuietCommand" xml:space="preserve"><value>Quiet uninstall command</value></data>
+  <data name="Col_UninstallerKind" xml:space="preserve"><value>Installer</value></data>
+  <data name="Col_Architecture" xml:space="preserve"><value>Bits</value></data>
+  <data name="Col_Startup" xml:space="preserve"><value>Autostart</value></data>
+  <data name="Col_Certificate" xml:space="preserve"><value>Certificate</value></data>
+  <data name="Col_Integrity" xml:space="preserve"><value>Uninstaller</value></data>
+  <data name="Col_SystemComponent" xml:space="preserve"><value>System component</value></data>
+  <data name="Col_Protected" xml:space="preserve"><value>Protected</value></data>
+  <data name="Col_ProductCode" xml:space="preserve"><value>Product code</value></data>
+  <data name="Col_AboutUrl" xml:space="preserve"><value>Website</value></data>
+  <data name="Col_InstallSource" xml:space="preserve"><value>Install source</value></data>
+  <data name="Col_UninstallerLocation" xml:space="preserve"><value>Uninstaller folder</value></data>
+  <data name="Col_ModifyCommand" xml:space="preserve"><value>Modify command</value></data>
+  <data name="Col_Comment" xml:space="preserve"><value>Comment</value></data>
+  <data name="Col_Note" xml:space="preserve"><value>My note</value></data>
+  <data name="Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Integrity_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Integrity_Missing" xml:space="preserve"><value>Missing</value></data>
+  <data name="StartupPartly" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="Cert_Verified" xml:space="preserve"><value>✓ {0}</value></data>
+  <data name="Cert_Unverified" xml:space="preserve"><value>{0} (not verified)</value></data>
 </root>

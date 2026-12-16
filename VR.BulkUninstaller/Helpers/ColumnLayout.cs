@@ -17,7 +17,12 @@ namespace VR.BulkUninstaller.Helpers
         public static readonly DependencyProperty KeyProperty =
             DependencyProperty.RegisterAttached("Key", typeof(string), typeof(ColumnLayout), new PropertyMetadata(null));
 
-        private static readonly HashSet<string> HiddenByDefault = ["InstallFolder", "UninstallCommand", "RegistryKey"];
+        private static readonly HashSet<string> HiddenByDefault =
+        [
+            "InstallFolder", "UninstallCommand", "RegistryKey", "QuietCommand", "UninstallerKind", "Architecture", "Startup",
+            "Certificate", "Integrity", "SystemComponent", "Protected", "ProductCode", "AboutUrl", "InstallSource",
+            "UninstallerLocation", "ModifyCommand", "Comment", "Note",
+        ];
 
         private static readonly HashSet<string> AlwaysVisible = ["Name"];
 

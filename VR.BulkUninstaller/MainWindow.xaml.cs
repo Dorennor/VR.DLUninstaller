@@ -33,6 +33,7 @@ namespace VR.BulkUninstaller
             this.FocusSearchCommand = new RelayCommand(this.FocusSearch);
             this.DataContext = viewModel;
             this.InitializeComponent();
+            HorizontalWheel.Attach(this);
 
             var settings = viewModel.Settings;
             WindowPlacement.Apply(this, settings.Window);

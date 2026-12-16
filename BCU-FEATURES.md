@@ -30,28 +30,28 @@ Order of work: UI + base first (everything below except real uninstall tests), t
 ### 2.1 Columns (all 20, each can be shown/hidden, reordered, resized; sort by any column)
 - [x] Name — [ ] grouping by first letter
 - [x] Publisher — [ ] grouping by publisher (smart: trimmed company names)
-- [ ] Certificate (signer; validity checked in the background; BCU caches it — ours: no cache, compute in background)
+- [x] Certificate (signer; validity checked in the background; BCU caches it — ours: no cache, compute in background)
 - [-] User rating (BCU online rating service; see 2.6)
 - [x] Version — [ ] grouping by major version
 - [x] Install date
 - [x] Size
-- [ ] Startup (has autostart entries; shows how many / enabled)
-- [ ] 64-bit (x64 / x86 / ARM / unknown)
+- [x] Startup (has autostart entries; shows how many / enabled)
+- [x] 64-bit (x64 / x86 / ARM / unknown)
 - [x] Uninstall command (BCU shows it without the exe path quoting noise; grouping by uninstaller exe)
-- [ ] Quiet uninstall command (BCU shows the generated quiet command too)
-- [ ] About URL
-- [ ] Install source
+- [x] Quiet uninstall command (BCU shows the generated quiet command too)
+- [x] About URL
+- [x] Install source
 - [x] Install location
-- [ ] Uninstaller kind (MSI, NSIS, Inno Setup, InstallShield, Steam, Store app, Windows feature/update, Chocolatey,
+- [x] Uninstaller kind (MSI, NSIS, Inno Setup, InstallShield, Steam, Store app, Windows feature/update, Chocolatey,
       Scoop, Oculus, PowerShell, SdbInst, simple delete)
-- [ ] System component (yes/no)
-- [ ] Integrity (uninstaller valid / missing)
-- [ ] Protected (NoRemove)
+- [x] System component (yes/no)
+- [x] Integrity (uninstaller valid / missing)
+- [x] Protected (NoRemove)
 - [x] Registry key
-- [ ] Product code (GUID)
-- [ ] Custom note (user's own note, edited from the context menu; stored per app)
-- ours extra: [x] Source badge, [ ] Uninstaller location, [ ] Display icon, [ ] Install date source, [ ] Comment,
-  [ ] Modify command.
+- [x] Product code (GUID)
+- [x] Custom note (user's own note, edited from the context menu; stored per app)
+- ours extra: [x] Source badge, [x] Uninstaller location, [ ] Display icon, [ ] Install date source, [x] Comment,
+  [x] Modify command.
 - [ ] "Auto-resize all columns" command.
 - [x] Column chooser in the header context menu; layout + sort remembered.
 
@@ -260,7 +260,7 @@ Advanced operations:
 
 1. Details pane: must be hideable with a button; current content is "a primitive mess of text boxes" — redo it
    prettier, with MORE useful info and NO duplicates of the list columns.
-2. Horizontal scroll with mouse wheel tilt (Logitech G502 X) does not work in the list → handle WM_MOUSEHWHEEL.
+2. [x] Horizontal scroll with mouse wheel tilt (Logitech G502 X) does not work in the list → handle WM_MOUSEHWHEEL.
 3. The details pane eats too much space. Make the details view a setting:
    - Slide-over panel (default): slides over the list from the right, closes when clicking anywhere else / Esc;
    - Popup window on double-click (like BCU Properties);
@@ -270,7 +270,9 @@ Advanced operations:
    folder size breakdown + open, autostart entries (with enable/disable), certificate (signer, valid), executables
    found (Run), registry key (open/backup), install source, related apps (updates/add-ons), protection/system flags
    explained in words, custom note, leftovers risk (protected folders, Vortex).
-4. Install date with TIME for exact sorting. The registry InstallDate value has only the day (yyyyMMdd). Time can come
+4. [x] Install date with TIME for exact sorting. The registry InstallDate value has only the day (yyyyMMdd). Time can come
    from the uninstall key's last write time (when it is on the same day as InstallDate), else from the install folder /
    uninstaller file creation time; show where it came from (we already show the date source). Display "yyyy-MM-dd HH:mm"
    with a setting for date only.
+   Done: "yyyy-MM-dd HH:mm". Also fixed: Steam games (no InstallDate value) showed the folder's LAST WRITE time from
+   BCU (= last patch day) or steam.exe's date; now the game folder's creation time is used.

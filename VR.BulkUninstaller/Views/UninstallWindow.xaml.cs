@@ -17,6 +17,7 @@ namespace VR.BulkUninstaller.Views
             this.viewModel = viewModel;
             this.DataContext = viewModel;
             this.InitializeComponent();
+            HorizontalWheel.Attach(this);
 
             viewModel.CloseRequested += this.OnCloseRequested;
             this.Closing += this.OnClosing;

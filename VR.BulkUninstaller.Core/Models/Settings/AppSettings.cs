@@ -43,6 +43,11 @@ namespace VR.BulkUninstaller.Core.Models.Settings
         /// </summary>
         public List<string> DisabledBuiltInProtectedPaths { get; set; } = [];
 
+        /// <summary>
+        /// The user's own note per app (BCU "Custom note"), keyed by <see cref="Models.InstalledApp.Key"/>.
+        /// </summary>
+        public Dictionary<string, string> Notes { get; set; } = [];
+
         public ScanSettings Scan { get; set; } = new();
 
         public UninstallSettings Uninstall { get; set; } = new();
@@ -53,6 +58,7 @@ namespace VR.BulkUninstaller.Core.Models.Settings
         {
             this.Window ??= new();
             this.Filters ??= new();
+            this.Notes ??= [];
             this.Scan ??= new();
             this.Scan.CustomProgramFolders ??= [];
             this.Uninstall ??= new();

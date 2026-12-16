@@ -22,6 +22,24 @@ namespace VR.BulkUninstaller.Core.Services
             return null;
         }
 
+        public DateTime? GetDirectoryLastWriteTime(string? path)
+        {
+            if (string.IsNullOrWhiteSpace(path))
+                return null;
+
+            try
+            {
+                if (Directory.Exists(path))
+                    return Directory.GetLastWriteTime(path);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+            {
+                return null;
+            }
+
+            return null;
+        }
+
         public DateTime? GetDirectoryCreationTime(string? path)
         {
             if (string.IsNullOrWhiteSpace(path))
