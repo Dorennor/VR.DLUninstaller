@@ -213,11 +213,11 @@ Advanced operations:
 - Quick filters: see 2.4.
 - Basic operations / Advanced operations: see section 3.
 - Tools: [ ] Startup manager (section 7), [ ] Clean up Program Files, [ ] Uninstall by window/directory/file,
-  [ ] Uninstall from directory, [ ] Troubleshoot uninstallation problems (Microsoft troubleshooter .diagcab BCU ships),
-  [ ] Start Disk Cleanup (cleanmgr), [ ] Install .NET 3.5 (DISM enable NetFx3), [ ] Create a new restore point,
-  [ ] Open "Programs and Features", [ ] Open "System Recovery", [x] Settings (Ctrl+P — [ ] hotkey).
-- Help: [ ] Open help, [ ] Start setup wizard, [-] Check for updates, [-] Submit feedback, [ ] Reset settings,
-  [ ] Uninstall this app, [ ] About (version, licences: BCU Apache-2.0 + its third-party list), [ ] Open debug window
+  [ ] Uninstall from directory, [-] Troubleshoot uninstallation problems (dropped: Microsoft retired that troubleshooter; the .diagcab is not shipped),
+  [x] Start Disk Cleanup (cleanmgr), [x] Install .NET 3.5 (DISM enable NetFx3, asks first), [x] Create a new restore point (frequency set to 0 only while it is made, then restored — BCU leaves it at 0),
+  [x] Open "Programs and Features", [x] Open "System Recovery", [x] Settings (Ctrl+P).
+- Help: [ ] Open help, [ ] Start setup wizard, [-] Check for updates, [-] Submit feedback, [x] Reset settings,
+  [x] Uninstall this app (Inno unins000.exe), [x] About (version, licences), [x] Open debug window
   → ours: open logs folder.
 
 ## 7. Startup manager (BCU StartupManagerWindow)

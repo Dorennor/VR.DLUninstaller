@@ -10,6 +10,7 @@ using VR.BulkUninstaller.Core.Interfaces;
 using VR.BulkUninstaller.Core.Models;
 using VR.BulkUninstaller.Core.Models.Enums;
 using VR.BulkUninstaller.Core.Models.Settings;
+using VR.BulkUninstaller.Core.Models.Storage;
 using VR.BulkUninstaller.Helpers;
 using VR.BulkUninstaller.Interfaces;
 using VR.BulkUninstaller.Models;
@@ -28,6 +29,8 @@ namespace VR.BulkUninstaller.ViewModels
         private readonly IPropertiesDialogService propertiesDialogService;
         private readonly IUninstallListService listService;
         private readonly IAppExporter appExporter;
+        private readonly ISystemTools systemTools;
+        private readonly AppPaths appPaths;
         private readonly TimeProvider timeProvider;
         private bool isRestoringFilters;
         private int scanNumber;
@@ -144,6 +147,8 @@ namespace VR.BulkUninstaller.ViewModels
             IPropertiesDialogService propertiesDialogService,
             IUninstallListService listService,
             IAppExporter appExporter,
+            ISystemTools systemTools,
+            AppPaths appPaths,
             TimeProvider timeProvider)
         {
             this.appCatalog = appCatalog;
@@ -157,6 +162,8 @@ namespace VR.BulkUninstaller.ViewModels
             this.propertiesDialogService = propertiesDialogService;
             this.listService = listService;
             this.appExporter = appExporter;
+            this.systemTools = systemTools;
+            this.appPaths = appPaths;
             this.timeProvider = timeProvider;
 
             this.AppsView = CollectionViewSource.GetDefaultView(this.Apps);
@@ -245,8 +252,20 @@ namespace VR.BulkUninstaller.ViewModels
         /// </summary>
         public event EventHandler? RestartRequested;
 
+        /// <summary>
+        /// The window closes (e.g. after starting this app's own uninstaller).
+        /// </summary>
+        public event EventHandler? ExitRequested;
+
         public void SaveSettings()
         {
+            if (this.resetSettingsOnClose)
+            {
+                this.settingsStore.Save(new AppSettings());
+
+                return;
+            }
+
             this.settingsStore.Save(this.Settings);
         }
 

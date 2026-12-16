@@ -497,11 +497,47 @@
                 SubmenuOpened="OnOperationsMenuOpened" />
             <MenuItem Header="{helpers:Tr Menu_Tools}">
                 <MenuItem
+                    Command="{Binding CreateRestorePointCommand}"
+                    Header="{helpers:Tr Tools_RestorePoint}"
+                    IsEnabled="{Binding CanCreateRestorePoint}">
+                    <MenuItem.Icon>
+                        <ui:SymbolIcon Symbol="History24" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Command="{Binding OpenSystemRecoveryCommand}" Header="{helpers:Tr Tools_Recovery}" />
+                <Separator />
+                <MenuItem Command="{Binding StartDiskCleanupCommand}" Header="{helpers:Tr Tools_DiskCleanup}">
+                    <MenuItem.Icon>
+                        <ui:SymbolIcon Symbol="Broom24" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Command="{Binding InstallNetFx3Command}" Header="{helpers:Tr Tools_NetFx3}" />
+                <MenuItem Command="{Binding OpenProgramsAndFeaturesCommand}" Header="{helpers:Tr Tools_ProgramsAndFeatures}" />
+                <Separator />
+                <MenuItem
                     Command="{Binding OpenSettingsCommand}"
                     Header="{helpers:Tr Settings}"
                     InputGestureText="Ctrl+P">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="Settings24" />
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="{helpers:Tr Menu_Help}">
+                <MenuItem Command="{Binding OpenLogsFolderCommand}" Header="{helpers:Tr Help_Logs}">
+                    <MenuItem.Icon>
+                        <ui:SymbolIcon Symbol="DocumentText24" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Command="{Binding ResetAllSettingsCommand}" Header="{helpers:Tr Help_ResetSettings}" />
+                <MenuItem
+                    Command="{Binding UninstallThisAppCommand}"
+                    Header="{helpers:Tr Help_UninstallSelf}"
+                    IsEnabled="{Binding CanUninstallThisApp}" />
+                <Separator />
+                <MenuItem Command="{Binding ShowAboutCommand}" Header="{helpers:Tr About_Title}">
+                    <MenuItem.Icon>
+                        <ui:SymbolIcon Symbol="Info24" />
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>

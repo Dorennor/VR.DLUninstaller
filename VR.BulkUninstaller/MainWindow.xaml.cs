@@ -50,6 +50,7 @@ namespace VR.BulkUninstaller
             this.AppGrid.Sorting += this.OnGridSorting;
             this.viewModel.PropertyChanged += this.OnViewModelPropertyChanged;
             this.viewModel.RestartRequested += this.OnRestartRequested;
+            this.viewModel.ExitRequested += (_, _) => this.Close();
         }
 
         public ICommand FocusSearchCommand { get; }

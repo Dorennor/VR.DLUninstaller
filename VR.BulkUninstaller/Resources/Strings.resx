@@ -486,4 +486,22 @@
   <data name="Export_StoreTitle" xml:space="preserve"><value>Create PowerShell remove script</value></data>
   <data name="Export_StoreFilter" xml:space="preserve"><value>PowerShell script (*.ps1)|*.ps1</value></data>
   <data name="Export_Error" xml:space="preserve"><value>Could not export</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>Help</value></data>
+  <data name="Tools_RestorePoint" xml:space="preserve"><value>Create a restore point</value></data>
+  <data name="Tools_RestorePointName" xml:space="preserve"><value>Bulk Uninstaller: manual restore point</value></data>
+  <data name="Tools_RestorePointDone" xml:space="preserve"><value>The restore point was created.</value></data>
+  <data name="Tools_Recovery" xml:space="preserve"><value>Open System Recovery</value></data>
+  <data name="Tools_DiskCleanup" xml:space="preserve"><value>Start Disk Cleanup</value></data>
+  <data name="Tools_NetFx3" xml:space="preserve"><value>Install .NET Framework 3.5</value></data>
+  <data name="Tools_NetFx3_Question" xml:space="preserve"><value>Enable .NET Framework 3.5 with DISM? Older apps need it; Windows downloads the files from Windows Update. A console window shows the progress.</value></data>
+  <data name="Tools_Install" xml:space="preserve"><value>Install</value></data>
+  <data name="Tools_ProgramsAndFeatures" xml:space="preserve"><value>Open &quot;Programs and Features&quot;</value></data>
+  <data name="Help_Logs" xml:space="preserve"><value>Open logs folder</value></data>
+  <data name="Help_ResetSettings" xml:space="preserve"><value>Reset all settings</value></data>
+  <data name="Help_ResetSettings_Question" xml:space="preserve"><value>Reset every setting (filters, columns, appearance, protected folders) to the defaults? The app restarts.</value></data>
+  <data name="Help_UninstallSelf" xml:space="preserve"><value>Uninstall Bulk Uninstaller</value></data>
+  <data name="Help_UninstallSelf_Question" xml:space="preserve"><value>Close this app and start its uninstaller?</value></data>
+  <data name="About_Title" xml:space="preserve"><value>About Bulk Uninstaller</value></data>
+  <data name="About_Text" xml:space="preserve"><value>Bulk Uninstaller {0}\nRemoves many apps at once, with leftovers. Built on the Bulk Crap Uninstaller core by Marcin Szeniak.</value></data>
+  <data name="About_Licences" xml:space="preserve"><value>Bulk Crap Uninstaller core (UninstallTools, KlocTools) — Apache License 2.0, © Marcin Szeniak\nWPF-UI — MIT, © lepo.co\nCommunityToolkit.Mvvm — MIT, © .NET Foundation\nMicrosoft.Extensions.DependencyInjection — MIT, © .NET Foundation</value></data>
 </root>
