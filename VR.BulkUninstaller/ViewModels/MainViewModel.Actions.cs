@@ -289,6 +289,15 @@ namespace VR.BulkUninstaller.ViewModels
             this.CopyLines(this.GetTargets(), app => app.UninstallString);
         }
 
+        /// <summary>
+        /// BCU "Copy to clipboard → Advanced": pattern window with {Property} placeholders.
+        /// </summary>
+        [RelayCommand]
+        private void CopyAdvanced()
+        {
+            this.copyPatternDialogService.Show([.. this.GetTargets().Select(app => app.App)]);
+        }
+
         private void CopyLines(IEnumerable<AppItemViewModel> apps, Func<AppItemViewModel, string> getText)
         {
             var lines = apps.Select(getText).Where(text => !string.IsNullOrEmpty(text));

@@ -53,6 +53,7 @@ namespace VR.BulkUninstaller
             services.AddSingleton<IAppActions, AppActions>();
             services.AddSingleton<IAppPropertiesReader, AppPropertiesReader>();
             services.AddSingleton<IPropertiesDialogService, PropertiesDialogService>();
+            services.AddSingleton<ICopyPatternDialogService, CopyPatternDialogService>();
             services.AddSingleton<IUninstallListService, UninstallListService>();
             services.AddSingleton<IAppExporter, AppExporter>();
             services.AddSingleton<ISystemTools, SystemTools>();
@@ -66,6 +67,7 @@ namespace VR.BulkUninstaller
             services.AddSingleton<IPowerService, PowerService>();
             services.AddTransient<StartupManagerViewModel>();
             services.AddTransient<PropertiesViewModel>();
+            services.AddTransient<CopyPatternViewModel>();
             services.AddSingleton<IFileTimes, FileTimes>();
             services.AddSingleton<IInstallDateResolver, InstallDateResolver>();
             services.AddSingleton<IAppCatalog, BcuAppCatalog>();

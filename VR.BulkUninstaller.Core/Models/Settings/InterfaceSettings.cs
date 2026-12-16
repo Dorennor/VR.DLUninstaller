@@ -45,5 +45,12 @@ namespace VR.BulkUninstaller.Core.Models.Settings
         /// BCU "Color-blind mode": a highlight palette that stays apart for red-green color blindness.
         /// </summary>
         public bool ColorBlindMode { get; set; }
+
+        /// <summary>
+        /// Last pattern of Copy → Advanced (BCU AdvancedClipboardCopy).
+        /// </summary>
+        public string CopyPattern { get; set; } = "{DisplayName} {DisplayVersion}";
+
+        public bool CopyPatternUnescape { get; set; }
     }
 }

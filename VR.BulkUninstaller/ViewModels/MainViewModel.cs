@@ -27,6 +27,7 @@ namespace VR.BulkUninstaller.ViewModels
         private readonly IAppActions appActions;
         private readonly IDialogService dialogService;
         private readonly IPropertiesDialogService propertiesDialogService;
+        private readonly ICopyPatternDialogService copyPatternDialogService;
         private readonly IUninstallListService listService;
         private readonly IAppExporter appExporter;
         private readonly ISystemTools systemTools;
@@ -156,6 +157,7 @@ namespace VR.BulkUninstaller.ViewModels
             IAppActions appActions,
             IDialogService dialogService,
             IPropertiesDialogService propertiesDialogService,
+            ICopyPatternDialogService copyPatternDialogService,
             IUninstallListService listService,
             IAppExporter appExporter,
             ISystemTools systemTools,
@@ -174,6 +176,7 @@ namespace VR.BulkUninstaller.ViewModels
             this.appActions = appActions;
             this.dialogService = dialogService;
             this.propertiesDialogService = propertiesDialogService;
+            this.copyPatternDialogService = copyPatternDialogService;
             this.listService = listService;
             this.appExporter = appExporter;
             this.systemTools = systemTools;

@@ -701,4 +701,12 @@
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>The list could not be saved: {0}</value></data>
   <data name="Status_Certificates" xml:space="preserve"><value>Checking signatures…</value></data>
   <data name="Status_Updates" xml:space="preserve"><value>Loading Windows updates…</value></data>
+  <data name="Op_CopyAdvanced" xml:space="preserve"><value>Advanced…</value></data>
+  <data name="CopyPattern_Title" xml:space="preserve"><value>Advanced copy</value></data>
+  <data name="CopyPattern_Text" xml:space="preserve"><value>Type a pattern; {Property} placeholders are filled in for every selected app, one line each. Pick a property from the list to insert it at the caret.</value></data>
+  <data name="CopyPattern_Insert" xml:space="preserve"><value>Insert a property…</value></data>
+  <data name="CopyPattern_Unescape" xml:space="preserve"><value>Unescape</value></data>
+  <data name="CopyPattern_Unescape_Tip" xml:space="preserve"><value>Turn \n, \t, \&quot; and the like into real line breaks, tabs and quotes.</value></data>
+  <data name="CopyPattern_Preview" xml:space="preserve"><value>Result</value></data>
+  <data name="CopyPattern_Copy" xml:space="preserve"><value>Copy</value></data>
 </root>

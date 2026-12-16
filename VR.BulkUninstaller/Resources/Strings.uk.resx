@@ -701,4 +701,12 @@
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>Не вдалося зберегти список: {0}</value></data>
   <data name="Status_Certificates" xml:space="preserve"><value>Перевірка підписів…</value></data>
   <data name="Status_Updates" xml:space="preserve"><value>Завантаження оновлень Windows…</value></data>
+  <data name="Op_CopyAdvanced" xml:space="preserve"><value>Розширено…</value></data>
+  <data name="CopyPattern_Title" xml:space="preserve"><value>Розширене копіювання</value></data>
+  <data name="CopyPattern_Text" xml:space="preserve"><value>Введіть шаблон: плейсхолдери {Властивість} заповнюються для кожної вибраної програми, по рядку на кожну. Виберіть властивість зі списку, щоб вставити її в позицію курсора.</value></data>
+  <data name="CopyPattern_Insert" xml:space="preserve"><value>Вставити властивість…</value></data>
+  <data name="CopyPattern_Unescape" xml:space="preserve"><value>Розекранувати</value></data>
+  <data name="CopyPattern_Unescape_Tip" xml:space="preserve"><value>Перетворити \n, \t, \&quot; тощо на справжні переноси рядків, табуляції й лапки.</value></data>
+  <data name="CopyPattern_Preview" xml:space="preserve"><value>Результат</value></data>
+  <data name="CopyPattern_Copy" xml:space="preserve"><value>Копіювати</value></data>
 </root>

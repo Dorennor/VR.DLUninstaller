@@ -99,6 +99,8 @@
                     Header="{helpers:Tr Op_CopyRegistryPath}"
                     IsEnabled="{Binding CanUseRegistry}" />
                 <MenuItem Command="{Binding CopyUninstallStringCommand}" Header="{helpers:Tr Op_CopyUninstallString}" />
+                <Separator />
+                <MenuItem Command="{Binding CopyAdvancedCommand}" Header="{helpers:Tr Op_CopyAdvanced}" />
             </MenuItem>
             <MenuItem Header="{helpers:Tr Op_OpenInExplorer}">
                 <MenuItem.Icon>

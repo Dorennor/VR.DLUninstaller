@@ -116,7 +116,7 @@ Basic operations:
 - [x] Uninstall quietly (Shift+Del).
 - [x] Modify (runs the app's ModifyPath; enabled only for one app that has it).
 - [x] Copy to clipboard: Full information (Ctrl+C), Program name, Product code/GUID, Full registry path,
-      Uninstall string; [ ] Advanced... (pattern window: `{PropertyName}` placeholders for every property, insert list,
+      Uninstall string; [x] Advanced... (pattern window, remembered in settings: `{PropertyName}` placeholders for every property, insert list,
       "Unescape" option, live preview, Copy all).
 - [x] Open in Explorer: Install location, Uninstaller location, Source location (each enabled only when known).
 - [x] Open web page (About URL).
