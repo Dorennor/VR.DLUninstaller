@@ -693,4 +693,10 @@
   <data name="Wizard_SleepCountdown" xml:space="preserve"><value>The PC goes to sleep in {0} s.</value></data>
   <data name="Wizard_SleepCancel" xml:space="preserve"><value>Don&apos;t sleep</value></data>
   <data name="Wizard_RowMenuHint" xml:space="preserve"><value>Right-click an app for more: terminate, run again, uninstall manually, folder, properties.</value></data>
+  <data name="Leftovers_Open" xml:space="preserve"><value>Open location</value></data>
+  <data name="Leftovers_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Leftovers_ExportMenu" xml:space="preserve"><value>Export the shown list to a text file…</value></data>
+  <data name="Leftovers_Export" xml:space="preserve"><value>Export leftovers</value></data>
+  <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Text file (*.txt)|*.txt</value></data>
+  <data name="Leftovers_ExportFailed" xml:space="preserve"><value>The list could not be saved: {0}</value></data>
 </root>

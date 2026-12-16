@@ -573,6 +573,13 @@
                         ToolTip="{helpers:Tr UncheckAll}">
                         <ui:SymbolIcon Symbol="CheckboxUnchecked24" />
                     </Button>
+                    <Button
+                        Margin="4,0,0,0"
+                        Command="{Binding ExportLeftoversCommand}"
+                        Style="{StaticResource FlatButton}"
+                        ToolTip="{helpers:Tr Leftovers_ExportMenu}">
+                        <ui:SymbolIcon Symbol="ArrowExportLtr24" />
+                    </Button>
                 </StackPanel>
                 <CheckBox
                     HorizontalAlignment="Left"
@@ -609,8 +616,36 @@
                 ItemsSource="{Binding LeftoversView}"
                 MouseDoubleClick="OnLeftoverDoubleClick"
                 SelectedItem="{Binding SelectedLeftover}"
+                SelectionMode="Extended"
                 VirtualizingPanel.IsVirtualizingWhenGrouping="True"
                 VirtualizingPanel.ScrollUnit="Pixel">
+                <!--  BCU junk window: Open / Copy for the selected items.  -->
+                <ListView.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem
+                            Command="{Binding OpenLeftoverCommand}"
+                            CommandParameter="{Binding SelectedLeftover}"
+                            Header="{helpers:Tr Leftovers_Open}">
+                            <MenuItem.Icon>
+                                <ui:SymbolIcon Symbol="FolderOpen24" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem
+                            Command="{Binding CopyLeftoversCommand}"
+                            CommandParameter="{Binding PlacementTarget.SelectedItems, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                            Header="{helpers:Tr Leftovers_Copy}">
+                            <MenuItem.Icon>
+                                <ui:SymbolIcon Symbol="Copy24" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <Separator />
+                        <MenuItem Command="{Binding ExportLeftoversCommand}" Header="{helpers:Tr Leftovers_ExportMenu}">
+                            <MenuItem.Icon>
+                                <ui:SymbolIcon Symbol="ArrowExportLtr24" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                    </ContextMenu>
+                </ListView.ContextMenu>
                 <ListView.Resources>
                     <Style BasedOn="{StaticResource ListScrollBar}" TargetType="ScrollBar" />
                 </ListView.Resources>

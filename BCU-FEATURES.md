@@ -167,15 +167,15 @@ Advanced operations:
 - [x] "Put PC to sleep when done" (30 s cancellable countdown once the run and leftover search are over; leftover review waits).
 - [~] Cancel / stop after current (have stop after current).
 - [x] Retry failed quiet once, kill stuck quiet, click-through automatizer (settings done).
-- [ ] Generate missing quiet uninstallers if possible (setting in BCU UninstallationSettings).
-- [ ] Disable collision prevention when running uninstallers manually (setting).
+- [x] Generate missing quiet uninstallers if possible = BCU QuietAutomatization = our "click through uninstallers" setting.
+- [-] Disable collision prevention when running uninstallers manually (dropped: BCU only stores the setting, its core never reads it).
 - [x] Prevent system shutdown/restart while uninstalling (setting; ShutdownBlockReason + SessionEnding cancel).
 
 ### 4.3 Leftovers (BCU JunkRemoveWindow)
 - [x] Search after uninstall (setting), for completed / invalid / skipped-and-gone apps.
 - [x] List: item path, confidence, uninstaller name; preselect by confidence; hide bad confidence toggle.
-- [ ] Item context menu: Open (location), Copy to clipboard, Details (confidence reasons — we show reasons inline).
-- [ ] Export... the leftover list to a text file.
+- [x] Item context menu: Open (location), Copy (BCU long text, multi-select); [-] Details (reasons are shown inline).
+- [x] Export... the shown leftover list to a text file (menu + button).
 - [x] Running processes check before removing (files in use).
 - [x] Order: commands first, startup/services next, then files and registry.
 - [x] Backup: registry .reg export (setting), files to Recycle Bin. [x] BCU "Backup before leftover removal":
@@ -238,7 +238,7 @@ Advanced operations:
 - [x] Message boxes: "Search for junk after uninstalling" Always/Ask/Never,
       "Always show junk with low confidence" [x], "Ask to remove loud uninstallers from a quiet task" [x] (setting),
       [-] "Never ask for feedback".
-- [x] Intelligent uninstaller sorting (setting), [ ] Generate missing quiet uninstallers, [ ] Disable collision prevention,
+- [x] Intelligent uninstaller sorting (setting), [x] Generate missing quiet uninstallers (= click-through), [-] Disable collision prevention (dead setting in BCU),
       [x] Prevent shutdown.
 - [x] General → Filtering defaults: Settings → Interface → "What the list shows" (same switches as the filter pane).
 - [x] Auto-load Default.bcul.
@@ -256,7 +256,7 @@ Advanced operations:
 - [x] Export selected apps: BCU XML (ApplicationEntrySerializer) — same format so BCU can read it; ours also JSON.
 - [x] Uninstall lists `.bcul` (XML of filters) — open/save, compatible with BCU and BCU-console.
 - [x] Batch uninstall script `.bat`, Store apps PowerShell remove script `.ps1`.
-- [ ] Leftover list export (text).
+- [x] Leftover list export (text).
 - [x] Startup entries export.
 - [x] Properties "Save to file".
 

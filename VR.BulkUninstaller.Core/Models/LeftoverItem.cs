@@ -37,6 +37,14 @@ namespace VR.BulkUninstaller.Core.Models
         public required string Reasons { get; init; }
 
         /// <summary>
+        /// BCU's full text of the item (path, confidence, reasons), for copying and the export.
+        /// </summary>
+        public string ToLongText()
+        {
+            return this.Junk.ToLongString();
+        }
+
+        /// <summary>
         /// Shows the item in Explorer or Registry Editor.
         /// </summary>
         /// <returns>False when it is already gone or can't be opened.</returns>

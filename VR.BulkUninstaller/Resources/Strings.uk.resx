@@ -693,4 +693,10 @@
   <data name="Wizard_SleepCountdown" xml:space="preserve"><value>ПК засне через {0} с.</value></data>
   <data name="Wizard_SleepCancel" xml:space="preserve"><value>Не присипляти</value></data>
   <data name="Wizard_RowMenuHint" xml:space="preserve"><value>Правий клік по програмі — більше дій: завершити, запустити знову, видалити вручну, папка, властивості.</value></data>
+  <data name="Leftovers_Open" xml:space="preserve"><value>Відкрити розташування</value></data>
+  <data name="Leftovers_Copy" xml:space="preserve"><value>Копіювати</value></data>
+  <data name="Leftovers_ExportMenu" xml:space="preserve"><value>Експортувати показаний список у текстовий файл…</value></data>
+  <data name="Leftovers_Export" xml:space="preserve"><value>Експорт залишків</value></data>
+  <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Текстовий файл (*.txt)|*.txt</value></data>
+  <data name="Leftovers_ExportFailed" xml:space="preserve"><value>Не вдалося зберегти список: {0}</value></data>
 </root>
