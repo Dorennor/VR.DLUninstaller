@@ -1,9 +1,11 @@
 using System.ComponentModel;
 using System.Globalization;
 
-using VR.BulkUninstaller.ViewModels;
+using VR.BcuReforged.ViewModels;
 
-namespace VR.BulkUninstaller.Helpers
+using VR.BcuReforged.ViewModels.Helpers;
+
+namespace VR.BcuReforged.UI.Helpers
 {
     /// <summary>
     /// BCU "Show items in groups": groups the list by the column it is sorted by.

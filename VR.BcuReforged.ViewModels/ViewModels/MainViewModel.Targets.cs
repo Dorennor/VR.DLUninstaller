@@ -1,10 +1,10 @@
 using CommunityToolkit.Mvvm.Input;
 
-using VR.BulkUninstaller.Core.Helpers;
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Helpers;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Services.Helpers;
+using VR.BcuReforged.ViewModels.Helpers;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// BCU tools that start from something other than the list: a window, file or folder, Program Files, manual uninstall.

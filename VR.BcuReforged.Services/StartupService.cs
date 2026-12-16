@@ -3,10 +3,10 @@ using Klocman.Tools;
 using UninstallTools.Startup;
 using UninstallTools.Startup.Normal;
 
-using VR.BulkUninstaller.Core.Interfaces;
-using VR.BulkUninstaller.Core.Models;
+using VR.BcuReforged.Interfaces;
+using VR.BcuReforged.Models;
 
-namespace VR.BulkUninstaller.Core.Services
+namespace VR.BcuReforged.Services
 {
     public class StartupService : IStartupService
     {

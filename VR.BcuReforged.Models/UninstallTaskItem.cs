@@ -1,9 +1,9 @@
 using UninstallTools;
 using UninstallTools.Uninstaller;
 
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Core.Models
+namespace VR.BcuReforged.Models
 {
     /// <summary>
     /// One app in an uninstall run, a live view of the BCU task entry behind it.

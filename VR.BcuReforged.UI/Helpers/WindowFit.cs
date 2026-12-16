@@ -3,9 +3,9 @@ using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media;
 
-using VR.BulkUninstaller.Helpers.Native;
+using VR.BcuReforged.UI.Helpers.Native;
 
-namespace VR.BulkUninstaller.Helpers
+namespace VR.BcuReforged.UI.Helpers
 {
     /// <summary>
     /// Keeps every window usable on small screens and at high scaling: when a window opens it is shrunk to the work area

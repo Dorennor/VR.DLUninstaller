@@ -5,10 +5,10 @@ using System.Text.Json;
 using UninstallTools;
 using UninstallTools.Factory;
 
-using VR.BulkUninstaller.Core.Interfaces;
-using VR.BulkUninstaller.Core.Models;
+using VR.BcuReforged.Interfaces;
+using VR.BcuReforged.Models;
 
-namespace VR.BulkUninstaller.Core.Services
+namespace VR.BcuReforged.Services
 {
     public class AppExporter : IAppExporter
     {

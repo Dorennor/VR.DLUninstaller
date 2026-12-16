@@ -3,9 +3,9 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 
-using VR.BulkUninstaller.ViewModels;
+using VR.BcuReforged.ViewModels;
 
-namespace VR.BulkUninstaller
+namespace VR.BcuReforged.UI
 {
     /// <summary>
     /// BCU parity for check boxes with a multi-row selection (Ctrl / Shift + click): clicking the check box of a selected

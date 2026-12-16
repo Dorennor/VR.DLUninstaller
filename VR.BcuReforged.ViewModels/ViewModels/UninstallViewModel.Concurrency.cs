@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Helpers;
+using VR.BcuReforged.ViewModels.Helpers;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// BCU wizard settings page: run several uninstallers at once (the same setting as in Settings → Uninstalling).

@@ -1,8 +1,8 @@
 using UninstallTools.Factory;
 
-using VR.BulkUninstaller.Core.Models;
+using VR.BcuReforged.Models;
 
-namespace VR.BulkUninstaller.Core.Helpers
+namespace VR.BcuReforged.Services.Helpers
 {
     /// <summary>
     /// BCU's "you might also want to uninstall": other apps related to the targets (same product family, updates,

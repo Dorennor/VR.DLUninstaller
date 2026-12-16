@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models.Settings
+namespace VR.BcuReforged.Models.Settings
 {
     /// <summary>
     /// Where the scan looks for apps (BCU's "Scanning" settings). Applied to the BCU core before every scan.

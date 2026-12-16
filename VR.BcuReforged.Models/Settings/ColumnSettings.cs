@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models.Settings
+namespace VR.BcuReforged.Models.Settings
 {
     /// <summary>
     /// Saved layout of one app list column; <see cref="Key"/> is the column's stable id.

@@ -1,8 +1,8 @@
 using System.Windows;
 
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Interfaces
+namespace VR.BcuReforged.ViewModels.Interfaces
 {
     public interface IThemeService
     {

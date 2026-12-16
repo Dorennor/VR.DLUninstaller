@@ -5,9 +5,9 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 
-using VR.BulkUninstaller.ViewModels;
+using VR.BcuReforged.ViewModels;
 
-namespace VR.BulkUninstaller
+namespace VR.BcuReforged.UI
 {
     /// <summary>
     /// The app list's mouse and keyboard reactions (BCU parity): context menu, double-click, type-to-find, operations menus.

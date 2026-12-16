@@ -4,10 +4,10 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 
-using VR.BulkUninstaller.Core.Helpers;
-using VR.BulkUninstaller.ViewModels;
+using VR.BcuReforged.Services.Helpers;
+using VR.BcuReforged.ViewModels;
 
-namespace VR.BulkUninstaller.Controls
+namespace VR.BcuReforged.UI.Controls
 {
     /// <summary>
     /// BCU "Show treemap": the shown apps as tiles sized by disk space, coloured by source. Hover names the app, a click

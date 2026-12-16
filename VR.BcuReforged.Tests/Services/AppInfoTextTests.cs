@@ -1,9 +1,9 @@
 using UninstallTools;
 
-using VR.BulkUninstaller.Core.Helpers;
-using VR.BulkUninstaller.Core.Models;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Services.Helpers;
 
-namespace VR.BulkUninstaller.Tests.Services
+namespace VR.BcuReforged.Tests.Services
 {
     public class AppInfoTextTests
     {

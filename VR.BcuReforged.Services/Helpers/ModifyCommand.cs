@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace VR.BulkUninstaller.Core.Helpers
+namespace VR.BcuReforged.Services.Helpers
 {
     /// <summary>
     /// Some MSI packages write "MsiExec.exe /X{GUID}" (uninstall) as their ModifyPath; Modify must never uninstall, so those

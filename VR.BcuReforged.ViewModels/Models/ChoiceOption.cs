@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Models
+namespace VR.BcuReforged.ViewModels.Models
 {
     /// <summary>
     /// A value with its display label, for combo boxes.

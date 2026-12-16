@@ -2,11 +2,11 @@ using System.Windows;
 
 using Microsoft.Extensions.DependencyInjection;
 
-using VR.BulkUninstaller.Interfaces;
-using VR.BulkUninstaller.ViewModels;
-using VR.BulkUninstaller.Views;
+using VR.BcuReforged.UI.Views;
+using VR.BcuReforged.ViewModels;
+using VR.BcuReforged.ViewModels.Interfaces;
 
-namespace VR.BulkUninstaller.Services
+namespace VR.BcuReforged.UI.Services
 {
     public class StartupManagerDialogService : IStartupManagerDialogService
     {

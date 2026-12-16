@@ -3,9 +3,9 @@ using UninstallTools.Startup.Browser;
 using UninstallTools.Startup.Normal;
 using UninstallTools.Startup.Service;
 
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Core.Models
+namespace VR.BcuReforged.Models
 {
     /// <summary>
     /// One autostart entry of the startup manager; <see cref="Refresh"/> reads it again after a change.

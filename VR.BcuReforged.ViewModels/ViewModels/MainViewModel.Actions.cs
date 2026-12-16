@@ -6,12 +6,12 @@ using System.Security;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-using VR.BulkUninstaller.Core.Helpers;
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Core.Models.Enums;
-using VR.BulkUninstaller.Helpers;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.Services.Helpers;
+using VR.BcuReforged.ViewModels.Helpers;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// BCU's "Basic / Advanced operations" (context menu, menu bar, hotkeys). They act on the checked apps; a right-click on

@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Interfaces
+namespace VR.BcuReforged.Interfaces
 {
     /// <summary>
     /// Folders that must never be offered as leftovers or deleted: mod manager data, mod staging, user-defined folders.

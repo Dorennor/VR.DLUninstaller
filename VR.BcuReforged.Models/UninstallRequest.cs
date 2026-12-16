@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models
+namespace VR.BcuReforged.Models
 {
     /// <summary>
     /// One app to uninstall and whether to run its quiet uninstaller (only honoured when it has one).

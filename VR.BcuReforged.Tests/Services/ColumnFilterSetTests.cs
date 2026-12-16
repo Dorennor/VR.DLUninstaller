@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Core.Models;
+using VR.BcuReforged.Models;
 
-namespace VR.BulkUninstaller.Tests.Services
+namespace VR.BcuReforged.Tests.Services
 {
     public class ColumnFilterSetTests
     {

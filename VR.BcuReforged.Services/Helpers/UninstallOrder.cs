@@ -1,8 +1,8 @@
 using UninstallTools;
 
-using VR.BulkUninstaller.Core.Models;
+using VR.BcuReforged.Models;
 
-namespace VR.BulkUninstaller.Core.Helpers
+namespace VR.BcuReforged.Services.Helpers
 {
     /// <summary>
     /// BCU's "intelligent uninstaller sorting" (AppUninstaller.SortIntelligently).

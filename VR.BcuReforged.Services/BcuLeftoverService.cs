@@ -6,14 +6,14 @@ using UninstallTools.Junk;
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 
-using VR.BulkUninstaller.Core.Interfaces;
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Core.Models.Enums;
-using VR.BulkUninstaller.Core.Models.Settings;
-using VR.BulkUninstaller.Core.Models.Storage;
-using VR.BulkUninstaller.Core.Services.Orphans;
+using VR.BcuReforged.Interfaces;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.Models.Settings;
+using VR.BcuReforged.Models.Storage;
+using VR.BcuReforged.Services.Orphans;
 
-namespace VR.BulkUninstaller.Core.Services
+namespace VR.BcuReforged.Services
 {
     /// <summary>
     /// Leftover search and removal on top of BCU's <see cref="JunkManager"/>, with the protected-folder filter in front of both.

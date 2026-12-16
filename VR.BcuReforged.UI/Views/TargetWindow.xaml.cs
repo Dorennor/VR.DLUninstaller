@@ -3,9 +3,10 @@ using System.Windows.Input;
 
 using Microsoft.Win32;
 
-using VR.BulkUninstaller.Helpers;
+using VR.BcuReforged.UI.Helpers;
+using VR.BcuReforged.ViewModels.Helpers;
 
-namespace VR.BulkUninstaller.Views
+namespace VR.BcuReforged.UI.Views
 {
     /// <summary>
     /// BCU "Uninstall by window, shortcut or file": the user points at a program and gets its folder.

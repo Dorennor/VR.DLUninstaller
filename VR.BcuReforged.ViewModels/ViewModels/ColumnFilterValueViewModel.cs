@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// One value in a column's filter list: "Microsoft Corporation (42)", ticked while shown.

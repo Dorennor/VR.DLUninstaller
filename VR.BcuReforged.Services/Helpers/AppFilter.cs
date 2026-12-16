@@ -1,8 +1,8 @@
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Core.Models.Enums;
-using VR.BulkUninstaller.Core.Models.Settings;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.Models.Settings;
 
-namespace VR.BulkUninstaller.Core.Helpers
+namespace VR.BcuReforged.Services.Helpers
 {
     /// <summary>
     /// The app list filter: quick filter, visibility toggles, hidden sources, size and install date ranges, then the

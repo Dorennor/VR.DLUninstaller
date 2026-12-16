@@ -1,9 +1,9 @@
 using UninstallTools.Startup.Service;
 
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Tests.Services
+namespace VR.BcuReforged.Tests.Services
 {
     public class StartupItemTests
     {

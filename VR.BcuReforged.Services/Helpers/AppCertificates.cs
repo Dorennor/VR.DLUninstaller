@@ -1,9 +1,9 @@
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 
-using VR.BulkUninstaller.Core.Models;
+using VR.BcuReforged.Models;
 
-namespace VR.BulkUninstaller.Core.Helpers
+namespace VR.BcuReforged.Services.Helpers
 {
     /// <summary>
     /// Reads the signing certificate through BCU (uninstaller first, then the app's executables). Slow (chain check),

@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models
+namespace VR.BcuReforged.Models
 {
     /// <summary>
     /// Values hidden per column (keyed by the column's sort path). Hidden, not shown: values that appear after a rescan

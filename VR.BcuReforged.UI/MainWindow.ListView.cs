@@ -2,10 +2,11 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 
-using VR.BulkUninstaller.Helpers;
-using VR.BulkUninstaller.ViewModels;
+using VR.BcuReforged.UI.Helpers;
+using VR.BcuReforged.ViewModels;
+using VR.BcuReforged.ViewModels.Helpers;
 
-namespace VR.BulkUninstaller
+namespace VR.BcuReforged.UI
 {
     /// <summary>
     /// BCU "List view settings" applied to the grid: the check box column, groups by the sort column, color-blind palette.

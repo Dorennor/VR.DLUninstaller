@@ -2,7 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace VR.BulkUninstaller
+namespace VR.BcuReforged.UI
 {
     /// <summary>
     /// The header adapts to the window width: when the stats and the full toolbar no longer fit side by side, the toolbar

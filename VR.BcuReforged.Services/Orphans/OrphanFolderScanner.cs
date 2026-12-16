@@ -3,11 +3,11 @@ using UninstallTools.Junk;
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 
-using VR.BulkUninstaller.Core.Helpers;
-using VR.BulkUninstaller.Core.Interfaces;
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Interfaces;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.Services.Helpers;
 
-namespace VR.BulkUninstaller.Core.Services.Orphans
+namespace VR.BcuReforged.Services.Orphans
 {
     /// <summary>
     /// Orphaned folders outside Program Files: data folders (ProgramData, AppData) and game saves whose name matches no

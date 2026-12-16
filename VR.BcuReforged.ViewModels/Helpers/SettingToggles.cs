@@ -1,8 +1,8 @@
-using VR.BulkUninstaller.Core.Models.Enums;
-using VR.BulkUninstaller.Core.Models.Settings;
-using VR.BulkUninstaller.Models;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.Models.Settings;
+using VR.BcuReforged.ViewModels.Models;
 
-namespace VR.BulkUninstaller.Helpers
+namespace VR.BcuReforged.ViewModels.Helpers
 {
     /// <summary>
     /// The on/off switches shared by Settings and the setup wizard: what the list shows, how it looks.

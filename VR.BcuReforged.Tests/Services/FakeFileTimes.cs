@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Core.Interfaces;
+using VR.BcuReforged.Interfaces;
 
-namespace VR.BulkUninstaller.Tests.Services
+namespace VR.BcuReforged.Tests.Services
 {
     internal class FakeFileTimes : IFileTimes
     {

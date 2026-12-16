@@ -1,10 +1,10 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-using VR.BulkUninstaller.Core.Models.Enums;
-using VR.BulkUninstaller.Core.Models.Lists;
-using VR.BulkUninstaller.Models;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.Models.Lists;
+using VR.BcuReforged.ViewModels.Models;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// One editable condition of an uninstall list filter.

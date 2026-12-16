@@ -2,9 +2,9 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-using VR.BulkUninstaller.ViewModels;
+using VR.BcuReforged.ViewModels;
 
-namespace VR.BulkUninstaller
+namespace VR.BcuReforged.UI
 {
     /// <summary>
     /// Several sources at once in the filter pane, the same way as rows in the list: Ctrl + click picks or unpicks a source,

@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Interfaces
+namespace VR.BcuReforged.ViewModels.Interfaces
 {
     public interface IShellService
     {

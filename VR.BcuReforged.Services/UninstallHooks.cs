@@ -6,9 +6,9 @@ using System.Runtime.InteropServices;
 using Klocman.IO;
 using Klocman.Tools;
 
-using VR.BulkUninstaller.Core.Interfaces;
+using VR.BcuReforged.Interfaces;
 
-namespace VR.BulkUninstaller.Core.Services
+namespace VR.BcuReforged.Services
 {
     public partial class UninstallHooks : IUninstallHooks
     {

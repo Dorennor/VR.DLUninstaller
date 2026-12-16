@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models.Enums
+namespace VR.BcuReforged.Models.Enums
 {
     /// <summary>
     /// Presets of the Quick filters menu (BCU): each sets the filter pane switches at once.

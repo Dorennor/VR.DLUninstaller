@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.Input;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// BCU confirmation list order: drag a row by its handle, or right-click → move up / down / to top / to bottom.

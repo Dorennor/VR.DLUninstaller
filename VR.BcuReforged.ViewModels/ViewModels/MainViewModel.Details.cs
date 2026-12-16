@@ -3,9 +3,10 @@ using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.Services.Helpers;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// App details: the slide-over panel, the docked pane, the Properties window, and the actions of the details view.
@@ -152,7 +153,7 @@ namespace VR.BulkUninstaller.ViewModels
             if (app is null)
                 return;
 
-            var url = Core.Helpers.OnlineSearch.BuildUrl(SearchSite.Google, app.Name, app.App.TrimmedName);
+            var url = OnlineSearch.BuildUrl(SearchSite.Google, app.Name, app.App.TrimmedName);
             this.TryRun(() => this.shellService.OpenUrl(url));
         }
 

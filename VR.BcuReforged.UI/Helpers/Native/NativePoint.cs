@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace VR.BulkUninstaller.Helpers.Native
+namespace VR.BcuReforged.UI.Helpers.Native
 {
     [StructLayout(LayoutKind.Sequential)]
     internal struct NativePoint

@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Core.Models;
+using VR.BcuReforged.Models;
 
-namespace VR.BulkUninstaller.Core.Interfaces
+namespace VR.BcuReforged.Interfaces
 {
     /// <summary>
     /// Finds the installed apps (registry, Steam, Store, Chocolatey, Scoop, Windows features, orphaned folders...).

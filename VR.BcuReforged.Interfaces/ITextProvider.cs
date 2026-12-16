@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Interfaces
+namespace VR.BcuReforged.Interfaces
 {
     /// <summary>
     /// Localized texts for what Core produces itself (leftover reasons, categories); the UI owns the resources.

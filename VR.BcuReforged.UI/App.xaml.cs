@@ -4,17 +4,18 @@ using System.Windows.Threading;
 
 using Microsoft.Extensions.DependencyInjection;
 
-using VR.BulkUninstaller.Core.Interfaces;
-using VR.BulkUninstaller.Core.Models.Enums;
-using VR.BulkUninstaller.Core.Models.Settings;
-using VR.BulkUninstaller.Core.Models.Storage;
-using VR.BulkUninstaller.Core.Services;
-using VR.BulkUninstaller.Helpers;
-using VR.BulkUninstaller.Interfaces;
-using VR.BulkUninstaller.Services;
-using VR.BulkUninstaller.ViewModels;
+using VR.BcuReforged.Interfaces;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.Models.Settings;
+using VR.BcuReforged.Models.Storage;
+using VR.BcuReforged.Services;
+using VR.BcuReforged.UI.Helpers;
+using VR.BcuReforged.UI.Services;
+using VR.BcuReforged.ViewModels;
+using VR.BcuReforged.ViewModels.Helpers;
+using VR.BcuReforged.ViewModels.Interfaces;
 
-namespace VR.BulkUninstaller
+namespace VR.BcuReforged.UI
 {
     public partial class App : Application
     {

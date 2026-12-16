@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Helpers
+namespace VR.BcuReforged.Services.Helpers
 {
     /// <summary>
     /// Log scale for the size range slider: position 0 = no lower bound, <see cref="MaxPosition"/> = no upper bound,

@@ -12,11 +12,11 @@ using Microsoft.Win32;
 
 using UninstallTools;
 
-using VR.BulkUninstaller.Core.Interfaces;
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Interfaces;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Core.Services
+namespace VR.BcuReforged.Services
 {
     /// <summary>
     /// BCU's AppPropertiesGatherer: Overview and Uninstaller list every property with BCU's localised names; Registry lists

@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Helpers
+namespace VR.BcuReforged.UI.Helpers
 {
     /// <param name="Name">Process name, shown while dragging.</param>
     /// <param name="Path">Its executable.</param>

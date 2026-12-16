@@ -1,7 +1,9 @@
 using System.Globalization;
 using System.Windows.Data;
 
-namespace VR.BulkUninstaller.Helpers.Converters
+using VR.BcuReforged.ViewModels.Helpers;
+
+namespace VR.BcuReforged.UI.Helpers.Converters
 {
     /// <summary>
     /// Formats the bound value with the localized string whose key is the converter parameter ("Remove {0} items").

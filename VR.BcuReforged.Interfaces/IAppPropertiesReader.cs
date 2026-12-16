@@ -1,7 +1,7 @@
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Core.Interfaces
+namespace VR.BcuReforged.Interfaces
 {
     /// <summary>
     /// Reads a Properties tab fresh each time (registry and files may have changed; nothing is cached).

@@ -1,7 +1,8 @@
-using VR.BulkUninstaller.Core.Interfaces;
-using VR.BulkUninstaller.Helpers;
+using VR.BcuReforged.Interfaces;
+using VR.BcuReforged.UI.Helpers;
+using VR.BcuReforged.ViewModels.Helpers;
 
-namespace VR.BulkUninstaller.Services
+namespace VR.BcuReforged.UI.Services
 {
     public class LocTextProvider : ITextProvider
     {

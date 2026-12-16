@@ -2,9 +2,9 @@ using System.IO;
 
 using CommunityToolkit.Mvvm.Input;
 
-using VR.BulkUninstaller.Helpers;
+using VR.BcuReforged.ViewModels.Helpers;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// File menu exports of the target apps (checked, else selected), as in BCU.

@@ -1,8 +1,8 @@
 using System.Windows;
 
-using VR.BulkUninstaller.Core.Models.Settings;
+using VR.BcuReforged.Models.Settings;
 
-namespace VR.BulkUninstaller.Helpers
+namespace VR.BcuReforged.UI.Helpers
 {
     /// <summary>
     /// Restores and captures the window bounds. BCU forgets "maximized" when it is closed minimized; here the state before

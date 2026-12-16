@@ -1,10 +1,10 @@
 using System.Windows;
 
-using VR.BulkUninstaller.Core.Models.Enums;
-using VR.BulkUninstaller.Interfaces;
-using VR.BulkUninstaller.Views;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.UI.Views;
+using VR.BcuReforged.ViewModels.Interfaces;
 
-namespace VR.BulkUninstaller.Services
+namespace VR.BcuReforged.UI.Services
 {
     public class OrphanScopeDialogService : IOrphanScopeDialogService
     {

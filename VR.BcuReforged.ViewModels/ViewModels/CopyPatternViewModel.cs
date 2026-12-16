@@ -1,12 +1,12 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-using VR.BulkUninstaller.Core.Helpers;
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Core.Models.Settings;
-using VR.BulkUninstaller.Interfaces;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Settings;
+using VR.BcuReforged.Services.Helpers;
+using VR.BcuReforged.ViewModels.Interfaces;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// BCU "Copy to clipboard → Advanced": a pattern with {Property} placeholders, a live preview for the targets, Copy.

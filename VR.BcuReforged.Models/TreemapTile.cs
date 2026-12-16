@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models
+namespace VR.BcuReforged.Models
 {
     /// <summary>
     /// One rectangle of a treemap: <see cref="Index"/> is the position of its value in the input.

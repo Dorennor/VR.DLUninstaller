@@ -1,9 +1,9 @@
 using System.Windows;
 using System.Windows.Controls;
 
-using VR.BulkUninstaller.Core.Models.Settings;
+using VR.BcuReforged.Models.Settings;
 
-namespace VR.BulkUninstaller.Helpers
+namespace VR.BcuReforged.UI.Helpers
 {
     /// <summary>
     /// Saves and restores the app list columns (visibility, width, order) by header text, and builds the column chooser menu.

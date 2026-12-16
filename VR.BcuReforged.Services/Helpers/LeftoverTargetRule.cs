@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Core.Helpers
+namespace VR.BcuReforged.Services.Helpers
 {
     /// <summary>
     /// Which uninstalled apps get a leftover search. BCU searched only for tasks that ended as "Completed", so a Steam

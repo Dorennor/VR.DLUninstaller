@@ -2,10 +2,10 @@ using System.Windows.Media;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Helpers;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.ViewModels.Helpers;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// A row of the startup manager. Toggling <see cref="IsEnabled"/> applies the change at once through the owner.

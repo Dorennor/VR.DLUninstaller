@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models.Enums
+namespace VR.BcuReforged.Models.Enums
 {
     /// <summary>
     /// Which app properties the search text is compared with.

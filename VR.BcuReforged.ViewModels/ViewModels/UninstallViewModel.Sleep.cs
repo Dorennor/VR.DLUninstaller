@@ -3,10 +3,10 @@ using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-using VR.BulkUninstaller.Helpers;
-using VR.BulkUninstaller.Models;
+using VR.BcuReforged.ViewModels.Helpers;
+using VR.BcuReforged.ViewModels.Models;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// BCU "Put PC to sleep when done": once the uninstallers finished (and the leftover search, if it runs), a 30-second

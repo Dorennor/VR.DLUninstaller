@@ -2,7 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 
-namespace VR.BulkUninstaller.Controls
+namespace VR.BcuReforged.UI.Controls
 {
     /// <summary>
     /// Two-thumb slider: <see cref="LowerValue"/> and <see cref="UpperValue"/> between <see cref="Minimum"/> and

@@ -1,8 +1,8 @@
-using VR.BulkUninstaller.Core.Models.Enums;
-using VR.BulkUninstaller.Core.Models.Storage;
-using VR.BulkUninstaller.Core.Services;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.Models.Storage;
+using VR.BcuReforged.Services;
 
-namespace VR.BulkUninstaller.Tests.Services
+namespace VR.BcuReforged.Tests.Services
 {
     public class JsonSettingsStoreTests
     {
@@ -11,7 +11,7 @@ namespace VR.BulkUninstaller.Tests.Services
         [SetUp]
         public void SetUp()
         {
-            this.directory = Path.Combine(Path.GetTempPath(), "VR.BulkUninstaller.Tests", Guid.NewGuid().ToString("N"));
+            this.directory = Path.Combine(Path.GetTempPath(), "VR.BcuReforged.Tests", Guid.NewGuid().ToString("N"));
         }
 
         [TearDown]

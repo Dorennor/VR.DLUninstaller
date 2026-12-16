@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Core.Models;
+using VR.BcuReforged.Models;
 
-namespace VR.BulkUninstaller.Core.Interfaces
+namespace VR.BcuReforged.Interfaces
 {
     /// <summary>
     /// File menu exports (BCU): app data, a batch uninstall script, a PowerShell remove script for Store apps.

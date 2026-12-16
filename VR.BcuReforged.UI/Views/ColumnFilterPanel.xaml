@@ -1,10 +1,10 @@
 <UserControl
-    x:Class="VR.BulkUninstaller.Views.ColumnFilterPanel"
+    x:Class="VR.BcuReforged.UI.Views.ColumnFilterPanel"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:helpers="clr-namespace:VR.BulkUninstaller.Helpers"
+    xmlns:helpers="clr-namespace:VR.BcuReforged.UI.Helpers"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-    xmlns:vm="clr-namespace:VR.BulkUninstaller.ViewModels"
+    xmlns:vm="clr-namespace:VR.BcuReforged.ViewModels;assembly=VR.BcuReforged.ViewModels"
     Focusable="True"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}">
     <!--  Excel / Vortex style value filter of one column (opened from the funnel in the column header).  -->

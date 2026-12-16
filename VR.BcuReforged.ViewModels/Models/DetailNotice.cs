@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Models
+namespace VR.BcuReforged.ViewModels.Models
 {
     /// <summary>
     /// A short explanation of something special about an app (protected, missing uninstaller...).

@@ -1,8 +1,8 @@
 using Klocman.Tools;
 
-using VR.BulkUninstaller.Core.Interfaces;
+using VR.BcuReforged.Interfaces;
 
-namespace VR.BulkUninstaller.Core.Services
+namespace VR.BcuReforged.Services
 {
     public class PowerService : IPowerService
     {

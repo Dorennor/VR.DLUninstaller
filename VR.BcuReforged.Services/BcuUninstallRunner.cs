@@ -1,10 +1,10 @@
 using UninstallTools.Uninstaller;
 
-using VR.BulkUninstaller.Core.Interfaces;
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Core.Models.Settings;
+using VR.BcuReforged.Interfaces;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Settings;
 
-namespace VR.BulkUninstaller.Core.Services
+namespace VR.BcuReforged.Services
 {
     /// <summary>
     /// Runs BCU's <see cref="BulkUninstallTask"/> with the options from <see cref="UninstallSettings"/>.

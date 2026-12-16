@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models.Enums
+namespace VR.BcuReforged.Models.Enums
 {
     /// <summary>
     /// Sites of BCU's "Search online" menu.

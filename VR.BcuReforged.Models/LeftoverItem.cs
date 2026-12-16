@@ -1,8 +1,8 @@
 using UninstallTools.Junk.Containers;
 
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Core.Models
+namespace VR.BcuReforged.Models
 {
     /// <summary>
     /// One leftover found after an uninstall. <see cref="Junk"/> is the BCU result that knows how to back up and delete it.

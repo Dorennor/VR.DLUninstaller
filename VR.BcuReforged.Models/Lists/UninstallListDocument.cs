@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models.Lists
+namespace VR.BcuReforged.Models.Lists
 {
     /// <summary>
     /// An uninstall list (BCU .bcul): an app is shown when an include filter matches and no exclude filter does.

@@ -1,9 +1,9 @@
 using System.Windows.Controls;
 
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.ViewModels;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.ViewModels;
 
-namespace VR.BulkUninstaller.Views
+namespace VR.BcuReforged.UI.Views
 {
     public partial class CopyPatternWindow
     {

@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Models
+namespace VR.BcuReforged.ViewModels.Models
 {
     /// <summary>
     /// The color a row's name gets (BCU list colors); the brushes come from the theme palette.

@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Core.Models.Settings
+namespace VR.BcuReforged.Models.Settings
 {
     /// <summary>
     /// How uninstallers run (BCU's "Uninstallation" settings).

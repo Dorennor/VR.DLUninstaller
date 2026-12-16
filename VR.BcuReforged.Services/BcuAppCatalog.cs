@@ -8,13 +8,13 @@ using UninstallTools;
 using UninstallTools.Factory;
 using UninstallTools.Factory.InfoAdders;
 
-using VR.BulkUninstaller.Core.Helpers;
-using VR.BulkUninstaller.Core.Interfaces;
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Core.Models.Settings;
-using VR.BulkUninstaller.Core.Models.Storage;
+using VR.BcuReforged.Interfaces;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Settings;
+using VR.BcuReforged.Models.Storage;
+using VR.BcuReforged.Services.Helpers;
 
-namespace VR.BulkUninstaller.Core.Services
+namespace VR.BcuReforged.Services
 {
     /// <summary>
     /// App list from the BCU core (<see cref="ApplicationUninstallerFactory"/>), mapped to <see cref="InstalledApp"/>.

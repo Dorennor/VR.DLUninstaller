@@ -1,6 +1,6 @@
 using Klocman.Tools;
 
-namespace VR.BulkUninstaller.Core.Services.Orphans
+namespace VR.BcuReforged.Services.Orphans
 {
     /// <summary>
     /// What a folder holds, counted up to a limit so a huge cache folder does not stall the search.

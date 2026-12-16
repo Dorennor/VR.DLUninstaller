@@ -1,7 +1,7 @@
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace VR.BulkUninstaller.Views
+namespace VR.BcuReforged.UI.Views
 {
     public partial class ColumnFilterPanel : UserControl
     {

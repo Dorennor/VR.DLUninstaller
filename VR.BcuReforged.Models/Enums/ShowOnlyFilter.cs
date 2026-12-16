@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models.Enums
+namespace VR.BcuReforged.Models.Enums
 {
     /// <summary>
     /// A quick filter that narrows the list to one kind of app (BCU Quick filters menu).

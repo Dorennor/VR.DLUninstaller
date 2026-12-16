@@ -5,13 +5,13 @@ using System.Text;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-using VR.BulkUninstaller.Core.Interfaces;
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Core.Models.Enums;
-using VR.BulkUninstaller.Helpers;
-using VR.BulkUninstaller.Interfaces;
+using VR.BcuReforged.Interfaces;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.ViewModels.Helpers;
+using VR.BcuReforged.ViewModels.Interfaces;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// BCU's Properties window: every property of one or more apps in tabs (Overview, Uninstaller file, Registry,

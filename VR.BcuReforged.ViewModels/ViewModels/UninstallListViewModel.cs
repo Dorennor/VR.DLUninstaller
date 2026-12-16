@@ -4,10 +4,10 @@ using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-using VR.BulkUninstaller.Core.Models.Lists;
-using VR.BulkUninstaller.Helpers;
+using VR.BcuReforged.Models.Lists;
+using VR.BcuReforged.ViewModels.Helpers;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// The open uninstall list: its filters, file and unsaved state. Every edit calls back so the app list refilters.

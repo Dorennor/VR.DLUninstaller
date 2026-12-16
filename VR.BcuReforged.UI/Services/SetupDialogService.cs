@@ -1,15 +1,16 @@
 using System.Text.Json;
 using System.Windows;
 
-using VR.BulkUninstaller.Core.Interfaces;
-using VR.BulkUninstaller.Core.Models.Settings;
-using VR.BulkUninstaller.Helpers;
-using VR.BulkUninstaller.Interfaces;
-using VR.BulkUninstaller.Models;
-using VR.BulkUninstaller.ViewModels;
-using VR.BulkUninstaller.Views;
+using VR.BcuReforged.Interfaces;
+using VR.BcuReforged.Models.Settings;
+using VR.BcuReforged.UI.Helpers;
+using VR.BcuReforged.UI.Views;
+using VR.BcuReforged.ViewModels;
+using VR.BcuReforged.ViewModels.Helpers;
+using VR.BcuReforged.ViewModels.Interfaces;
+using VR.BcuReforged.ViewModels.Models;
 
-namespace VR.BulkUninstaller.Services
+namespace VR.BcuReforged.UI.Services
 {
     public class SetupDialogService : ISetupDialogService
     {

@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models
+namespace VR.BcuReforged.Models
 {
     /// <summary>
     /// One placeholder of the advanced copy pattern: <c>{DisplayName}</c> with BCU's readable name of the property.

@@ -1,14 +1,14 @@
 using UninstallTools;
 
-using VR.BulkUninstaller.Core.Helpers;
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Core.Models.Enums;
-using VR.BulkUninstaller.Core.Models.Lists;
-using VR.BulkUninstaller.Core.Models.Settings;
-using VR.BulkUninstaller.Core.Models.Storage;
-using VR.BulkUninstaller.Core.Services;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.Models.Lists;
+using VR.BcuReforged.Models.Settings;
+using VR.BcuReforged.Models.Storage;
+using VR.BcuReforged.Services;
+using VR.BcuReforged.Services.Helpers;
 
-namespace VR.BulkUninstaller.Tests.Services
+namespace VR.BcuReforged.Tests.Services
 {
     public class UninstallListServiceTests
     {

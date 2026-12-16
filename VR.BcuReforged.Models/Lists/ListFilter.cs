@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models.Lists
+namespace VR.BcuReforged.Models.Lists
 {
     /// <summary>
     /// A named include or exclude rule of an uninstall list; it matches when all its conditions match (BCU Filter).

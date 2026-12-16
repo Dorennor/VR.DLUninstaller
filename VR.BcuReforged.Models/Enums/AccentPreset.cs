@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models.Enums
+namespace VR.BcuReforged.Models.Enums
 {
     /// <summary>
     /// App accent color; <see cref="Windows"/> uses the system accent.

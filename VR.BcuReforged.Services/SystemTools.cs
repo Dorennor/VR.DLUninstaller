@@ -6,9 +6,9 @@ using Klocman.Tools;
 
 using Microsoft.Win32;
 
-using VR.BulkUninstaller.Core.Interfaces;
+using VR.BcuReforged.Interfaces;
 
-namespace VR.BulkUninstaller.Core.Services
+namespace VR.BcuReforged.Services
 {
     public class SystemTools : ISystemTools
     {

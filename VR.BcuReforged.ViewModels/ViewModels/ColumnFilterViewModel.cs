@@ -4,10 +4,10 @@ using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-using VR.BulkUninstaller.Helpers;
-using VR.BulkUninstaller.Interfaces;
+using VR.BcuReforged.ViewModels.Helpers;
+using VR.BcuReforged.ViewModels.Interfaces;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// The drop-down of one column's value filter (Excel / Vortex style): every value with its count, a search box,

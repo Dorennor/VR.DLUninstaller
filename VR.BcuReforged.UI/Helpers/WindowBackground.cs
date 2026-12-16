@@ -4,7 +4,7 @@ using System.Windows.Media;
 
 using Wpf.Ui.Appearance;
 
-namespace VR.BulkUninstaller.Helpers
+namespace VR.BcuReforged.UI.Helpers
 {
     /// <summary>
     /// WPF-UI paints every window it loads (and on theme changes) with its own grey background; the app's windows use

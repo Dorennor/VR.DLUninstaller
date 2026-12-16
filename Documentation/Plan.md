@@ -1,4 +1,7 @@
-# VR.BulkUninstaller — implementation plan
+# BCU Reforged (ex VR.BulkUninstaller) — implementation plan
+
+> Historical plan written while the project was VR.BulkUninstaller; paths like `external/BCU` and `VR.BulkUninstaller.Core`
+> now are `Bcu/` and the `VR.BcuReforged.*` projects (see README "Solution layout").
 
 Working title. Status markers: [ ] todo, [~] in progress, [x] done.
 
@@ -24,7 +27,7 @@ VR.BulkUninstaller/
   VR.BulkUninstaller.Tests/           NUnit
   installer/                          Inno Setup script + Build-Installer.ps1
   tools/Deploy.ps1                    build installer, install silently to D:\Programs\<App>
-  CONTEXT.md  ANALYSIS.md  PLAN.md  README.md
+  Project_Context.md  Analysis.md  Plan.md  README.md
 ```
 
 Packaging constraint: BCU core finds its helper exes (SteamHelper.exe, StoreAppHelper.exe, UninstallerAutomatizer.exe,
@@ -110,8 +113,8 @@ Main window (WPF-UI FluentWindow, own solid "graphite" palette instead of Mica, 
 
 ## Full BCU parity — requested 2026-12-17 (do ALL of it, then add more on top)
 
-**The complete checklist is BCU-FEATURES.md** (every BCU feature found in its source, with status). The list below was
-the first quick pass; BCU-FEATURES.md is the one to work from.
+**The complete checklist is BCU_Features.md** (every BCU feature found in its source, with status). The list below was
+the first quick pass; BCU_Features.md is the one to work from.
 
 User: "we must reproduce the functionality COMPLETELY, literally EVERYTHING, then add more on top; now it is cut down.
 First finish the UI and the whole base, testing with real uninstalls comes after."

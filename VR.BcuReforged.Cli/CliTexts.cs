@@ -1,16 +1,16 @@
 using System.Globalization;
 using System.Resources;
 
-using VR.BulkUninstaller.Core.Interfaces;
+using VR.BcuReforged.Interfaces;
 
-namespace VR.BulkUninstaller.Cli
+namespace VR.BcuReforged.Cli
 {
     /// <summary>
     /// Core's texts in English, from the main app's resources.
     /// </summary>
     public sealed class CliTexts : ITextProvider
     {
-        private static readonly ResourceManager Resources = new("VR.BulkUninstaller.Cli.Strings", typeof(CliTexts).Assembly);
+        private static readonly ResourceManager Resources = new("VR.BcuReforged.Cli.Strings", typeof(CliTexts).Assembly);
 
         public string Get(string key)
         {

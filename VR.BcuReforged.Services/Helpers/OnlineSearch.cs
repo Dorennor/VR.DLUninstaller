@@ -1,8 +1,8 @@
 using System.Net;
 
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Core.Helpers
+namespace VR.BcuReforged.Services.Helpers
 {
     /// <summary>
     /// Search URLs of BCU's "Search online" menu. Google gets the full name; the other sites get the name without version

@@ -4,7 +4,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 
-namespace VR.BulkUninstaller.Helpers
+namespace VR.BcuReforged.UI.Helpers
 {
     /// <summary>
     /// Horizontal scrolling with a tilting mouse wheel (e.g. Logitech G502): WPF has no event for WM_MOUSEHWHEEL, so the

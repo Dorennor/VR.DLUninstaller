@@ -1,9 +1,9 @@
 using System.Windows;
 using System.Windows.Interop;
 
-using VR.BulkUninstaller.Helpers.Native;
+using VR.BcuReforged.UI.Helpers.Native;
 
-namespace VR.BulkUninstaller.Services
+namespace VR.BcuReforged.UI.Services
 {
     internal sealed class ShutdownBlock : IDisposable
     {

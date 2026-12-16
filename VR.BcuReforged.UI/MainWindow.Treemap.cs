@@ -1,8 +1,8 @@
 using System.Windows.Controls.Primitives;
 
-using VR.BulkUninstaller.ViewModels;
+using VR.BcuReforged.ViewModels;
 
-namespace VR.BulkUninstaller
+namespace VR.BcuReforged.UI
 {
     /// <summary>
     /// BCU treemap: a click selects the app in the list, a right-click opens the list's menu for it.

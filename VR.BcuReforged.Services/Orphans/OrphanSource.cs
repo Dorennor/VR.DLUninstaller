@@ -2,7 +2,7 @@ using UninstallTools;
 using UninstallTools.Junk;
 using UninstallTools.Junk.Containers;
 
-namespace VR.BulkUninstaller.Core.Services.Orphans
+namespace VR.BcuReforged.Services.Orphans
 {
     /// <summary>
     /// The "source" of orphan results: only its category name is used (it groups the review list).

@@ -11,11 +11,12 @@ using System.Windows.Threading;
 
 using CommunityToolkit.Mvvm.Input;
 
-using VR.BulkUninstaller.Helpers;
-using VR.BulkUninstaller.Interfaces;
-using VR.BulkUninstaller.ViewModels;
+using VR.BcuReforged.UI.Helpers;
+using VR.BcuReforged.ViewModels;
+using VR.BcuReforged.ViewModels.Helpers;
+using VR.BcuReforged.ViewModels.Interfaces;
 
-namespace VR.BulkUninstaller
+namespace VR.BcuReforged.UI
 {
     public partial class MainWindow
     {

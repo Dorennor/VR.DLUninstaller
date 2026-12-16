@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Core.Models.Settings
+namespace VR.BcuReforged.Models.Settings
 {
     /// <summary>
     /// Settings.json next to the exe. Missing values get the defaults below, so older files keep working.

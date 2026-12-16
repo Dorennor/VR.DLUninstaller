@@ -1,10 +1,11 @@
 using System.Windows;
 using System.Windows.Controls;
 
-using VR.BulkUninstaller.Core.Models.Enums;
-using VR.BulkUninstaller.Helpers;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.UI.Helpers;
+using VR.BcuReforged.ViewModels.Helpers;
 
-namespace VR.BulkUninstaller.Views
+namespace VR.BcuReforged.UI.Views
 {
     /// <summary>
     /// Where Tools → Find orphaned folders looks.

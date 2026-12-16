@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.ViewModels;
+using VR.BcuReforged.ViewModels;
 
-namespace VR.BulkUninstaller.Views
+namespace VR.BcuReforged.UI.Views
 {
     public partial class SetupWindow
     {

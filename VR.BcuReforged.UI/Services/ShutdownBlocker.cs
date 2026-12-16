@@ -1,7 +1,7 @@
 
-using VR.BulkUninstaller.Interfaces;
+using VR.BcuReforged.ViewModels.Interfaces;
 
-namespace VR.BulkUninstaller.Services
+namespace VR.BcuReforged.UI.Services
 {
     /// <summary>
     /// BCU "Prevent system shutdown/restart": answers Windows' end-session query with "no" and registers a reason.

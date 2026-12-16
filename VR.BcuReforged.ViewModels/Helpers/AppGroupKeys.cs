@@ -1,9 +1,9 @@
 using System.Globalization;
 using System.IO;
 
-using VR.BulkUninstaller.ViewModels;
+using VR.BcuReforged.ViewModels;
 
-namespace VR.BulkUninstaller.Helpers
+namespace VR.BcuReforged.ViewModels.Helpers
 {
     /// <summary>
     /// Group names for <see cref="AppGroupDescription"/>: the first character for names (like BCU), size ranges, install

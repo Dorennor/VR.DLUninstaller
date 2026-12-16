@@ -1,6 +1,8 @@
 using System.Windows.Markup;
 
-namespace VR.BulkUninstaller.Helpers
+using VR.BcuReforged.ViewModels.Helpers;
+
+namespace VR.BcuReforged.UI.Helpers
 {
     /// <summary>
     /// XAML: <c>Text="{helpers:Tr Rescan}"</c> → the localized string for that key.

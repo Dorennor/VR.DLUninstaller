@@ -6,13 +6,13 @@ using CommunityToolkit.Mvvm.Input;
 
 using Microsoft.Win32;
 
-using VR.BulkUninstaller.Core.Interfaces;
-using VR.BulkUninstaller.Core.Models.Enums;
-using VR.BulkUninstaller.Core.Models.Settings;
-using VR.BulkUninstaller.Helpers;
-using VR.BulkUninstaller.Models;
+using VR.BcuReforged.Interfaces;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.Models.Settings;
+using VR.BcuReforged.ViewModels.Helpers;
+using VR.BcuReforged.ViewModels.Models;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// Settings window: edits copies of the settings sections; Save puts them into <see cref="AppSettings"/> and stores them.

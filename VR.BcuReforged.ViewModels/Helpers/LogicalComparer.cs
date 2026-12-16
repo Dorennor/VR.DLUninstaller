@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Helpers.Native;
+using VR.BcuReforged.ViewModels.Helpers.Native;
 
-namespace VR.BulkUninstaller.Helpers
+namespace VR.BcuReforged.ViewModels.Helpers
 {
     /// <summary>
     /// Explorer's "natural" order: "Version 3" before "Version 26".

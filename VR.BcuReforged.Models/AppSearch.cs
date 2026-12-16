@@ -1,8 +1,8 @@
 using System.Text.RegularExpressions;
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Core.Helpers
+namespace VR.BcuReforged.Models
 {
     /// <summary>
     /// The search box with BCU's options: comparison method, target property and inverted results.

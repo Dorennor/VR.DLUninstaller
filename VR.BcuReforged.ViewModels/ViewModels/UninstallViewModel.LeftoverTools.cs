@@ -3,9 +3,9 @@ using System.IO;
 
 using CommunityToolkit.Mvvm.Input;
 
-using VR.BulkUninstaller.Helpers;
+using VR.BcuReforged.ViewModels.Helpers;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// BCU junk window tools: right-click Open / Copy, and Export of the shown list to a text file.

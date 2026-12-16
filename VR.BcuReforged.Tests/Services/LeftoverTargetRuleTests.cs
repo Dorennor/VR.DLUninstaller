@@ -1,7 +1,7 @@
-using VR.BulkUninstaller.Core.Helpers;
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.Services.Helpers;
 
-namespace VR.BulkUninstaller.Tests.Services
+namespace VR.BcuReforged.Tests.Services
 {
     public class LeftoverTargetRuleTests
     {

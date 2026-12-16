@@ -1,8 +1,8 @@
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Helpers;
-using VR.BulkUninstaller.Interfaces;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.ViewModels.Helpers;
+using VR.BcuReforged.ViewModels.Interfaces;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// Excel-style column filters of the app list (funnel in the column headers); kept in the settings like the other filters.

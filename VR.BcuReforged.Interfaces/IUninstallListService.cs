@@ -1,9 +1,8 @@
-using VR.BulkUninstaller.Core.Helpers;
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Core.Models.Lists;
-using VR.BulkUninstaller.Core.Models.Settings;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Lists;
+using VR.BcuReforged.Models.Settings;
 
-namespace VR.BulkUninstaller.Core.Interfaces
+namespace VR.BcuReforged.Interfaces
 {
     /// <summary>
     /// Uninstall lists in BCU's .bcul format: load, save, match apps, build them from the current filters.

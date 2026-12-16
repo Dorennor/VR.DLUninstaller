@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Controls
+namespace VR.BcuReforged.UI.Controls
 {
     /// <summary>
     /// The app details shown in the slide-over panel and the docked pane (DataContext: AppItemViewModel).

@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Core.Services.Orphans;
+using VR.BcuReforged.Services.Orphans;
 
-namespace VR.BulkUninstaller.Tests.Services
+namespace VR.BcuReforged.Tests.Services
 {
     public class OrphanSearchTests
     {

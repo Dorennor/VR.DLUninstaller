@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace VR.BulkUninstaller.Helpers.Native
+namespace VR.BcuReforged.UI.Helpers.Native
 {
     internal static partial class NativeMethods
     {
@@ -13,9 +13,6 @@ namespace VR.BulkUninstaller.Helpers.Native
         internal static partial bool ShutdownBlockReasonDestroy(IntPtr window);
 
         internal const uint MonitorDefaultToNearest = 2;
-
-        [LibraryImport("shlwapi.dll", StringMarshalling = StringMarshalling.Utf16)]
-        internal static partial int StrCmpLogicalW(string first, string second);
 
         internal const uint RootAncestor = 2;
 

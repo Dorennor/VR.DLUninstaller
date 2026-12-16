@@ -1,8 +1,8 @@
 <ui:FluentWindow
-    x:Class="VR.BulkUninstaller.Views.PromptWindow"
+    x:Class="VR.BcuReforged.UI.Views.PromptWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:helpers="clr-namespace:VR.BulkUninstaller.Helpers"
+    xmlns:helpers="clr-namespace:VR.BcuReforged.UI.Helpers"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     Width="480"
     MinWidth="380"

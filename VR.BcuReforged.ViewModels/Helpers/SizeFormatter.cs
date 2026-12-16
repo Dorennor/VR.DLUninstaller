@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace VR.BulkUninstaller.Helpers
+namespace VR.BcuReforged.ViewModels.Helpers
 {
     public static class SizeFormatter
     {

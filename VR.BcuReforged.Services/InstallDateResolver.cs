@@ -1,8 +1,8 @@
-using VR.BulkUninstaller.Core.Interfaces;
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Interfaces;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Core.Services
+namespace VR.BcuReforged.Services
 {
     /// <summary>
     /// BCU takes InstallDate as written and, when YYYYMMDD has a month over 12, silently retries it as YYYYDDMM. Squirrel apps

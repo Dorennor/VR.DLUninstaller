@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Core.Models;
+using VR.BcuReforged.Models;
 
-namespace VR.BulkUninstaller.Core.Interfaces
+namespace VR.BcuReforged.Interfaces
 {
     /// <summary>
     /// BCU's running-process check: processes whose executable or loaded modules lie in the folders about to be removed.

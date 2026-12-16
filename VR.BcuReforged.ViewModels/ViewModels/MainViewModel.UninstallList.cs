@@ -5,11 +5,12 @@ using System.Runtime.InteropServices;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-using VR.BulkUninstaller.Core.Models.Lists;
-using VR.BulkUninstaller.Helpers;
-using VR.BulkUninstaller.Models;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Lists;
+using VR.BcuReforged.ViewModels.Helpers;
+using VR.BcuReforged.ViewModels.Models;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// Uninstall lists (BCU .bcul, "advanced filtering"): while one is open it replaces the filter pane; the search box
@@ -20,7 +21,7 @@ namespace VR.BulkUninstaller.ViewModels
         private const string ListExtension = ".bcul";
 
         private ListEditorOptions? listOptions;
-        private Func<Core.Models.InstalledApp, bool>? listMatcher;
+        private Func<InstalledApp, bool>? listMatcher;
 
         [ObservableProperty]
         private UninstallListViewModel? activeList;

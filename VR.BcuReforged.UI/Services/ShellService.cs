@@ -3,9 +3,9 @@ using System.IO;
 
 using Microsoft.Win32;
 
-using VR.BulkUninstaller.Interfaces;
+using VR.BcuReforged.ViewModels.Interfaces;
 
-namespace VR.BulkUninstaller.Services
+namespace VR.BcuReforged.UI.Services
 {
     public class ShellService : IShellService
     {

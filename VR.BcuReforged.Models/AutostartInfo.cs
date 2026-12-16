@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models
+namespace VR.BcuReforged.Models
 {
     /// <summary>
     /// One autostart entry of an app (Run key, startup folder, task, service...), as found by the scan.

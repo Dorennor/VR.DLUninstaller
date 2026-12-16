@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models
+namespace VR.BcuReforged.Models
 {
     /// <summary>
     /// App list loading progress. <see cref="Total"/> is 0 while the amount of work is unknown.

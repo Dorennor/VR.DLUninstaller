@@ -2,11 +2,11 @@ using System.Text;
 
 using Microsoft.Extensions.DependencyInjection;
 
-using VR.BulkUninstaller.Core.Interfaces;
-using VR.BulkUninstaller.Core.Models.Storage;
-using VR.BulkUninstaller.Core.Services;
+using VR.BcuReforged.Interfaces;
+using VR.BcuReforged.Models.Storage;
+using VR.BcuReforged.Services;
 
-namespace VR.BulkUninstaller.Cli
+namespace VR.BcuReforged.Cli
 {
     public static class Program
     {

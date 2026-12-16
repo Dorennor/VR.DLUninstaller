@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 using Microsoft.Win32;
 
-namespace VR.BulkUninstaller.Core.Services.Orphans
+namespace VR.BcuReforged.Services.Orphans
 {
     /// <summary>
     /// Reads Steam's library list (libraryfolders.vdf) and app manifests (appmanifest_*.acf).

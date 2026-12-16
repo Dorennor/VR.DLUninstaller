@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Core.Models;
+using VR.BcuReforged.Models;
 
-namespace VR.BulkUninstaller.Core.Interfaces
+namespace VR.BcuReforged.Interfaces
 {
     /// <summary>
     /// The startup manager (BCU): every autostart entry of the system and the changes BCU offers on them.

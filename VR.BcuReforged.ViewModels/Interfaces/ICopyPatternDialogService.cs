@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Core.Models;
+using VR.BcuReforged.Models;
 
-namespace VR.BulkUninstaller.Interfaces
+namespace VR.BcuReforged.ViewModels.Interfaces
 {
     public interface ICopyPatternDialogService
     {

@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
 
-namespace VR.BulkUninstaller.Helpers.Converters
+namespace VR.BcuReforged.UI.Helpers.Converters
 {
     /// <summary>
     /// Collapsed for null or empty strings; with <see cref="IsInverted"/>, visible only for them (placeholders).

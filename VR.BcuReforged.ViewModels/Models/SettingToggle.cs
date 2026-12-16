@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace VR.BulkUninstaller.Models
+namespace VR.BcuReforged.ViewModels.Models
 {
     /// <summary>
     /// An on/off setting shown in a generated list (Settings → Interface → what the list shows).

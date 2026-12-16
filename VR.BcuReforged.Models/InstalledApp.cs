@@ -1,8 +1,8 @@
 using UninstallTools;
 
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Core.Models
+namespace VR.BcuReforged.Models
 {
     /// <summary>
     /// One installed app as the UI sees it. <see cref="Entry"/> is the BCU entry behind it, kept for uninstall and leftover search.

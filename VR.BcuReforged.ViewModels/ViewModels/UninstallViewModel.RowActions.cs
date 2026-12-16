@@ -1,8 +1,8 @@
 using CommunityToolkit.Mvvm.Input;
 
-using VR.BulkUninstaller.Helpers;
+using VR.BcuReforged.ViewModels.Helpers;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// BCU progress window tools, per row (right-click menu of the uninstall list): skip, terminate, run again,

@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Cli
+namespace VR.BcuReforged.Cli
 {
     /// <summary>
     /// BCU-console output: with /F the serialized data owns standard output and every message goes to standard error.

@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Cli
+namespace VR.BcuReforged.Cli
 {
     /// <summary>
     /// BCU-console's command line: a verb, an optional path, then switches (case-insensitive).

@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace VR.BulkUninstaller.Helpers
+namespace VR.BcuReforged.UI.Helpers
 {
     /// <summary>
     /// Excel-style value filters on grid columns: <c>IsEnabled</c> (set in XAML) shows the funnel button in the header,

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--  Data shapes. Some wrap BCU core types (InstalledApp keeps its ApplicationUninstallerEntry), so UninstallTools is referenced here.  -->
+  <PropertyGroup>
+    <!--  UninstallTools is built against the Windows Desktop framework (it has a few WinForms helpers).  -->
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+
+  <!--  WinForms implicit usings would clash with WPF names in consumers; we don't use WinForms here.  -->
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.BcuReforged.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Bcu\UninstallTools\UninstallTools.csproj" />
+  </ItemGroup>
+
+</Project>

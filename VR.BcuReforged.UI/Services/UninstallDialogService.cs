@@ -1,13 +1,14 @@
 using Microsoft.Extensions.DependencyInjection;
 
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Core.Models.Enums;
-using VR.BulkUninstaller.Helpers;
-using VR.BulkUninstaller.Interfaces;
-using VR.BulkUninstaller.ViewModels;
-using VR.BulkUninstaller.Views;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.UI.Helpers;
+using VR.BcuReforged.UI.Views;
+using VR.BcuReforged.ViewModels;
+using VR.BcuReforged.ViewModels.Helpers;
+using VR.BcuReforged.ViewModels.Interfaces;
 
-namespace VR.BulkUninstaller.Services
+namespace VR.BcuReforged.UI.Services
 {
     public class UninstallDialogService : IUninstallDialogService
     {

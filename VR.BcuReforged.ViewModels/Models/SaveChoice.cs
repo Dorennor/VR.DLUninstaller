@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Models
+namespace VR.BcuReforged.ViewModels.Models
 {
     /// <summary>
     /// Answer to "save the changes?".

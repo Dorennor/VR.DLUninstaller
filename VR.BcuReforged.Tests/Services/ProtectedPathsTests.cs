@@ -1,8 +1,8 @@
-using VR.BulkUninstaller.Core.Models.Settings;
-using VR.BulkUninstaller.Core.Models.Storage;
-using VR.BulkUninstaller.Core.Services;
+using VR.BcuReforged.Models.Settings;
+using VR.BcuReforged.Models.Storage;
+using VR.BcuReforged.Services;
 
-namespace VR.BulkUninstaller.Tests.Services
+namespace VR.BcuReforged.Tests.Services
 {
     public class ProtectedPathsTests
     {
@@ -11,7 +11,7 @@ namespace VR.BulkUninstaller.Tests.Services
         [SetUp]
         public void SetUp()
         {
-            this.root = Path.Combine(Path.GetTempPath(), "VR.BulkUninstaller.Tests", Guid.NewGuid().ToString("N"));
+            this.root = Path.Combine(Path.GetTempPath(), "VR.BcuReforged.Tests", Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(this.root);
         }
 

@@ -1,11 +1,11 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-using VR.BulkUninstaller.Core.Interfaces;
-using VR.BulkUninstaller.Core.Models.Settings;
-using VR.BulkUninstaller.Core.Models.Storage;
+using VR.BcuReforged.Interfaces;
+using VR.BcuReforged.Models.Settings;
+using VR.BcuReforged.Models.Storage;
 
-namespace VR.BulkUninstaller.Core.Services
+namespace VR.BcuReforged.Services
 {
     public class JsonSettingsStore : ISettingsStore
     {

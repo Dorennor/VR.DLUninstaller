@@ -1,14 +1,14 @@
 using System.Globalization;
 using System.Resources;
 
-namespace VR.BulkUninstaller.Helpers
+namespace VR.BcuReforged.ViewModels.Helpers
 {
     /// <summary>
     /// UI strings from Resources/Strings*.resx in the current UI culture (set once at startup from the settings).
     /// </summary>
     public static class Loc
     {
-        private static readonly ResourceManager Resources = new("VR.BulkUninstaller.Resources.Strings", typeof(Loc).Assembly);
+        private static readonly ResourceManager Resources = new("VR.BcuReforged.ViewModels.Resources.Strings", typeof(Loc).Assembly);
 
         public static string Get(string key)
         {

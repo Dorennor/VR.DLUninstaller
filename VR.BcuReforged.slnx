@@ -1,6 +1,37 @@
 <Solution>
-  <Project Path="VR.BulkUninstaller.Cli/VR.BulkUninstaller.Cli.csproj" />
-  <Project Path="VR.BulkUninstaller.Core/VR.BulkUninstaller.Core.csproj" />
-  <Project Path="VR.BulkUninstaller.Tests/VR.BulkUninstaller.Tests.csproj" />
-  <Project Path="VR.BulkUninstaller/VR.BulkUninstaller.csproj" />
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="NOTICE" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Solution Items/Documentation/">
+    <File Path="Documentation/Project_Context.md" />
+    <File Path="Documentation/BCU_Features.md" />
+    <File Path="Documentation/Plan.md" />
+    <File Path="Documentation/Analysis.md" />
+  </Folder>
+  <Folder Name="/BCU core (original, Apache-2.0)/">
+    <File Path="Bcu/README.md" />
+    <File Path="Bcu/Directory.Build.props" />
+    <Project Path="Bcu/KlocTools/KlocTools.csproj" />
+    <Project Path="Bcu/UninstallTools/UninstallTools.csproj" />
+    <Project Path="Bcu/ObjectListView/ObjectListView.csproj" />
+  </Folder>
+  <Folder Name="/BCU core (original, Apache-2.0)/Helpers/">
+    <Project Path="Bcu/OculusHelper/OculusHelper.csproj" />
+    <Project Path="Bcu/ScriptHelper/ScriptHelper.csproj" />
+    <Project Path="Bcu/SteamHelper/SteamHelper.csproj" />
+    <Project Path="Bcu/StoreAppHelper/StoreAppHelper.csproj" />
+    <Project Path="Bcu/UninstallerAutomatizer/UninstallerAutomatizer.csproj" />
+    <Project Path="Bcu/UniversalUninstaller/UniversalUninstaller.csproj" />
+    <Project Path="Bcu/WinUpdateHelper/WinUpdateHelper.csproj" />
+  </Folder>
+  <Project Path="VR.BcuReforged.Models/VR.BcuReforged.Models.csproj" />
+  <Project Path="VR.BcuReforged.Interfaces/VR.BcuReforged.Interfaces.csproj" />
+  <Project Path="VR.BcuReforged.Services/VR.BcuReforged.Services.csproj" />
+  <Project Path="VR.BcuReforged.ViewModels/VR.BcuReforged.ViewModels.csproj" />
+  <Project Path="VR.BcuReforged.UI/VR.BcuReforged.UI.csproj" />
+  <Project Path="VR.BcuReforged.Cli/VR.BcuReforged.Cli.csproj" />
+  <Project Path="VR.BcuReforged.Tests/VR.BcuReforged.Tests.csproj" />
 </Solution>

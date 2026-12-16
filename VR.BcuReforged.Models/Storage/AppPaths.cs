@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models.Storage
+namespace VR.BcuReforged.Models.Storage
 {
     /// <summary>
     /// Portable layout: everything the app writes lives next to the exe.

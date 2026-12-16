@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Interfaces
+namespace VR.BcuReforged.Interfaces
 {
     /// <summary>
     /// File system time stamps; null when the path does not exist or can't be read.

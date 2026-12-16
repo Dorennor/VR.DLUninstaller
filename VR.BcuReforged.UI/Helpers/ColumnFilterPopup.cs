@@ -4,11 +4,11 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 
-using VR.BulkUninstaller.Interfaces;
-using VR.BulkUninstaller.ViewModels;
-using VR.BulkUninstaller.Views;
+using VR.BcuReforged.UI.Views;
+using VR.BcuReforged.ViewModels;
+using VR.BcuReforged.ViewModels.Interfaces;
 
-namespace VR.BulkUninstaller.Helpers
+namespace VR.BcuReforged.UI.Helpers
 {
     /// <summary>
     /// Opens a column's value filter from the funnel button in its header and keeps the funnels lit while filters hide

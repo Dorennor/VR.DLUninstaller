@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models
+namespace VR.BcuReforged.Models
 {
     /// <summary>
     /// Apps found for picked folders: registered apps installed there, or entries created from the folder itself.

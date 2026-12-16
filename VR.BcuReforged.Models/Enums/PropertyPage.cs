@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models.Enums
+namespace VR.BcuReforged.Models.Enums
 {
     /// <summary>
     /// Tabs of the Properties window (BCU: Overview, Uninstaller information, Registry, Certificate; autostart entries are shown from <see cref="InstalledApp.Autostart"/>).

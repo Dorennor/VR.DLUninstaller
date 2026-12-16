@@ -1,9 +1,9 @@
 using System.ComponentModel;
 using System.Diagnostics;
 
-using VR.BulkUninstaller.Helpers.Native;
+using VR.BcuReforged.UI.Helpers.Native;
 
-namespace VR.BulkUninstaller.Helpers
+namespace VR.BcuReforged.UI.Helpers
 {
     /// <summary>
     /// BCU's window targeter: which program owns the window under the mouse.

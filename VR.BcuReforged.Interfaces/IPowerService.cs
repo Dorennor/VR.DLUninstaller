@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Interfaces
+namespace VR.BcuReforged.Interfaces
 {
     public interface IPowerService
     {

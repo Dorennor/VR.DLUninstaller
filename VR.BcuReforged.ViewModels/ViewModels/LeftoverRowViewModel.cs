@@ -4,11 +4,11 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 using Wpf.Ui.Controls;
 
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Core.Models.Enums;
-using VR.BulkUninstaller.Helpers;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.ViewModels.Helpers;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     public partial class LeftoverRowViewModel : ObservableObject
     {

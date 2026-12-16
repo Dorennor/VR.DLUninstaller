@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Models
+namespace VR.BcuReforged.ViewModels.Models
 {
     /// <summary>
     /// A location shown in the details pane; <see cref="IsRegistry"/> opens Regedit instead of Explorer.

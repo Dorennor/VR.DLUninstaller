@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace VR.BulkUninstaller.Core.Models
+namespace VR.BcuReforged.Models
 {
     /// <summary>
     /// The fields written to CSV / JSON exports.

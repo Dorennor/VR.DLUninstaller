@@ -6,7 +6,7 @@
     <!-- LibraryImport (window targeting) generates unsafe marshalling code. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <UseWPF>true</UseWPF>
-    <RootNamespace>VR.BulkUninstaller</RootNamespace>
+    <RootNamespace>VR.BcuReforged.UI</RootNamespace>
     <AssemblyName>BCU Reforged</AssemblyName>
     <!--
       Always self-contained win-x64: the BCU helper exes copied next to ours are self-contained too and share these runtime files.
@@ -28,44 +28,47 @@
 
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <PublishReadyToRun>true</PublishReadyToRun>
-    <DebugType>embedded</DebugType>
   </PropertyGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="VR.BulkUninstaller.Tests" />
+    <InternalsVisibleTo Include="VR.BcuReforged.Tests" />
   </ItemGroup>
 
   <!--  Help → Open help (F1): local pages, like BCU's BCU_manual.html.  -->
   <ItemGroup>
     <Content Include="Help\*.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="..\NOTICE" Link="NOTICE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!--  Apache-2.0 section 4: the original's licence and NOTICE travel with every copy.  -->
+    <Content Include="..\Bcu\Licence.txt" Link="BCU-Licence.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\Bcu\NOTICE" Link="BCU-NOTICE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!--  Everything command line (voidtools, MIT), shipped by BCU: UninstallTools uses it for fast folder sizes when Everything runs.  -->
+    <Content Include="..\Bcu\es.exe" Link="es.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
     <PackageReference Include="WPF-UI" Version="4.3.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\VR.BulkUninstaller.Core\VR.BulkUninstaller.Core.csproj" />
+    <ProjectReference Include="..\VR.BcuReforged.ViewModels\VR.BcuReforged.ViewModels.csproj" />
+    <ProjectReference Include="..\VR.BcuReforged.Services\VR.BcuReforged.Services.csproj" />
     <!--  BCUR-console.exe next to ours (same folder: same Settings.json and BCU helpers).  -->
-    <ProjectReference Include="..\VR.BulkUninstaller.Cli\VR.BulkUninstaller.Cli.csproj" />
+    <ProjectReference Include="..\VR.BcuReforged.Cli\VR.BcuReforged.Cli.csproj" />
   </ItemGroup>
 
-  <!--  BCU helper exes (SteamHelper, StoreAppHelper, ...) with their files go next to our exe, for build and publish.  -->
-  <Target Name="CopyBcuRuntimeOnBuild" AfterTargets="Build">
-    <ItemGroup>
-      <BcuRuntimeFile Include="$(BcuBinDir)**\*" />
-    </ItemGroup>
-    <Copy SourceFiles="@(BcuRuntimeFile)" DestinationFiles="@(BcuRuntimeFile->'$(OutDir)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
-  </Target>
-
-  <Target Name="CopyBcuRuntimeOnPublish" AfterTargets="Publish">
-    <ItemGroup>
-      <BcuPublishFile Include="$(BcuBinDir)**\*" />
-    </ItemGroup>
-    <Copy SourceFiles="@(BcuPublishFile)" DestinationFiles="@(BcuPublishFile->'$(PublishDir)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
-  </Target>
+  <!--
+    BCU helper exes: UninstallTools starts them from its own folder, so they are built and copied next to our exe
+    (Steam, Store apps, Windows updates, Oculus, scripts, click-through automation, folder-only uninstalls).
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\Bcu\OculusHelper\OculusHelper.csproj" />
+    <ProjectReference Include="..\Bcu\ScriptHelper\ScriptHelper.csproj" />
+    <ProjectReference Include="..\Bcu\SteamHelper\SteamHelper.csproj" />
+    <ProjectReference Include="..\Bcu\StoreAppHelper\StoreAppHelper.csproj" />
+    <ProjectReference Include="..\Bcu\UninstallerAutomatizer\UninstallerAutomatizer.csproj" />
+    <ProjectReference Include="..\Bcu\UniversalUninstaller\UniversalUninstaller.csproj" />
+    <ProjectReference Include="..\Bcu\WinUpdateHelper\WinUpdateHelper.csproj" />
+  </ItemGroup>
 
 </Project>

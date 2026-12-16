@@ -1,8 +1,8 @@
 using System.Windows.Media;
 
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Helpers
+namespace VR.BcuReforged.ViewModels.Helpers
 {
     /// <summary>
     /// Text and color for uninstall states and leftover confidence badges.

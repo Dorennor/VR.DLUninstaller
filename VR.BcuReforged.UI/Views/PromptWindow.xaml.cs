@@ -2,7 +2,7 @@ using System.Windows;
 
 using Wpf.Ui.Controls;
 
-namespace VR.BulkUninstaller.Views
+namespace VR.BcuReforged.UI.Views
 {
     /// <summary>
     /// Small themed dialog: a message with an optional list of details and an optional text input.

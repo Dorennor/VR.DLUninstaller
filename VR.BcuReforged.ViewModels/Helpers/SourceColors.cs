@@ -1,8 +1,8 @@
 using System.Windows.Media;
 
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Helpers
+namespace VR.BcuReforged.ViewModels.Helpers
 {
     /// <summary>
     /// One color per app source, used for the badges in the list and the dots in the filter pane. Mid-tone colors that read

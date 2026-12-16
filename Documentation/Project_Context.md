@@ -1,75 +1,68 @@
-# VR.BulkUninstaller — context
+# BCU Reforged — project context
 
-Own bulk uninstaller on .NET WPF + WPF UI, built on the core of Bulk Crap Uninstaller (БЦУ = BCU).
-Repo: private `Dorennor/VR.BulkUninstaller` (pushed). App name "Bulk Crap Uninstaller" (as the original, user decision 2026-12-16); projects/repo keep VR.BulkUninstaller.
+Own rework of Bulk Crap Uninstaller (БЦУ = BCU) on .NET 10 WPF + WPF-UI, built on BCU's own core.
+Repo `Dorennor/VR.BcuReforged` (was `VR.BulkUninstaller`). App "BCU Reforged" (exe `BCU Reforged.exe`, console
+`BCUR-console.exe`), forged-steel octagon icon (tools/IconGen). User decisions 2026-12-17: personal test rework for now,
+always credit the original (About, Help → Credits, NOTICE, README, headers of changed BCU files); later maybe a proper
+fork of BCU + upstream PRs in a separate repo (following the author's docs/standards/icons there).
 
 ## Current status and next steps (resume here)
 
-2026-12-17: BCU-FEATURES.md has NO open items left (GUI parity done: column filters, uninstall progress row actions, sleep
-when done, leftover copy/export, Advanced copy, setup wizard, reorder, treemap, F1 help pages, BCU-console.exe CLI,
-extra columns). 165 tests pass, analyzers clean. Next: own Inno test app for real uninstall tests (the user tests),
-then Steam module; then improvements beyond BCU. Unverified by me (no input injection into the elevated app):
-progress-page row actions, sleep countdown, leftover menu/export, real drag-drop, treemap clicks, CLI uninstall /N with a
-matching list.
-DECIDED: the app stays requireAdministrator. Running unelevated was tried: BCU helpers (OculusHelper, SteamHelper,
-...) need elevation and the scan hangs on an error dialog. Side effect: G HUB tilt-wheel does not reach elevated
-windows (verified on Games Progress Tracker), so the list has a wide horizontal scroll bar with arrow buttons instead.
+2026-12-17 restructure: solution `VR.BcuReforged.slnx`, projects split like Universal Backup Tool (see README "Solution
+layout"); the needed BCU projects live in `Bcu/` and build with plain `dotnet build` (COM references replaced by late
+binding); everything else of BCU's source was removed. Scan after the restructure: same 671 apps incl. Steam, Store,
+Windows updates. Build + analyzers clean, 165 tests pass.
+- WAITING FOR THE USER: they run their formatter and check everything; only then push and make the repo public
+  (rename the GitHub repo to VR.BcuReforged at the same time).
+- Then: deep practical testing (real uninstalls with our own Inno test app), our own features/improvements (first the
+  ones already noted: Plan.md stage 3 scanners, Steam module, ...), then more.
+- Lost on 2026-12-17 by the restructure (my mistake): the user's dev Settings.json/Default.bcul/Logs that lived in the
+  old bin folder. App data next to the exe in bin is fragile — never delete bin folders without saving them first.
 
-Parity checklist: BCU-FEATURES.md (work from it; user wants 1:1 BCU then more).
-Done (see PLAN.md checkboxes): WPF app on the BCU core; scan speed-up (≈5.4 s); Settings window; graphite design approved by the user ("норм UI вийшов", more polish
-later); icons, column chooser, persisted layout/sort; search bar above the list; filters incl. size range slider and date
-From/To; details pane; uninstall wizard + leftover review (NOT yet tested by the user on a real uninstall); protected paths
-with Vortex markers; English/Ukrainian localization (English default, restart to switch; BCU core follows the app language);
-defaults: theme "Like Windows" + Windows accent. 69 tests pass, analyzers clean.
+BCU parity: Documentation/BCU_Features.md has no open items (GUI parity, BCU-console twin, extra columns, help pages).
+Unverified by me (no input injection into the elevated app): progress-page row actions, sleep countdown, leftover
+menu/export, real drag-drop, treemap clicks, CLI uninstall /N with a matching list.
+DECIDED: the app stays requireAdministrator. Running unelevated was tried: BCU helpers need elevation and the scan hangs
+on an error dialog. Side effect: G HUB tilt-wheel does not reach elevated windows, so the list has a wide horizontal
+scroll bar with arrow buttons instead.
 
 User rules for this project:
 - No caches that can show stale data — every scan shows the real installed state (BCU InfoCache stays off).
-- Everything lives in our private repo for now; public fork + upstream PRs later. Keep BCU core changes in separate
-  commits touching only `external/BCU` (see external/BCU-UPSTREAM.md).
+- Changes to the code in `Bcu/` are separate commits touching only `Bcu/`, each changed file marked in its header and
+  listed in Bcu/README.md.
 - Do not uninstall/delete anything on the user's PC while developing; the user tests real uninstalls.
+- Side by side with the installed original BCU 6.3 (D:\Programs\BCUninstaller): nothing shared (own names, own folder,
+  no associations; the core's temp registry export file is unique per call).
 
-Scan speed work (in progress). Measured on the user's PC (24 cores, 657 entries), `Logs\scan.log` next to the exe has
-per-step `[Timing]` and per-info-adder `[Performance]` lines:
-- launch → list ≈ 7.9 s (was 9–10 s). BCU scan ≈ 6.9 s: registry 1.8, info for registry entries 1.8, drives 0.3,
-  merge 1.5, info for merged 1.2, startup 0.3.
-- Done: Windows updates (KB) load separately and join the list later (WinUpdateHelper once took 27.6 s and blocked the
-  list — looked like a hang); MSI component lookup from Installer registry data (3–3.8 s → 1.4 s, identical result on
-  68 243 components; commit 9df476b); MaxThreadsPerDrive 2 → 8 (set by reflection in BcuAppCatalog).
-- Done 2026-12-16: MsiInfoAdder takes component paths from the registry (commit 04ef636), parallel merge scoring (d4771d7),
-  NSIS marker byte search (9c20017). Full scan output compared old vs new core: identical. BCU scan ≈ 5.4 s (was ≈ 9.9 s,
-  both measured while the user played a game). Remaining: FastSizeGenerator (real folder sizes, keep), MSI lookup ≈ 1.9 s.
-- Settings window done 2026-12-16 (header button "Settings"; see PLAN.md). Restore point uses Windows' 24 h rule (no
-  system setting changed, unlike BCU). Click-through automatizer is ON by default (as in BCU).
-- NEXT: the rest of PLAN.md stage 2/3 — Steam module is high priority (start Steam, wait for login, uninstall reliably);
-  the user still has to test a real uninstall with the wizard.
+Scan speed (measured on the user's PC, 24 cores, ~660 entries; `Logs\scan.log` next to the exe has per-step `[Timing]`
+and per-info-adder `[Performance]` lines): BCU scan ≈ 5.4 s (was ≈ 9.9 s) after the MSI lookup from Installer registry
+data, parallel merge scoring and the NSIS byte search; Windows updates load separately and join the list later.
 
 Small known issues: "Оновлення Windows" is cut in the filter pane (Ukrainian); size units stay MB/GB in Ukrainian.
 
-Working notes: strings live in VR.BulkUninstaller/Resources/Strings(.uk).resx (XAML `{helpers:Tr Key}`, code
-`Loc.Get/Format`); column layout keys = attached `helpers:ColumnLayout.Key`. Screenshots for checks: PrintWindow with
-SetProcessDPIAware (script was in the session scratchpad; rewrite if needed). Close only the app instance you started.
+Working notes: strings live in VR.BcuReforged.ViewModels/Resources/Strings(.uk).resx (XAML `{helpers:Tr Key}`, code
+`Loc.Get/Format`); column layout keys = attached `helpers:ColumnLayout.Key`. Screenshots for checks: copy the output
+folder to a temp folder with `{"SetupDone": true}` Settings.json, run it there, CopyFromScreen. Close only the app
+instance you started.
 
-## Build & layout (stage 1 done 2026-12-15)
+## Build & layout
 
-Plan with stages and checkboxes: PLAN.md. Root cause analysis + alternatives: ANALYSIS.md.
+```
+dotnet build VR.BcuReforged.slnx -p:EnforceCodeStyleInBuild=true
+dotnet test VR.BcuReforged.Tests
+```
 
-- `external/BCU` — bundled BCU source (was a submodule; base upstream 30da6093, v6.3; see external/BCU-UPSTREAM.md). Our
-  core changes are separate commits so they can become upstream PRs later.
-- `tools/Build-BCU.ps1` — builds the BCU core with Visual Studio MSBuild (UninstallTools has a COM reference that
-  `dotnet build` can't resolve) into `build/bcu/win-x64`: every helper exe self-contained, one shared runtime, like upstream
-  publish.bat. `tools/BCU.Override.props` is passed as CustomAfterMicrosoftCommonProps and retargets all BCU projects to
-  net10.0-windows10.0.18362.0 without editing BCU project files. Run after clone and after every change under external/BCU.
-- `VR.BulkUninstaller.Core` — our logic. References UninstallTools/KlocTools/ObjectListView/Interop.Scripting dlls from
-  `build/bcu/win-x64` + BCU's packages (System.Management 8.0.0, TaskScheduler 2.12.2) so they land in our deps.json.
-  `BcuAppCatalog` wraps `ApplicationUninstallerFactory`; `InstallDateResolver` fixes problem 7 (rejects future/pre-1995 dates
-  and guessed YYYYDDMM registry values → file times).
-- `VR.BulkUninstaller` — WPF + WPF-UI app, exe "Bulk Crap Uninstaller.exe", always self-contained win-x64, NOT single-file
-  (BCU finds helper exes next to UninstallTools.dll). After build/publish the whole `build/bcu/win-x64` is copied next to it.
-  Release manifest = requireAdministrator; Debug runs as invoker for UI work.
-- `VR.BulkUninstaller.Tests` — NUnit.
-- Target: .NET 10 (latest LTS), SDK 11 installed. Our root Directory.Build.props holds TFM/version; MSBuild picks BCU's own
-  Directory.Build.props for its projects, so ours never leaks there.
-- Verified 2026-12-15: build + analyzers clean, 20 tests pass, app lists apps incl. Steam games from the BCU core.
+- `Bcu/` — original BCU projects (UninstallTools, KlocTools, HelperTools, ObjectListView, helper exes), base upstream
+  30da6093 (v6.3); own `Directory.Build.props` (.NET 10, self-contained win-x64) and `.editorconfig` (our analyzers off).
+  See Bcu/README.md for what was removed and changed.
+- `VR.BcuReforged.Models` → `Interfaces` → `Services` → `ViewModels` (WPF library: ICollectionView grouping, brushes,
+  WPF-UI symbols) → `UI` (WinExe "BCU Reforged", self-contained win-x64, NOT single-file: UninstallTools finds its helper
+  exes next to itself). The UI project references the BCU helper exe projects so they are built and copied next to it,
+  plus `VR.BcuReforged.Cli` (BCUR-console.exe). Models reference UninstallTools (InstalledApp wraps BCU's entry).
+- `VR.BcuReforged.Tests` — NUnit; references Services, ViewModels and Cli.
+- Root Directory.Build.props holds TFM/version for our projects; MSBuild picks `Bcu/Directory.Build.props` for BCU's.
+- Release manifest = requireAdministrator.
+
 
 ## Source project: BCU
 
@@ -120,7 +113,7 @@ No public leftovers DB exists to plug in (Revo's is proprietary; winget manifest
 
 ## Problems with BCU the user has (to fix in our tool)
 
-Full analysis with root causes and fixes: ANALYSIS.md. Short list:
+Full analysis with root causes and fixes: Analysis.md. Short list:
 
 1. Checkboxes in the main list randomly don't toggle / "No uninstallers selected" (upstream #468, #781, #976; author can't reproduce, suspects .NET 5/6 regression in ObjectListView). User (Dorennor) commented on #468.
 2. No full-ignore list for sensitive folders. BCU once offered a Fallout 4 folder inside Vortex's AppData → modpack damaged. Upstream #348 (exclude scan paths) open; #758 (shared Blender settings deleted).
@@ -147,5 +140,5 @@ Full analysis with root causes and fixes: ANALYSIS.md. Short list:
 
 ## Alternatives checked (2026-12-15)
 
-See ANALYSIS.md. Acceptable licensing: Uninstalr (freeware, Pro $39 one-time, lifetime updates), HiBit (free, no ads),
+See Analysis.md. Acceptable licensing: Uninstalr (freeware, Pro $39 one-time, lifetime updates), HiBit (free, no ads),
 Geek Uninstaller free / Uninstall Tool $24.95 lifetime. Revo, Total Uninstall, Soft Organizer = perpetual use but only 1 year of updates. IObit/Advanced Uninstaller excluded (ads/bundles).

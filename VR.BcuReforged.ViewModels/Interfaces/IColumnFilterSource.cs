@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Core.Models;
+using VR.BcuReforged.Models;
 
-namespace VR.BulkUninstaller.Interfaces
+namespace VR.BcuReforged.ViewModels.Interfaces
 {
     /// <summary>
     /// A view model whose grid has column value filters (implemented by the main list and the startup manager).

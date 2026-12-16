@@ -1,8 +1,8 @@
-using VR.BulkUninstaller.Core.Interfaces;
-using VR.BulkUninstaller.Core.Models;
-using VR.BulkUninstaller.Core.Models.Settings;
+using VR.BcuReforged.Interfaces;
+using VR.BcuReforged.Models;
+using VR.BcuReforged.Models.Settings;
 
-namespace VR.BulkUninstaller.Cli
+namespace VR.BcuReforged.Cli
 {
     /// <summary>
     /// BCU-console's commands on our core.

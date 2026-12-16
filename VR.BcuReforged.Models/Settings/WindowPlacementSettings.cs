@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models.Settings
+namespace VR.BcuReforged.Models.Settings
 {
     /// <summary>
     /// Normal (restored) bounds in device-independent pixels plus whether the window was maximized. A window closed while

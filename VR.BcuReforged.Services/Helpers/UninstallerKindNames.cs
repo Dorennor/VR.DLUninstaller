@@ -1,6 +1,6 @@
 using UninstallTools;
 
-namespace VR.BulkUninstaller.Core.Helpers
+namespace VR.BcuReforged.Services.Helpers
 {
     /// <summary>
     /// Readable names of BCU's installer kinds (product names, not translated).

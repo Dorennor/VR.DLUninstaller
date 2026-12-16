@@ -2,7 +2,7 @@ using Klocman.Tools;
 
 using UninstallTools;
 
-namespace VR.BulkUninstaller.Core.Helpers
+namespace VR.BcuReforged.Services.Helpers
 {
     /// <summary>
     /// BCU's "uninstall by target": dropped / picked files, shortcuts and folders become the folders to look for apps in.

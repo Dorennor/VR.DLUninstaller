@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Interfaces
+namespace VR.BcuReforged.Interfaces
 {
     /// <summary>
     /// What runs around an uninstall batch: system restore point, the user's external commands, keeping the PC awake.

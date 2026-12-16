@@ -1,7 +1,7 @@
-using VR.BulkUninstaller.Helpers;
-using VR.BulkUninstaller.Models;
+using VR.BcuReforged.ViewModels.Helpers;
+using VR.BcuReforged.ViewModels.Models;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// What the details pane shows beyond the list columns: how it uninstalls, flags explained, locations, autostart.

@@ -20,15 +20,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\VR.BulkUninstaller.Core\VR.BulkUninstaller.Core.csproj" />
-    <ProjectReference Include="..\VR.BulkUninstaller.Cli\VR.BulkUninstaller.Cli.csproj" />
-  </ItemGroup>
-
-  <!--  Plain file references are not transitive: tests that use BCU types (UninstallerType...) reference the dll themselves.  -->
-  <ItemGroup>
-    <Reference Include="UninstallTools">
-      <HintPath>$(BcuBinDir)UninstallTools.dll</HintPath>
-    </Reference>
+    <ProjectReference Include="..\VR.BcuReforged.Services\VR.BcuReforged.Services.csproj" />
+    <ProjectReference Include="..\VR.BcuReforged.ViewModels\VR.BcuReforged.ViewModels.csproj" />
+    <ProjectReference Include="..\VR.BcuReforged.Cli\VR.BcuReforged.Cli.csproj" />
   </ItemGroup>
 
   <ItemGroup>

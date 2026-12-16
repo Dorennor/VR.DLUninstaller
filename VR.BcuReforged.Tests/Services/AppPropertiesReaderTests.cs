@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Core.Services;
+using VR.BcuReforged.Services;
 
-namespace VR.BulkUninstaller.Tests.Services
+namespace VR.BcuReforged.Tests.Services
 {
     public class AppPropertiesReaderTests
     {

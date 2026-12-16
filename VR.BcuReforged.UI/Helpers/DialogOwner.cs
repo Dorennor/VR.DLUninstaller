@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace VR.BulkUninstaller.Helpers
+namespace VR.BcuReforged.UI.Helpers
 {
     /// <summary>
     /// The window a new dialog belongs to: the active one (a dialog opened from the uninstall wizard stays above it),

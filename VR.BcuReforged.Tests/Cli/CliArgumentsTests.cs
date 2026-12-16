@@ -1,7 +1,7 @@
-using VR.BulkUninstaller.Cli;
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Cli;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Tests.Cli
+namespace VR.BcuReforged.Tests.Cli
 {
     public class CliArgumentsTests
     {

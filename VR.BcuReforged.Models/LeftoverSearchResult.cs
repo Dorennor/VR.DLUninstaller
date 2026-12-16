@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models
+namespace VR.BcuReforged.Models
 {
     /// <param name="Items">Leftovers that may be removed.</param>
     /// <param name="ProtectedSkipped">Items the search found but that lie in protected folders; they are never offered.</param>

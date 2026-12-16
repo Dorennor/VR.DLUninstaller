@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace VR.BulkUninstaller.Core.Services.Orphans
+namespace VR.BcuReforged.Services.Orphans
 {
     /// <summary>
     /// Whether a data folder's name belongs to an installed app or publisher. Names are compared on letters and digits

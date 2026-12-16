@@ -6,9 +6,9 @@ using Klocman.Localising;
 
 using UninstallTools;
 
-using VR.BulkUninstaller.Core.Models;
+using VR.BcuReforged.Models;
 
-namespace VR.BulkUninstaller.Core.Helpers
+namespace VR.BcuReforged.Services.Helpers
 {
     /// <summary>
     /// BCU "Copy to clipboard → Advanced": a text pattern with <c>{PropertyName}</c> placeholders for every property of

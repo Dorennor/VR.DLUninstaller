@@ -1,16 +1,19 @@
 <Project>
   <!--
-    Shared settings for our projects. BCU projects in external\BCU have their own Directory.Build.props, which MSBuild
-    finds first, so nothing here leaks into the submodule.
+    Shared settings for our projects. The original BCU projects under Bcu\ have their own Directory.Build.props, which
+    MSBuild finds first, so nothing here applies to them (their framework is kept in step by hand).
   -->
   <PropertyGroup>
-    <!--  Must match tools\BCU.Override.props: a library built for windows10.0.18362 can't be referenced from a lower platform version.  -->
+    <!--  A library built for windows10.0.18362 can't be referenced from a lower platform version: keep Bcu\Directory.Build.props in step.  -->
     <TargetFramework>net10.0-windows10.0.18362.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <Version>0.1.0</Version>
     <Authors>Dorennor</Authors>
-    <!--  BCU core, built by tools\Build-BCU.ps1: UninstallTools.dll, its helper exes and the .NET runtime they share.  -->
-    <BcuBinDir>$(MSBuildThisFileDirectory)build\bcu\win-x64\</BcuBinDir>
+    <Product>BCU Reforged</Product>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>embedded</DebugType>
   </PropertyGroup>
 </Project>

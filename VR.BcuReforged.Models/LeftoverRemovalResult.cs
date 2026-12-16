@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Core.Models
+namespace VR.BcuReforged.Models
 {
     /// <param name="Removed">Items deleted (files and folders go to the Recycle Bin).</param>
     /// <param name="Failed">Items that could not be removed, with the error.</param>

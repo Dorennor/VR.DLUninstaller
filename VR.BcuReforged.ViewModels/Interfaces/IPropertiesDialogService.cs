@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.ViewModels;
+using VR.BcuReforged.ViewModels;
 
-namespace VR.BulkUninstaller.Interfaces
+namespace VR.BcuReforged.ViewModels.Interfaces
 {
     public interface IPropertiesDialogService
     {

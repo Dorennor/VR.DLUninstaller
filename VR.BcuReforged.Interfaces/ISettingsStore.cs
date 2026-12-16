@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Core.Models.Settings;
+using VR.BcuReforged.Models.Settings;
 
-namespace VR.BulkUninstaller.Core.Interfaces
+namespace VR.BcuReforged.Interfaces
 {
     public interface ISettingsStore
     {

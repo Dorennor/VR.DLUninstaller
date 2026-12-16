@@ -3,10 +3,11 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
-using VR.BulkUninstaller.Helpers;
-using VR.BulkUninstaller.ViewModels;
+using VR.BcuReforged.UI.Helpers;
+using VR.BcuReforged.ViewModels;
+using VR.BcuReforged.ViewModels.Helpers;
 
-namespace VR.BulkUninstaller.Views
+namespace VR.BcuReforged.UI.Views
 {
     public partial class StartupManagerWindow
     {

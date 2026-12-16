@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace VR.BulkUninstaller.Core.Helpers
+namespace VR.BcuReforged.Services.Helpers
 {
     /// <summary>
     /// Reads a size typed by hand ("150", "150 MB", "1,5 GB", "2 ГБ"); without a unit it is megabytes.

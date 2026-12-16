@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Models;
+using VR.BcuReforged.ViewModels.Models;
 
-namespace VR.BulkUninstaller.Interfaces
+namespace VR.BcuReforged.ViewModels.Interfaces
 {
     /// <summary>
     /// Themed message, question and input dialogs over the main window.

@@ -1,14 +1,14 @@
 <ui:FluentWindow
-    x:Class="VR.BulkUninstaller.MainWindow"
+    x:Class="VR.BcuReforged.UI.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:enums="clr-namespace:VR.BulkUninstaller.Core.Models.Enums;assembly=VR.BulkUninstaller.Core"
-    xmlns:helpers="clr-namespace:VR.BulkUninstaller.Helpers"
+    xmlns:enums="clr-namespace:VR.BcuReforged.Models.Enums;assembly=VR.BcuReforged.Models"
+    xmlns:helpers="clr-namespace:VR.BcuReforged.UI.Helpers"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:controls="clr-namespace:VR.BulkUninstaller.Controls"
+    xmlns:controls="clr-namespace:VR.BcuReforged.UI.Controls"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-    xmlns:vm="clr-namespace:VR.BulkUninstaller.ViewModels"
+    xmlns:vm="clr-namespace:VR.BcuReforged.ViewModels;assembly=VR.BcuReforged.ViewModels"
     Title="{Binding ApplicationTitle}"
     Icon="pack://application:,,,/Assets/AppIcon.ico"
     Width="1280"
@@ -342,8 +342,8 @@
         <ui:TitleBar Title="{Binding ApplicationTitle}" Grid.Row="0">
             <ui:TitleBar.Icon>
                 <ui:ImageIcon
-                    Width="20"
-                    Height="20"
+                    Width="16"
+                    Height="16"
                     Source="pack://application:,,,/Assets/AppIcon.png" />
             </ui:TitleBar.Icon>
         </ui:TitleBar>

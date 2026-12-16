@@ -1,14 +1,14 @@
 # BCU feature inventory (1:1 parity checklist)
 
 Every user-facing feature of Bulk Crap Uninstaller 6.3 (upstream 30da6093), found by going through its source
-(`external/BCU/source`: BulkCrapUninstaller main window + all forms/controls/settings, UninstallTools dialogs and core,
+(BCU source: BulkCrapUninstaller main window + all forms/controls/settings, UninstallTools dialogs and core,
 BCU-console). Goal set by the user on 2026-12-17: reproduce ALL of it, then add more on top.
 
 Status: `[x]` done in our app, `[~]` partly, `[ ]` missing, `[-]` dropped on purpose (reason given; the user may
 overrule). "ours:" = what we add on top or do differently.
 
 Order of work: UI + base first (everything below except real uninstall tests), then the uninstall test app
-(PLAN.md), then real uninstall tests.
+(Plan.md), then real uninstall tests.
 
 ---
 
@@ -185,7 +185,7 @@ Advanced operations:
       drive folders (AppData/ProgramData/Documents...), Prefetch, WER reports, specific uninstaller kinds,
       shortcuts, startup entries; registry: Software keys, uninstaller keys, registered applications, COM, AppCompat
       flags, audio policy, debug tracing, tracing, event log, firewall rules, heap leak detection, installer folders,
-      UserAssist. ours on top: Stage 3 scanners in PLAN.md.
+      UserAssist. ours on top: Stage 3 scanners in Plan.md.
 
 ### 4.4 Other uninstall entry points
 - [x] Uninstall by window, shortcut or file (Target window: crosshair drag onto a window, or pick a .lnk/.exe, or an
@@ -262,7 +262,7 @@ Advanced operations:
 
 ## 11. Command line (BCU-console)
 - [x] `list [/F=json|xml]`, `export <file> [/F=json|xml]`, `uninstall <list.bcul> [/Q] [/U] [/V] [/N dry run]
-      [/J=<level> junk cleanup]`, return codes 0 / 1 / 1223. ours: BCU-console.exe (VR.BulkUninstaller.Cli) next to the main exe,
+      [/J=<level> junk cleanup]`, return codes 0 / 1 / 1223. ours: BCUR-console.exe (VR.BcuReforged.Cli) next to the main exe,
       on our core and Settings.json (never written); first Ctrl+C = stop after current; uninstall without /N needs an elevated prompt;
       junk respects protected folders + the registry backup setting.|xml]`, `export <file> [/F=json|xml]`, `uninstall <list.bcul> [/Q] [/U] [/V] [/N dry run]
       [/J=<level> junk cleanup]`, return codes 0 / 1 / 1223. ours: same verbs in a console mode of our exe or a

@@ -1,9 +1,9 @@
 <ui:FluentWindow
-    x:Class="VR.BulkUninstaller.Views.CopyPatternWindow"
+    x:Class="VR.BcuReforged.UI.Views.CopyPatternWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:helpers="clr-namespace:VR.BulkUninstaller.Helpers"
-    xmlns:models="clr-namespace:VR.BulkUninstaller.Core.Models;assembly=VR.BulkUninstaller.Core"
+    xmlns:helpers="clr-namespace:VR.BcuReforged.UI.Helpers"
+    xmlns:models="clr-namespace:VR.BcuReforged.Models;assembly=VR.BcuReforged.Models"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     Title="{helpers:Tr CopyPattern_Title}"
     Width="720"

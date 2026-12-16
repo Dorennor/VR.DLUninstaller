@@ -1,8 +1,8 @@
-using VR.BulkUninstaller.Core.Interfaces;
-using VR.BulkUninstaller.Core.Models.Settings;
-using VR.BulkUninstaller.Core.Models.Storage;
+using VR.BcuReforged.Interfaces;
+using VR.BcuReforged.Models.Settings;
+using VR.BcuReforged.Models.Storage;
 
-namespace VR.BulkUninstaller.Core.Services
+namespace VR.BcuReforged.Services
 {
     /// <summary>
     /// Built-in list + Settings.ProtectedPaths, plus marker files: Vortex writes "__vortex_staging_folder" into every staging

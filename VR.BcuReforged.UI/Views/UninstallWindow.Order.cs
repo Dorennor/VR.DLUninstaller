@@ -1,9 +1,9 @@
 using System.Windows;
 using System.Windows.Input;
 
-using VR.BulkUninstaller.ViewModels;
+using VR.BcuReforged.ViewModels;
 
-namespace VR.BulkUninstaller.Views
+namespace VR.BcuReforged.UI.Views
 {
     /// <summary>
     /// BCU confirmation list: drag a row by its handle onto another row to put it there.

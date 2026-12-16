@@ -4,10 +4,10 @@ using System.Windows.Media;
 using Wpf.Ui.Appearance;
 using Wpf.Ui.Controls;
 
-using VR.BulkUninstaller.Core.Models.Enums;
-using VR.BulkUninstaller.Interfaces;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.ViewModels.Interfaces;
 
-namespace VR.BulkUninstaller.Services
+namespace VR.BcuReforged.UI.Services
 {
     public class ThemeService : IThemeService
     {

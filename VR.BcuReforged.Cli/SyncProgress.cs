@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Cli
+namespace VR.BcuReforged.Cli
 {
     /// <summary>
     /// Reports on the caller's thread: the console has no UI thread to post to, and lines must stay in order.

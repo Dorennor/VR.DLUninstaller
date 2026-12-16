@@ -2,14 +2,15 @@ using System.Windows;
 
 using Microsoft.Win32;
 
-using VR.BulkUninstaller.Helpers;
-using VR.BulkUninstaller.Interfaces;
-using VR.BulkUninstaller.Models;
-using VR.BulkUninstaller.Views;
+using VR.BcuReforged.UI.Helpers;
+using VR.BcuReforged.UI.Views;
+using VR.BcuReforged.ViewModels.Helpers;
+using VR.BcuReforged.ViewModels.Interfaces;
+using VR.BcuReforged.ViewModels.Models;
 
 using Wpf.Ui.Controls;
 
-namespace VR.BulkUninstaller.Services
+namespace VR.BcuReforged.UI.Services
 {
     public class DialogService : IDialogService
     {

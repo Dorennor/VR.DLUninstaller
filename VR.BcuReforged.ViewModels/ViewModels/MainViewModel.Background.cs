@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Helpers;
+using VR.BcuReforged.ViewModels.Helpers;
 
-namespace VR.BulkUninstaller.ViewModels
+namespace VR.BcuReforged.ViewModels
 {
     /// <summary>
     /// BCU status bar text of work that goes on after the list shows (signatures, Windows updates).

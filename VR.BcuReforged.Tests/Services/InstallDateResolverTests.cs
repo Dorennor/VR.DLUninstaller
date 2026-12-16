@@ -1,9 +1,9 @@
 using Microsoft.Extensions.Time.Testing;
 
-using VR.BulkUninstaller.Core.Models.Enums;
-using VR.BulkUninstaller.Core.Services;
+using VR.BcuReforged.Models.Enums;
+using VR.BcuReforged.Services;
 
-namespace VR.BulkUninstaller.Tests.Services
+namespace VR.BcuReforged.Tests.Services
 {
     public class InstallDateResolverTests
     {

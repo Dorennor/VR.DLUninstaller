@@ -1,4 +1,4 @@
-namespace VR.BulkUninstaller.Cli
+namespace VR.BcuReforged.Cli
 {
     /// <summary>
     /// BCU-console's return codes.

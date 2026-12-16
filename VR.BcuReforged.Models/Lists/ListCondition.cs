@@ -1,6 +1,6 @@
-using VR.BulkUninstaller.Core.Models.Enums;
+using VR.BcuReforged.Models.Enums;
 
-namespace VR.BulkUninstaller.Core.Models.Lists
+namespace VR.BcuReforged.Models.Lists
 {
     /// <summary>
     /// One condition of an uninstall list filter (BCU FilterCondition).

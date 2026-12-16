@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Windows.Data;
 
-namespace VR.BulkUninstaller.Helpers.Converters
+namespace VR.BcuReforged.UI.Helpers.Converters
 {
     /// <summary>
     /// [ratio 0..1, available width] → bar width.
