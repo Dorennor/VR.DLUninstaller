@@ -99,7 +99,7 @@ Order of work: UI + base first (everything below except real uninstall tests), t
       while active. Used by BCU-console too.
 
 ### 2.5 Treemap
-- [ ] "Show treemap": size treemap of the visible apps under the list; hover shows the app, click selects it,
+- [x] "Show treemap" (View menu, remembered, resizable by its top edge): squarified size treemap of the shown apps, coloured by source; hover shows the app, click selects it,
       right-click opens the context menu (BCU SimpleTreeMap).
 
 ### 2.6 Ratings
@@ -208,7 +208,7 @@ Advanced operations:
   [x] Export to a batch uninstall script (.bat: quiet command if possible, else loud), [x] Create PowerShell remove
   script for Store apps (.ps1), [x] Exit (Alt+F4).
 - View: [x] Show toolbar (header toolbar, always shown; adapts to width), [x] panes (our filter/details panes = BCU settings sidebar), [-] status bar toggle,
-  [ ] Show treemap, [x] Show color legend (sidebar HIGHLIGHT dots), [x] theme ("Use system theme" → our Appearance), [x] Auto-resize columns,
+  [x] Show treemap, [x] Show color legend (sidebar HIGHLIGHT dots), [x] theme ("Use system theme" → our Appearance), [x] Auto-resize columns,
   [x] Search (Ctrl+F / F3).
 - Quick filters: see 2.4.
 - Basic operations / Advanced operations: see section 3.

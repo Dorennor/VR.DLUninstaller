@@ -43,6 +43,7 @@ namespace VR.BulkUninstaller
             this.ApplySort();
             this.AttachHeaderMenu();
             this.AttachListInteraction();
+            this.AttachTreemap();
             this.AttachListView();
             this.AttachSourceSelection();
             this.AttachAdaptiveHeader();

@@ -52,5 +52,12 @@ namespace VR.BulkUninstaller.Core.Models.Settings
         public string CopyPattern { get; set; } = "{DisplayName} {DisplayVersion}";
 
         public bool CopyPatternUnescape { get; set; }
+
+        /// <summary>
+        /// BCU View → Show treemap, and its height under the list.
+        /// </summary>
+        public bool ShowTreemap { get; set; }
+
+        public double TreemapHeight { get; set; } = 180;
     }
 }

@@ -732,4 +732,5 @@
   <data name="Wizard_MoveDown" xml:space="preserve"><value>Перемістити нижче</value></data>
   <data name="Wizard_MoveBottom" xml:space="preserve"><value>Перемістити в кінець</value></data>
   <data name="Wizard_DragHint" xml:space="preserve"><value>Перетягніть, щоб змінити порядок (деінсталятори запускаються згори донизу); правий клік — більше.</value></data>
+  <data name="View_Treemap" xml:space="preserve"><value>Показати карту розмірів</value></data>
 </root>

@@ -941,6 +941,7 @@ namespace VR.BulkUninstaller.ViewModels
 
             var shown = this.AppsView.Cast<AppItemViewModel>().ToList();
             this.ShownCount = shown.Count;
+            this.ShownApps = shown;
             this.ShownSizeText = SizeFormatter.Format(shown.Sum(app => app.App.SizeBytes ?? 0));
             this.UpdateChecked();
         }

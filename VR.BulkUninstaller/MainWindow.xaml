@@ -420,6 +420,10 @@
                     Header="{helpers:Tr Pane_Filters}"
                     IsCheckable="True"
                     IsChecked="{Binding ShowFilterPane}" />
+                <MenuItem
+                    Header="{helpers:Tr View_Treemap}"
+                    IsCheckable="True"
+                    IsChecked="{Binding ShowTreemap}" />
                 <MenuItem Header="{helpers:Tr Menu_Details}">
                     <MenuItem
                         Command="{Binding SetDetailsViewCommand}"
@@ -1518,6 +1522,29 @@
                         </DockPanel>
                     </Border>
                 </DockPanel>
+
+                <!--  BCU View → Show treemap: the shown apps by size; drag the top edge to resize.  -->
+                <Border
+                    Height="{Binding TreemapHeight}"
+                    Margin="0,10,0,0"
+                    Padding="6"
+                    DockPanel.Dock="Bottom"
+                    Style="{StaticResource PaneCard}"
+                    Visibility="{Binding ShowTreemap, Converter={StaticResource BoolToVisibility}}">
+                    <Grid>
+                        <controls:Treemap
+                            x:Name="AppTreemap"
+                            Items="{Binding ShownApps}"
+                            SelectedItem="{Binding SelectedApp}" />
+                        <Thumb
+                            Height="8"
+                            Margin="0,-10,0,0"
+                            VerticalAlignment="Top"
+                            Cursor="SizeNS"
+                            DragDelta="OnTreemapResize"
+                            Opacity="0" />
+                    </Grid>
+                </Border>
 
                 <Border Padding="0,0,0,4" Style="{StaticResource PaneCard}">
                     <Grid>
