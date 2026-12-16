@@ -470,4 +470,10 @@
   <data name="List_DeleteDefaultQuestion" xml:space="preserve"><value>Delete the default uninstall list? It will no longer load at start.</value></data>
   <data name="Set_AutoLoadList" xml:space="preserve"><value>Load the default uninstall list at start</value></data>
   <data name="Set_AutoLoadList_Desc" xml:space="preserve"><value>Opens Default.bcul (saved with &quot;Save as default list&quot;) when the app starts.</value></data>
+  <data name="Set_TabAppearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Set_Language_Desc" xml:space="preserve"><value>Takes effect after a restart; you will be offered one when you save.</value></data>
+  <data name="Language_RestartTitle" xml:space="preserve"><value>Language changed</value></data>
+  <data name="Set_Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Set_Accent" xml:space="preserve"><value>Accent colour</value></data>
+  <data name="Set_Language" xml:space="preserve"><value>Language</value></data>
 </root>

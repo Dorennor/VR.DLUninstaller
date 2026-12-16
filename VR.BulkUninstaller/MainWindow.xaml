@@ -490,7 +490,7 @@
             </MenuItem>
         </Menu>
 
-        <!--  Header: stats on the left, actions and appearance on the right.  -->
+        <!--  Header: stats on the left, rescan on the right (settings and appearance are in Tools → Settings).  -->
         <DockPanel Grid.Row="2" Margin="20,0,20,16">
             <StackPanel
                 VerticalAlignment="Center"
@@ -505,78 +505,6 @@
                         <TextBlock Text="{helpers:Tr Rescan}" />
                     </StackPanel>
                 </Button>
-                <Button
-                    Margin="6,0,0,0"
-                    Command="{Binding OpenSettingsCommand}"
-                    Style="{StaticResource FlatButton}"
-                    ToolTip="{helpers:Tr Settings_Tip}">
-                    <StackPanel Orientation="Horizontal">
-                        <ui:SymbolIcon Margin="0,0,8,0" Symbol="Settings24" />
-                        <TextBlock Text="{helpers:Tr Settings}" />
-                    </StackPanel>
-                </Button>
-                <ToggleButton
-                    x:Name="AppearanceButton"
-                    Margin="6,0,0,0"
-                    Style="{StaticResource FlatToggle}"
-                    ToolTip="{helpers:Tr Appearance}">
-                    <ui:SymbolIcon Symbol="Color24" />
-                </ToggleButton>
-                <Popup
-                    AllowsTransparency="True"
-                    IsOpen="{Binding IsChecked, ElementName=AppearanceButton}"
-                    Placement="Bottom"
-                    PlacementTarget="{Binding ElementName=AppearanceButton}"
-                    PopupAnimation="Fade"
-                    StaysOpen="False">
-                    <Border
-                        Width="280"
-                        Margin="0,6,0,0"
-                        Padding="16,6,16,16"
-                        Background="{DynamicResource SurfaceBrush}"
-                        BorderBrush="{DynamicResource SurfaceBorderBrush}"
-                        BorderThickness="1"
-                        CornerRadius="6">
-                        <StackPanel>
-                            <TextBlock Style="{StaticResource PaneHeader}" Text="{helpers:Tr Theme}" />
-                            <ListBox
-                                DisplayMemberPath="Label"
-                                ItemsSource="{Binding ThemeOptions}"
-                                SelectedItem="{Binding SelectedTheme}"
-                                Style="{StaticResource ChipList}" />
-                            <TextBlock Style="{StaticResource PaneHeader}" Text="{helpers:Tr Accent}" />
-                            <ListBox
-                                DisplayMemberPath="Label"
-                                ItemsSource="{Binding AccentOptions}"
-                                SelectedItem="{Binding SelectedAccent}"
-                                Style="{StaticResource ChipList}" />
-                            <TextBlock Style="{StaticResource PaneHeader}" Text="{helpers:Tr Language}" />
-                            <ListBox
-                                DisplayMemberPath="Label"
-                                ItemsSource="{Binding LanguageOptions}"
-                                SelectedItem="{Binding SelectedLanguage}"
-                                Style="{StaticResource ChipList}" />
-                            <StackPanel Visibility="{Binding IsRestartNeeded, Converter={StaticResource BoolToVisibility}}">
-                                <TextBlock
-                                    Margin="0,2,0,8"
-                                    FontSize="12"
-                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                    Text="{helpers:Tr RestartToApply}"
-                                    TextWrapping="Wrap" />
-                                <Button
-                                    HorizontalAlignment="Left"
-                                    Click="OnRestartClick"
-                                    Content="{helpers:Tr Restart}"
-                                    Style="{StaticResource FlatButton}" />
-                            </StackPanel>
-                            <TextBlock Style="{StaticResource PaneHeader}" Text="{helpers:Tr Panes}" />
-                            <CheckBox
-                                Content="{helpers:Tr Pane_Filters}"
-                                IsChecked="{Binding ShowFilterPane}"
-                                Style="{StaticResource FilterRow}" />
-                        </StackPanel>
-                    </Border>
-                </Popup>
             </StackPanel>
 
             <!--  Stats: big numbers with small captions, split by hairlines.  -->

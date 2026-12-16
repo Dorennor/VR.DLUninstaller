@@ -237,6 +237,11 @@ namespace VR.BulkUninstaller.ViewModels
             new(AccentPreset.Windows, Loc.Get("Accent_Windows")),
         ];
 
+        /// <summary>
+        /// The window closes and starts a new instance (language change).
+        /// </summary>
+        public event EventHandler? RestartRequested;
+
         public void SaveSettings()
         {
             this.settingsStore.Save(this.Settings);
@@ -336,11 +341,28 @@ namespace VR.BulkUninstaller.ViewModels
         private async Task OpenSettingsAsync()
         {
             var rescan = this.settingsDialogService.Show();
+            this.ApplyAppearanceFromSettings();
             this.OnDetailsViewChanged();
             this.PreferQuietUninstall = this.Settings.Uninstall.PreferQuiet;
 
             if (rescan)
                 await this.ReloadAsync();
+        }
+
+        /// <summary>
+        /// Theme, accent and language live in Settings → Appearance; the language needs a restart.
+        /// </summary>
+        private void ApplyAppearanceFromSettings()
+        {
+            this.SelectedTheme = this.ThemeOptions.FirstOrDefault(o => o.Value == this.Settings.Theme) ?? this.ThemeOptions[0];
+            this.SelectedAccent = this.AccentOptions.FirstOrDefault(o => o.Value == this.Settings.Accent) ?? this.AccentOptions[0];
+            this.SelectedLanguage = this.LanguageOptions.FirstOrDefault(o => o.Value == this.Settings.Language) ?? this.LanguageOptions[0];
+
+            if (!this.IsRestartNeeded)
+                return;
+
+            if (this.dialogService.Confirm(Loc.Get("Language_RestartTitle"), Loc.Get("RestartToApply"), Loc.Get("Restart")))
+                this.RestartRequested?.Invoke(this, EventArgs.Empty);
         }
 
         [RelayCommand(CanExecute = nameof(HasChecked))]

@@ -49,6 +49,7 @@ namespace VR.BulkUninstaller
             this.Closing += this.OnClosing;
             this.AppGrid.Sorting += this.OnGridSorting;
             this.viewModel.PropertyChanged += this.OnViewModelPropertyChanged;
+            this.viewModel.RestartRequested += this.OnRestartRequested;
         }
 
         public ICommand FocusSearchCommand { get; }
@@ -118,10 +119,12 @@ namespace VR.BulkUninstaller
         /// <summary>
         /// Closing saves the settings (with the new language); the new instance inherits our elevation, so no second UAC prompt.
         /// </summary>
-        private void OnRestartClick(object sender, RoutedEventArgs e)
+        private void OnRestartRequested(object? sender, EventArgs e)
         {
-            this.AppearanceButton.IsChecked = false;
             this.Close();
+
+            if (this.IsVisible)
+                return;
 
             if (Environment.ProcessPath is { } path)
                 Process.Start(new ProcessStartInfo(path) { UseShellExecute = false });

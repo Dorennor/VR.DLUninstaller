@@ -20,6 +20,9 @@ Order of work: UI + base first (everything below except real uninstall tests), t
 - [ ] First-start setup wizard (BCU FirstStartBox, 6 pages): language, show system components / protected / unregistered,
       disable protection, checkboxes vs selection, groups, certificate highlighting, network options.
       ours: a short first-run page with the same visibility choices (no network page).
+      User 2026-12-17: the first run must also offer language, accent colour and theme (as BCU did); later.
+- [x] Header: Settings and Appearance buttons removed (Settings is in Tools, Ctrl+P); theme / accent / language moved
+      to Settings → Appearance (language asks to restart on save). User 2026-12-17.
 - [-] News popup after an upgrade, feedback nag, donate button (BCU-specific).
 - [x] Title shows app name; ours: stats in the header.
 - [ ] Command line for the GUI: a `.bcul` uninstall list path as argument loads it on start (StartupArgumentTools).

@@ -27,6 +27,9 @@ namespace VR.BulkUninstaller.ViewModels
             this.settings = settings;
             this.settingsStore = settingsStore;
 
+            this.Theme = settings.Theme;
+            this.Accent = settings.Accent;
+            this.Language = settings.Language;
             this.Interface = Copy(settings.Interface);
             this.Scan = Copy(settings.Scan);
             this.Uninstall = Copy(settings.Uninstall);
@@ -66,6 +69,35 @@ namespace VR.BulkUninstaller.ViewModels
                 new(LeftoverConfidence.Questionable, Loc.Get("Confidence_Questionable")),
             ];
         }
+
+        public AppTheme Theme { get; set; }
+
+        public AccentPreset Accent { get; set; }
+
+        public AppLanguage Language { get; set; }
+
+        public IReadOnlyList<ChoiceOption<AppTheme>> ThemeOptions { get; } =
+        [
+            new(AppTheme.System, Loc.Get("Theme_System")),
+            new(AppTheme.Dark, Loc.Get("Theme_Dark")),
+            new(AppTheme.Light, Loc.Get("Theme_Light")),
+        ];
+
+        public IReadOnlyList<ChoiceOption<AccentPreset>> AccentOptions { get; } =
+        [
+            new(AccentPreset.Teal, Loc.Get("Accent_Teal")),
+            new(AccentPreset.Violet, Loc.Get("Accent_Violet")),
+            new(AccentPreset.Coral, Loc.Get("Accent_Coral")),
+            new(AccentPreset.Blue, Loc.Get("Accent_Blue")),
+            new(AccentPreset.Amber, Loc.Get("Accent_Amber")),
+            new(AccentPreset.Windows, Loc.Get("Accent_Windows")),
+        ];
+
+        public IReadOnlyList<ChoiceOption<AppLanguage>> LanguageOptions { get; } =
+        [
+            new(AppLanguage.English, "English"),
+            new(AppLanguage.Ukrainian, "Українська"),
+        ];
 
         public InterfaceSettings Interface { get; }
 
@@ -143,6 +175,9 @@ namespace VR.BulkUninstaller.ViewModels
             this.Scan.CustomProgramFolders = [.. this.CustomProgramFolders];
             this.ScanChanged = JsonSerializer.Serialize(this.Scan) != JsonSerializer.Serialize(this.settings.Scan);
 
+            this.settings.Theme = this.Theme;
+            this.settings.Accent = this.Accent;
+            this.settings.Language = this.Language;
             this.settings.Interface = this.Interface;
             this.settings.Scan = this.Scan;
             this.settings.Uninstall = this.Uninstall;

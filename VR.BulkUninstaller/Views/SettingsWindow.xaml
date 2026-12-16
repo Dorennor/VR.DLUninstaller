@@ -140,6 +140,32 @@
                     </DockPanel>
                 </ControlTemplate>
             </TabControl.Template>
+            <TabItem Header="{helpers:Tr Set_TabAppearance}">
+                <ScrollViewer Padding="0,0,12,0" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4,0,0,16">
+                        <TextBlock Style="{StaticResource SettingGroup}" Text="{helpers:Tr Set_TabAppearance}" />
+                        <Border Style="{StaticResource SettingCard}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_Theme}" />
+                                <ListBox Margin="0,8,0,0" DisplayMemberPath="Label" ItemsSource="{Binding ThemeOptions}" SelectedValue="{Binding Theme}" SelectedValuePath="Value" Style="{StaticResource ChipList}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource SettingCard}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_Accent}" />
+                                <ListBox Margin="0,8,0,0" DisplayMemberPath="Label" ItemsSource="{Binding AccentOptions}" SelectedValue="{Binding Accent}" SelectedValuePath="Value" Style="{StaticResource ChipList}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource SettingCard}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_Language}" />
+                                <TextBlock Margin="0,0,0,8" Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_Language_Desc}" />
+                                <ListBox DisplayMemberPath="Label" ItemsSource="{Binding LanguageOptions}" SelectedValue="{Binding Language}" SelectedValuePath="Value" Style="{StaticResource ChipList}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
             <TabItem Header="{helpers:Tr Set_TabInterface}">
                 <ScrollViewer Padding="0,0,12,0" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="4,0,0,16">

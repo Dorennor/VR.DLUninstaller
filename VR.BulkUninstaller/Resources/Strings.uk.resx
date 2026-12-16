@@ -470,4 +470,10 @@
   <data name="List_DeleteDefaultQuestion" xml:space="preserve"><value>Видалити список видалення за замовчуванням? Він більше не завантажуватиметься при запуску.</value></data>
   <data name="Set_AutoLoadList" xml:space="preserve"><value>Завантажувати список видалення за замовчуванням при запуску</value></data>
   <data name="Set_AutoLoadList_Desc" xml:space="preserve"><value>Відкриває Default.bcul (збережений через «Зберегти як список за замовчуванням») під час запуску.</value></data>
+  <data name="Set_TabAppearance" xml:space="preserve"><value>Вигляд</value></data>
+  <data name="Set_Language_Desc" xml:space="preserve"><value>Застосовується після перезапуску; його буде запропоновано після збереження.</value></data>
+  <data name="Language_RestartTitle" xml:space="preserve"><value>Мову змінено</value></data>
+  <data name="Set_Theme" xml:space="preserve"><value>Тема</value></data>
+  <data name="Set_Accent" xml:space="preserve"><value>Колір акценту</value></data>
+  <data name="Set_Language" xml:space="preserve"><value>Мова</value></data>
 </root>
