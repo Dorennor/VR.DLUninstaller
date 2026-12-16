@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <Resource Include="Assets\AppIcon.ico" />
+    <Resource Include="Assets\AppIcon.png" />
   </ItemGroup>
 
   <!--  Uninstalling and leftover removal (HKLM, Program Files) need admin rights: Windows asks (UAC) at start, like BCU.  -->

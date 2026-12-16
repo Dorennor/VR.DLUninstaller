@@ -1,6 +1,6 @@
-// Renders the Bulk Uninstaller icon (BCU's octagon sign with a B, redone as a stop sign: dark edge, white band, blue face)
+// Renders the Bulk Uninstaller icon (BCU's octagon sign with a B, redone as a filled blue octagon with a white B)
 // with WPF and writes a multi-size .ico (PNG frames) plus a 256 px preview PNG.
-// Usage: dotnet run -- <out.ico> <preview.png>
+// Usage: dotnet run -- <out.ico> <preview.png> [title.png]
 using System.Globalization;
 using System.IO;
 using System.Windows;
@@ -36,6 +36,10 @@ using (var ico = new BinaryWriter(File.Create(args[0])))
 }
 
 File.WriteAllBytes(args[1], frames[^1].Png);
+
+// Optional third path: a 64 px PNG for the in-window title bar (an .ico source there shows its smallest frame).
+if (args.Length > 2)
+    File.WriteAllBytes(args[2], Render(64, small: true));
 Console.WriteLine("ok");
 
 static Geometry Octagon(double radius)
@@ -59,41 +63,32 @@ static Geometry Octagon(double radius)
     return geometry;
 }
 
-static byte[] Render(int px)
+static byte[] Render(int px, bool? small = null)
 {
-    // Design space 256x256, layered like a stop sign: dark edge (BCU's black outline), white band, blue face, white B.
-    // Small sizes drop the white band and use a bigger letter, so the shape survives 16 px.
-    var small = px <= 24;
+    // Design space 256x256, sized like BCU's logo: the octagon's flat sides almost touch the edges of the square.
+    // A plain blue face with a big white B: no outlines, they only blur at title-bar size.
+    var isSmall = small ?? px <= 32;
     var visual = new DrawingVisual();
 
     using (var dc = visual.RenderOpen())
     {
         dc.PushTransform(new ScaleTransform(px / 256.0, px / 256.0));
 
-        var dark = new SolidColorBrush(Color.FromRgb(0x14, 0x1B, 0x2D));
-        var face = new LinearGradientBrush(Color.FromRgb(0x4C, 0x9A, 0xFF), Color.FromRgb(0x1A, 0x48, 0xC8), 90);
+        // Apothem 122 (flat sides 6 px from the edge); the round-joined stroke softens the corners a little.
+        var face = new LinearGradientBrush(Color.FromRgb(0x4C, 0x9A, 0xFF), Color.FromRgb(0x1A, 0x4F, 0xD6), 90);
+        var radius = 118 / Math.Cos(Math.PI / 8);
+        dc.DrawGeometry(face, new Pen(face, 8) { LineJoin = PenLineJoin.Round }, Octagon(radius));
 
-        // Dark edge: a round-joined stroke rounds the corners slightly, BCU's octagon stays recognisable.
-        dc.DrawGeometry(dark, new Pen(dark, 12) { LineJoin = PenLineJoin.Round }, Octagon(116));
+        var letterSize = 200.0;
 
-        if (small)
-        {
-            dc.DrawGeometry(face, new Pen(face, 6) { LineJoin = PenLineJoin.Round }, Octagon(88));
-        }
-        else
-        {
-            dc.DrawGeometry(Brushes.White, new Pen(Brushes.White, 6) { LineJoin = PenLineJoin.Round }, Octagon(101));
-            dc.DrawGeometry(face, new Pen(face, 6) { LineJoin = PenLineJoin.Round }, Octagon(87));
-        }
+        if (isSmall)
+            letterSize = 230;
 
         var typeface = new Typeface(new FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.Black, FontStretches.Normal);
-        var letter = new FormattedText("B", CultureInfo.InvariantCulture, FlowDirection.LeftToRight, typeface, small ? 176 : 150, Brushes.White, 1.0);
+        var letter = new FormattedText("B", CultureInfo.InvariantCulture, FlowDirection.LeftToRight, typeface, letterSize, Brushes.White, 1.0);
         var glyph = letter.BuildGeometry(new Point(0, 0));
         var bounds = glyph.Bounds;
         dc.PushTransform(new TranslateTransform(128 - (bounds.Width / 2) - bounds.X, 128 - (bounds.Height / 2) - bounds.Y));
-
-        // Dark rim around the letter keeps it crisp on the blue at every size.
-        dc.DrawGeometry(Brushes.White, new Pen(dark, small ? 10 : 7) { LineJoin = PenLineJoin.Round }, glyph);
         dc.DrawGeometry(Brushes.White, null, glyph);
         dc.Pop();
     }

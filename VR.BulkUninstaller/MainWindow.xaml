@@ -338,7 +338,10 @@
 
         <ui:TitleBar Title="{Binding ApplicationTitle}" Grid.Row="0">
             <ui:TitleBar.Icon>
-                <ui:ImageIcon Source="pack://application:,,,/Assets/AppIcon.ico" />
+                <ui:ImageIcon
+                    Width="20"
+                    Height="20"
+                    Source="pack://application:,,,/Assets/AppIcon.png" />
             </ui:TitleBar.Icon>
         </ui:TitleBar>
 
