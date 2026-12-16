@@ -3,17 +3,17 @@ namespace VR.BulkUninstaller.Cli
     public static class CliHelp
     {
         public const string Text = """
-            VRBU-console [help | /?] - Show help (this screen)
+            BCUR-console [help | /?] - Show help (this screen)
 
-            VRBU-console uninstall [drive:][path]filename [/Q] [/U] [/V] [/N] [/J=<Level>] - Uninstall applications.
+            BCUR-console uninstall [drive:][path]filename [/Q] [/U] [/V] [/N] [/J=<Level>] - Uninstall applications.
              filename       - The .bcul uninstall list that says which applications to uninstall
-                              (save one in VR Bulk Uninstaller: File > Save uninstall list).
+                              (save one in BCU Reforged: File > Save uninstall list).
 
-            VRBU-console export [drive:][path]filename [/V] [/F=<Format>] - Export installed application data to a file.
+            BCUR-console export [drive:][path]filename [/V] [/F=<Format>] - Export installed application data to a file.
              filename       - Where to save the data (xml by default, json when /F=json is passed or the name ends
                               with .json).
 
-            VRBU-console list [/V] [/F=<Format>] - Display a list of installed applications.
+            BCUR-console list [/V] [/F=<Format>] - Display a list of installed applications.
 
             Switches:
              /Q             - Use quiet uninstallers wherever possible (by default only use loud).

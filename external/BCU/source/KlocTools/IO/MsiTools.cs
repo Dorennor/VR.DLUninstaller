@@ -1,7 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for VR Bulk Uninstaller (a fork): MSI component lookup built from the Installer registry data (faster scan).
+    Modified in 2026 by Dorennor for BCU Reforged (a fork): MSI component lookup built from the Installer registry data (faster scan).
 */
 
 using System;

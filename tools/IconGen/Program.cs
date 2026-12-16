@@ -1,6 +1,6 @@
-// Renders the Bulk Crap Uninstaller icon (BCU's octagon sign with a B, redone as a filled blue octagon with a white B)
-// with WPF and writes a multi-size .ico (PNG frames) plus a 256 px preview PNG.
-// Usage: dotnet run -- <out.ico> <preview.png> [title.png]
+// Renders the BCU Reforged icon: BCU's octagon (a nod to the original) as dark forged steel with an ember rim and a
+// glowing B; sparks at large sizes. WPF, written as a multi-size .ico (PNG frames) plus a 256 px preview PNG.
+// Usage: dotnet run -- <out.ico> <preview.png> [title.png] [sheet.png]
 using System.Globalization;
 using System.IO;
 using System.Windows;
@@ -40,6 +40,10 @@ File.WriteAllBytes(args[1], frames[^1].Png);
 // Optional third path: a 64 px PNG for the in-window title bar (an .ico source there shows its smallest frame).
 if (args.Length > 2)
     File.WriteAllBytes(args[2], Render(64, small: true));
+
+// Optional fourth path: a review sheet, every size on a dark and a light background.
+if (args.Length > 3)
+    File.WriteAllBytes(args[3], Sheet(sizes));
 Console.WriteLine("ok");
 
 static Geometry Octagon(double radius)
@@ -65,35 +69,92 @@ static Geometry Octagon(double radius)
 
 static byte[] Render(int px, bool? small = null)
 {
-    // Design space 256x256, sized like BCU's logo: the octagon's flat sides almost touch the edges of the square.
-    // A plain blue face with a big white B: no outlines, they only blur at title-bar size.
-    var isSmall = small ?? px <= 32;
+    return Encode(Draw(px, small ?? px <= 32), px);
+}
+
+static DrawingVisual Draw(int px, bool isSmall)
+{
+    var visual = new DrawingVisual();
+
+    using (var dc = visual.RenderOpen())
+        Paint(dc, px, isSmall);
+
+    return visual;
+}
+
+static void Paint(DrawingContext dc, int px, bool isSmall)
+{
+    dc.PushTransform(new ScaleTransform(px / 256.0, px / 256.0));
+
+    var ember = new LinearGradientBrush(Color.FromRgb(0xFF, 0xB3, 0x47), Color.FromRgb(0xE8, 0x48, 0x1C), 90);
+    var steel = new LinearGradientBrush(Color.FromRgb(0x46, 0x4C, 0x56), Color.FromRgb(0x1C, 0x1F, 0x25), 90);
+
+    // Ember rim: the whole octagon in ember, the steel face inset (a thicker rim at small sizes so it still reads).
+    var outer = 118 / Math.Cos(Math.PI / 8);
+    dc.DrawGeometry(ember, new Pen(ember, 8) { LineJoin = PenLineJoin.Round }, Octagon(outer));
+
+    var rim = 12.0;
+
+    if (isSmall)
+        rim = 20;
+
+    dc.DrawGeometry(steel, null, Octagon((118 - rim) / Math.Cos(Math.PI / 8)));
+
+    // Sparks flying off the top right (from 64 px: smaller they blur into the B).
+    if (!isSmall && px >= 64)
+    {
+        var spark = new Pen(ember, 7) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round };
+        dc.DrawLine(spark, new Point(176, 64), new Point(196, 44));
+        dc.DrawLine(spark, new Point(188, 82), new Point(214, 72));
+        dc.DrawLine(spark, new Point(160, 52), new Point(166, 30));
+    }
+
+    var letterSize = 176.0;
+
+    if (isSmall)
+        letterSize = 214;
+
+    var typeface = new Typeface(new FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.Black, FontStretches.Normal);
+    var letter = new FormattedText("B", CultureInfo.InvariantCulture, FlowDirection.LeftToRight, typeface, letterSize, Brushes.White, 1.0);
+    var glyph = letter.BuildGeometry(new Point(0, 0));
+    var bounds = glyph.Bounds;
+    var glow = new LinearGradientBrush(Color.FromRgb(0xFF, 0xE0, 0x8A), Color.FromRgb(0xFF, 0x7A, 0x1F), 90);
+    dc.PushTransform(new TranslateTransform(128 - (bounds.Width / 2) - bounds.X, 128 - (bounds.Height / 2) - bounds.Y));
+    dc.DrawGeometry(glow, null, glyph);
+    dc.Pop();
+    dc.Pop();
+}
+
+static byte[] Sheet(int[] sizes)
+{
+    var width = sizes.Sum() + (16 * (sizes.Length + 1));
+    var height = (256 + 32) * 2;
     var visual = new DrawingVisual();
 
     using (var dc = visual.RenderOpen())
     {
-        dc.PushTransform(new ScaleTransform(px / 256.0, px / 256.0));
+        var backgrounds = new[] { Color.FromRgb(0x20, 0x20, 0x20), Color.FromRgb(0xF3, 0xF3, 0xF3) };
 
-        // Apothem 122 (flat sides 6 px from the edge); the round-joined stroke softens the corners a little.
-        var face = new LinearGradientBrush(Color.FromRgb(0x4C, 0x9A, 0xFF), Color.FromRgb(0x1A, 0x4F, 0xD6), 90);
-        var radius = 118 / Math.Cos(Math.PI / 8);
-        dc.DrawGeometry(face, new Pen(face, 8) { LineJoin = PenLineJoin.Round }, Octagon(radius));
+        for (var row = 0; row < 2; row++)
+        {
+            dc.DrawRectangle(new SolidColorBrush(backgrounds[row]), null, new Rect(0, row * (height / 2), width, height / 2));
+            var x = 16.0;
 
-        var letterSize = 200.0;
-
-        if (isSmall)
-            letterSize = 230;
-
-        var typeface = new Typeface(new FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.Black, FontStretches.Normal);
-        var letter = new FormattedText("B", CultureInfo.InvariantCulture, FlowDirection.LeftToRight, typeface, letterSize, Brushes.White, 1.0);
-        var glyph = letter.BuildGeometry(new Point(0, 0));
-        var bounds = glyph.Bounds;
-        dc.PushTransform(new TranslateTransform(128 - (bounds.Width / 2) - bounds.X, 128 - (bounds.Height / 2) - bounds.Y));
-        dc.DrawGeometry(Brushes.White, null, glyph);
-        dc.Pop();
+            foreach (var size in sizes)
+            {
+                var image = BitmapFrame.Create(new MemoryStream(Render(size)));
+                dc.DrawImage(image, new Rect(x, (row * (height / 2)) + 16, size, size));
+                x += size + 16;
+            }
+        }
     }
 
-    var bitmap = new RenderTargetBitmap(px, px, 96, 96, PixelFormats.Pbgra32);
+    return Encode(visual, width, height);
+}
+
+static byte[] Encode(Visual visual, int px, int? height = null)
+{
+    var bitmap = new RenderTargetBitmap(px, height ?? px, 96, 96, PixelFormats.Pbgra32);
     bitmap.Render(visual);
     var encoder = new PngBitmapEncoder();
     encoder.Frames.Add(BitmapFrame.Create(bitmap));

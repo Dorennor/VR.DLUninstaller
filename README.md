@@ -1,4 +1,4 @@
-# VR Bulk Uninstaller
+# BCU Reforged
 
 An unofficial fork and modernization of [Bulk Crap Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller)
 by Marcin Szeniak: a new WPF (Fluent) interface, English and Ukrainian, on BCU's own scanning, uninstalling and
@@ -8,7 +8,7 @@ contributors.
 - Everything BCU does is reproduced 1:1 first (see [BCU-FEATURES.md](BCU-FEATURES.md)), then improved.
 - Works side by side with an installed BCU: own name, own folder, own settings (`Settings.json` next to the exe),
   no file associations, no shared files. Uninstall lists (`.bcul`) are compatible both ways.
-- `VRBU-console.exe` is the counterpart of `BCU-console.exe` (same verbs, switches and return codes).
+- `BCUR-console.exe` is the counterpart of `BCU-console.exe` (same verbs, switches and return codes).
 
 ## Credits and licences
 

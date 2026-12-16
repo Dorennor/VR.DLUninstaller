@@ -48,7 +48,7 @@ namespace VR.BulkUninstaller.Core.Services
                 .Where(command => !string.IsNullOrEmpty(command))
                 .OfType<string>();
 
-            return ["@echo off", "echo VR Bulk Uninstaller generated batch uninstall script", .. commands, "pause", "exit"];
+            return ["@echo off", "echo BCU Reforged generated batch uninstall script", .. commands, "pause", "exit"];
         }
 
         public IReadOnlyList<string> CreateStoreRemoveScript(IReadOnlyList<InstalledApp> apps)

@@ -1,7 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for VR Bulk Uninstaller (a fork): duplicate candidates scored in parallel; timing trace.
+    Modified in 2026 by Dorennor for BCU Reforged (a fork): duplicate candidates scored in parallel; timing trace.
 */
 
 using System;

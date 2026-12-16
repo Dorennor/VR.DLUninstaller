@@ -1,13 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    VRBU-console (BCU-console twin): the same verbs, switches and return codes as BCU's console app, on our core (our settings, protected
+    BCUR-console (BCU-console twin): the same verbs, switches and return codes as BCU's console app, on our core (our settings, protected
     folders and leftover rules). Shipped next to the main exe and reads the same Settings.json; never writes it.
   -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <RootNamespace>VR.BulkUninstaller.Cli</RootNamespace>
-    <AssemblyName>VRBU-console</AssemblyName>
+    <AssemblyName>BCUR-console</AssemblyName>
     <ApplicationIcon>..\VR.BulkUninstaller\Assets\AppIcon.ico</ApplicationIcon>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
