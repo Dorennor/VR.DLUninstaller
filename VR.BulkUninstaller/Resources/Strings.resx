@@ -699,4 +699,6 @@
   <data name="Leftovers_Export" xml:space="preserve"><value>Export leftovers</value></data>
   <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Text file (*.txt)|*.txt</value></data>
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>The list could not be saved: {0}</value></data>
+  <data name="Status_Certificates" xml:space="preserve"><value>Checking signatures…</value></data>
+  <data name="Status_Updates" xml:space="preserve"><value>Loading Windows updates…</value></data>
 </root>

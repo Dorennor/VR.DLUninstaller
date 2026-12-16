@@ -699,4 +699,6 @@
   <data name="Leftovers_Export" xml:space="preserve"><value>Експорт залишків</value></data>
   <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Текстовий файл (*.txt)|*.txt</value></data>
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>Не вдалося зберегти список: {0}</value></data>
+  <data name="Status_Certificates" xml:space="preserve"><value>Перевірка підписів…</value></data>
+  <data name="Status_Updates" xml:space="preserve"><value>Завантаження оновлень Windows…</value></data>
 </root>

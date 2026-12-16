@@ -498,8 +498,14 @@
             </MenuItem>
             <MenuItem Header="{helpers:Tr Menu_Selection}">
                 <MenuItem Command="{Binding CheckAllShownCommand}" Header="{helpers:Tr CheckAllShown}" />
-                <MenuItem Command="{Binding UncheckAllCommand}" Header="{helpers:Tr UncheckAll}" />
-                <MenuItem Command="{Binding InvertChecksCommand}" Header="{helpers:Tr InvertChecks}" />
+                <MenuItem
+                    Command="{Binding UncheckAllCommand}"
+                    Header="{helpers:Tr UncheckAll}"
+                    InputGestureText="Ctrl+Shift+A" />
+                <MenuItem
+                    Command="{Binding InvertChecksCommand}"
+                    Header="{helpers:Tr InvertChecks}"
+                    InputGestureText="Ctrl+I" />
             </MenuItem>
             <MenuItem
                 Header="{helpers:Tr Menu_BasicOps}"
@@ -709,6 +715,23 @@
                             Text="{Binding CheckedSizeText, Mode=OneWay}" />
                     </TextBlock>
                     <TextBlock Style="{StaticResource StatLabel}" Text="{helpers:Tr Stat_Selected}" />
+                </StackPanel>
+                <!--  BCU status bar: work still going on after the list shows.  -->
+                <StackPanel
+                    Margin="8,0,0,0"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    Visibility="{Binding HasBackgroundWork, Converter={StaticResource BoolToVisibility}}">
+                    <ui:ProgressRing
+                        Width="14"
+                        Height="14"
+                        Margin="0,0,8,0"
+                        IsIndeterminate="True" />
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="12"
+                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                        Text="{Binding BackgroundStatus}" />
                 </StackPanel>
             </StackPanel>
         </DockPanel>
@@ -1517,6 +1540,14 @@
                                 <Style BasedOn="{StaticResource ListScrollBar}" TargetType="ScrollBar" />
                             </DataGrid.Resources>
                             <DataGrid.InputBindings>
+                                <KeyBinding
+                                    Key="A"
+                                    Command="{Binding UncheckAllCommand}"
+                                    Modifiers="Control+Shift" />
+                                <KeyBinding
+                                    Key="I"
+                                    Command="{Binding InvertChecksCommand}"
+                                    Modifiers="Control" />
                                 <KeyBinding Key="Delete" Command="{Binding UninstallTargetsCommand}" />
                                 <KeyBinding
                                     Key="Delete"

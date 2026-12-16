@@ -127,7 +127,15 @@ namespace VR.BulkUninstaller.ViewModels
         /// Windows updates are still on their way (shown next to the "Updates" filter).
         /// </summary>
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(BackgroundStatus), nameof(HasBackgroundWork))]
         private bool isLoadingUpdates;
+
+        /// <summary>
+        /// Signatures are being verified after a scan (the Certificate column and the "signed" highlight fill in).
+        /// </summary>
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(BackgroundStatus), nameof(HasBackgroundWork))]
+        private bool isCheckingCertificates;
 
         [ObservableProperty]
         private bool showFilterPane;
@@ -326,7 +334,18 @@ namespace VR.BulkUninstaller.ViewModels
         private async Task LoadCertificatesAsync(int scan)
         {
             var items = this.Apps.ToList();
-            var results = await Task.Run(() => items.AsParallel().Select(item => (item, info: AppCertificates.Read(item.App))).ToList());
+            List<(AppItemViewModel item, CertificateInfo? info)> results;
+            this.IsCheckingCertificates = true;
+
+            try
+            {
+                results = await Task.Run(() => items.AsParallel().Select(item => (item, info: AppCertificates.Read(item.App))).ToList());
+            }
+            finally
+            {
+                if (scan == this.scanNumber)
+                    this.IsCheckingCertificates = false;
+            }
 
             if (scan != this.scanNumber)
                 return;

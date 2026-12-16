@@ -107,7 +107,7 @@ Order of work: UI + base first (everything below except real uninstall tests), t
       Dropped: it is BCU's own server. Can come back if the user wants.
 
 ### 2.7 Status bar
-- [x] Total shown / total size; [x] checked count + size. [ ] Status text of background work (startup refresh, certs).
+- [x] Total shown / total size; [x] checked count + size. [x] Status text of background work (signature check, Windows updates) next to the stats.
 
 ## 3. Context menu on an app (and the same actions in the main menu "Basic / Advanced operations")
 
@@ -208,7 +208,7 @@ Advanced operations:
   [x] Export to a batch uninstall script (.bat: quiet command if possible, else loud), [x] Create PowerShell remove
   script for Store apps (.ps1), [x] Exit (Alt+F4).
 - View: [x] Show toolbar (header toolbar, always shown; adapts to width), [x] panes (our filter/details panes = BCU settings sidebar), [-] status bar toggle,
-  [ ] Show treemap, [ ] Show color legend, [x] theme ("Use system theme" → our Appearance), [ ] Auto-resize columns,
+  [ ] Show treemap, [x] Show color legend (sidebar HIGHLIGHT dots), [x] theme ("Use system theme" → our Appearance), [x] Auto-resize columns,
   [x] Search (Ctrl+F / F3).
 - Quick filters: see 2.4.
 - Basic operations / Advanced operations: see section 3.
@@ -250,7 +250,7 @@ Advanced operations:
 - [x] F5 reload; [x] Ctrl+F search; [x] F3 search; [x] Ctrl+O open uninstall list; [x] Alt+F4 exit (Windows does it);
   [x] Del uninstall; [x] Shift+Del quiet uninstall; [x] Ctrl+Shift+Del uninstall manually; [x] Ctrl+C copy full info;
   [x] Alt+Enter properties; [x] Ctrl+B registry backup; [x] Ctrl+R open in Regedit; [x] Ctrl+P settings;
-  ours: [x] Space toggle check (all selected rows), [ ] Ctrl+A / Ctrl+Shift+A / Ctrl+I select all/none/invert, [x] Esc clears search.
+  ours: [x] Space toggle check (all selected rows), [x] Ctrl+A select all rows (then Space checks them) / Ctrl+Shift+A uncheck all / Ctrl+I invert checks (list focused), [x] Esc clears search.
 
 ## 10. Import / export formats
 - [x] Export selected apps: BCU XML (ApplicationEntrySerializer) — same format so BCU can read it; ours also JSON.
