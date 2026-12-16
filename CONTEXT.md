@@ -5,6 +5,12 @@ Repo: private `Dorennor/VR.BulkUninstaller` (pushed). Name "Bulk Uninstaller" is
 
 ## Current status and next steps (paused 2026-12-16, resume here)
 
+2026-12-17 (later): menus, context menu, Properties window, new details pane, search options + Quick filters done
+(see BCU-FEATURES.md ticks). Next: .bcul uninstall lists, toolbar, File exports, Tools, Help.
+DECIDED: the app stays requireAdministrator. Running unelevated was tried: BCU helpers (OculusHelper, SteamHelper,
+...) need elevation and the scan hangs on an error dialog. Side effect: G HUB tilt-wheel does not reach elevated
+windows (verified on Games Progress Tracker), so the list has a wide horizontal scroll bar with arrow buttons instead.
+
 Parity checklist: BCU-FEATURES.md (work from it; user wants 1:1 BCU then more).
 Done (see PLAN.md checkboxes): WPF app on the BCU core; scan speed-up (≈5.4 s); Settings window; graphite design approved by the user ("норм UI вийшов", more polish
 later); icons, column chooser, persisted layout/sort; search bar above the list; filters incl. size range slider and date
