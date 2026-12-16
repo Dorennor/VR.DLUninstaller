@@ -19,6 +19,17 @@ namespace VR.BulkUninstaller.Views
 
         public string InputText => this.InputBox.Text;
 
+        /// <summary>
+        /// The third button (e.g. "Don't save") closed the dialog.
+        /// </summary>
+        public bool ChoseAlternative { get; private set; }
+
+        public void SetAlternative(string text)
+        {
+            this.AlternativeButton.Content = text;
+            this.AlternativeButton.Visibility = Visibility.Visible;
+        }
+
         public void SetIcon(SymbolRegular symbol, string brushKey)
         {
             this.StatusIcon.Symbol = symbol;
@@ -70,6 +81,12 @@ namespace VR.BulkUninstaller.Views
         private void OnOk(object sender, RoutedEventArgs e)
         {
             this.DialogResult = true;
+        }
+
+        private void OnAlternative(object sender, RoutedEventArgs e)
+        {
+            this.ChoseAlternative = true;
+            this.DialogResult = false;
         }
 
         private void OnCancel(object sender, RoutedEventArgs e)

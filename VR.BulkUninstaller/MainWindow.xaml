@@ -39,6 +39,14 @@
             Key="P"
             Command="{Binding OpenSettingsCommand}"
             Modifiers="Control" />
+        <KeyBinding
+            Key="O"
+            Command="{Binding OpenListCommand}"
+            Modifiers="Control" />
+        <KeyBinding
+            Key="S"
+            Command="{Binding SaveListCommand}"
+            Modifiers="Control" />
     </ui:FluentWindow.InputBindings>
 
     <ui:FluentWindow.Resources>
@@ -273,6 +281,23 @@
                     <CollectionContainer Collection="{StaticResource BasicOperationItems}" />
                     <Separator />
                     <CollectionContainer Collection="{StaticResource AdvancedOperationItems}" />
+                    <Separator Visibility="{Binding IsListActive, Converter={StaticResource BoolToVisibility}}" />
+                    <MenuItem
+                        Command="{Binding IncludeInListCommand}"
+                        Header="{helpers:Tr List_Include}"
+                        Visibility="{Binding IsListActive, Converter={StaticResource BoolToVisibility}}">
+                        <MenuItem.Icon>
+                            <ui:SymbolIcon Symbol="AddCircle24" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem
+                        Command="{Binding ExcludeFromListCommand}"
+                        Header="{helpers:Tr List_Exclude}"
+                        Visibility="{Binding IsListActive, Converter={StaticResource BoolToVisibility}}">
+                        <MenuItem.Icon>
+                            <ui:SymbolIcon Symbol="SubtractCircle24" />
+                        </MenuItem.Icon>
+                    </MenuItem>
                 </CompositeCollection>
             </ContextMenu.ItemsSource>
         </ContextMenu>
@@ -320,6 +345,35 @@
                         <ui:SymbolIcon Symbol="ArrowClockwise24" />
                     </MenuItem.Icon>
                 </MenuItem>
+                <Separator />
+                <MenuItem
+                    Command="{Binding OpenListCommand}"
+                    Header="{helpers:Tr List_Open}"
+                    InputGestureText="Ctrl+O">
+                    <MenuItem.Icon>
+                        <ui:SymbolIcon Symbol="FolderOpen24" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem
+                    Command="{Binding SaveListCommand}"
+                    Header="{helpers:Tr List_Save}"
+                    InputGestureText="Ctrl+S"
+                    IsEnabled="{Binding IsListActive}">
+                    <MenuItem.Icon>
+                        <ui:SymbolIcon Symbol="Save24" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem
+                    Command="{Binding SaveListAsCommand}"
+                    Header="{helpers:Tr List_SaveAs}"
+                    IsEnabled="{Binding IsListActive}" />
+                <MenuItem
+                    Command="{Binding StartAdvancedFilteringCommand}"
+                    Header="{helpers:Tr List_FromFilters}" />
+                <MenuItem
+                    Command="{Binding CloseListCommand}"
+                    Header="{helpers:Tr List_Close}"
+                    IsEnabled="{Binding IsListActive}" />
                 <Separator />
                 <MenuItem
                     Click="OnExitClick"
@@ -573,7 +627,226 @@
                 Padding="10,2,10,12"
                 Style="{StaticResource PaneCard}"
                 Visibility="{Binding ShowFilterPane, Converter={StaticResource BoolToVisibility}}">
-                <ScrollViewer Padding="0,0,14,0" VerticalScrollBarVisibility="Auto">
+                <Grid>
+                <!--  Uninstall list editor (BCU advanced filtering): replaces the filters while a list is open.  -->
+                <DockPanel Visibility="{Binding IsListActive, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel DockPanel.Dock="Top">
+                        <DockPanel Margin="0,8,0,0">
+                            <Button
+                                Padding="6,4"
+                                Command="{Binding CloseListCommand}"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource FlatButton}"
+                                ToolTip="{helpers:Tr List_Close_Tip}">
+                                <ui:SymbolIcon FontSize="14" Symbol="Dismiss24" />
+                            </Button>
+                            <TextBlock
+                                Margin="6,6,0,0"
+                                Style="{StaticResource PaneHeader}"
+                                Text="{helpers:Tr List_Header}" />
+                        </DockPanel>
+                        <StackPanel Margin="6,2,0,8" Orientation="Horizontal">
+                            <ui:SymbolIcon
+                                Margin="0,0,6,0"
+                                FontSize="14"
+                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                Symbol="DocumentBulletList24" />
+                            <TextBlock
+                                MaxWidth="220"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                Text="{Binding ActiveList.FileName}"
+                                TextTrimming="CharacterEllipsis"
+                                ToolTip="{Binding ActiveList.FilePath}" />
+                            <TextBlock
+                                Margin="6,0,0,0"
+                                Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                Text="●"
+                                ToolTip="{helpers:Tr List_Unsaved_Tip}"
+                                Visibility="{Binding ActiveList.IsDirty, Converter={StaticResource BoolToVisibility}}" />
+                        </StackPanel>
+                        <WrapPanel Margin="2,0,0,6">
+                            <Button
+                                Margin="0,0,4,4"
+                                Command="{Binding OpenListCommand}"
+                                Style="{StaticResource FlatButton}"
+                                ToolTip="{helpers:Tr List_Open}">
+                                <ui:SymbolIcon FontSize="16" Symbol="FolderOpen24" />
+                            </Button>
+                            <Button
+                                Margin="0,0,4,4"
+                                Command="{Binding SaveListCommand}"
+                                Style="{StaticResource FlatButton}"
+                                ToolTip="{helpers:Tr List_Save}">
+                                <ui:SymbolIcon FontSize="16" Symbol="Save24" />
+                            </Button>
+                            <Button
+                                Margin="0,0,4,4"
+                                Command="{Binding SaveListAsCommand}"
+                                Style="{StaticResource FlatButton}"
+                                ToolTip="{helpers:Tr List_SaveAs}">
+                                <ui:SymbolIcon FontSize="16" Symbol="SaveEdit24" />
+                            </Button>
+                            <Button
+                                x:Name="ListMoreButton"
+                                Margin="0,0,4,4"
+                                Click="OnListMoreClick"
+                                Style="{StaticResource FlatButton}"
+                                ToolTip="{helpers:Tr List_More_Tip}">
+                                <ui:SymbolIcon FontSize="16" Symbol="MoreHorizontal24" />
+                                <Button.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Command="{Binding SaveListAsDefaultCommand}" Header="{helpers:Tr List_SaveDefault}" />
+                                        <MenuItem
+                                            Command="{Binding DeleteDefaultListCommand}"
+                                            Header="{helpers:Tr List_DeleteDefault}"
+                                            IsEnabled="{Binding HasDefaultList}" />
+                                        <Separator />
+                                        <MenuItem
+                                            Command="{Binding IncludeInListCommand}"
+                                            Header="{helpers:Tr List_AddSelected}"
+                                            IsEnabled="{Binding HasTargets}" />
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                            </Button>
+                        </WrapPanel>
+                        <TextBlock
+                            Margin="6,0,0,10"
+                            FontSize="12"
+                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                            Text="{helpers:Tr List_Hint}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Button
+                        Margin="2,8,0,0"
+                        HorizontalAlignment="Stretch"
+                        Command="{Binding ActiveList.AddFilterCommand}"
+                        DockPanel.Dock="Bottom"
+                        Style="{StaticResource FlatButton}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon
+                                Margin="0,0,6,0"
+                                FontSize="14"
+                                Symbol="Add24" />
+                            <TextBlock Text="{helpers:Tr List_AddFilter}" />
+                        </StackPanel>
+                    </Button>
+                    <ScrollViewer Padding="0,0,14,0" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock
+                                Margin="6,4,0,0"
+                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                Text="{helpers:Tr List_Empty}"
+                                TextWrapping="Wrap"
+                                Visibility="{Binding ActiveList.IsEmpty, Converter={StaticResource BoolToVisibility}}" />
+                            <ItemsControl ItemsSource="{Binding ActiveList.Filters}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type vm:ListFilterViewModel}">
+                                        <Border
+                                            Margin="0,0,0,8"
+                                            Padding="8,6,6,8"
+                                            Background="{DynamicResource SurfaceRaisedBrush}"
+                                            BorderBrush="{DynamicResource SurfaceBorderBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="6">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <CheckBox
+                                                        MinWidth="0"
+                                                        Margin="0,0,2,0"
+                                                        IsChecked="{Binding Enabled}"
+                                                        ToolTip="{helpers:Tr List_Enabled_Tip}" />
+                                                    <Button
+                                                        Padding="6,4"
+                                                        Command="{Binding DataContext.ActiveList.RemoveFilterCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                        CommandParameter="{Binding}"
+                                                        DockPanel.Dock="Right"
+                                                        Style="{StaticResource FlatButton}"
+                                                        ToolTip="{helpers:Tr List_RemoveFilter}">
+                                                        <ui:SymbolIcon FontSize="12" Symbol="Delete24" />
+                                                    </Button>
+                                                    <TextBox
+                                                        VerticalAlignment="Center"
+                                                        FontWeight="SemiBold"
+                                                        Style="{StaticResource BareTextBox}"
+                                                        Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+                                                </DockPanel>
+                                                <StackPanel Margin="0,6,0,4" Orientation="Horizontal">
+                                                    <RadioButton
+                                                        Content="{helpers:Tr List_IncludeShort}"
+                                                        IsChecked="{Binding IsInclude}"
+                                                        Style="{StaticResource ChipRadio}" />
+                                                    <RadioButton
+                                                        Content="{helpers:Tr List_ExcludeShort}"
+                                                        IsChecked="{Binding Exclude}"
+                                                        Style="{StaticResource ChipRadio}" />
+                                                </StackPanel>
+                                                <ItemsControl ItemsSource="{Binding Conditions}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate DataType="{x:Type vm:ListConditionViewModel}">
+                                                            <Border
+                                                                Margin="0,4,0,0"
+                                                                Padding="0,6,0,0"
+                                                                BorderBrush="{DynamicResource SurfaceBorderBrush}"
+                                                                BorderThickness="0,1,0,0">
+                                                                <StackPanel>
+                                                                    <DockPanel>
+                                                                        <Button
+                                                                            Padding="6,4"
+                                                                            Command="{Binding DataContext.RemoveConditionCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                                            CommandParameter="{Binding}"
+                                                                            DockPanel.Dock="Right"
+                                                                            Style="{StaticResource FlatButton}"
+                                                                            ToolTip="{helpers:Tr List_RemoveCondition}">
+                                                                            <ui:SymbolIcon FontSize="12" Symbol="Dismiss24" />
+                                                                        </Button>
+                                                                        <ComboBox
+                                                                            DisplayMemberPath="Label"
+                                                                            ItemsSource="{Binding Options.Targets}"
+                                                                            SelectedItem="{Binding Target}" />
+                                                                    </DockPanel>
+                                                                    <ComboBox
+                                                                        Margin="0,4,0,0"
+                                                                        DisplayMemberPath="Label"
+                                                                        ItemsSource="{Binding Options.Comparisons}"
+                                                                        SelectedItem="{Binding Comparison}" />
+                                                                    <ComboBox
+                                                                        Margin="0,4,0,0"
+                                                                        IsEditable="True"
+                                                                        ItemsSource="{Binding Choices}"
+                                                                        Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" />
+                                                                    <CheckBox
+                                                                        Margin="0,4,0,0"
+                                                                        Content="{helpers:Tr List_InvertCondition}"
+                                                                        IsChecked="{Binding Invert}"
+                                                                        ToolTip="{helpers:Tr List_InvertCondition_Tip}" />
+                                                                </StackPanel>
+                                                            </Border>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                                <Button
+                                                    Margin="0,6,0,0"
+                                                    Padding="8,3"
+                                                    Command="{Binding AddConditionCommand}"
+                                                    FontSize="12"
+                                                    Style="{StaticResource FlatButton}">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <ui:SymbolIcon
+                                                            Margin="0,0,4,0"
+                                                            FontSize="12"
+                                                            Symbol="Add24" />
+                                                        <TextBlock Text="{helpers:Tr List_AddCondition}" />
+                                                    </StackPanel>
+                                                </Button>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+                <ScrollViewer Padding="0,0,14,0" VerticalScrollBarVisibility="Auto" Visibility="{Binding IsListActive, Converter={StaticResource InverseBoolToVisibility}}">
                     <StackPanel>
                         <DockPanel>
                             <Button
@@ -720,8 +993,23 @@
                             Content="{helpers:Tr Filter_HideMicrosoft}"
                             IsChecked="{Binding HideMicrosoft}"
                             Style="{StaticResource FilterRow}" />
+                        <Button
+                            Margin="2,16,0,0"
+                            HorizontalAlignment="Stretch"
+                            Command="{Binding StartAdvancedFilteringCommand}"
+                            Style="{StaticResource FlatButton}"
+                            ToolTip="{helpers:Tr List_FromFilters_Tip}">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon
+                                    Margin="0,0,6,0"
+                                    FontSize="14"
+                                    Symbol="DocumentBulletList24" />
+                                <TextBlock Text="{helpers:Tr List_AdvancedFiltering}" />
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
                 </ScrollViewer>
+                </Grid>
             </Border>
             <GridSplitter
                 Grid.Column="1"

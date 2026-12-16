@@ -428,4 +428,46 @@
   <data name="Filter_Tweaks" xml:space="preserve"><value>Твіки</value></data>
   <data name="Filter_Invalid" xml:space="preserve"><value>Відсутній деінсталятор</value></data>
   <data name="Filter_HideMicrosoft" xml:space="preserve"><value>Сховати програми Microsoft</value></data>
+  <data name="DontSave" xml:space="preserve"><value>Не зберігати</value></data>
+  <data name="Delete" xml:space="preserve"><value>Видалити</value></data>
+  <data name="List_Header" xml:space="preserve"><value>СПИСОК ВИДАЛЕННЯ</value></data>
+  <data name="List_Unsaved" xml:space="preserve"><value>Незбережений список</value></data>
+  <data name="List_Unsaved_Tip" xml:space="preserve"><value>Незбережені зміни</value></data>
+  <data name="List_Open" xml:space="preserve"><value>Відкрити список видалення…</value></data>
+  <data name="List_Save" xml:space="preserve"><value>Зберегти список</value></data>
+  <data name="List_SaveAs" xml:space="preserve"><value>Зберегти список як…</value></data>
+  <data name="List_SaveDefault" xml:space="preserve"><value>Зберегти як список за замовчуванням</value></data>
+  <data name="List_DeleteDefault" xml:space="preserve"><value>Видалити список за замовчуванням</value></data>
+  <data name="List_AddSelected" xml:space="preserve"><value>Додати вибрані програми як фільтри</value></data>
+  <data name="List_More_Tip" xml:space="preserve"><value>Більше</value></data>
+  <data name="List_Close" xml:space="preserve"><value>Закрити список (повернутися до фільтрів)</value></data>
+  <data name="List_Close_Tip" xml:space="preserve"><value>Закрити список і повернутися до звичайних фільтрів</value></data>
+  <data name="List_FromFilters" xml:space="preserve"><value>Розширена фільтрація (список з поточних фільтрів)</value></data>
+  <data name="List_FromFilters_Tip" xml:space="preserve"><value>Перетворити поточні фільтри й пошук на список видалення, який можна редагувати й зберегти</value></data>
+  <data name="List_AdvancedFiltering" xml:space="preserve"><value>Розширена фільтрація…</value></data>
+  <data name="List_Hint" xml:space="preserve"><value>Програма показується, коли до неї підходить фільтр «Включити» і не підходить жоден «Виключити». Фільтр підходить, коли виконуються всі його умови. Списки сумісні з БЦУ (.bcul).</value></data>
+  <data name="List_Empty" xml:space="preserve"><value>Фільтрів ще немає: додайте внизу або правий клік на програмах → Включити до списку.</value></data>
+  <data name="List_AddFilter" xml:space="preserve"><value>Додати фільтр</value></data>
+  <data name="List_NewFilter" xml:space="preserve"><value>Новий фільтр</value></data>
+  <data name="List_AddCondition" xml:space="preserve"><value>Умова</value></data>
+  <data name="List_RemoveFilter" xml:space="preserve"><value>Видалити фільтр</value></data>
+  <data name="List_RemoveCondition" xml:space="preserve"><value>Видалити умову</value></data>
+  <data name="List_Enabled_Tip" xml:space="preserve"><value>Фільтр увімкнено</value></data>
+  <data name="List_IncludeShort" xml:space="preserve"><value>Включити</value></data>
+  <data name="List_ExcludeShort" xml:space="preserve"><value>Виключити</value></data>
+  <data name="List_InvertCondition" xml:space="preserve"><value>Інвертувати</value></data>
+  <data name="List_InvertCondition_Tip" xml:space="preserve"><value>Підходять програми, які НЕ відповідають цій умові</value></data>
+  <data name="List_Include" xml:space="preserve"><value>Включити до списку</value></data>
+  <data name="List_Exclude" xml:space="preserve"><value>Виключити зі списку</value></data>
+  <data name="List_FileFilter" xml:space="preserve"><value>Списки видалення (*.bcul)|*.bcul|Усі файли (*.*)|*.*</value></data>
+  <data name="List_OpenTitle" xml:space="preserve"><value>Відкрити список видалення</value></data>
+  <data name="List_SaveAsTitle" xml:space="preserve"><value>Зберегти список видалення</value></data>
+  <data name="List_SaveTitle" xml:space="preserve"><value>Незбережений список видалення</value></data>
+  <data name="List_SaveQuestion" xml:space="preserve"><value>Зберегти зміни в «{0}»?</value></data>
+  <data name="List_OpenError" xml:space="preserve"><value>Не вдалося відкрити список видалення</value></data>
+  <data name="List_SaveError" xml:space="preserve"><value>Не вдалося зберегти список видалення</value></data>
+  <data name="List_DeleteDefaultTitle" xml:space="preserve"><value>Видалити список за замовчуванням</value></data>
+  <data name="List_DeleteDefaultQuestion" xml:space="preserve"><value>Видалити список видалення за замовчуванням? Він більше не завантажуватиметься при запуску.</value></data>
+  <data name="Set_AutoLoadList" xml:space="preserve"><value>Завантажувати список видалення за замовчуванням при запуску</value></data>
+  <data name="Set_AutoLoadList_Desc" xml:space="preserve"><value>Відкриває Default.bcul (збережений через «Зберегти як список за замовчуванням») під час запуску.</value></data>
 </root>

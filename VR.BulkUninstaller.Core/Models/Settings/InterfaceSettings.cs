@@ -10,5 +10,10 @@ namespace VR.BulkUninstaller.Core.Models.Settings
         public DoubleClickAction DoubleClick { get; set; } = DoubleClickAction.ShowDetails;
 
         public DetailsView DetailsView { get; set; } = DetailsView.SlideOver;
+
+        /// <summary>
+        /// Open Default.bcul at start when it exists (BCU "Automatically load the default uninstall list").
+        /// </summary>
+        public bool AutoLoadDefaultList { get; set; }
     }
 }

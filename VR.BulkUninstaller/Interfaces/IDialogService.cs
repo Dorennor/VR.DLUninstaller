@@ -1,3 +1,5 @@
+using VR.BulkUninstaller.Models;
+
 namespace VR.BulkUninstaller.Interfaces
 {
     /// <summary>
@@ -23,5 +25,15 @@ namespace VR.BulkUninstaller.Interfaces
         /// Save-file dialog; null when cancelled.
         /// </summary>
         string? PickSaveFile(string title, string fileName, string filter);
+
+        /// <summary>
+        /// Open-file dialog; null when cancelled.
+        /// </summary>
+        string? PickOpenFile(string title, string filter, string initialDirectory = "");
+
+        /// <summary>
+        /// Save / Don't save / Cancel question about unsaved changes.
+        /// </summary>
+        SaveChoice AskSave(string title, string message);
     }
 }

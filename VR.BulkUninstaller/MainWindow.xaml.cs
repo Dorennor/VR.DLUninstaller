@@ -57,6 +57,7 @@ namespace VR.BulkUninstaller
         {
             this.Loaded -= this.OnLoaded;
             this.ApplyTheme();
+            this.viewModel.LoadStartupList(Environment.GetCommandLineArgs().Skip(1));
             await this.viewModel.ReloadCommand.ExecuteAsync(null);
         }
 
@@ -68,6 +69,13 @@ namespace VR.BulkUninstaller
 
         private void OnClosing(object? sender, CancelEventArgs e)
         {
+            if (!this.viewModel.ConfirmLeaveList())
+            {
+                e.Cancel = true;
+
+                return;
+            }
+
             var settings = this.viewModel.Settings;
             this.StorePaneWidths();
             settings.Columns = ColumnLayout.Capture(this.AppGrid);
@@ -123,6 +131,14 @@ namespace VR.BulkUninstaller
         {
             this.viewModel.SearchText = string.Empty;
             this.SearchBox.Focus();
+        }
+
+        private void OnListMoreClick(object sender, RoutedEventArgs e)
+        {
+            var menu = this.ListMoreButton.ContextMenu;
+            menu.PlacementTarget = this.ListMoreButton;
+            menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+            menu.IsOpen = true;
         }
 
         private void OnSearchOptionsClick(object sender, RoutedEventArgs e)

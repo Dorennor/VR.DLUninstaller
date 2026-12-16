@@ -90,7 +90,7 @@ Order of work: UI + base first (everything below except real uninstall tests), t
       Only started automatically, Only web browsers, View Tweaks, View Unregistered, View Updates, View Invalid,
       View Windows Features, View Windows Store Apps (each sets the sidebar switches + a search).
 - [x] ours: size range, install date range, source chips.
-- [ ] Advanced filtering = Uninstall lists (`.bcul`): list of named filters, each include/exclude with several
+- [x] Advanced filtering = Uninstall lists (2026-12-17: BCU UninstallList used directly, files interchangeable; editor in the filter pane; File menu Open/Save/Save as/From filters/Close, Ctrl+O / Ctrl+S, title shows file + *, ask to save on open/close/exit, command-line .bcul, setting auto-load Default.bcul; ours: the search box still narrows a list) (`.bcul`): list of named filters, each include/exclude with several
       conditions (text, comparison, property, invert); Open..., Save as..., Save as default, Delete default,
       "Add selected applications as filters", context menu Include / Exclude for selected apps. Replaces the sidebar
       while active. Used by BCU-console too.
@@ -201,7 +201,7 @@ Advanced operations:
 - [x] Menu bar exists (2026-12-17): File (Reload, Exit), View (panes, Search, Auto-resize columns), Selection (check all,
       uncheck all, invert), Basic / Advanced operations (same items as the context menu), Tools (Settings). Items below
       get added as their features land.
-- File: [x] Reload (F5), [ ] Open uninstall list (Ctrl+O), [ ] Export data of selected (XML; ours also JSON/CSV),
+- File: [x] Reload (F5), [x] Open uninstall list (Ctrl+O), [ ] Export data of selected (XML; ours also JSON/CSV),
   [ ] Export to a batch uninstall script (.bat: quiet command if possible, else loud), [ ] Create PowerShell remove
   script for Store apps (.ps1), [x] Exit (Alt+F4).
 - View: [ ] Show toolbar, [x] panes (our filter/details panes = BCU settings sidebar), [-] status bar toggle,

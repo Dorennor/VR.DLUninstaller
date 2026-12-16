@@ -52,6 +52,7 @@ namespace VR.BulkUninstaller
             services.AddSingleton<IAppActions, AppActions>();
             services.AddSingleton<IAppPropertiesReader, AppPropertiesReader>();
             services.AddSingleton<IPropertiesDialogService, PropertiesDialogService>();
+            services.AddSingleton<IUninstallListService, UninstallListService>();
             services.AddTransient<PropertiesViewModel>();
             services.AddSingleton<IFileTimes, FileTimes>();
             services.AddSingleton<IInstallDateResolver, InstallDateResolver>();

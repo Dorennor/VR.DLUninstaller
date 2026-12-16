@@ -30,6 +30,12 @@
             DockPanel.Dock="Bottom">
             <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
                 <Button
+                    x:Name="AlternativeButton"
+                    Margin="0,0,8,0"
+                    Click="OnAlternative"
+                    Style="{StaticResource FlatButton}"
+                    Visibility="Collapsed" />
+                <Button
                     x:Name="CancelButton"
                     Margin="0,0,8,0"
                     Click="OnCancel"

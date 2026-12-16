@@ -4,6 +4,7 @@ using Microsoft.Win32;
 
 using VR.BulkUninstaller.Helpers;
 using VR.BulkUninstaller.Interfaces;
+using VR.BulkUninstaller.Models;
 using VR.BulkUninstaller.Views;
 
 using Wpf.Ui.Controls;
@@ -70,6 +71,38 @@ namespace VR.BulkUninstaller.Services
                 return null;
 
             return dialog.FileName;
+        }
+
+        public string? PickOpenFile(string title, string filter, string initialDirectory = "")
+        {
+            var dialog = new OpenFileDialog
+            {
+                Title = title,
+                Filter = filter,
+                CheckFileExists = true,
+                InitialDirectory = initialDirectory,
+            };
+
+            if (dialog.ShowDialog(Application.Current.MainWindow) != true)
+                return null;
+
+            return dialog.FileName;
+        }
+
+        public SaveChoice AskSave(string title, string message)
+        {
+            var window = Create(title, message);
+            window.SetButtons(Loc.Get("Save"), true);
+            window.SetAlternative(Loc.Get("DontSave"));
+            window.SetIcon(SymbolRegular.Save24, "AccentTextFillColorPrimaryBrush");
+
+            if (window.ShowDialog() == true)
+                return SaveChoice.Save;
+
+            if (window.ChoseAlternative)
+                return SaveChoice.Discard;
+
+            return SaveChoice.Cancel;
         }
 
         private static PromptWindow Create(string title, string message)

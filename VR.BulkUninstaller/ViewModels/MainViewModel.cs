@@ -26,6 +26,7 @@ namespace VR.BulkUninstaller.ViewModels
         private readonly IAppActions appActions;
         private readonly IDialogService dialogService;
         private readonly IPropertiesDialogService propertiesDialogService;
+        private readonly IUninstallListService listService;
         private readonly TimeProvider timeProvider;
         private bool isRestoringFilters;
         private int scanNumber;
@@ -140,6 +141,7 @@ namespace VR.BulkUninstaller.ViewModels
             IAppActions appActions,
             IDialogService dialogService,
             IPropertiesDialogService propertiesDialogService,
+            IUninstallListService listService,
             TimeProvider timeProvider)
         {
             this.appCatalog = appCatalog;
@@ -151,6 +153,7 @@ namespace VR.BulkUninstaller.ViewModels
             this.appActions = appActions;
             this.dialogService = dialogService;
             this.propertiesDialogService = propertiesDialogService;
+            this.listService = listService;
             this.timeProvider = timeProvider;
 
             this.AppsView = CollectionViewSource.GetDefaultView(this.Apps);
@@ -168,8 +171,6 @@ namespace VR.BulkUninstaller.ViewModels
             this.RestoreFromSettings();
             this.UpdateSizeRangeText();
         }
-
-        public string ApplicationTitle => "Bulk Uninstaller";
 
         public double SizeSliderMaximum => SizeScale.MaxPosition;
 
@@ -736,6 +737,9 @@ namespace VR.BulkUninstaller.ViewModels
                 return false;
 
             var today = this.timeProvider.GetLocalNow().Date;
+
+            if (this.listMatcher is { } matchesList)
+                return matchesList(app.App) && this.currentSearch.Matches(app.App);
 
             return AppFilter.Matches(app.App, this.Settings.Filters, this.currentSearch, today);
         }
