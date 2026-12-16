@@ -72,8 +72,8 @@ Order of work: UI + base first (everything below except real uninstall tests), t
       folder / web page / Run only when known).
 
 ### 2.2a Toolbar (BCU toolStrip, in this order)
-- [ ] Reload uninstallers | Select all, Deselect all, Invert selection | Uninstall by window/directory/file (target) |
-      Uninstall, Uninstall quietly, Modify | Properties | Settings, Help.
+- [x] Reload uninstallers | Select all, Deselect all, Invert selection | Uninstall by window/directory/file (target) |
+      Uninstall, Uninstall quietly, Modify | Properties | Settings, Help. (ours: header toolbar; select buttons sit above the list)
 
 ### 2.3 Colors / highlighting (BCU legend; setting "Highlight special uninstallers", "Highlight missing",
 "Highlight certified", color-blind palette)
