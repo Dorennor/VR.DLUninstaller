@@ -7,7 +7,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <UseWPF>true</UseWPF>
     <RootNamespace>VR.BulkUninstaller</RootNamespace>
-    <AssemblyName>Bulk Uninstaller</AssemblyName>
+    <AssemblyName>Bulk Crap Uninstaller</AssemblyName>
     <!--
       Always self-contained win-x64: the BCU helper exes copied next to ours are self-contained too and share these runtime files.
       Not single-file: BCU looks for its helpers in the folder of UninstallTools.dll.

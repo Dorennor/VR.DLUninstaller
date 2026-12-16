@@ -192,7 +192,7 @@ Advanced operations:
       install folder; can select a folder with many apps) → uninstall quietly.
 - [x] Uninstall from directory... (pick a folder → find its uninstaller or registered apps there → offer to run them).
 - [x] Clean up "Program Files" folders (BCU ProgramFilesOrphans: folders in Program Files with no app → leftover window).
-- [-] Uninstall BCUninstaller (self) — ours: "Uninstall Bulk Uninstaller" in Help menu runs our Inno uninstaller.
+- [-] Uninstall BCUninstaller (self) — ours: "Uninstall Bulk Crap Uninstaller" in Help menu runs our Inno uninstaller.
 
 ## 5. Properties window (BCU PropertiesWindow)
 - [x] Tabs: Overview (all entry properties, localized names), Uninstaller information, Registry (all values of the

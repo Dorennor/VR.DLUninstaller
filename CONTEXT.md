@@ -1,7 +1,7 @@
 # VR.BulkUninstaller — context
 
 Own bulk uninstaller on .NET WPF + WPF UI, built on the core of Bulk Crap Uninstaller (БЦУ = BCU).
-Repo: private `Dorennor/VR.BulkUninstaller` (pushed). Name "Bulk Uninstaller" is a working title.
+Repo: private `Dorennor/VR.BulkUninstaller` (pushed). App name "Bulk Crap Uninstaller" (as the original, user decision 2026-12-16); projects/repo keep VR.BulkUninstaller.
 
 ## Current status and next steps (paused 2026-12-16, resume here)
 
@@ -59,7 +59,7 @@ Plan with stages and checkboxes: PLAN.md. Root cause analysis + alternatives: AN
   `build/bcu/win-x64` + BCU's packages (System.Management 8.0.0, TaskScheduler 2.12.2) so they land in our deps.json.
   `BcuAppCatalog` wraps `ApplicationUninstallerFactory`; `InstallDateResolver` fixes problem 7 (rejects future/pre-1995 dates
   and guessed YYYYDDMM registry values → file times).
-- `VR.BulkUninstaller` — WPF + WPF-UI app, exe "Bulk Uninstaller.exe", always self-contained win-x64, NOT single-file
+- `VR.BulkUninstaller` — WPF + WPF-UI app, exe "Bulk Crap Uninstaller.exe", always self-contained win-x64, NOT single-file
   (BCU finds helper exes next to UninstallTools.dll). After build/publish the whole `build/bcu/win-x64` is copied next to it.
   Release manifest = requireAdministrator; Debug runs as invoker for UI work.
 - `VR.BulkUninstaller.Tests` — NUnit.

@@ -27,6 +27,7 @@ namespace VR.BulkUninstaller
             this.AppGrid.ContextMenuOpening += this.OnListContextMenuOpening;
             this.AppGrid.MouseDoubleClick += this.OnListDoubleClick;
             this.AppGrid.PreviewTextInput += this.OnListTextInput;
+            this.AttachCheckInteraction();
             this.MainMenu.AddHandler(MenuItem.ClickEvent, new RoutedEventHandler(this.OnOperationItemClick));
             this.PreviewMouseDown += this.OnWindowPreviewMouseDown;
             this.PreviewKeyDown += this.OnWindowPreviewKeyDown;

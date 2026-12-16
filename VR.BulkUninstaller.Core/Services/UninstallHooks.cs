@@ -25,7 +25,7 @@ namespace VR.BulkUninstaller.Core.Services
                     return "System Restore is turned off";
 
                 // -1: Windows' own rule (at most one restore point per 24 h) — the system setting is not changed.
-                var description = string.Create(CultureInfo.InvariantCulture, $"Bulk Uninstaller: removing {appCount} apps");
+                var description = string.Create(CultureInfo.InvariantCulture, $"Bulk Crap Uninstaller: removing {appCount} apps");
                 var status = SysRestore.StartRestore(description, out var id, -1);
                 if (status < 0)
                     return "Windows could not create a restore point";

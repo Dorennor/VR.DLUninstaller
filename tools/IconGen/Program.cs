@@ -1,4 +1,4 @@
-// Renders the Bulk Uninstaller icon (BCU's octagon sign with a B, redone as a filled blue octagon with a white B)
+// Renders the Bulk Crap Uninstaller icon (BCU's octagon sign with a B, redone as a filled blue octagon with a white B)
 // with WPF and writes a multi-size .ico (PNG frames) plus a 256 px preview PNG.
 // Usage: dotnet run -- <out.ico> <preview.png> [title.png]
 using System.Globalization;
