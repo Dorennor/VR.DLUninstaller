@@ -41,7 +41,18 @@
                 BorderThickness="1"
                 CornerRadius="6">
                 <DockPanel>
-                    <!--  Confirm step only: untick to leave an app out (BCU confirmation list).  -->
+                    <!--  Confirm step: drag handle to change the order.  -->
+                    <ui:SymbolIcon
+                        Margin="0,0,6,0"
+                        VerticalAlignment="Center"
+                        Cursor="SizeAll"
+                        DockPanel.Dock="Left"
+                        FontSize="16"
+                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                        PreviewMouseLeftButtonDown="OnDragHandleDown"
+                        Symbol="ReOrderDotsVertical24"
+                        ToolTip="{helpers:Tr Wizard_DragHint}"
+                        Visibility="{Binding DataContext.IsConfirmStep, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVisibility}}" />
                     <CheckBox
                         MinWidth="0"
                         Margin="0,0,4,0"
@@ -249,7 +260,58 @@
             </DockPanel>
             <ScrollViewer Padding="0,0,14,0" VerticalScrollBarVisibility="Auto">
                 <StackPanel>
-                    <ItemsControl ItemTemplate="{StaticResource AppRowTemplate}" ItemsSource="{Binding Rows}" />
+                    <!--  BCU confirmation list order: drag by the handle or right-click → move.  -->
+                    <ItemsControl
+                        x:Name="ConfirmList"
+                        AllowDrop="True"
+                        DragOver="OnConfirmDragOver"
+                        Drop="OnConfirmDrop"
+                        ItemTemplate="{StaticResource AppRowTemplate}"
+                        ItemsSource="{Binding Rows}">
+                        <ItemsControl.ItemContainerStyle>
+                            <Style TargetType="ContentPresenter">
+                                <Setter Property="Tag" Value="{Binding DataContext, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
+                                <Setter Property="ContextMenu">
+                                    <Setter.Value>
+                                        <ContextMenu>
+                                            <MenuItem
+                                                Command="{Binding PlacementTarget.Tag.MoveRowToTopCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                CommandParameter="{Binding}"
+                                                Header="{helpers:Tr Wizard_MoveTop}">
+                                                <MenuItem.Icon>
+                                                    <ui:SymbolIcon Symbol="ArrowUpload24" />
+                                                </MenuItem.Icon>
+                                            </MenuItem>
+                                            <MenuItem
+                                                Command="{Binding PlacementTarget.Tag.MoveRowUpCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                CommandParameter="{Binding}"
+                                                Header="{helpers:Tr Wizard_MoveUp}">
+                                                <MenuItem.Icon>
+                                                    <ui:SymbolIcon Symbol="ArrowUp24" />
+                                                </MenuItem.Icon>
+                                            </MenuItem>
+                                            <MenuItem
+                                                Command="{Binding PlacementTarget.Tag.MoveRowDownCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                CommandParameter="{Binding}"
+                                                Header="{helpers:Tr Wizard_MoveDown}">
+                                                <MenuItem.Icon>
+                                                    <ui:SymbolIcon Symbol="ArrowDown24" />
+                                                </MenuItem.Icon>
+                                            </MenuItem>
+                                            <MenuItem
+                                                Command="{Binding PlacementTarget.Tag.MoveRowToBottomCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                CommandParameter="{Binding}"
+                                                Header="{helpers:Tr Wizard_MoveBottom}">
+                                                <MenuItem.Icon>
+                                                    <ui:SymbolIcon Symbol="ArrowDownload24" />
+                                                </MenuItem.Icon>
+                                            </MenuItem>
+                                        </ContextMenu>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ItemsControl.ItemContainerStyle>
+                    </ItemsControl>
 
                     <!--  BCU "you might also want to uninstall": related apps, added on request.  -->
                     <StackPanel Margin="0,14,0,0" Visibility="{Binding HasRelated, Converter={StaticResource BoolToVisibility}}">

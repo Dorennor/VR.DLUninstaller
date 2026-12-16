@@ -164,6 +164,10 @@ namespace VR.BulkUninstaller.ViewModels
             foreach (var app in targets)
                 this.Rows.Add(new(app));
 
+            // As BCU: the confirmation list shows the intelligent order; the user can still rearrange it.
+            if (this.settings.Uninstall.IntelligentSort)
+                this.SortRows();
+
             foreach (var related in RelatedApps.Find(targets, allApps))
                 this.Related.Add(new(related));
 

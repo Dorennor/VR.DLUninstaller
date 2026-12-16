@@ -727,4 +727,9 @@
   <data name="Setup_ViewTitle" xml:space="preserve"><value>How the list looks</value></data>
   <data name="Setup_ViewText" xml:space="preserve"><value>Check boxes or plain selection, groups, and which apps get coloured names.</value></data>
   <data name="Setup_DoneText" xml:space="preserve"><value>That&apos;s it. Finish starts the scan.</value></data>
+  <data name="Wizard_MoveTop" xml:space="preserve"><value>Move to top</value></data>
+  <data name="Wizard_MoveUp" xml:space="preserve"><value>Move up</value></data>
+  <data name="Wizard_MoveDown" xml:space="preserve"><value>Move down</value></data>
+  <data name="Wizard_MoveBottom" xml:space="preserve"><value>Move to bottom</value></data>
+  <data name="Wizard_DragHint" xml:space="preserve"><value>Drag to change the order (uninstallers run top to bottom); right-click for more.</value></data>
 </root>

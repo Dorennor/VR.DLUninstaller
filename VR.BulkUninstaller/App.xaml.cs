@@ -24,6 +24,7 @@ namespace VR.BulkUninstaller
         {
             this.DispatcherUnhandledException += OnUnhandledException;
             WindowFit.Register();
+            WindowBackground.Register();
             base.OnStartup(e);
 
             var services = new ServiceCollection();

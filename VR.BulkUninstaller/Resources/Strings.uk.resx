@@ -727,4 +727,9 @@
   <data name="Setup_ViewTitle" xml:space="preserve"><value>Вигляд списку</value></data>
   <data name="Setup_ViewText" xml:space="preserve"><value>Чекбокси чи звичайне виділення, групи і які програми мають кольорові назви.</value></data>
   <data name="Setup_DoneText" xml:space="preserve"><value>Це все. «Готово» запускає сканування.</value></data>
+  <data name="Wizard_MoveTop" xml:space="preserve"><value>Перемістити на початок</value></data>
+  <data name="Wizard_MoveUp" xml:space="preserve"><value>Перемістити вище</value></data>
+  <data name="Wizard_MoveDown" xml:space="preserve"><value>Перемістити нижче</value></data>
+  <data name="Wizard_MoveBottom" xml:space="preserve"><value>Перемістити в кінець</value></data>
+  <data name="Wizard_DragHint" xml:space="preserve"><value>Перетягніть, щоб змінити порядок (деінсталятори запускаються згори донизу); правий клік — більше.</value></data>
 </root>

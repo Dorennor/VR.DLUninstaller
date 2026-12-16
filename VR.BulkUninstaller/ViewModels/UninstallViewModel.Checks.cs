@@ -59,9 +59,6 @@ namespace VR.BulkUninstaller.ViewModels
             foreach (var row in this.Rows.Except(included).ToList())
                 this.Rows.Remove(row);
 
-            if (this.settings.Uninstall.IntelligentSort)
-                this.SortRows();
-
             this.OnPropertyChanged(nameof(this.Title));
 
             var folders = included.SelectMany(row => new[] { row.App.InstallLocation, row.App.UninstallerLocation }).ToList();
@@ -226,7 +223,7 @@ namespace VR.BulkUninstaller.ViewModels
             this.UpdateConfirmSummary();
         }
 
-        private void SortRows()
+        internal void SortRows()
         {
             var order = UninstallOrder.Sort(this.Rows.Select(row => new UninstallRequest(row.App, row.WantQuiet)));
 

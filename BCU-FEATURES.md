@@ -149,8 +149,8 @@ Advanced operations:
 - [x] Uninstall wizard, BCU pages:
   - [x] Related applications ("you might also want to uninstall": updates, add-ons, other apps of the same
         install folder/publisher — BCU RelatedUninstallerAdder), check to add.
-  - [~] Confirmation list: [x] per app "Uninstall" and [x] "Quiet" checkboxes, [ ] drag to reorder,
-        [x] "Intelligent sort" (setting, default on) (simple deletes last, loud before quiet, updates/system/protected later, big first, MSI first).
+  - [x] Confirmation list: [x] per app "Uninstall" and [x] "Quiet" checkboxes, [x] drag to reorder (handle) + right-click move up/down/top/bottom,
+        [x] "Intelligent sort" (setting, default on; applied when the list opens, so it can be rearranged) (simple deletes last, loud before quiet, updates/system/protected later, big first, MSI first).
   - [x] Running apps page (see above); goes on by itself when all are closed.
   - [~] Settings page: quiet, concurrent, restore point (have quiet + restore point toggles).
   - [~] Final page (ours: one summary line on the confirm step, count + size; flags are the toggles next to it): summary (count, total size, quiet/concurrent/restore point flags, "files still used" warning),
