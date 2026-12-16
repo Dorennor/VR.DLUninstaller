@@ -32,6 +32,11 @@ namespace VR.BulkUninstaller.Core.Models.Settings
 
         public List<AppSource> HiddenSources { get; set; } = [];
 
+        /// <summary>
+        /// Excel-style column filters: values hidden per column (by sort path).
+        /// </summary>
+        public Dictionary<string, List<string>> ColumnFilters { get; set; } = [];
+
         public SizeFilter Size { get; set; }
 
         public DateFilter InstallDate { get; set; }

@@ -671,4 +671,9 @@
   <data name="SizeBox_ToPlaceholder" xml:space="preserve"><value>no limit</value></data>
   <data name="SizeBox_Tip" xml:space="preserve"><value>A size like 150, 150 MB, 1,5 GB or 2 TB (a plain number is megabytes). Empty: no limit.</value></data>
   <data name="SizeUnit_Tip" xml:space="preserve"><value>Unit for a plain number; a unit typed in the field wins</value></data>
+  <data name="ColumnFilter_Tip" xml:space="preserve"><value>Filter by the values of this column</value></data>
+  <data name="ColumnFilter_Search" xml:space="preserve"><value>Search values</value></data>
+  <data name="ColumnFilter_Clear" xml:space="preserve"><value>Show all</value></data>
+  <data name="ColumnFilter_All" xml:space="preserve"><value>Tick every value (the ones the search shows)</value></data>
+  <data name="ColumnFilter_None" xml:space="preserve"><value>Untick every value (the ones the search shows)</value></data>
 </root>

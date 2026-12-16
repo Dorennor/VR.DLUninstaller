@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.IO;
 
 using VR.BulkUninstaller.ViewModels;
 
@@ -16,7 +17,7 @@ namespace VR.BulkUninstaller.Helpers
         private static readonly HashSet<string> CompanySuffixes = new(StringComparer.OrdinalIgnoreCase)
         {
             "Inc", "Incorporated", "Corp", "Corporation", "Co", "Company", "Ltd", "Limited", "LLC", "GmbH", "AG", "SA", "SAS",
-            "BV", "AB", "Oy", "SRL", "Pty", "PLC", "LP", "KG", "S", "A",
+            "BV", "AB", "Oy", "SRL", "Pty", "PLC", "LP", "KG", "SIA", "S", "A",
         };
 
         public static string Get(AppItemViewModel app, string sortPath)
@@ -31,6 +32,13 @@ namespace VR.BulkUninstaller.Helpers
 
                 case "Version":
                     return GetMajorVersion(app.Version);
+
+                case "InstallLocation":
+                case "InstallSource":
+                    return GetParentFolder(GetText(app, sortPath));
+
+                case "AboutUrl":
+                    return GetHost(GetText(app, sortPath));
 
                 case "SizeBytes":
                     return GetSizeRange(app.App.SizeBytes);
@@ -84,6 +92,36 @@ namespace VR.BulkUninstaller.Helpers
             return Loc.Format("Group_Version", major);
         }
 
+        /// <summary>
+        /// "D:\Games\SteamLibrary\steamapps\common\Foo" → "D:\Games\SteamLibrary\steamapps\common": apps sharing a library
+        /// or Program Files land together.
+        /// </summary>
+        private static string GetParentFolder(string folder)
+        {
+            if (folder == Loc.Get("Group_Empty"))
+                return folder;
+
+            var parent = Path.GetDirectoryName(folder.TrimEnd('\\', '/'));
+
+            if (string.IsNullOrEmpty(parent))
+                return folder;
+
+            return parent;
+        }
+
+        private static string GetHost(string url)
+        {
+            var text = url;
+
+            if (!text.Contains("://", StringComparison.Ordinal))
+                text = "http://" + text;
+
+            if (Uri.TryCreate(text, UriKind.Absolute, out var uri) && uri.Host.Length > 0)
+                return uri.Host.Replace("www.", string.Empty, StringComparison.OrdinalIgnoreCase);
+
+            return url;
+        }
+
         private static string GetSizeRange(long? size)
         {
             if (size is not { } bytes || bytes <= 0)
@@ -107,16 +145,22 @@ namespace VR.BulkUninstaller.Helpers
         /// <summary>
         /// The value of the sort property (a dotted path on the row), as text.
         /// </summary>
-        private static string GetText(AppItemViewModel app, string path)
+        /// <summary>
+        /// The raw value at a dotted property path of a row (for ordering by real size or date).
+        /// </summary>
+        public static object? GetRaw(object item, string path)
         {
-            object? value = app;
+            object? value = item;
 
             foreach (var part in path.Split('.'))
-            {
                 value = value?.GetType().GetProperty(part)?.GetValue(value);
-            }
 
-            var text = Convert.ToString(value, CultureInfo.CurrentCulture);
+            return value;
+        }
+
+        public static string GetText(object item, string path)
+        {
+            var text = Convert.ToString(GetRaw(item, path), CultureInfo.CurrentCulture);
 
             if (string.IsNullOrWhiteSpace(text))
                 return Loc.Get("Group_Empty");

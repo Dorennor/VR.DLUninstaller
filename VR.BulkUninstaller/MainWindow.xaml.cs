@@ -46,6 +46,7 @@ namespace VR.BulkUninstaller
             this.AttachListView();
             this.AttachSourceSelection();
             this.AttachAdaptiveHeader();
+            ColumnFilterPopup.Attach(this.AppGrid, this.viewModel);
 
             this.Loaded += this.OnLoaded;
             this.StateChanged += this.OnStateChanged;

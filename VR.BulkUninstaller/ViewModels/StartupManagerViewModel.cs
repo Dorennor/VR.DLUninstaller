@@ -269,9 +269,11 @@ namespace VR.BulkUninstaller.ViewModels
 
         private bool Filter(object item)
         {
-            if (item is not StartupItemViewModel startup)
-                return false;
+            return item is StartupItemViewModel startup && this.MatchesBaseFilters(startup) && this.ColumnFilters.Matches(startup);
+        }
 
+        private bool MatchesBaseFilters(StartupItemViewModel startup)
+        {
             if (this.SelectedKind.Value is { } kind && startup.Item.Kind != kind)
                 return false;
 

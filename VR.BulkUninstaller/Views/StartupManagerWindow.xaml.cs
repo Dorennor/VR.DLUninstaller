@@ -18,6 +18,7 @@ namespace VR.BulkUninstaller.Views
             this.DataContext = viewModel;
             this.InitializeComponent();
             HorizontalWheel.Attach(this);
+            ColumnFilterPopup.Attach(this.EntriesGrid, viewModel);
             this.Loaded += async (_, _) => await viewModel.RefreshCommand.ExecuteAsync(null);
         }
 

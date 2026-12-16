@@ -430,6 +430,8 @@ namespace VR.BulkUninstaller.ViewModels
         private void ResetFilters()
         {
             this.ApplyQuickFilter(QuickFilter.Default);
+            this.ColumnFilters.Clear();
+            this.OnColumnFiltersChanged();
         }
 
         /// <summary>
@@ -757,6 +759,8 @@ namespace VR.BulkUninstaller.ViewModels
 
                 this.RestoreSearchFilters();
                 this.RestoreListView();
+                this.ColumnFilters.Import(filters.ColumnFilters);
+                this.ColumnFiltersChanged?.Invoke(this, EventArgs.Empty);
             }
             finally
             {
@@ -861,9 +865,14 @@ namespace VR.BulkUninstaller.ViewModels
 
         private bool FilterApp(object item)
         {
-            if (item is not AppItemViewModel app)
-                return false;
+            return item is AppItemViewModel app && this.MatchesBaseFilters(app) && this.ColumnFilters.Matches(app);
+        }
 
+        /// <summary>
+        /// Everything but the column filters: the side pane, the search and an active uninstall list.
+        /// </summary>
+        private bool MatchesBaseFilters(AppItemViewModel app)
+        {
             var today = this.timeProvider.GetLocalNow().Date;
 
             if (this.listMatcher is { } matchesList)

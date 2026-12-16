@@ -671,4 +671,9 @@
   <data name="SizeBox_ToPlaceholder" xml:space="preserve"><value>без обмежень</value></data>
   <data name="SizeBox_Tip" xml:space="preserve"><value>Розмір на кшталт 150, 150 MB, 1,5 GB або 2 TB (просто число — мегабайти). Порожньо — без обмежень.</value></data>
   <data name="SizeUnit_Tip" xml:space="preserve"><value>Одиниця для простого числа; одиниця, вписана в поле, має перевагу</value></data>
+  <data name="ColumnFilter_Tip" xml:space="preserve"><value>Фільтрувати за значеннями цієї колонки</value></data>
+  <data name="ColumnFilter_Search" xml:space="preserve"><value>Шукати значення</value></data>
+  <data name="ColumnFilter_Clear" xml:space="preserve"><value>Показати всі</value></data>
+  <data name="ColumnFilter_All" xml:space="preserve"><value>Позначити всі значення (ті, що показує пошук)</value></data>
+  <data name="ColumnFilter_None" xml:space="preserve"><value>Зняти всі значення (ті, що показує пошук)</value></data>
 </root>

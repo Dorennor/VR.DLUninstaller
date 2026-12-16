@@ -14,6 +14,9 @@ namespace VR.BulkUninstaller.Helpers.Native
 
         internal const uint MonitorDefaultToNearest = 2;
 
+        [LibraryImport("shlwapi.dll", StringMarshalling = StringMarshalling.Utf16)]
+        internal static partial int StrCmpLogicalW(string first, string second);
+
         internal const uint RootAncestor = 2;
 
         [LibraryImport("user32.dll")]

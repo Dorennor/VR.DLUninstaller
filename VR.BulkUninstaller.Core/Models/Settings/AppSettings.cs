@@ -85,6 +85,7 @@ namespace VR.BulkUninstaller.Core.Models.Settings
             this.Leftovers.SearchAfterUninstall = null;
             this.Leftovers.BackupRegistry = null;
             this.Filters.HiddenSources ??= [];
+            this.Filters.ColumnFilters ??= [];
             this.Columns ??= [];
             this.SortColumn ??= "Name";
             this.ProtectedPaths ??= [];

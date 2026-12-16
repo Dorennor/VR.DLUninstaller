@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="clr-namespace:VR.BulkUninstaller.Controls"
     xmlns:converters="clr-namespace:VR.BulkUninstaller.Helpers.Converters"
+    xmlns:helpers="clr-namespace:VR.BulkUninstaller.Helpers"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     ShutdownMode="OnMainWindowClose">
     <Application.Resources>
@@ -652,6 +653,34 @@
                                         Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
                                         Visibility="Collapsed" />
                                 </StackPanel>
+                                <!--  Excel-style value filter (columns with helpers:ColumnFilter.IsEnabled); lit while it hides values.  -->
+                                <Button
+                                    x:Name="FilterButton"
+                                    Margin="0,0,8,0"
+                                    Padding="3"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Cursor="Hand"
+                                    Focusable="False"
+                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                    Tag="ColumnFilter"
+                                    ToolTip="{helpers:Tr ColumnFilter_Tip}"
+                                    Visibility="Collapsed">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" CornerRadius="4">
+                                                <ui:SymbolIcon FontSize="13" Foreground="{TemplateBinding Foreground}" Symbol="Filter24" />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Background" Value="{DynamicResource RowHoverBrush}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
                                 <Thumb
                                     x:Name="PART_LeftHeaderGripper"
                                     HorizontalAlignment="Left"
@@ -662,6 +691,12 @@
                                     Style="{StaticResource HeaderGripper}" />
                             </Grid>
                             <ControlTemplate.Triggers>
+                                <DataTrigger Binding="{Binding Column.(helpers:ColumnFilter.IsEnabled), RelativeSource={RelativeSource Self}}" Value="True">
+                                    <Setter TargetName="FilterButton" Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Column.(helpers:ColumnFilter.IsActive), RelativeSource={RelativeSource Self}}" Value="True">
+                                    <Setter TargetName="FilterButton" Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                                </DataTrigger>
                                 <Trigger Property="SortDirection" Value="Ascending">
                                     <Setter TargetName="SortArrow" Property="Text" Value="↑" />
                                     <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />

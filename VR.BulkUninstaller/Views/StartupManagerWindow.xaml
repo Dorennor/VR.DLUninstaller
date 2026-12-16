@@ -276,15 +276,18 @@
                                 Width="170"
                                 Binding="{Binding Publisher}"
                                 ElementStyle="{StaticResource CellTextSecondary}"
-                                Header="{helpers:Tr Col_Publisher}" />
+                                Header="{helpers:Tr Col_Publisher}"
+                                helpers:ColumnFilter.IsEnabled="True" />
                             <DataGridTextColumn
                                 Width="130"
                                 Binding="{Binding KindText}"
                                 ElementStyle="{StaticResource CellTextSecondary}"
-                                Header="{helpers:Tr Startup_Kind}" />
+                                Header="{helpers:Tr Startup_Kind}"
+                                helpers:ColumnFilter.IsEnabled="True" />
                             <DataGridTemplateColumn
                                 Width="190"
                                 Header="{helpers:Tr Startup_Location}"
+                                helpers:ColumnFilter.IsEnabled="True"
                                 SortMemberPath="Location">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type vm:StartupItemViewModel}">
