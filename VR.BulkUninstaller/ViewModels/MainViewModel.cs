@@ -370,27 +370,7 @@ namespace VR.BulkUninstaller.ViewModels
         [RelayCommand]
         private void ResetFilters()
         {
-            this.isRestoringFilters = true;
-
-            try
-            {
-                this.SearchText = string.Empty;
-                this.ShowSystemComponents = false;
-                this.ShowUpdates = false;
-                this.ShowProtected = false;
-                this.SelectedSizeFilter = this.SizeFilterOptions[0];
-                this.SelectedDateFilter = this.DateFilterOptions[0];
-
-                foreach (var filter in this.SourceFilters)
-                    filter.IsChecked = true;
-            }
-            finally
-            {
-                this.isRestoringFilters = false;
-            }
-
-            this.StoreFilters();
-            this.RefreshView();
+            this.ApplyQuickFilter(QuickFilter.Default);
         }
 
         [RelayCommand]
@@ -409,7 +389,7 @@ namespace VR.BulkUninstaller.ViewModels
 
         partial void OnSearchTextChanged(string value)
         {
-            this.RefreshView();
+            this.RebuildSearch();
         }
 
         partial void OnShowSystemComponentsChanged(bool value)
@@ -647,6 +627,8 @@ namespace VR.BulkUninstaller.ViewModels
 
                 foreach (var filter in this.SourceFilters)
                     filter.IsChecked = !filters.HiddenSources.Contains(filter.Source);
+
+                this.RestoreSearchFilters();
             }
             finally
             {
@@ -676,6 +658,7 @@ namespace VR.BulkUninstaller.ViewModels
             filters.DateFrom = this.DateFrom;
             filters.DateTo = this.DateTo;
             filters.HiddenSources = [.. this.SourceFilters.Where(f => !f.IsChecked).Select(f => f.Source)];
+            this.StoreSearchFilters();
         }
 
         private SourceFilterViewModel CreateSourceFilter(AppSource source)
@@ -754,7 +737,7 @@ namespace VR.BulkUninstaller.ViewModels
 
             var today = this.timeProvider.GetLocalNow().Date;
 
-            return AppFilter.Matches(app.App, this.Settings.Filters, this.SearchText, today);
+            return AppFilter.Matches(app.App, this.Settings.Filters, this.currentSearch, today);
         }
 
         private void RefreshView()

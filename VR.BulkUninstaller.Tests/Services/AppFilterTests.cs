@@ -18,11 +18,11 @@ namespace VR.BulkUninstaller.Tests.Services
 
             Assert.Multiple(() =>
             {
-                Assert.That(AppFilter.Matches(CreateApp(isSystemComponent: true), filters, null, Today), Is.False);
-                Assert.That(AppFilter.Matches(CreateApp(isUpdate: true), filters, null, Today), Is.False);
-                Assert.That(AppFilter.Matches(CreateApp(source: AppSource.WindowsUpdate), filters, null, Today), Is.False);
-                Assert.That(AppFilter.Matches(CreateApp(isProtected: true), filters, null, Today), Is.False);
-                Assert.That(AppFilter.Matches(CreateApp(), filters, null, Today), Is.True);
+                Assert.That(AppFilter.Matches(CreateApp(isSystemComponent: true), filters, AppSearch.Empty, Today), Is.False);
+                Assert.That(AppFilter.Matches(CreateApp(isUpdate: true), filters, AppSearch.Empty, Today), Is.False);
+                Assert.That(AppFilter.Matches(CreateApp(source: AppSource.WindowsUpdate), filters, AppSearch.Empty, Today), Is.False);
+                Assert.That(AppFilter.Matches(CreateApp(isProtected: true), filters, AppSearch.Empty, Today), Is.False);
+                Assert.That(AppFilter.Matches(CreateApp(), filters, AppSearch.Empty, Today), Is.True);
             });
         }
 
@@ -33,8 +33,8 @@ namespace VR.BulkUninstaller.Tests.Services
 
             Assert.Multiple(() =>
             {
-                Assert.That(AppFilter.Matches(CreateApp(source: AppSource.Store), filters, null, Today), Is.False);
-                Assert.That(AppFilter.Matches(CreateApp(source: AppSource.Steam), filters, null, Today), Is.True);
+                Assert.That(AppFilter.Matches(CreateApp(source: AppSource.Store), filters, AppSearch.Empty, Today), Is.False);
+                Assert.That(AppFilter.Matches(CreateApp(source: AppSource.Steam), filters, AppSearch.Empty, Today), Is.True);
             });
         }
 
@@ -45,7 +45,7 @@ namespace VR.BulkUninstaller.Tests.Services
         [TestCase(SizeFilter.Any, null, ExpectedResult = true)]
         public bool FiltersBySize(SizeFilter filter, long? size)
         {
-            return AppFilter.Matches(CreateApp(size: size), new() { Size = filter }, null, Today);
+            return AppFilter.Matches(CreateApp(size: size), new() { Size = filter }, AppSearch.Empty, Today);
         }
 
         [TestCase(DateFilter.Last7Days, "2026-12-10", ExpectedResult = true)]
@@ -61,7 +61,7 @@ namespace VR.BulkUninstaller.Tests.Services
             if (date is not null)
                 installDate = DateTime.Parse(date, System.Globalization.CultureInfo.InvariantCulture);
 
-            return AppFilter.Matches(CreateApp(installDate: installDate), new() { InstallDate = filter }, null, Today);
+            return AppFilter.Matches(CreateApp(installDate: installDate), new() { InstallDate = filter }, AppSearch.Empty, Today);
         }
 
         [TestCase("discord", ExpectedResult = true)]
@@ -70,7 +70,7 @@ namespace VR.BulkUninstaller.Tests.Services
         [TestCase("steam", ExpectedResult = false)]
         public bool SearchMatchesNamePublisherAndFolder(string search)
         {
-            return AppFilter.Matches(CreateApp(), new(), search, Today);
+            return AppFilter.Matches(CreateApp(), new(), new AppSearch(search, SearchComparison.Contains, SearchTarget.Default, false), Today);
         }
 
         [TestCase(100L, null, 150L, ExpectedResult = true)]
@@ -83,7 +83,7 @@ namespace VR.BulkUninstaller.Tests.Services
         {
             var filters = new FilterSettings { Size = SizeFilter.Custom, SizeMinBytes = min, SizeMaxBytes = max };
 
-            return AppFilter.Matches(CreateApp(size: size), filters, null, Today);
+            return AppFilter.Matches(CreateApp(size: size), filters, AppSearch.Empty, Today);
         }
 
         [TestCase("2026-01-01", "2026-03-31", "2026-03-31", ExpectedResult = true)]
@@ -103,7 +103,7 @@ namespace VR.BulkUninstaller.Tests.Services
             // The time of day must not matter for the inclusive last day.
             var installDate = ParseDate(date)?.AddHours(23);
 
-            return AppFilter.Matches(CreateApp(installDate: installDate), filters, null, Today);
+            return AppFilter.Matches(CreateApp(installDate: installDate), filters, AppSearch.Empty, Today);
         }
 
         private static DateTime? ParseDate(string? text)

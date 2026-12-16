@@ -125,6 +125,14 @@ namespace VR.BulkUninstaller
             this.SearchBox.Focus();
         }
 
+        private void OnSearchOptionsClick(object sender, RoutedEventArgs e)
+        {
+            var menu = this.SearchOptionsButton.ContextMenu;
+            menu.PlacementTarget = this.SearchOptionsButton;
+            menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+            menu.IsOpen = true;
+        }
+
         private void OnSearchKeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key != Key.Escape)

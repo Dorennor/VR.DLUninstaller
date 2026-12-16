@@ -355,6 +355,60 @@
                     InputGestureText="Ctrl+F" />
                 <MenuItem Click="OnAutoResizeColumnsClick" Header="{helpers:Tr Menu_AutoResize}" />
             </MenuItem>
+            <MenuItem Header="{helpers:Tr Menu_QuickFilters}">
+                <MenuItem
+                    Command="{Binding ApplyQuickFilterCommand}"
+                    CommandParameter="{x:Static enums:QuickFilter.Default}"
+                    Header="{helpers:Tr QF_Default}" />
+                <MenuItem
+                    Command="{Binding ApplyQuickFilterCommand}"
+                    CommandParameter="{x:Static enums:QuickFilter.BasicOnly}"
+                    Header="{helpers:Tr QF_BasicOnly}" />
+                <MenuItem
+                    Command="{Binding ApplyQuickFilterCommand}"
+                    CommandParameter="{x:Static enums:QuickFilter.SystemOnly}"
+                    Header="{helpers:Tr QF_SystemOnly}" />
+                <MenuItem
+                    Command="{Binding ApplyQuickFilterCommand}"
+                    CommandParameter="{x:Static enums:QuickFilter.Everything}"
+                    Header="{helpers:Tr QF_Everything}" />
+                <Separator />
+                <MenuItem
+                    Command="{Binding ApplyQuickFilterCommand}"
+                    CommandParameter="{x:Static enums:QuickFilter.Autostart}"
+                    Header="{helpers:Tr QF_Autostart}" />
+                <MenuItem
+                    Command="{Binding ApplyQuickFilterCommand}"
+                    CommandParameter="{x:Static enums:QuickFilter.WebBrowsers}"
+                    Header="{helpers:Tr QF_WebBrowsers}" />
+                <Separator />
+                <MenuItem Header="{helpers:Tr QF_View}">
+                    <MenuItem
+                        Command="{Binding ApplyQuickFilterCommand}"
+                        CommandParameter="{x:Static enums:QuickFilter.Tweaks}"
+                        Header="{helpers:Tr QF_Tweaks}" />
+                    <MenuItem
+                        Command="{Binding ApplyQuickFilterCommand}"
+                        CommandParameter="{x:Static enums:QuickFilter.Unregistered}"
+                        Header="{helpers:Tr QF_Unregistered}" />
+                    <MenuItem
+                        Command="{Binding ApplyQuickFilterCommand}"
+                        CommandParameter="{x:Static enums:QuickFilter.Updates}"
+                        Header="{helpers:Tr QF_Updates}" />
+                    <MenuItem
+                        Command="{Binding ApplyQuickFilterCommand}"
+                        CommandParameter="{x:Static enums:QuickFilter.Invalid}"
+                        Header="{helpers:Tr QF_Invalid}" />
+                    <MenuItem
+                        Command="{Binding ApplyQuickFilterCommand}"
+                        CommandParameter="{x:Static enums:QuickFilter.WindowsFeatures}"
+                        Header="{helpers:Tr QF_WindowsFeatures}" />
+                    <MenuItem
+                        Command="{Binding ApplyQuickFilterCommand}"
+                        CommandParameter="{x:Static enums:QuickFilter.StoreApps}"
+                        Header="{helpers:Tr QF_StoreApps}" />
+                </MenuItem>
+            </MenuItem>
             <MenuItem Header="{helpers:Tr Menu_Selection}">
                 <MenuItem Command="{Binding CheckAllShownCommand}" Header="{helpers:Tr CheckAllShown}" />
                 <MenuItem Command="{Binding UncheckAllCommand}" Header="{helpers:Tr UncheckAll}" />
@@ -653,6 +707,19 @@
                             Content="{helpers:Tr ProtectedApps}"
                             IsChecked="{Binding ShowProtected}"
                             Style="{StaticResource FilterRow}" />
+                        <CheckBox
+                            Content="{helpers:Tr Filter_Tweaks}"
+                            IsChecked="{Binding ShowTweaks}"
+                            Style="{StaticResource FilterRow}" />
+                        <CheckBox
+                            Content="{helpers:Tr Filter_Invalid}"
+                            IsChecked="{Binding ShowInvalid}"
+                            Style="{StaticResource FilterRow}" />
+                        <CheckBox
+                            Margin="0,8,0,0"
+                            Content="{helpers:Tr Filter_HideMicrosoft}"
+                            IsChecked="{Binding HideMicrosoft}"
+                            Style="{StaticResource FilterRow}" />
                     </StackPanel>
                 </ScrollViewer>
             </Border>
@@ -666,6 +733,30 @@
             <DockPanel Grid.Column="2">
                 <DockPanel Margin="0,0,0,10" DockPanel.Dock="Top">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Border
+                            Margin="8,0,0,0"
+                            Padding="12,0,4,0"
+                            Background="{DynamicResource AccentSoftBrush}"
+                            BorderBrush="{DynamicResource SystemAccentColorPrimaryBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Visibility="{Binding IsShowOnlyActive, Converter={StaticResource BoolToVisibility}}">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon
+                                    Margin="0,0,6,0"
+                                    FontSize="14"
+                                    Symbol="Filter24" />
+                                <TextBlock VerticalAlignment="Center" Text="{Binding ShowOnlyText}" />
+                                <Button
+                                    Margin="4,0,0,0"
+                                    Padding="6,2"
+                                    Command="{Binding ClearShowOnlyCommand}"
+                                    Style="{StaticResource FlatButton}"
+                                    ToolTip="{helpers:Tr ShowOnly_Clear_Tip}">
+                                    <ui:SymbolIcon FontSize="12" Symbol="Dismiss24" />
+                                </Button>
+                            </StackPanel>
+                        </Border>
                         <Button
                             Margin="8,0,0,0"
                             Command="{Binding CheckAllShownCommand}"
@@ -716,6 +807,75 @@
                                 Visibility="{Binding SearchText, Converter={StaticResource EmptyToCollapsed}}">
                                 <ui:SymbolIcon FontSize="14" Symbol="Dismiss24" />
                             </Button>
+                            <Button
+                                x:Name="SearchOptionsButton"
+                                Margin="0,0,6,0"
+                                Padding="6,2"
+                                Click="OnSearchOptionsClick"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource FlatButton}"
+                                ToolTip="{helpers:Tr Search_Options_Tip}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock
+                                        Margin="0,0,6,0"
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                        Text="{Binding SearchOptionsText}"
+                                        Visibility="{Binding HasSearchOptions, Converter={StaticResource BoolToVisibility}}" />
+                                    <ui:SymbolIcon FontSize="16" Symbol="Options24" />
+                                </StackPanel>
+                                <Button.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem
+                                            Header="{helpers:Tr Search_Match}"
+                                            ItemsSource="{Binding SearchComparisonOptions}">
+                                            <MenuItem.ItemContainerStyle>
+                                                <Style BasedOn="{StaticResource {x:Type MenuItem}}" TargetType="MenuItem">
+                                                    <Setter Property="Header" Value="{Binding Label}" />
+                                                    <Setter Property="IsCheckable" Value="True" />
+                                                    <Setter Property="IsChecked" Value="{Binding IsSelected, Mode=TwoWay}" />
+                                                    <Setter Property="Command" Value="{Binding DataContext.SetSearchComparisonCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+                                                    <Setter Property="CommandParameter" Value="{Binding}" />
+                                                </Style>
+                                            </MenuItem.ItemContainerStyle>
+                                        </MenuItem>
+                                        <MenuItem
+                                            Header="{helpers:Tr Search_In}"
+                                            ItemsSource="{Binding SearchTargetOptions}">
+                                            <MenuItem.ItemContainerStyle>
+                                                <Style BasedOn="{StaticResource {x:Type MenuItem}}" TargetType="MenuItem">
+                                                    <Setter Property="Header" Value="{Binding Label}" />
+                                                    <Setter Property="IsCheckable" Value="True" />
+                                                    <Setter Property="IsChecked" Value="{Binding IsSelected, Mode=TwoWay}" />
+                                                    <Setter Property="Command" Value="{Binding DataContext.SetSearchTargetCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+                                                    <Setter Property="CommandParameter" Value="{Binding}" />
+                                                </Style>
+                                            </MenuItem.ItemContainerStyle>
+                                        </MenuItem>
+                                        <MenuItem
+                                            Header="{helpers:Tr Search_Invert}"
+                                            IsCheckable="True"
+                                            IsChecked="{Binding InvertSearch}" />
+                                        <Separator />
+                                        <MenuItem Command="{Binding ResetSearchOptionsCommand}" Header="{helpers:Tr Search_ResetOptions}" />
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                            </Button>
+                            <Border
+                                Margin="0,0,6,0"
+                                Padding="6,1,6,2"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource DangerBrush}"
+                                CornerRadius="4"
+                                DockPanel.Dock="Right"
+                                ToolTip="{Binding SearchError}"
+                                Visibility="{Binding HasSearchError, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock
+                                    FontSize="11"
+                                    Foreground="White"
+                                    Text="{helpers:Tr Search_BadRegex}" />
+                            </Border>
                             <Border
                                 Margin="0,0,10,0"
                                 Padding="6,1,6,2"

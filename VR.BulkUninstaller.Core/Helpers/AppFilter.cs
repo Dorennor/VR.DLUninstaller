@@ -5,21 +5,19 @@ using VR.BulkUninstaller.Core.Models.Settings;
 namespace VR.BulkUninstaller.Core.Helpers
 {
     /// <summary>
-    /// The app list filter: visibility toggles, hidden sources, size and install date ranges, then the search text.
+    /// The app list filter: quick filter, visibility toggles, hidden sources, size and install date ranges, then the
+    /// search.
     /// </summary>
     public static class AppFilter
     {
         private const long Mb = 1024L * 1024;
 
-        public static bool Matches(InstalledApp app, FilterSettings filters, string? search, DateTime today)
+        public static bool Matches(InstalledApp app, FilterSettings filters, AppSearch search, DateTime today)
         {
-            if (!filters.ShowSystemComponents && app.IsSystemComponent)
+            if (!MatchesShowOnly(app, filters.ShowOnly))
                 return false;
 
-            if (!filters.ShowUpdates && (app.IsUpdate || app.Source == AppSource.WindowsUpdate))
-                return false;
-
-            if (!filters.ShowProtected && app.IsProtected)
+            if (!MatchesToggles(app, filters))
                 return false;
 
             if (filters.HiddenSources.Contains(app.Source))
@@ -31,19 +29,69 @@ namespace VR.BulkUninstaller.Core.Helpers
             if (!MatchesDate(app.InstallDate, filters, today))
                 return false;
 
-            return MatchesSearch(app, search);
+            return search.Matches(app);
         }
 
-        public static bool MatchesSearch(InstalledApp app, string? search)
+        public static bool IsUpdate(InstalledApp app)
         {
-            if (string.IsNullOrWhiteSpace(search))
-                return true;
+            return app.IsUpdate || app.Source == AppSource.WindowsUpdate;
+        }
 
-            var text = search.Trim();
+        public static bool IsMicrosoft(InstalledApp app)
+        {
+            return app.Publisher.Contains("Microsoft", StringComparison.OrdinalIgnoreCase);
+        }
 
-            return app.Name.Contains(text, StringComparison.CurrentCultureIgnoreCase)
-                || app.Publisher.Contains(text, StringComparison.CurrentCultureIgnoreCase)
-                || app.InstallLocation.Contains(text, StringComparison.CurrentCultureIgnoreCase);
+        private static bool MatchesShowOnly(InstalledApp app, ShowOnlyFilter showOnly)
+        {
+            switch (showOnly)
+            {
+                case ShowOnlyFilter.SystemComponents:
+                    return app.IsSystemComponent;
+
+                case ShowOnlyFilter.Autostart:
+                    return app.StartupEntryCount > 0;
+
+                case ShowOnlyFilter.WebBrowsers:
+                    return app.IsWebBrowser;
+
+                case ShowOnlyFilter.Tweaks:
+                    return app.IsTweak;
+
+                case ShowOnlyFilter.Updates:
+                    return IsUpdate(app);
+
+                case ShowOnlyFilter.Invalid:
+                    return !app.IsValid && app.Source != AppSource.Orphan;
+
+                default:
+                    return true;
+            }
+        }
+
+        /// <summary>
+        /// The "also show" toggles. A quick filter for one kind shows that kind even when its toggle hides it.
+        /// </summary>
+        private static bool MatchesToggles(InstalledApp app, FilterSettings filters)
+        {
+            var only = filters.ShowOnly;
+
+            if (!filters.ShowSystemComponents && only != ShowOnlyFilter.SystemComponents && app.IsSystemComponent)
+                return false;
+
+            if (!filters.ShowUpdates && only != ShowOnlyFilter.Updates && IsUpdate(app))
+                return false;
+
+            if (!filters.ShowTweaks && only != ShowOnlyFilter.Tweaks && app.IsTweak)
+                return false;
+
+            if (!filters.ShowInvalid && only != ShowOnlyFilter.Invalid && !app.IsValid)
+                return false;
+
+            if (!filters.ShowProtected && app.IsProtected)
+                return false;
+
+            return !filters.HideMicrosoft || !IsMicrosoft(app);
         }
 
         private static bool MatchesSize(long? size, FilterSettings filters)

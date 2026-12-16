@@ -386,4 +386,46 @@
   <data name="CertProp_Thumbprint" xml:space="preserve"><value>Відбиток</value></data>
   <data name="CertProp_SignatureAlgorithm" xml:space="preserve"><value>Алгоритм підпису</value></data>
   <data name="CertProp_Version" xml:space="preserve"><value>Версія</value></data>
+  <data name="Search_Contains" xml:space="preserve"><value>Містить</value></data>
+  <data name="Search_AnyWord" xml:space="preserve"><value>Будь-яке зі слів</value></data>
+  <data name="Search_Equals" xml:space="preserve"><value>Дорівнює</value></data>
+  <data name="Search_StartsWith" xml:space="preserve"><value>Починається з</value></data>
+  <data name="Search_EndsWith" xml:space="preserve"><value>Закінчується на</value></data>
+  <data name="Search_Regex" xml:space="preserve"><value>Регулярний вираз</value></data>
+  <data name="Search_Inverted" xml:space="preserve"><value>інвертовано</value></data>
+  <data name="Search_Match" xml:space="preserve"><value>Порівняння</value></data>
+  <data name="Search_In" xml:space="preserve"><value>Шукати в</value></data>
+  <data name="Search_Invert" xml:space="preserve"><value>Інвертувати (сховати збіги)</value></data>
+  <data name="Search_ResetOptions" xml:space="preserve"><value>Скинути опції пошуку</value></data>
+  <data name="Search_Options_Tip" xml:space="preserve"><value>Опції пошуку</value></data>
+  <data name="Search_BadRegex" xml:space="preserve"><value>Неправильний регулярний вираз</value></data>
+  <data name="SearchIn_Default" xml:space="preserve"><value>Назва, видавець, папка</value></data>
+  <data name="SearchIn_Everything" xml:space="preserve"><value>Усі властивості</value></data>
+  <data name="SearchIn_Folder" xml:space="preserve"><value>Папка встановлення</value></data>
+  <data name="SearchIn_Commands" xml:space="preserve"><value>Команди видалення</value></data>
+  <data name="SearchIn_Registry" xml:space="preserve"><value>Ключ реєстру</value></data>
+  <data name="Menu_QuickFilters" xml:space="preserve"><value>Швидкі фільтри</value></data>
+  <data name="QF_Default" xml:space="preserve"><value>Фільтри за замовчуванням</value></data>
+  <data name="QF_BasicOnly" xml:space="preserve"><value>Лише звичайні програми</value></data>
+  <data name="QF_SystemOnly" xml:space="preserve"><value>Лише системні компоненти</value></data>
+  <data name="QF_Everything" xml:space="preserve"><value>Усе</value></data>
+  <data name="QF_Autostart" xml:space="preserve"><value>Лише з автозапуском</value></data>
+  <data name="QF_WebBrowsers" xml:space="preserve"><value>Лише браузери</value></data>
+  <data name="QF_Tweaks" xml:space="preserve"><value>Твіки</value></data>
+  <data name="QF_Unregistered" xml:space="preserve"><value>Незареєстровані (осиротілі папки)</value></data>
+  <data name="QF_Updates" xml:space="preserve"><value>Оновлення</value></data>
+  <data name="QF_Invalid" xml:space="preserve"><value>Відсутній деінсталятор</value></data>
+  <data name="QF_WindowsFeatures" xml:space="preserve"><value>Компоненти Windows</value></data>
+  <data name="QF_StoreApps" xml:space="preserve"><value>Програми зі Store</value></data>
+  <data name="QF_View" xml:space="preserve"><value>Показати лише</value></data>
+  <data name="ShowOnly_SystemComponents" xml:space="preserve"><value>Лише системні компоненти</value></data>
+  <data name="ShowOnly_Autostart" xml:space="preserve"><value>Лише з автозапуском</value></data>
+  <data name="ShowOnly_WebBrowsers" xml:space="preserve"><value>Лише браузери</value></data>
+  <data name="ShowOnly_Tweaks" xml:space="preserve"><value>Лише твіки</value></data>
+  <data name="ShowOnly_Updates" xml:space="preserve"><value>Лише оновлення</value></data>
+  <data name="ShowOnly_Invalid" xml:space="preserve"><value>Лише без деінсталятора</value></data>
+  <data name="ShowOnly_Clear_Tip" xml:space="preserve"><value>Знову показати все</value></data>
+  <data name="Filter_Tweaks" xml:space="preserve"><value>Твіки</value></data>
+  <data name="Filter_Invalid" xml:space="preserve"><value>Відсутній деінсталятор</value></data>
+  <data name="Filter_HideMicrosoft" xml:space="preserve"><value>Сховати програми Microsoft</value></data>
 </root>

@@ -81,12 +81,12 @@ Order of work: UI + base first (everything below except real uninstall tests), t
 
 ### 2.4 Search and filtering
 - [x] Search box (BCU: "Search" with comparison method + target property + invert).
-- [ ] Search options: comparison Any / Contains / Equals / StartsWith / EndsWith / Regex, target = any column or one
+- [x] Search options (2026-12-17, options button in the search box; non-default options shown next to it, bad regex flagged): comparison Any / Contains / Equals / StartsWith / EndsWith / Regex, target = any column or one
       property, Invert results. ours: keep the simple box, add an options dropdown.
-- [x] Sidebar filters: Hide published by Microsoft [ ], Show system components [x], Show protected [x], Show updates [x],
-      Show Windows features [~ via source], Show Store apps [~ via source], Show tweaks [ ], Show unregistered [~ Orphan source].
-- [ ] Show invalid (missing uninstaller) filter.
-- [ ] Quick filters menu: Default filters, Only basic applications, Only system components, Everything,
+- [x] Sidebar filters: Hide published by Microsoft [x], Show system components [x], Show protected [x], Show updates [x],
+      Show Windows features [~ via source], Show Store apps [~ via source], Show tweaks [x] (hidden by default, as in BCU), Show unregistered [~ Orphan source].
+- [x] Show invalid (missing uninstaller) filter.
+- [x] Quick filters menu (menu bar; "Only ..." presets show a removable chip next to the search box): Default filters, Only basic applications, Only system components, Everything,
       Only started automatically, Only web browsers, View Tweaks, View Unregistered, View Updates, View Invalid,
       View Windows Features, View Windows Store Apps (each sets the sidebar switches + a search).
 - [x] ours: size range, install date range, source chips.

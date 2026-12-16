@@ -10,6 +10,26 @@ namespace VR.BulkUninstaller.Core.Models.Settings
 
         public bool ShowProtected { get; set; }
 
+        /// <summary>
+        /// Tweaks (BCU: Windows settings presented as apps). Hidden by default, as in BCU.
+        /// </summary>
+        public bool ShowTweaks { get; set; }
+
+        /// <summary>
+        /// Apps whose uninstaller is missing or broken.
+        /// </summary>
+        public bool ShowInvalid { get; set; } = true;
+
+        public bool HideMicrosoft { get; set; }
+
+        public ShowOnlyFilter ShowOnly { get; set; }
+
+        public SearchComparison SearchComparison { get; set; }
+
+        public SearchTarget SearchTarget { get; set; }
+
+        public bool InvertSearch { get; set; }
+
         public List<AppSource> HiddenSources { get; set; } = [];
 
         public SizeFilter Size { get; set; }
