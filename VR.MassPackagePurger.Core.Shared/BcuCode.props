@@ -35,6 +35,11 @@
     <ApplicationManifest>$(MSBuildThisFileDirectory)app.manifest</ApplicationManifest>
   </PropertyGroup>
 
+  <!--  Our tests may reach internal BCU code (characterization tests of the legacy rework, Documentation/Legacy_Plan.md).  -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Tests" />
+  </ItemGroup>
+
   <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
     <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
   </PropertyGroup>
