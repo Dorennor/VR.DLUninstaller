@@ -60,6 +60,33 @@ Tests/       one test project per theme (or one project with theme folders, deci
 Helpers: the scan should call their logic in-process (no process start per scan, faster, testable). A thin exe stays
 only where Windows needs a command line (UninstallString points to it, or the work must run in its own process).
 
+## Architecture while we rework (user, 2026-12-18)
+
+Use the rework to improve the architecture with patterns that pay off here, not for their own sake. Decide per theme
+when it moves (phase 3/4); record what was chosen here.
+
+- **Modules by theme** (Apps, Uninstall, Leftovers, Startup, Lists, Helpers/*): each module exposes its contracts and one
+  `services.AddXxx()` registration; the app composes modules. Dependencies point inward to contracts, never sideways
+  into another module's internals.
+- **Ports and adapters** for everything outside the process: processes (`IProcessRunner`), registry (`IRegistry`),
+  file system (`IFileSystem`, TestableIO), Windows Update / Store / Steam / services / tasks / MSI / WMI. Started with
+  `ISteamEnvironment`. This is also what makes the no-real-uninstall testing possible.
+- **Strategies / plugins instead of switches**: `IAppSource` per source (registry, MSI, Store, Steam, Scoop, ...),
+  `IAppEnricher` (BCU's InfoAdders, already plugin-like), `IUninstallStrategy` per installer kind (MSI, NSIS, Inno,
+  Steam, Store, update, folder-only), `ILeftoverScanner` per leftover kind. New kinds = new class + registration.
+- **Scan as a pipeline**: sources → enrichers → merge / dedupe → result, async with `CancellationToken`, progress via
+  `IProgress<T>` or `IAsyncEnumerable` so the UI can show apps as they come.
+- **No global state**: BCU's static `UninstallToolsGlobalConfig` becomes options (`IOptions` / `IOptionsMonitor`) passed
+  in; settings change without statics.
+- **Generic Host** (`Microsoft.Extensions.Hosting`) for the WPF app and the CLI: one place for DI, configuration,
+  logging (`ILogger`) and lifetime.
+- **Async instead of threads**: the bulk uninstall queue on `async`/`await` + `System.Threading.Channels`, no
+  `Thread.Sleep` polling; `TimeProvider` for time (already in tests).
+- **Data as immutable records** where it fits (scan results, uninstall plans), mutable view models only in the UI layer.
+- **MVVM** stays (CommunityToolkit.Mvvm); its messenger for loosely coupled UI events; views restyle-friendly (see
+  Project_Context: UI restyling by a friend).
+- Skipped on purpose: MediatR / full CQRS, event sourcing, microservice-style splits: overkill for a desktop app.
+
 ## Library choices
 
 | Need | Now | Choice | Why |
