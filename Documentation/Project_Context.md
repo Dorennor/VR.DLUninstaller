@@ -32,6 +32,11 @@ actions now <= 70 ms (advanced filtering ~60 ms: WPF-UI ComboBoxes of the list e
 Legacy plan (user, 2026-12-17): write a plan to gradually remove the BCU legacy code: per project, tests first, then
 replace its old libraries (TaskScheduler, FlaUI.Adapter.White, Newtonsoft.Json, ObjectListView, WinForms parts, ...) with
 modern ones or our own code, until no legacy remains.
+- Later (user 2026-12-18), probably after the legacy rework: (a) redesign the About window: a proper layout with
+  controls (not a message box), and the licences of every library we use or will use (kept in step with NuGet
+  references); (b) installers + GitHub releases, and in-app updates like BCU has (look at how BCU does it, or our own):
+  notice when a newer release is on GitHub, update the installed app in place and keep the settings — consider moving
+  settings/lists/logs out of the exe folder (e.g. %AppData%\MassPackagePurger) so an update can't touch them.
 - Later (user 2026-12-18): all the languages BCU has, not only English + Ukrainian (take BCU's translations of the
   same texts where they exist; our own new strings need translating).
 - Then: deep practical testing (real uninstalls with our own Inno test app), our own features/improvements (first the
