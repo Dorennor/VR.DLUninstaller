@@ -2,7 +2,8 @@
 // title bar (an .ico source there shows its smallest frame).
 // Usage:
 //   dotnet run -- <AppIcon.ico> <AppIcon.png> [sheet.png]             the drawn icon (IconArt.cs; small variant <= 32 px)
-//   dotnet run -- svg <icon.svg> <AppIcon.ico> <AppIcon.png> [sheet.png]   an SVG source (SvgArt.cs, sources in Svg\)
+//   dotnet run -- svg <icon.svg> <small.svg> <AppIcon.ico> <AppIcon.png> [sheet.png]
+//       SVG sources (SvgArt.cs, sources in Svg\): small.svg for sizes <= 64 px (taskbar, title bar PNG), icon.svg above
 // The sheet shows every size on dark and light.
 using System.IO;
 using System.Windows;
@@ -15,9 +16,19 @@ var outputs = args;
 
 if (args[0] == "svg")
 {
-    var svg = XDocument.Load(args[1]);
-    paint = (dc, px) => SvgArt.Paint(dc, svg, px);
-    outputs = args[2..];
+    var big = XDocument.Load(args[1]);
+    var small = XDocument.Load(args[2]);
+    paint = (dc, px) =>
+    {
+        // The title bar PNG is 64 px but shown at 16-24: also the small design.
+        var svg = big;
+
+        if (px <= 64)
+            svg = small;
+
+        SvgArt.Paint(dc, svg, px);
+    };
+    outputs = args[3..];
 }
 
 int[] sizes = [16, 20, 24, 32, 40, 48, 64, 128, 256];
