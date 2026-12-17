@@ -75,6 +75,37 @@ only where Windows needs a command line (UninstallString points to it, or the wo
 | Settings / app data | next to the exe | `%AppData%\MassPackagePurger` (with the updater work) | survives updates |
 | RedSharp.General (user find) | — | not now | 0.x, one maintainer; nothing for registry/files/processes; its unmanaged/shared-memory parts don't fit our needs. DisposableBaseSlim / WeakRefCollection could help later — revisit if a real need shows up |
 
+## Testing without uninstalling anything on the user's PC (user, 2026-12-18)
+
+Debugging real uninstalls by hand is slow, and helpers like Windows Update or Steam are the hardest. Everything must be
+provable without touching the user's laptop. Layers, from cheapest:
+
+1. **Pure logic tests.** Everything that only computes: uninstall-string parsing, quiet-switch detection
+   (NSIS / Inno / MSI / InstallShield ...), filters, confidence scores, list files. No seams needed.
+2. **Seams (interfaces) around the world**, faked in tests:
+   - `IProcessRunner`: every process start goes through it. Tests record what *would* run (file, arguments, verb,
+     working dir, elevation) and answer with a chosen exit code / output. The golden check of an uninstall is
+     "for this entry, quiet and loud, exactly this command runs".
+   - File system: **TestableIO.System.IO.Abstractions** (`IFileSystem` + `MockFileSystem`), the de-facto standard.
+   - Registry: a small `IRegistry` of our own (no maintained library fits) with an in-memory fake; scanners and
+     leftover finders read through it.
+   - Platform APIs behind interfaces with fakes: Windows Update (WUA COM), Store (PackageManager), Steam client,
+     services, scheduled tasks, MSI database, WMI.
+3. **Fixtures on disk, own data only.** Fake Steam libraries (`libraryfolders.vdf`, `appmanifest_*.acf`), Scoop /
+   Chocolatey folders, Inno / NSIS uninstaller data files, .lnk shortcuts, in temp folders; registry tests only under
+   our own `HKCU\Software\MassPackagePurger.Tests\...` key, created and deleted by the test.
+4. **Dry run everywhere.** The CLI already has `/N` (dry run). The app gets the same switch: the whole uninstall /
+   leftover flow runs through the fakes of layer 2 and shows what it would run and delete. Lets the user test on the
+   laptop with zero risk.
+5. **Real end-to-end in throw-away Windows.** The laptop has Windows 11 Home: no Windows Sandbox, no Hyper-V. Instead:
+   **GitHub Actions `windows-latest` runners** (a fresh VM per run, free for our public repo, not a fork): install test
+   apps (our own Inno and NSIS test installers, an MSI built with WiX, a folder-only app, a scheduled task, a run
+   key, a service), run `MPP-console` uninstall + leftover clean, check that everything is gone and nothing else is.
+   Steam / Store / Windows Update stay at layers 2-3 there (no accounts on runners); Store can use a self-signed test
+   MSIX. Optional later: a local VirtualBox / VMware VM with a snapshot for manual checks.
+6. **Scan snapshot.** `MPP-console list /F=json` before / after each refactoring step, compared normalised (names,
+   sources, uninstall strings must stay equal). Read-only, safe on the laptop.
+
 ## Phases
 
 Each phase: its own commits (BCU-file moves separate from our code, as before), build + analyzers clean, tests green,
@@ -85,6 +116,9 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
     sizes and dates may move, names/sources/uninstall strings must not). Run on the user's PC (671 apps).
   - Unit tests for the pure BCU logic we keep: Lists (FilterCondition, UninstallList), Junk confidence generators, Sift4,
     PathTools / StringTools, uninstall-string parsing (ProcessStartCommand), ApplicationEntrySerializer.
+  - Seams of the testing section, layer 2 (IProcessRunner first: UninstallManager, AppActions, UninstallHooks, helpers),
+    golden command tests per installer type.
+  - CI: a build + test workflow; then the end-to-end workflow (layer 5) with our test installers.
 - [ ] **1. Quick wins (no moves).**
   - Delete unused Core.Tools code (WinForms controls, dialogs, extensions nobody calls; verified by build).
   - System.Management → 10.x; FlaUI.Adapter.White out; Newtonsoft.Json → System.Text.Json.

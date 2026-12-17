@@ -31,6 +31,10 @@ squash all columns when many are shown (ColumnLayout.Fit: fixed stand-in widths 
 actions now <= 70 ms (advanced filtering ~60 ms: WPF-UI ComboBoxes of the list editor). Measure with UIA + WM_NULL polling.
 Legacy plan: Documentation/Legacy_Plan.md (2026-12-18: per piece a library, or keep + integrate, or rewrite; thematic
 projects; phases 0-7). The current focus.
+- Icon: good enough for now (user 2026-12-18), more work on it later.
+- UI restyling: another friend of the user works on the visuals. Keep the UI easy to restyle: colours/brushes, sizes and
+  styles in resource dictionaries (no hard-coded colours in views), logic out of code-behind, views built from styled
+  controls so a purely visual change touches XAML resources only.
 - Later (user 2026-12-18), probably after the legacy rework: (a) redesign the About window: a proper layout with
   controls (not a message box), and the licences of every library we use or will use (kept in step with NuGet
   references); (b) installers + GitHub releases, and in-app updates like BCU has (look at how BCU does it, or our own):
