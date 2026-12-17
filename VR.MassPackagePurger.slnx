@@ -1,4 +1,9 @@
 <Solution>
+  <Folder Name="/Helpers/" />
+  <Folder Name="/Helpers/Steam/">
+    <Project Path="Helpers/Steam/VR.MassPackagePurger.Helpers.Steam/VR.MassPackagePurger.Helpers.Steam.csproj" />
+    <Project Path="Helpers/Steam/VR.MassPackagePurger.Helpers.Steam.Host/VR.MassPackagePurger.Helpers.Steam.Host.csproj" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
     <File Path="Directory.Build.props" />
@@ -27,7 +32,6 @@
     <Project Path="VR.MassPackagePurger.Helpers.Automatizer/VR.MassPackagePurger.Helpers.Automatizer.csproj" />
     <Project Path="VR.MassPackagePurger.Helpers.Oculus/VR.MassPackagePurger.Helpers.Oculus.csproj" />
     <Project Path="VR.MassPackagePurger.Helpers.Script/VR.MassPackagePurger.Helpers.Script.csproj" />
-    <Project Path="VR.MassPackagePurger.Helpers.Steam/VR.MassPackagePurger.Helpers.Steam.csproj" />
     <Project Path="VR.MassPackagePurger.Helpers.StoreApps/VR.MassPackagePurger.Helpers.StoreApps.csproj" />
     <Project Path="VR.MassPackagePurger.Helpers.UniversalUninstaller/VR.MassPackagePurger.Helpers.UniversalUninstaller.csproj" />
     <Project Path="VR.MassPackagePurger.Helpers.WindowsUpdate/VR.MassPackagePurger.Helpers.WindowsUpdate.csproj" />

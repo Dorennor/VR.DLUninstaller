@@ -77,7 +77,7 @@
   <ItemGroup>
     <ProjectReference Include="..\VR.MassPackagePurger.Helpers.Oculus\VR.MassPackagePurger.Helpers.Oculus.csproj" />
     <ProjectReference Include="..\VR.MassPackagePurger.Helpers.Script\VR.MassPackagePurger.Helpers.Script.csproj" />
-    <ProjectReference Include="..\VR.MassPackagePurger.Helpers.Steam\VR.MassPackagePurger.Helpers.Steam.csproj" />
+    <ProjectReference Include="..\Helpers\Steam\VR.MassPackagePurger.Helpers.Steam.Host\VR.MassPackagePurger.Helpers.Steam.Host.csproj" />
     <ProjectReference Include="..\VR.MassPackagePurger.Helpers.StoreApps\VR.MassPackagePurger.Helpers.StoreApps.csproj" />
     <ProjectReference Include="..\VR.MassPackagePurger.Helpers.Automatizer\VR.MassPackagePurger.Helpers.Automatizer.csproj" />
     <ProjectReference Include="..\VR.MassPackagePurger.Helpers.UniversalUninstaller\VR.MassPackagePurger.Helpers.UniversalUninstaller.csproj" />

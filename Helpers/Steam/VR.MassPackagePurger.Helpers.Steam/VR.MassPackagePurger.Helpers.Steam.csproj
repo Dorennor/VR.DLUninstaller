@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Steam helper logic (from BCU's SteamHelper, Documentation/BCU_Origin.md): finds Steam and its libraries, reads the
+    app manifests, uninstalls an app. The world (registry, Steam processes, starting Steam) is behind ISteamEnvironment,
+    so tests run it on a fake library. SteamHelper.exe (the .Host project next to this one) is only its command line.
+  -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -17,7 +17,7 @@ The BCU projects we use are ordinary projects of `VR.MassPackagePurger.slnx` (so
 | `VR.MassPackagePurger.Core.Shared` | `HelperTools` (+ `GlobalAssemblyInfo.cs`, `app.manifest`) | compiled into each project | Logging, Win32 results, console output; `BcuCode.props` = shared settings of these projects. |
 | `VR.MassPackagePurger.Helpers.Oculus` | `OculusHelper` | `OculusHelper.exe` | Oculus apps. |
 | `VR.MassPackagePurger.Helpers.Script` | `ScriptHelper` | `ScriptHelper.exe` | Script-defined entries. |
-| `VR.MassPackagePurger.Helpers.Steam` | `SteamHelper` | `SteamHelper.exe` | Steam games. |
+| `Helpers/Steam/VR.MassPackagePurger.Helpers.Steam` + `.Host` | `SteamHelper` | `VR.MassPackagePurger.Helpers.Steam.dll` + `SteamHelper.exe` | Steam games. Logic in the library (our conventions, testable through `ISteamEnvironment`), the exe is only its command line. |
 | `VR.MassPackagePurger.Helpers.StoreApps` | `StoreAppHelper` | `StoreAppHelper.exe` | Microsoft Store apps. |
 | `VR.MassPackagePurger.Helpers.WindowsUpdate` | `WinUpdateHelper` | `WinUpdateHelper.exe` | Windows updates. |
 | `VR.MassPackagePurger.Helpers.Automatizer` | `UninstallerAutomatizer` | `UninstallerAutomatizer.exe` | Clicks through uninstaller windows. |
@@ -53,6 +53,7 @@ BCU's WinForms program (`BulkCrapUninstaller`), `BCU-console` (ours is `VR.MassP
 | `UninstallTools/Factory/ApplicationUninstallerFactory.cs` | Duplicate candidates scored in parallel; timing trace. |
 | `UninstallTools/Factory/InfoAdders/InfoAdderManager.cs` | Time spent in each info adder traced. |
 | `UninstallTools/Factory/InfoAdders/UninstallerTypeAdder.cs` | NSIS marker found with a byte search. |
+| `SteamHelper/*` | Split into the `VR.MassPackagePurger.Helpers.Steam` library (`SteamInstallation` without singleton, `SteamApps` reader, `SteamUninstaller`, `SteamCommandLine` parser, `SteamCommandSplitter`; registry, Steam processes and the shell behind `ISteamEnvironment`) and a thin `Program.cs`; same commands, output and return codes. |
 | `UninstallTools/Uninstaller/UninstallManager.cs` | Start info of `RunUninstaller` built by `CreateUninstallStartInfo` (testable); same behaviour. |
 | `UninstallTools/Junk/Confidence/ConfidenceCollection.cs` | `Add(ConfidenceRecord)` made public. |
 | `HelperTools` shared project | Also carries `GlobalAssemblyInfo.cs`; `BcuCode.props` replaces BCU's `Directory.Build.props`; internals visible to our test project. |
