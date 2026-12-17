@@ -99,7 +99,7 @@ when it moves (phase 3/4); record what was chosen here.
 | Win32 P/Invoke, error codes | Klocman.Native, ResultWin32 (15k lines) | **Microsoft.Windows.CsWin32** (source generator) | generates exactly the APIs we list; `Win32Exception` / `HRESULT` for errors; drops ~15k lines |
 | MSI database / product info | MsiWrapper (hand P/Invoke) | **WixToolset.Dtf.WindowsInstaller** (or CsWin32 Msi* if we need only a few calls) | mature, typed MSI API |
 | UI automation of uninstallers | FlaUI.Adapter.White + FlaUI.UIA3 | **FlaUI.UIA3** only | the White adapter is a stopgap for old code |
-| JSON | Newtonsoft.Json (Oculus) | **System.Text.Json** | in the box, already used by us |
+| JSON | Newtonsoft.Json (Oculus) | **System.Text.Json** (done 2026-12-18) | in the box, already used by us |
 | WMI | System.Management 8.x | **System.Management 10.x** (or CsWin32/WMI-less APIs where possible) | current |
 | Scheduled tasks | TaskScheduler 2.12 | keep | maintained, standard |
 | Logging | LogWriter (own) | **Microsoft.Extensions.Logging** + a small file sink (or Serilog) | DI-friendly, one log for app + core |
@@ -167,6 +167,12 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
   - [x] Store apps helper (2026-12-18): `Helpers/StoreApps` library + `.Host` exe, PackageManager behind
     `IPackageCatalog`, resources.pri behind `IResourceStrings`; `/query` output byte-identical; 21 tests on fake packages
     with manifest / logo fixtures. Kept BCU rule: a package whose manifest has no Logo or Properties is skipped.
+  - [x] Oculus helper (2026-12-18): `Helpers/Oculus` library + `.Host` exe, registry / WMI / client / service behind
+    `IOculusEnvironment`, Newtonsoft.Json replaced by System.Text.Json; 14 tests on a fake library (no Oculus on the
+    user's PC, so no output comparison: `/query` is empty before and after). Fixed: broken manifest failed the whole
+    list, nested match stopped a removal halfway, a library listed twice (volume id + drive letter). Known risk kept and
+    pinned by a test: removal deletes every library entry whose name *contains* the canonical name (another app
+    "name-extra" too); narrow it once the real library layout is checked.
   - Found while testing (fix in phase 3, behaviour pinned until then): a loud NSIS uninstall copies the uninstaller to
     %TEMP% even in a simulated (dry) run; the copy is never deleted.
 - [ ] **1. Quick wins (no moves).**
