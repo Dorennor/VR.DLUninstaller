@@ -21,6 +21,9 @@ Next for the BCU code (user, 2026-12-17): cover it with tests as far as possible
 conventions until it is ours like the rest.
 UI smoothness (user, 2026-12-17): some clicks and filters stutter, e.g. the "Advanced filtering..." button in the
 filter pane and some filters; profile and fix them while refreshing the BCU code (likely work on the UI thread).
+Legacy plan (user, 2026-12-17): write a plan to gradually remove the BCU legacy code: per project, tests first, then
+replace its old libraries (TaskScheduler, FlaUI.Adapter.White, Newtonsoft.Json, ObjectListView, WinForms parts, ...) with
+modern ones or our own code, until no legacy remains.
 - WAITING FOR THE USER: they run their formatter and check everything; only then push and make the repo public
   (rename the GitHub repo to VR.DLUninstaller at the same time).
 - Then: deep practical testing (real uninstalls with our own Inno test app), our own features/improvements (first the
