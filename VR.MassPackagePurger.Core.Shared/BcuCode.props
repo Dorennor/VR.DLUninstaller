@@ -35,9 +35,9 @@
     <ApplicationManifest>$(MSBuildThisFileDirectory)app.manifest</ApplicationManifest>
   </PropertyGroup>
 
-  <!--  Our tests may reach internal BCU code (characterization tests of the legacy rework, Documentation/Legacy_Plan.md).  -->
+  <!--  The behaviour-pinning tests may reach internal BCU code (Documentation/Legacy_Plan.md, phase 0).  -->
   <ItemGroup>
-    <InternalsVisibleTo Include="VR.MassPackagePurger.Tests" />
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Integration.Tests" />
   </ItemGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Debug'">

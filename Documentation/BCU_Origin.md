@@ -56,7 +56,7 @@ BCU's WinForms program (`BulkCrapUninstaller`), `BCU-console` (ours is `VR.MassP
 | `SteamHelper/*` | Split into the `VR.MassPackagePurger.Helpers.Steam` library (`SteamInstallation` without singleton, `SteamApps` reader, `SteamUninstaller`, `SteamCommandLine` parser, `SteamCommandSplitter`; registry, Steam processes and the shell behind `ISteamEnvironment`) and a thin `Program.cs`; same commands, output and return codes. |
 | `UninstallTools/Uninstaller/UninstallManager.cs` | Start info of `RunUninstaller` built by `CreateUninstallStartInfo` (testable); same behaviour. |
 | `UninstallTools/Junk/Confidence/ConfidenceCollection.cs` | `Add(ConfidenceRecord)` made public. |
-| `HelperTools` shared project | Also carries `GlobalAssemblyInfo.cs`; `BcuCode.props` replaces BCU's `Directory.Build.props`; internals visible to our test project. |
+| `HelperTools` shared project | Also carries `GlobalAssemblyInfo.cs`; `BcuCode.props` replaces BCU's `Directory.Build.props`; internals visible to our integration test project. |
 
 (File paths in the left column are the original BCU paths; in our solution they sit under the projects above.)
 
