@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Script (tweak) helper logic (from BCU's ScriptHelper, Documentation/BCU_Origin.md): the built-in Windows tweaks that
+    show up as removable entries, whether each is present, and undoing one. The registry is behind ITweakRegistry, so
+    tests run on a fake. ScriptHelper.exe (the .Host project next to this one) is only its command line.
+  -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Integration.Tests" />
+  </ItemGroup>
+
+</Project>
