@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--  Modified in 2026 by Dorennor for Mass Package Purger (a fork): moved and renamed into the Mass Package Purger solution, shared settings from BcuCode.props; COM references removed (late-bound instead), unused WinForms parts dropped.  -->
+	<PropertyGroup>
+		<OutputType>Library</OutputType>
+		<RootNamespace>UninstallTools</RootNamespace>
+		<AssemblyName>VR.MassPackagePurger.Core</AssemblyName>
+
+		<AssemblyTitle>Core application discovery and uninstallation code</AssemblyTitle>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\VR.MassPackagePurger.Core.Tools\VR.MassPackagePurger.Core.Tools.csproj" />
+	</ItemGroup>
+
+	<!--  Everything command line (voidtools, MIT), shipped as in BCU: fast folder sizes when the Everything service runs (FastSizeGenerator).  -->
+	<ItemGroup>
+		<Content Include="es.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="System.Management" Version="[8.*,9)" />
+		<PackageReference Include="TaskScheduler" Version="2.12.2" />
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <Compile Update="Properties\Localisation.Designer.cs">
+	    <DesignTime>True</DesignTime>
+	    <AutoGen>True</AutoGen>
+	    <DependentUpon>Localisation.resx</DependentUpon>
+	  </Compile>
+	  <Compile Update="Properties\Resources.Designer.cs">
+	    <DesignTime>True</DesignTime>
+	    <AutoGen>True</AutoGen>
+	    <DependentUpon>Resources.resx</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <EmbeddedResource Update="Properties\Localisation.resx">
+	    <Generator>ResXFileCodeGenerator</Generator>
+	    <LastGenOutput>Localisation.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	  <EmbeddedResource Update="Properties\Resources.resx">
+	    <Generator>ResXFileCodeGenerator</Generator>
+	    <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	</ItemGroup>
+
+	<Import Project="..\VR.MassPackagePurger.Core.Shared\BcuCode.props" />
+</Project>
