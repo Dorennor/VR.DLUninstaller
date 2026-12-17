@@ -5,6 +5,7 @@
 
 using System;
 using System.Windows.Forms;
+
 using Klocman.Extensions;
 
 namespace Klocman.Subsystems
@@ -81,6 +82,7 @@ namespace Klocman.Subsystems
         public bool Alt { get; }
         public bool Ctrl { get; }
         public string Description { get; set; }
+
         //Action<object, EventArgs> _eventHandler;
         public Action<object, EventArgs> EventHandler { get; set; }
 

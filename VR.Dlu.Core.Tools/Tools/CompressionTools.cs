@@ -60,6 +60,7 @@ namespace Klocman.Tools
             var bytes = Encoding.UTF8.GetBytes(inputstr);
             return BrotliCompress(bytes);
         }
+
         public static byte[] BrotliCompress(byte[] data)
         {
             using (var outputStream = new MemoryStream())

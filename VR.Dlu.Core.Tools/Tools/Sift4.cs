@@ -118,7 +118,7 @@ namespace Klocman.Tools
                         c1 = c2 = Math.Min(c1, c2);  //using min allows the computation of transpositions
                     }
                     //if matching tokens are found, remove 1 from both cursors (they get incremented at the end of the loop)
-                    //so that we can have only one code block handling matches 
+                    //so that we can have only one code block handling matches
                     for (var i = 0; i < maxOffset && (c1 + i < l1 || c2 + i < l2); i++)
                     {
                         if ((c1 + i < l1) && _options.TokenMatcher(t1[c1 + i], t2[c2]))
@@ -226,7 +226,7 @@ namespace Klocman.Tools
                         c1 = c2 = Math.Min(c1, c2);  //using min allows the computation of transpositions
                     }
                     //if matching tokens are found, remove 1 from both cursors (they get incremented at the end of the loop)
-                    //so that we can have only one code block handling matches 
+                    //so that we can have only one code block handling matches
                     for (var i = 0; i < maxOffset && (c1 + i < l1 || c2 + i < l2); i++)
                     {
                         if ((c1 + i < l1) && s1[c1 + i] == s2[c2])
@@ -297,7 +297,7 @@ namespace Klocman.Tools
                         c1 = c2 = Math.Max(c1, c2);
                     }
                     //if matching tokens are found, remove 1 from both cursors (they get incremented at the end of the loop)
-                    //so that we can have only one code block handling matches 
+                    //so that we can have only one code block handling matches
                     for (var i = 0; i < maxOffset && (c1 + i < l1 && c2 + i < l2); i++)
                     {
                         if ((c1 + i < l1) && s1[c1 + i] == s2[c2])
@@ -354,7 +354,7 @@ namespace Klocman.Tools
 
             /// <summary>
             /// The function that determines the value of a match of two tokens (the equivalent of adding 1 to the lcss when two characters match)
-            /// This assumes that the TokenMatcher function is a lot less expensive than this evaluator. If that is not the case, 
+            /// This assumes that the TokenMatcher function is a lot less expensive than this evaluator. If that is not the case,
             /// you can optimize the speed of the algorithm by using only the matching evaluator and then calculating if two tokens match on the returned value.
             /// </summary>
             public Func<string, string, double> MatchingEvaluator { get; set; }

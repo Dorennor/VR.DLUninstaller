@@ -6,6 +6,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+
 using Klocman.Localising;
 using Klocman.Properties;
 
@@ -25,90 +26,90 @@ namespace Klocman.IO
             _versionInfo = versionInfo;
         }
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_CreationTime))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_CreationTime))]
         public DateTime CreationTime
         {
             get { return _fileInfo.CreationTime; }
             set { _fileInfo.CreationTime = value; }
         }
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_LastAccessTime))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_LastAccessTime))]
         public DateTime LastAccessTime
         {
             get { return _fileInfo.LastAccessTime; }
             set { _fileInfo.LastAccessTime = value; }
         }
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_LastWriteTime))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_LastWriteTime))]
         public DateTime LastWriteTime
         {
             get { return _fileInfo.LastWriteTime; }
             set { _fileInfo.LastWriteTime = value; }
         }
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_Attributes))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_Attributes))]
         public FileAttributes Attributes
         {
             get { return _fileInfo.Attributes; }
             set { _fileInfo.Attributes = value; }
         }
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_IsReadOnly))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_IsReadOnly))]
         public bool IsReadOnly
         {
             get { return _fileInfo.IsReadOnly; }
             set { _fileInfo.IsReadOnly = value; }
         }
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_FullName))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_FullName))]
         public string FullName => _fileInfo.FullName;
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_FileName))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_FileName))]
         public string FileName => _fileInfo.Name;
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_Size))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_Size))]
         public FileSize Size => FileSize.FromBytes(_fileInfo.Length);
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_Directory))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_Directory))]
         public DirectoryInfo Directory => _fileInfo.Directory;
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_Exists))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_Exists))]
         public bool Exists => _fileInfo.Exists;
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_Comments))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_Comments))]
         public string Comments => _versionInfo?.Comments;
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_CompanyName))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_CompanyName))]
         public string CompanyName => _versionInfo?.CompanyName;
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_FileDescription))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_FileDescription))]
         public string FileDescription => _versionInfo?.FileDescription;
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_FileVersion))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_FileVersion))]
         public Version FileVersion => _versionInfo == null
             ? null
             : new Version(_versionInfo.FileMajorPart, _versionInfo.FileMinorPart, _versionInfo.FileBuildPart,
                 _versionInfo.FilePrivatePart);
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_InternalName))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_InternalName))]
         public string InternalName => _versionInfo?.InternalName;
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_Language))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_Language))]
         public string Language => _versionInfo?.Language;
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_LegalCopyright))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_LegalCopyright))]
         public string LegalCopyright => _versionInfo?.LegalCopyright;
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_LegalTrademarks))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_LegalTrademarks))]
         public string LegalTrademarks => _versionInfo?.LegalTrademarks;
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_OriginalFilename))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_OriginalFilename))]
         public string OriginalFilename => _versionInfo?.OriginalFilename;
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_ProductName))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_ProductName))]
         public string ProductName => _versionInfo?.ProductName;
 
-        [LocalisedName(typeof (Localisation), nameof(Localisation.FileInfo_ProductVersion))]
+        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_ProductVersion))]
         public Version ProductVersion => _versionInfo == null
             ? null
             : new Version(_versionInfo.ProductMajorPart, _versionInfo.ProductMinorPart,

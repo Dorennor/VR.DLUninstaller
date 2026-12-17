@@ -11,12 +11,18 @@ using System.IO.Pipes;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+
 using FlaUI.Core;
+
 using Klocman;
 using Klocman.Tools;
+
 using Microsoft.Win32.Interop;
+
 using UninstallerAutomatizer.Properties;
+
 using UninstallTools;
+
 using Debug = System.Diagnostics.Debug;
 
 namespace UninstallerAutomatizer
@@ -77,7 +83,6 @@ namespace UninstallerAutomatizer
             }
 
             UninstallTarget = string.Join(" ", args);
-            
 
             if (!File.Exists(ProcessTools.SeparateArgsFromCommand(UninstallTarget).FileName))
             {
@@ -108,7 +113,7 @@ namespace UninstallerAutomatizer
             _automationThread.Start();
         }
 
-        readonly ConcurrentDictionary<int, Task> _runningHooks = new();
+        private readonly ConcurrentDictionary<int, Task> _runningHooks = new();
 
         /// <summary>
         /// Run in background as a daemon. Receive application PIDs to monitor, "stop" to exit.
@@ -207,7 +212,7 @@ namespace UninstallerAutomatizer
             return target.Id > 4 && !string.Equals(target.ProcessName, Program.AutomatizerProcessName, StringComparison.Ordinal);
         }
 
-        Thread _automationThread;
+        private Thread _automationThread;
         private bool _abort;
 
         private void AutomationThread()

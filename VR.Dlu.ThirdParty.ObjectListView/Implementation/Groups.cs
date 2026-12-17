@@ -14,7 +14,7 @@
  * To do:
  * - Implement subseting
  * - Implement footer items
- * 
+ *
  * Copyright (C) 2009-2014 Phillip Piper
  *
  * This program is free software: you can redistribute it and/or modify
@@ -37,8 +37,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
-using System.Windows.Forms;
 using System.Runtime.InteropServices;
+using System.Windows.Forms;
 
 namespace BrightIdeasSoftware
 {
@@ -128,59 +128,59 @@ namespace BrightIdeasSoftware
         LVGF_STATE = 4,
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVGF_ALIGN = 8,
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVGF_GROUPID = 0x10,
 
         /// <summary>
         /// pszSubtitle is valid
         /// </summary>
-        LVGF_SUBTITLE = 0x00100,  
+        LVGF_SUBTITLE = 0x00100,
 
         /// <summary>
         /// pszTask is valid
         /// </summary>
-        LVGF_TASK = 0x00200, 
+        LVGF_TASK = 0x00200,
 
         /// <summary>
         /// pszDescriptionTop is valid
         /// </summary>
-        LVGF_DESCRIPTIONTOP = 0x00400,  
+        LVGF_DESCRIPTIONTOP = 0x00400,
 
         /// <summary>
         /// pszDescriptionBottom is valid
         /// </summary>
-        LVGF_DESCRIPTIONBOTTOM = 0x00800,  
+        LVGF_DESCRIPTIONBOTTOM = 0x00800,
 
         /// <summary>
         /// iTitleImage is valid
         /// </summary>
-        LVGF_TITLEIMAGE = 0x01000,  
+        LVGF_TITLEIMAGE = 0x01000,
 
         /// <summary>
         /// iExtendedImage is valid
         /// </summary>
-        LVGF_EXTENDEDIMAGE = 0x02000,  
-        
+        LVGF_EXTENDEDIMAGE = 0x02000,
+
         /// <summary>
         /// iFirstItem and cItems are valid
         /// </summary>
-        LVGF_ITEMS = 0x04000,  
-        
+        LVGF_ITEMS = 0x04000,
+
         /// <summary>
         /// pszSubsetTitle is valid
         /// </summary>
-        LVGF_SUBSET = 0x08000,  
-     
+        LVGF_SUBSET = 0x08000,
+
         /// <summary>
         /// readonly, cItems holds count of items in visible subset, iFirstItem is valid
         /// </summary>
-        LVGF_SUBSETITEMS = 0x10000  
+        LVGF_SUBSETITEMS = 0x10000
     }
 
     /// <summary>
@@ -190,22 +190,22 @@ namespace BrightIdeasSoftware
     public enum GroupMetricsMask
     {
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVGMF_NONE = 0,
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVGMF_BORDERSIZE = 1,
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVGMF_BORDERCOLOR = 2,
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVGMF_TEXTCOLOR = 4
     }
@@ -218,11 +218,11 @@ namespace BrightIdeasSoftware
     /// <para>
     /// In this implementation (2009-09), these objects are essentially passive.
     /// Setting properties does not automatically change the associated group in
-    /// the listview. Collapsed and Collapsible are two exceptions to this and 
+    /// the listview. Collapsed and Collapsible are two exceptions to this and
     /// give immediate results.
     /// </para>
     /// <para>
-    /// This really should be a subclass of ListViewGroup, but that class is 
+    /// This really should be a subclass of ListViewGroup, but that class is
     /// sealed (why is that?). So this class provides the same interface as a
     /// ListViewGroup, plus many other new properties.
     /// </para>
@@ -234,22 +234,25 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Create an OLVGroup
         /// </summary>
-        public OLVGroup() : this("Default group header") {
+        public OLVGroup() : this("Default group header")
+        {
         }
 
         /// <summary>
         /// Create a group with the given title
         /// </summary>
         /// <param name="header">Title of the group</param>
-        public OLVGroup(string header) {
+        public OLVGroup(string header)
+        {
             Header = header;
             Id = nextId++;
             TitleImage = -1;
             ExtendedImage = -1;
         }
+
         private static int nextId;
 
-        #endregion
+        #endregion Creation
 
         #region Public properties
 
@@ -259,16 +262,19 @@ namespace BrightIdeasSoftware
         /// <remarks>
         /// Descriptions only appear when group is centered and there is a title image
         /// </remarks>
-        public string BottomDescription {
+        public string BottomDescription
+        {
             get { return bottomDescription; }
             set { bottomDescription = value; }
         }
+
         private string bottomDescription;
 
         /// <summary>
         /// Gets or sets whether or not this group is collapsed
         /// </summary>
-        public bool Collapsed {
+        public bool Collapsed
+        {
             get { return GetOneState(GroupState.LVGS_COLLAPSED); }
             set { SetOneState(value, GroupState.LVGS_COLLAPSED); }
         }
@@ -276,7 +282,8 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets whether or not this group can be collapsed
         /// </summary>
-        public bool Collapsible {
+        public bool Collapsible
+        {
             get { return GetOneState(GroupState.LVGS_COLLAPSIBLE); }
             set { SetOneState(value, GroupState.LVGS_COLLAPSIBLE); }
         }
@@ -285,48 +292,58 @@ namespace BrightIdeasSoftware
         /// Gets or sets some representation of the contents of this group
         /// </summary>
         /// <remarks>This is user defined (like Tag)</remarks>
-        public IList Contents {
+        public IList Contents
+        {
             get { return contents; }
             set { contents = value; }
         }
+
         private IList contents;
 
         /// <summary>
         /// Gets whether this group has been created.
         /// </summary>
-        public bool Created {
+        public bool Created
+        {
             get { return ListView != null; }
         }
 
         /// <summary>
         /// Gets or sets the int or string that will select the extended image to be shown against the title
         /// </summary>
-        public object ExtendedImage {
+        public object ExtendedImage
+        {
             get { return extendedImage; }
             set { extendedImage = value; }
         }
+
         private object extendedImage;
 
         /// <summary>
         /// Gets or sets the footer of the group
         /// </summary>
-        public string Footer {
+        public string Footer
+        {
             get { return footer; }
             set { footer = value; }
         }
+
         private string footer;
 
         /// <summary>
         /// Gets the internal id of our associated ListViewGroup.
         /// </summary>
-        public int GroupId {
-            get {
+        public int GroupId
+        {
+            get
+            {
                 if (ListViewGroup == null)
                     return Id;
 
                 // Use reflection to get around the access control on the ID property
-                if (groupIdPropInfo == null) {
-                    groupIdPropInfo = typeof(ListViewGroup).GetProperty("ID", 
+                if (groupIdPropInfo == null)
+                {
+                    groupIdPropInfo = typeof(ListViewGroup).GetProperty("ID",
                         BindingFlags.NonPublic | BindingFlags.Instance);
                     System.Diagnostics.Debug.Assert(groupIdPropInfo != null);
                 }
@@ -334,33 +351,40 @@ namespace BrightIdeasSoftware
                 return groupIdPropInfo.GetValue(ListViewGroup, null) is int groupId ? groupId : -1;
             }
         }
+
         private static PropertyInfo groupIdPropInfo;
 
         /// <summary>
         /// Gets or sets the header of the group
         /// </summary>
-        public string Header {
+        public string Header
+        {
             get { return header; }
             set { header = value; }
         }
+
         private string header;
 
         /// <summary>
         /// Gets or sets the horizontal alignment of the group header
         /// </summary>
-        public HorizontalAlignment HeaderAlignment {
+        public HorizontalAlignment HeaderAlignment
+        {
             get { return headerAlignment; }
             set { headerAlignment = value; }
         }
+
         private HorizontalAlignment headerAlignment;
 
         /// <summary>
         /// Gets or sets the internally created id of the group
         /// </summary>
-        public int Id {
+        public int Id
+        {
             get { return id; }
             set { id = value; }
         }
+
         private int id;
 
         /// <summary>
@@ -368,40 +392,48 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <remarks>Listener of the BeforeCreatingGroups event can populate this collection.
         /// It is only used on non-virtual lists.</remarks>
-        public IList<OLVListItem> Items {
+        public IList<OLVListItem> Items
+        {
             get { return items; }
             set { items = value; }
         }
+
         private IList<OLVListItem> items = new List<OLVListItem>();
 
         /// <summary>
         /// Gets or sets the key that was used to partition objects into this group
         /// </summary>
         /// <remarks>This is user defined (like Tag)</remarks>
-        public object Key {
+        public object Key
+        {
             get { return key; }
             set { key = value; }
         }
+
         private object key;
 
         /// <summary>
         /// Gets the ObjectListView that this group belongs to
         /// </summary>
         /// <remarks>If this is null, the group has not yet been created.</remarks>
-        public ObjectListView ListView {
+        public ObjectListView ListView
+        {
             get { return listView; }
             protected set { listView = value; }
         }
+
         private ObjectListView listView;
 
         /// <summary>
         /// Gets or sets the name of the group
         /// </summary>
         /// <remarks>As of 2009-09-01, this property is not used.</remarks>
-        public string Name {
+        public string Name
+        {
             get { return name; }
             set { name = value; }
         }
+
         private string name;
 
         /// <summary>
@@ -429,46 +461,56 @@ namespace BrightIdeasSoftware
         /// As of WinSDK v7.0, subsetting of group is officially unimplemented.
         /// We can get around this using undocumented interfaces and may do so.
         /// </remarks>
-        public string SubsetTitle {
+        public string SubsetTitle
+        {
             get { return subsetTitle; }
             set { subsetTitle = value; }
         }
+
         private string subsetTitle;
 
         /// <summary>
         /// Gets or set the subtitleof the task
         /// </summary>
-        public string Subtitle {
+        public string Subtitle
+        {
             get { return subtitle; }
             set { subtitle = value; }
         }
+
         private string subtitle;
 
         /// <summary>
         /// Gets or sets the value by which this group will be sorted.
         /// </summary>
-        public IComparable SortValue {
+        public IComparable SortValue
+        {
             get { return sortValue; }
             set { sortValue = value; }
         }
+
         private IComparable sortValue;
 
         /// <summary>
         /// Gets or sets the state of the group
         /// </summary>
-        public GroupState State {
+        public GroupState State
+        {
             get { return state; }
             set { state = value; }
         }
+
         private GroupState state;
 
         /// <summary>
         /// Gets or sets which bits of State are valid
         /// </summary>
-        public GroupState StateMask {
+        public GroupState StateMask
+        {
             get { return stateMask; }
             set { stateMask = value; }
         }
+
         private GroupState stateMask;
 
         /// <summary>
@@ -477,7 +519,8 @@ namespace BrightIdeasSoftware
         /// <remarks>
         /// As of WinSDK v7.0, this property officially does nothing.
         /// </remarks>
-        public bool Subseted {
+        public bool Subseted
+        {
             get { return GetOneState(GroupState.LVGS_SUBSETED); }
             set { SetOneState(value, GroupState.LVGS_SUBSETED); }
         }
@@ -485,10 +528,12 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the user-defined data attached to this group
         /// </summary>
-        public object Tag {
+        public object Tag
+        {
             get { return tag; }
             set { tag = value; }
         }
+
         private object tag;
 
         /// <summary>
@@ -496,19 +541,23 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <remarks>This task is the clickable text that appears on the right margin
         /// of the group header.</remarks>
-        public string Task {
+        public string Task
+        {
             get { return task; }
             set { task = value; }
         }
+
         private string task;
 
         /// <summary>
         /// Gets or sets the int or string that will select the image to be shown against the title
         /// </summary>
-        public object TitleImage {
+        public object TitleImage
+        {
             get { return titleImage; }
             set { titleImage = value; }
         }
+
         private object titleImage;
 
         /// <summary>
@@ -517,23 +566,27 @@ namespace BrightIdeasSoftware
         /// <remarks>
         /// Descriptions only appear when group is centered and there is a title image
         /// </remarks>
-        public string TopDescription {
+        public string TopDescription
+        {
             get { return topDescription; }
             set { topDescription = value; }
         }
+
         private string topDescription;
 
         /// <summary>
         /// Gets or sets the number of items that are within this group.
         /// </summary>
         /// <remarks>This should only be used for virtual groups.</remarks>
-        public int VirtualItemCount {
+        public int VirtualItemCount
+        {
             get { return virtualItemCount; }
             set { virtualItemCount = value; }
         }
+
         private int virtualItemCount;
 
-        #endregion
+        #endregion Public properties
 
         #region Protected properties
 
@@ -541,12 +594,15 @@ namespace BrightIdeasSoftware
         /// Gets or sets the ListViewGroup that is shadowed by this group.
         /// </summary>
         /// <remarks>For virtual groups, this will always be null.</remarks>
-        protected ListViewGroup ListViewGroup {
+        protected ListViewGroup ListViewGroup
+        {
             get { return listViewGroup; }
             set { listViewGroup = value; }
         }
+
         private ListViewGroup listViewGroup;
-        #endregion
+
+        #endregion Protected properties
 
         #region Calculations/Conversions
 
@@ -555,7 +611,8 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="imageSelector"></param>
         /// <returns></returns>
-        public int GetImageIndex(object imageSelector) {
+        public int GetImageIndex(object imageSelector)
+        {
             if (imageSelector == null || ListView == null || ListView.GroupImageList == null)
                 return -1;
 
@@ -572,11 +629,12 @@ namespace BrightIdeasSoftware
         /// Convert this object to a string representation
         /// </summary>
         /// <returns></returns>
-        public override string ToString() {
+        public override string ToString()
+        {
             return Header;
         }
 
-        #endregion
+        #endregion Calculations/Conversions
 
         #region Commands
 
@@ -586,7 +644,8 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="olv"></param>
         /// <remarks>This is used when creating virtual groups</remarks>
-        public void InsertGroupNewStyle(ObjectListView olv) {
+        public void InsertGroupNewStyle(ObjectListView olv)
+        {
             ListView = olv;
             NativeMethods.InsertGroup(olv, AsNativeGroup(true));
         }
@@ -595,7 +654,8 @@ namespace BrightIdeasSoftware
         /// Insert a native group into the underlying control via a ListViewGroup
         /// </summary>
         /// <param name="olv"></param>
-        public void InsertGroupOldStyle(ObjectListView olv) {
+        public void InsertGroupOldStyle(ObjectListView olv)
+        {
             ListView = olv;
 
             // Create/update the associated ListViewGroup
@@ -606,8 +666,8 @@ namespace BrightIdeasSoftware
             ListViewGroup.Name = Name;
 
             // Remember which OLVGroup created the ListViewGroup
-            ListViewGroup.Tag = this; 
-            
+            ListViewGroup.Tag = this;
+
             // Add the group to the control
             olv.Groups.Add(ListViewGroup);
 
@@ -619,25 +679,30 @@ namespace BrightIdeasSoftware
         /// Change the members of the group to match the current contents of Items,
         /// using a ListViewGroup
         /// </summary>
-        public void SetItemsOldStyle() {
-            if (Items is not List<OLVListItem> list) {
-                foreach (OLVListItem item in Items) {
+        public void SetItemsOldStyle()
+        {
+            if (Items is not List<OLVListItem> list)
+            {
+                foreach (OLVListItem item in Items)
+                {
                     ListViewGroup.Items.Add(item);
                 }
-            } else {
+            }
+            else
+            {
                 ListViewGroup.Items.AddRange(list.ToArray());
             }
         }
 
-        #endregion
+        #endregion Commands
 
         #region Implementation
 
         /// <summary>
         /// Create a native LVGROUP structure that matches this group
         /// </summary>
-        internal NativeMethods.LVGROUP2 AsNativeGroup(bool withId) {
-
+        internal NativeMethods.LVGROUP2 AsNativeGroup(bool withId)
+        {
             NativeMethods.LVGROUP2 group = new NativeMethods.LVGROUP2();
             group.cbSize = (uint)Marshal.SizeOf(typeof(NativeMethods.LVGROUP2));
             group.mask = (uint)(GroupMask.LVGF_HEADER ^ GroupMask.LVGF_ALIGN ^ GroupMask.LVGF_STATE);
@@ -646,54 +711,64 @@ namespace BrightIdeasSoftware
             group.stateMask = (uint)StateMask;
             group.state = (uint)State;
 
-            if (withId) {
+            if (withId)
+            {
                 group.iGroupId = GroupId;
                 group.mask ^= (uint)GroupMask.LVGF_GROUPID;
             }
 
-            if (!String.IsNullOrEmpty(Footer)) {
+            if (!String.IsNullOrEmpty(Footer))
+            {
                 group.pszFooter = Footer;
                 group.mask ^= (uint)GroupMask.LVGF_FOOTER;
             }
 
-            if (!String.IsNullOrEmpty(Subtitle)) {
+            if (!String.IsNullOrEmpty(Subtitle))
+            {
                 group.pszSubtitle = Subtitle;
                 group.mask ^= (uint)GroupMask.LVGF_SUBTITLE;
             }
 
-            if (!String.IsNullOrEmpty(Task)) {
+            if (!String.IsNullOrEmpty(Task))
+            {
                 group.pszTask = Task;
                 group.mask ^= (uint)GroupMask.LVGF_TASK;
             }
 
-            if (!String.IsNullOrEmpty(TopDescription)) {
+            if (!String.IsNullOrEmpty(TopDescription))
+            {
                 group.pszDescriptionTop = TopDescription;
                 group.mask ^= (uint)GroupMask.LVGF_DESCRIPTIONTOP;
             }
 
-            if (!String.IsNullOrEmpty(BottomDescription)) {
+            if (!String.IsNullOrEmpty(BottomDescription))
+            {
                 group.pszDescriptionBottom = BottomDescription;
                 group.mask ^= (uint)GroupMask.LVGF_DESCRIPTIONBOTTOM;
             }
 
             int imageIndex = GetImageIndex(TitleImage);
-            if (imageIndex >= 0) {
+            if (imageIndex >= 0)
+            {
                 group.iTitleImage = imageIndex;
                 group.mask ^= (uint)GroupMask.LVGF_TITLEIMAGE;
             }
 
             imageIndex = GetImageIndex(ExtendedImage);
-            if (imageIndex >= 0) {
+            if (imageIndex >= 0)
+            {
                 group.iExtendedImage = imageIndex;
                 group.mask ^= (uint)GroupMask.LVGF_EXTENDEDIMAGE;
             }
 
-            if (!String.IsNullOrEmpty(SubsetTitle)) {
+            if (!String.IsNullOrEmpty(SubsetTitle))
+            {
                 group.pszSubsetTitle = SubsetTitle;
                 group.mask ^= (uint)GroupMask.LVGF_SUBSET;
             }
 
-            if (VirtualItemCount > 0) {
+            if (VirtualItemCount > 0)
+            {
                 group.cItems = VirtualItemCount;
                 group.mask ^= (uint)GroupMask.LVGF_ITEMS;
             }
@@ -701,7 +776,8 @@ namespace BrightIdeasSoftware
             return group;
         }
 
-        private bool GetOneState(GroupState mask) {
+        private bool GetOneState(GroupState mask)
+        {
             if (Created)
                 State = GetState();
             return (State & mask) == mask;
@@ -710,14 +786,16 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Get the current state of this group from the underlying control
         /// </summary>
-        protected GroupState GetState() {
+        protected GroupState GetState()
+        {
             return NativeMethods.GetGroupState(ListView, GroupId, GroupState.LVGS_ALL);
         }
 
         /// <summary>
         /// Get the current state of this group from the underlying control
         /// </summary>
-        protected int SetState(GroupState newState, GroupState mask) {
+        protected int SetState(GroupState newState, GroupState mask)
+        {
             NativeMethods.LVGROUP2 group = new NativeMethods.LVGROUP2();
             group.cbSize = ((uint)Marshal.SizeOf(typeof(NativeMethods.LVGROUP2)));
             group.mask = (uint)GroupMask.LVGF_STATE;
@@ -738,7 +816,6 @@ namespace BrightIdeasSoftware
                 SetState(State, mask);
         }
 
-        #endregion
-
+        #endregion Implementation
     }
 }

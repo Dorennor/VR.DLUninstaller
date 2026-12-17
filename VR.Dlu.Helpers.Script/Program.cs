@@ -6,7 +6,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+
 using Klocman;
+
 using Microsoft.Win32.Interop;
 
 namespace ScriptHelper
@@ -33,6 +35,7 @@ namespace ScriptHelper
                         if (tweakEntry == null) throw new ArgumentException("Could not find a tweak with this name to uninstall");
                         tweakEntry.OnUninstall(true);
                         break;
+
                     case QueryType.List:
                         foreach (var result in Tweaks.GetConsoleOutput())
                         {
@@ -40,6 +43,7 @@ namespace ScriptHelper
                             Console.WriteLine(HelperTools.KeyValueListToConsoleOutput(converted));
                         }
                         break;
+
                     default:
                         Console.WriteLine("Accepted commands:\nlist\nuninstall <id>");
                         break;

@@ -6,7 +6,9 @@
 using System;
 using System.Linq;
 using System.Text.RegularExpressions;
+
 using Klocman.Extensions;
+
 using UninstallTools.Properties;
 
 namespace UninstallTools.Lists
@@ -17,7 +19,7 @@ namespace UninstallTools.Lists
         {
         }
 
-        public FilterCondition(string filterText) : this (filterText, ComparisonMethod.Any, null)
+        public FilterCondition(string filterText) : this(filterText, ComparisonMethod.Any, null)
         {
         }
 
@@ -31,10 +33,10 @@ namespace UninstallTools.Lists
             FilterText = filterText ?? Localisation.UninstallListEditor_NewCondition;
             ComparisonMethod = comparisonMethod;
         }
-        
+
         public object Clone()
         {
-            return new FilterCondition (FilterText, ComparisonMethod, null)
+            return new FilterCondition(FilterText, ComparisonMethod, null)
             {
                 TargetProperty = TargetProperty
             };
@@ -78,7 +80,7 @@ namespace UninstallTools.Lists
             var targets = ReferenceEquals(TargetProperty, ComparisonTargetInfo.AllTargetComparison)
                 ? ComparisonTargetInfo.ComparisonTargets.Where(x => x.PossibleStrings == null)
                     .Select(x => x.Getter(input))
-                : new[] {TargetProperty.Getter(input)};
+                : new[] { TargetProperty.Getter(input) };
 
             bool? result = null;
 
@@ -94,7 +96,7 @@ namespace UninstallTools.Lists
 
                         case ComparisonMethod.Any:
                             result = target.ContainsAny(
-                                FilterText.Split((char[]) null, StringSplitOptions.RemoveEmptyEntries),
+                                FilterText.Split((char[])null, StringSplitOptions.RemoveEmptyEntries),
                                 StringComparison.InvariantCultureIgnoreCase);
                             break;
 

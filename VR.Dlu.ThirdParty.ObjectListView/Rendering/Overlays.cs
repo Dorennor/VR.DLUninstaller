@@ -65,7 +65,7 @@ namespace BrightIdeasSoftware
     public interface ITransparentOverlay : IOverlay
     {
         /// <summary>
-        /// Gets or sets the transparency of the overlay. 
+        /// Gets or sets the transparency of the overlay.
         /// 0 is completely transparent, 255 is completely opaque.
         /// </summary>
         int Transparency { get; set; }
@@ -84,10 +84,11 @@ namespace BrightIdeasSoftware
         /// <param name="olv">The ObjectListView that is being overlaid</param>
         /// <param name="g">The Graphics onto the given OLV</param>
         /// <param name="r">The content area of the OLV</param>
-        public virtual void Draw(ObjectListView olv, Graphics g, Rectangle r) {
+        public virtual void Draw(ObjectListView olv, Graphics g, Rectangle r)
+        {
         }
 
-        #endregion
+        #endregion IOverlay Members
 
         #region ITransparentOverlay Members
 
@@ -98,15 +99,17 @@ namespace BrightIdeasSoftware
          Description("How transparent should this overlay be"),
          DefaultValue(128),
          NotifyParentProperty(true)]
-        public int Transparency {
+        public int Transparency
+        {
             get { return transparency; }
             set { transparency = Math.Min(255, Math.Max(0, value)); }
         }
+
         private int transparency = 128;
 
-        #endregion
+        #endregion ITransparentOverlay Members
     }
-    
+
     /// <summary>
     /// An overlay that will draw an image over the top of the ObjectListView
     /// </summary>
@@ -116,7 +119,8 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Create an ImageOverlay
         /// </summary>
-        public ImageOverlay() {
+        public ImageOverlay()
+        {
             Alignment = ContentAlignment.BottomRight;
         }
 
@@ -129,10 +133,12 @@ namespace BrightIdeasSoftware
          Description("The horizontal inset by which the position of the overlay will be adjusted"),
          DefaultValue(20),
          NotifyParentProperty(true)]
-        public int InsetX {
+        public int InsetX
+        {
             get { return insetX; }
             set { insetX = Math.Max(0, value); }
         }
+
         private int insetX = 20;
 
         /// <summary>
@@ -142,13 +148,15 @@ namespace BrightIdeasSoftware
          Description("Gets or sets the vertical inset by which the position of the overlay will be adjusted"),
          DefaultValue(20),
          NotifyParentProperty(true)]
-        public int InsetY {
+        public int InsetY
+        {
             get { return insetY; }
             set { insetY = Math.Max(0, value); }
         }
+
         private int insetY = 20;
 
-        #endregion
+        #endregion Public properties
 
         #region Commands
 
@@ -158,7 +166,8 @@ namespace BrightIdeasSoftware
         /// <param name="olv">The ObjectListView being decorated</param>
         /// <param name="g">The Graphics used for drawing</param>
         /// <param name="r">The bounds of the rendering</param>
-        public virtual void Draw(ObjectListView olv, Graphics g, Rectangle r) {
+        public virtual void Draw(ObjectListView olv, Graphics g, Rectangle r)
+        {
             Rectangle insetRect = r;
             insetRect.Inflate(-InsetX, -InsetY);
 
@@ -166,7 +175,7 @@ namespace BrightIdeasSoftware
             DrawImage(g, insetRect, Image, 255);
         }
 
-        #endregion
+        #endregion Commands
     }
 
     /// <summary>
@@ -178,7 +187,8 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Create a TextOverlay
         /// </summary>
-        public TextOverlay() {
+        public TextOverlay()
+        {
             Alignment = ContentAlignment.BottomRight;
         }
 
@@ -191,10 +201,12 @@ namespace BrightIdeasSoftware
          Description("The horizontal inset by which the position of the overlay will be adjusted"),
          DefaultValue(20),
          NotifyParentProperty(true)]
-        public int InsetX {
+        public int InsetX
+        {
             get { return insetX; }
             set { insetX = Math.Max(0, value); }
         }
+
         private int insetX = 20;
 
         /// <summary>
@@ -204,10 +216,12 @@ namespace BrightIdeasSoftware
          Description("Gets or sets the vertical inset by which the position of the overlay will be adjusted"),
          DefaultValue(20),
          NotifyParentProperty(true)]
-        public int InsetY {
+        public int InsetY
+        {
             get { return insetY; }
             set { insetY = Math.Max(0, value); }
         }
+
         private int insetY = 20;
 
         /// <summary>
@@ -216,9 +230,11 @@ namespace BrightIdeasSoftware
         [Browsable(false),
          Obsolete("Use CornerRounding instead", false),
          DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public bool RoundCorneredBorder {
+        public bool RoundCorneredBorder
+        {
             get { return CornerRounding > 0; }
-            set {
+            set
+            {
                 if (value)
                     CornerRounding = 16.0f;
                 else
@@ -226,7 +242,7 @@ namespace BrightIdeasSoftware
             }
         }
 
-        #endregion
+        #endregion Public properties
 
         #region Commands
 
@@ -236,7 +252,8 @@ namespace BrightIdeasSoftware
         /// <param name="olv">The ObjectListView being decorated</param>
         /// <param name="g">The Graphics used for drawing</param>
         /// <param name="r">The bounds of the rendering</param>
-        public virtual void Draw(ObjectListView olv, Graphics g, Rectangle r) {
+        public virtual void Draw(ObjectListView olv, Graphics g, Rectangle r)
+        {
             if (String.IsNullOrEmpty(Text))
                 return;
 
@@ -246,7 +263,7 @@ namespace BrightIdeasSoftware
             DrawText(g, insetRect, Text, 255);
         }
 
-        #endregion
+        #endregion Commands
     }
 
     /// <summary>
@@ -257,7 +274,8 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Create a BillboardOverlay
         /// </summary>
-        public BillboardOverlay() {
+        public BillboardOverlay()
+        {
             Transparency = 255;
             BackColor = Color.PeachPuff;
             TextColor = Color.Black;
@@ -268,10 +286,12 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets where should the top left of the billboard be placed
         /// </summary>
-        public Point Location {
+        public Point Location
+        {
             get { return location; }
             set { location = value; }
         }
+
         private Point location;
 
         /// <summary>
@@ -280,7 +300,8 @@ namespace BrightIdeasSoftware
         /// <param name="olv">The ObjectListView being decorated</param>
         /// <param name="g">The Graphics used for drawing</param>
         /// <param name="r">The bounds of the rendering</param>
-        public override void Draw(ObjectListView olv, Graphics g, Rectangle r) {
+        public override void Draw(ObjectListView olv, Graphics g, Rectangle r)
+        {
             if (String.IsNullOrEmpty(Text))
                 return;
 

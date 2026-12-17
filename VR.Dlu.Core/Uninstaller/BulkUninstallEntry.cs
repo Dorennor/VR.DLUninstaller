@@ -10,9 +10,11 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading;
+
 using Klocman.Extensions;
 using Klocman.IO;
 using Klocman.Tools;
+
 using UninstallTools.Factory;
 using UninstallTools.Properties;
 
@@ -345,7 +347,7 @@ namespace UninstallTools.Uninstaller
                                 break;
                         }
 
-                        // Only try to automate first try. If it fails, don't try to automate 
+                        // Only try to automate first try. If it fails, don't try to automate
                         // the rerun in case user or app itself can resolve the issue.
                         if (IsSilentPossible && UninstallToolsGlobalConfig.UseQuietUninstallDaemon && _canRetry)
                         {
@@ -361,7 +363,7 @@ namespace UninstallTools.Uninstaller
                             }
                         }
 
-                        // Check for deadlocks during silent uninstall. Prevents the task from getting stuck 
+                        // Check for deadlocks during silent uninstall. Prevents the task from getting stuck
                         // idefinitely on stuck uninstallers and unrelated processes spawned by uninstallers.
                         if (checkCounters)
                         {
@@ -423,9 +425,9 @@ namespace UninstallTools.Uninstaller
                             }
                             else if (exitVar == -1073741510)
                             {
-                                /* 3221225786 / 0xC000013A / -1073741510 
-                                    The application terminated as a result of a CTRL+C. 
-                                    Indicates that the application has been terminated either by user's 
+                                /* 3221225786 / 0xC000013A / -1073741510
+                                    The application terminated as a result of a CTRL+C.
+                                    Indicates that the application has been terminated either by user's
                                     keyboard input CTRL+C or CTRL+Break or closing command prompt window. */
                                 _skipLevel = SkipCurrentLevel.Terminate;
                             }

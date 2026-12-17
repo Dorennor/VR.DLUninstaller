@@ -4,7 +4,9 @@
 */
 
 using System.IO;
+
 using Klocman.Tools;
+
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Properties;
 
@@ -28,15 +30,17 @@ namespace UninstallTools.Junk.Containers
         public ApplicationUninstallerEntry Application { get; }
 
         public abstract void Backup(string backupDirectory);
+
         public abstract void Delete();
+
         public abstract void Open();
 
         public abstract string GetDisplayName();
+
         public virtual string ToLongString()
         {
             return
-                $@"{Application} - {Localisation.JunkRemover_Confidence}: {Confidence.GetConfidence()} - {
-                    GetDisplayName()}";
+                $@"{Application} - {Localisation.JunkRemover_Confidence}: {Confidence.GetConfidence()} - {GetDisplayName()}";
         }
 
         /// <summary>

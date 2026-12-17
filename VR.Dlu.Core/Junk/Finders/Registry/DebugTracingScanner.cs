@@ -9,7 +9,9 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Security;
+
 using Klocman.Extensions;
+
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;
@@ -58,7 +60,7 @@ namespace UninstallTools.Junk.Finders.Registry
 
                         foreach (var keyGroup in key.GetSubKeyNames()
                             .Where(x => x.EndsWith("_RASAPI32") || x.EndsWith("_RASMANCS"))
-                            .Select(name => new {name, trimmed = name.Substring(0, name.LastIndexOf('_'))})
+                            .Select(name => new { name, trimmed = name.Substring(0, name.LastIndexOf('_')) })
                             .GroupBy(x => x.trimmed))
                         {
                             if (exeNames.Contains(keyGroup.Key, StringComparison.InvariantCultureIgnoreCase))

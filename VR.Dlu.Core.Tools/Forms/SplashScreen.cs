@@ -7,6 +7,7 @@ using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
+
 using Klocman.Forms.Tools;
 
 namespace Klocman.Forms
@@ -43,7 +44,7 @@ namespace Klocman.Forms
             if (_splash == null || _splash.IsDisposed) return;
 
             _splash.FadeOut();
-            
+
             SetOwnerEnabled(true);
         }
 
@@ -83,7 +84,7 @@ namespace Klocman.Forms
 
             _ownerForm.Opacity = 1;
 
-            if(canSplash && AutomaticallyClose)
+            if (canSplash && AutomaticallyClose)
                 CloseSplashScreen();
         }
     }

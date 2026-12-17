@@ -9,7 +9,9 @@ using System.IO;
 using System.Linq;
 using System.Management;
 using System.Text.RegularExpressions;
+
 using Klocman.Extensions;
+
 using Microsoft.Win32;
 
 namespace Klocman.Tools
@@ -22,58 +24,58 @@ namespace Klocman.Tools
             '\\',
             '/',
             '"',
-            // SPACE 
+            // SPACE
             '\u0020',
-            // NO-BREAK SPACE 
+            // NO-BREAK SPACE
             '\u00A0',
-            // OGHAM SPACE MARK 
+            // OGHAM SPACE MARK
             '\u1680',
-            // EN QUAD 
+            // EN QUAD
             '\u2000',
-            // EM QUAD 
+            // EM QUAD
             '\u2001',
-            // EN SPACE 
+            // EN SPACE
             '\u2002',
-            // EM SPACE 
+            // EM SPACE
             '\u2003',
-            // THREE-PER-EM SPACE 
+            // THREE-PER-EM SPACE
             '\u2004',
-            // FOUR-PER-EM SPACE 
+            // FOUR-PER-EM SPACE
             '\u2005',
-            // SIX-PER-EM SPACE 
+            // SIX-PER-EM SPACE
             '\u2006',
-            // FIGURE SPACE 
+            // FIGURE SPACE
             '\u2007',
-            // PUNCTUATION SPACE 
+            // PUNCTUATION SPACE
             '\u2008',
-            // THIN SPACE 
+            // THIN SPACE
             '\u2009',
-            // HAIR SPACE 
+            // HAIR SPACE
             '\u200A',
-            // NARROW NO-BREAK SPACE 
+            // NARROW NO-BREAK SPACE
             '\u202F',
-            // MEDIUM MATHEMATICAL SPACE 
+            // MEDIUM MATHEMATICAL SPACE
             '\u205F',
-            // and IDEOGRAPHIC SPACE 
+            // and IDEOGRAPHIC SPACE
             '\u3000',
 
-            // LINE SEPARATOR 
+            // LINE SEPARATOR
             '\u2028',
 
-            // PARAGRAPH SEPARATOR  
+            // PARAGRAPH SEPARATOR
             '\u2029',
 
-            // CHARACTER TABULATION 
+            // CHARACTER TABULATION
             '\u0009',
-            // LINE FEED 
+            // LINE FEED
             '\u000A',
-            // LINE TABULATION 
+            // LINE TABULATION
             '\u000B',
-            // FORM FEED 
+            // FORM FEED
             '\u000C',
-            // CARRIAGE RETURN 
+            // CARRIAGE RETURN
             '\u000D',
-            // NEXT LINE 
+            // NEXT LINE
             '\u0085'
         };
 

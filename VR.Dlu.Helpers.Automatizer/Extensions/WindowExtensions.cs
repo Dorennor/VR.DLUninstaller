@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Runtime.InteropServices;
+
 using FlaUI.Core.AutomationElements;
 using FlaUI.UIA3.Converters;
 
@@ -38,7 +39,7 @@ namespace UninstallerAutomatizer.Extensions
 
         public static int GetHandle(this Window window)
         {
-            return (int) window.ToNative().CurrentNativeWindowHandle;
+            return (int)window.ToNative().CurrentNativeWindowHandle;
         }
     }
 }

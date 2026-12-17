@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows.Forms;
+
 using Klocman.Extensions;
 
 namespace Klocman.Forms.Tools
@@ -67,7 +68,7 @@ namespace Klocman.Forms.Tools
         {
             var attrib =
                 x.GetType()
-                    .GetCustomAttributes(typeof (ControlStyleAttribute), true)
+                    .GetCustomAttributes(typeof(ControlStyleAttribute), true)
                     .Cast<ControlStyleAttribute>()
                     .FirstOrDefault();
             return attrib == null || attrib.AllowStyleChange;

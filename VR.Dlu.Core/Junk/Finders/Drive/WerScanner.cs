@@ -7,8 +7,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+
 using Klocman.Extensions;
 using Klocman.Tools;
+
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;
@@ -27,7 +29,7 @@ namespace UninstallTools.Junk.Finders.Drive
             {
                 WindowsTools.GetEnvironmentPath(Klocman.Native.CSIDL.CSIDL_COMMON_APPDATA),
                 WindowsTools.GetEnvironmentPath(Klocman.Native.CSIDL.CSIDL_LOCAL_APPDATA)
-            }.SelectMany(x =>new[]
+            }.SelectMany(x => new[]
             {
                 Path.Combine(x, @"Microsoft\Windows\WER\ReportArchive"),
                 Path.Combine(x, @"Microsoft\Windows\WER\ReportQueue")
@@ -62,7 +64,7 @@ namespace UninstallTools.Junk.Finders.Drive
 
                 if (appExecutables.Any(x => x.StartsWith(filename, StringComparison.InvariantCultureIgnoreCase)))
                 {
-                    var node = new FileSystemJunk(new DirectoryInfo(reportPath),target, this);
+                    var node = new FileSystemJunk(new DirectoryInfo(reportPath), target, this);
                     node.Confidence.Add(ConfidenceRecords.ExplicitConnection);
                     yield return node;
                 }

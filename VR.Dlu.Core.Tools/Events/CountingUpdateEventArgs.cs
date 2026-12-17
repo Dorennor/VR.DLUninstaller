@@ -45,7 +45,7 @@ namespace Klocman.Events
         public int GetPercentage()
         {
             if (IsValid)
-                return (100*Value)/Maximum;
+                return (100 * Value) / Maximum;
             return 0;
         }
     }

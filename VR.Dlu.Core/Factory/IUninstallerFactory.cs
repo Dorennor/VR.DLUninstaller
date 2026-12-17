@@ -10,6 +10,7 @@ namespace UninstallTools.Factory
     public interface IIndependantUninstallerFactory : IUninstallerFactory
     {
         bool IsEnabled();
+
         string DisplayName { get; }
     }
 

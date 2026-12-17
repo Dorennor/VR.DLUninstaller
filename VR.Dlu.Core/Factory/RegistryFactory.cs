@@ -9,10 +9,13 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Security;
+
 using Klocman.Extensions;
 using Klocman.IO;
 using Klocman.Tools;
+
 using Microsoft.Win32;
+
 using UninstallTools.Factory.InfoAdders;
 using UninstallTools.Properties;
 
@@ -33,14 +36,17 @@ namespace UninstallTools.Factory
         public static readonly string RegistryNameParentKeyName = "ParentKeyName";
         public static readonly string RegistryNamePublisher = "Publisher";
         public static readonly string RegistryNameQuietUninstallString = "QuietUninstallString";
+
         public static readonly IEnumerable<string> RegistryNamesOfUrlSources = new[]
             {"URLInfoAbout", "URLUpdateInfo", "HelpLink"};
+
         public static readonly string RegistryNameSystemComponent = "SystemComponent";
         public static readonly string RegistryNameUninstallString = "UninstallString";
         public static readonly string RegistryNameWindowsInstaller = "WindowsInstaller";
 
         private static readonly string RegUninstallersKeyDirect =
             @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
+
         private static readonly string RegUninstallersKeyWow =
             @"SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall";
 

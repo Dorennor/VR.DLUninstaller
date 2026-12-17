@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Threading;
+
 using Klocman;
 
 namespace WinUpdateHelper
@@ -17,6 +18,7 @@ namespace WinUpdateHelper
     {
         // WUApiLib.OperationResultCode
         private const int OrcNotStarted = 0;
+
         private const int OrcFailed = 4;
         private const int OrcAborted = 5;
 

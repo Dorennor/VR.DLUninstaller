@@ -8,8 +8,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
+
 using Klocman.IO;
 using Klocman.Tools;
+
 using UninstallTools.Properties;
 
 namespace UninstallTools.Factory
@@ -70,6 +72,7 @@ namespace UninstallTools.Factory
         }
 
         public bool IsEnabled() => UninstallToolsGlobalConfig.ScanWinFeatures;
+
         public string DisplayName => Localisation.Progress_AppStores_WinFeatures;
     }
 }

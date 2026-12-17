@@ -6,6 +6,7 @@
 using System;
 using System.ComponentModel;
 using System.Windows.Forms;
+
 using Klocman.Forms.Tools;
 
 namespace Klocman.Controls

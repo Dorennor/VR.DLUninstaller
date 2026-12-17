@@ -9,7 +9,9 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+
 using Klocman;
+
 using Microsoft.Win32.Interop;
 
 namespace SteamHelper
@@ -25,14 +27,14 @@ namespace SteamHelper
         /// 0 - The operation completed successfully.
         /// 59 - An unexpected network error occurred.
         /// 1223 - The operation was canceled by the user.
-        /// 
+        ///
         /// Commands
         /// u[ninstall] [/s[ilent]] AppID     - Uninstall a Steam App
         /// i[nfo] AppID                      - Show information about a Steam App
         /// l[ist]                            - List all detected Steam App ID's
         /// l[ist] /i[nfo]                    - List information about all detected Steam Apps
         /// steam                             - Show Steam install location
-        /// </summary>                        
+        /// </summary>
         private static int Main(string[] args)
         {
             try

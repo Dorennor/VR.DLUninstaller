@@ -10,7 +10,7 @@ namespace Klocman.Extensions
 {
     public static class CheckBoxExtension
     {
-        private static readonly FieldInfo CheckStateInfo = typeof (CheckBox).GetField("checkState",
+        private static readonly FieldInfo CheckStateInfo = typeof(CheckBox).GetField("checkState",
             BindingFlags.NonPublic | BindingFlags.Instance);
 
         /// <summary>

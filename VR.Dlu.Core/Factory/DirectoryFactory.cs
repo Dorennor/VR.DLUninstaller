@@ -8,8 +8,10 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+
 using Klocman.Extensions;
 using Klocman.Tools;
+
 using UninstallTools.Factory.InfoAdders;
 using UninstallTools.Properties;
 
@@ -188,7 +190,6 @@ namespace UninstallTools.Factory
                 }
             }).Where(x => x != null);
         }
-
 
         private static void CreateFromDirectoryHelper(ICollection<ApplicationUninstallerEntry> results,
             DirectoryInfo directory, int level, ICollection<string> dirsToSkip)

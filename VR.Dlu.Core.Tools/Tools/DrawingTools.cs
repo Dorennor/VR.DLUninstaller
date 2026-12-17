@@ -47,7 +47,7 @@ namespace Klocman.Tools
 
                 var iconPath = new StringBuilder(260);
                 iconPath.Append(filePath);
-                
+
                 var index = 0;
                 var handle = SafeNativeMethods.ExtractAssociatedIcon(new HandleRef(null, IntPtr.Zero), iconPath, ref index);
                 if (handle != IntPtr.Zero)
@@ -77,12 +77,11 @@ namespace Klocman.Tools
             }
         }
 
-
         /// <summary>
-        /// This class suppresses stack walks for unmanaged code permission. 
-        /// (System.Security.SuppressUnmanagedCodeSecurityAttribute is applied to this class.) 
-        /// This class is for methods that are safe for anyone to call. 
-        /// Callers of these methods are not required to perform a full security review to make sure that the 
+        /// This class suppresses stack walks for unmanaged code permission.
+        /// (System.Security.SuppressUnmanagedCodeSecurityAttribute is applied to this class.)
+        /// This class is for methods that are safe for anyone to call.
+        /// Callers of these methods are not required to perform a full security review to make sure that the
         /// usage is secure because the methods are harmless for any caller.
         /// </summary>
         [SuppressUnmanagedCodeSecurity]

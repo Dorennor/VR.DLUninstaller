@@ -55,6 +55,7 @@ namespace Klocman.Extensions
 
         public int Count => _baseDictionary.Count;
         public bool IsReadOnly => true;
+
         public bool ContainsKey(TKey key)
         {
             return _baseDictionary.ContainsKey(key);

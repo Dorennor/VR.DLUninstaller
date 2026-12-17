@@ -6,8 +6,10 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+
 using Klocman.Extensions;
 using Klocman.Tools;
+
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;
@@ -25,7 +27,7 @@ namespace UninstallTools.Junk.Finders.Registry
                 return results;
 
             using var key = GetFirewallRulesKey();
-            
+
             if (key != null)
             {
                 foreach (var valueName in key.TryGetValueNames())
@@ -35,7 +37,7 @@ namespace UninstallTools.Junk.Finders.Registry
 
                     var appIndex = value.IndexOf("|App=", StringComparison.InvariantCultureIgnoreCase);
                     var start = appIndex + 5;
-                    if(appIndex == -1 || start >= value.Length) continue;
+                    if (appIndex == -1 || start >= value.Length) continue;
 
                     var charCount = value.IndexOf('|', start) - start;
                     if (charCount <= 0) continue;

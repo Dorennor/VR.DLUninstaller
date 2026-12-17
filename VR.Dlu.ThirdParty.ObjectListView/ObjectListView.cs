@@ -38,7 +38,7 @@
  * 2015-05-15  JPP  - Allow ImageGetter to return an Image (which I can't believe didn't work from the beginning!)
  * 2015-04-27  JPP  - Fix bug where setting View to LargeIcon in the designer was not persisted
  * 2015-04-07  JPP  - Ensure changes to row.Font in FormatRow are not wiped out by FormatCell (SF #141)
- * 
+ *
  * v2.8.1
  * 2014-10-15  JPP  - Added CellEditActivateMode.SingleClickAlways mode
  *                  - Fire Filter event event if ModelFilter and ListFilter are null (SF #126)
@@ -84,22 +84,22 @@
  *                    wouldn't be removed until the mouse was released.
  * 2012-07-03  JPP  - Fixed issue with SingleClick cell edit mode where the cell editing would not begin until the
  *                    mouse moved after the click.
- * 2012-06-25  JPP  - Fixed bug where removing a column from a LargeIcon or SmallIcon view would crash the control. 
+ * 2012-06-25  JPP  - Fixed bug where removing a column from a LargeIcon or SmallIcon view would crash the control.
  * 2012-06-15  JPP  - Added Reset() method, which definitively removes all rows *and* columns from an ObjectListView.
  * 2012-06-11  JPP  - Added FilteredObjects property which returns the collection of objects that survives any installed filters.
  * 2012-06-04  JPP  - [Big] Added UseNotifyPropertyChanged to allow OLV to listen for INotifyPropertyChanged events on models.
- * 2012-05-30  JPP  - Added static property ObjectListView.IgnoreMissingAspects. If this is set to true, all 
+ * 2012-05-30  JPP  - Added static property ObjectListView.IgnoreMissingAspects. If this is set to true, all
  *                    ObjectListViews will silently ignore missing aspect errors. Read the remarks to see why this would be useful.
- * 2012-05-23  JPP  - Setting UseFilterIndicator to true now sets HeaderUsesTheme to false. 
+ * 2012-05-23  JPP  - Setting UseFilterIndicator to true now sets HeaderUsesTheme to false.
  *                    Also, changed default value of UseFilterIndicator to false. Previously, HeaderUsesTheme and UseFilterIndicator
- *                    defaulted to true, which was pointless since when the HeaderUsesTheme is true, UseFilterIndicator does nothing.  
+ *                    defaulted to true, which was pointless since when the HeaderUsesTheme is true, UseFilterIndicator does nothing.
  * v2.5.1
  * 2012-05-06  JPP  - Fix bug where collapsing the first group would cause decorations to stop being drawn (SR #3502608)
  * 2012-04-23  JPP  - Trigger GroupExpandingCollapsing event to allow the expand/collapse to be cancelled
  *                  - Fixed SetGroupSpacing() so it corrects updates the space between all groups.
  *                  - ResizeLastGroup() now does nothing since it was broken and I can't remember what it was
  *                    even supposed to do :)
- * 2012-04-18  JPP  - Upgraded hit testing to include hits on groups. 
+ * 2012-04-18  JPP  - Upgraded hit testing to include hits on groups.
  *                  - HotItemChanged is now correctly recalculated on each mouse move. Includes "hot" group information.
  * 2012-04-14  JPP  - Added GroupStateChanged event. Useful for knowing when a group is collapsed/expanded.
  *                  - Added AdditionalFilter property. This filter is combined with the Excel-like filtering that
@@ -111,7 +111,7 @@
  * 2012-02-05  JPP  - Fixed bug when selecting a separator on a drop down menu
  * 2011-06-24  JPP  - Added CanUseApplicationIdle property to cover cases where Application.Idle events
  *                    are not triggered. For example, when used within VS (and probably Office) extensions
- *                    Application.Idle is never triggered. Set CanUseApplicationIdle to false to handle 
+ *                    Application.Idle is never triggered. Set CanUseApplicationIdle to false to handle
  *                    these cases.
  *                  - Handle cases where a second tool tip is installed onto the ObjectListView.
  *                  - Correctly recolour rows after an Insert or Move
@@ -124,16 +124,16 @@
  *                  - Deprecated GetSelectedObject() and GetSelectedObjects()
  * 2011-04-25  JPP  - Added SubItemChecking event
  *                  - Fixed bug in handling of NewValue on CellEditFinishing event
- * 2011-04-12  JPP  - Added UseFilterIndicator 
+ * 2011-04-12  JPP  - Added UseFilterIndicator
  *                  - Added some more localizable messages
  * 2011-04-10  JPP  - FormatCellEventArgs now has a CellValue property, which is the model value displayed
- *                    by the cell. For example, for the Birthday column, the CellValue might be 
+ *                    by the cell. For example, for the Birthday column, the CellValue might be
  *                    DateTime(1980, 12, 31), whereas the cell's text might be 'Dec 31, 1980'.
  * 2011-04-04  JPP  - Tweaked UseTranslucentSelection and UseTranslucentHotItem to look (a little) more
  *                    like Vista/Win7.
  *                  - Alternate colours are now only applied in Details view (as they always should have been)
  *                  - Alternate colours are now correctly recalculated after removing objects
- * 2011-03-29  JPP  - Added SelectColumnsOnRightClickBehaviour to allow the selecting of columns mechanism 
+ * 2011-03-29  JPP  - Added SelectColumnsOnRightClickBehaviour to allow the selecting of columns mechanism
  *                    to be changed. Can now be InlineMenu (the default), SubMenu, or ModelDialog.
  *                  - ColumnSelectionForm was moved from the demo into the ObjectListView project itself.
  *                  - Ctrl-C copying is now able to use the DragSource to create the data transfer object.
@@ -143,8 +143,8 @@
  * 2011-03-07  JPP  - [Big] Added Excel-style filtering. Right click on a header to show a Filtering menu.
  *                  - Added CellEditKeyEngine to allow key handling when cell editing to be completely customised.
  *                    Add CellEditTabChangesRows and CellEditEnterChangesRows to show some of these abilities.
- * 2011-03-06  JPP  - Added OLVColumn.AutoCompleteEditorMode in preference to AutoCompleteEditor 
- *                    (which is now just a wrapper). Thanks to Clive Haskins 
+ * 2011-03-06  JPP  - Added OLVColumn.AutoCompleteEditorMode in preference to AutoCompleteEditor
+ *                    (which is now just a wrapper). Thanks to Clive Haskins
  *                  - Added lots of docs to new classes
  * 2011-02-25  JPP  - Preserve word wrap settings on TreeListView
  *                  - Resize last group to keep it on screen (thanks to ?)
@@ -160,7 +160,7 @@
  *                  - In IDE, all ObjectListView properties are now in a single "ObjectListView" category,
  *                    rather than splitting them between "Appearance" and "Behavior" categories.
  *                  - Added GroupingParameters.GroupComparer to allow groups to be sorted in a customizable fashion.
- *                  - Sorting of items within a group can be disabled by setting 
+ *                  - Sorting of items within a group can be disabled by setting
  *                    GroupingParameters.PrimarySortOrder to None.
  * 2010-08-24  JPP  - Added OLVColumn.IsHeaderVertical to make a column draw its header vertical.
  *                  - Added OLVColumn.HeaderTextAlign to control the alignment of a column's header text.
@@ -176,7 +176,7 @@
  *                  - Added EditingCellBorderDecoration to make it clearer which cell is being edited.
  * 2010-08-01  JPP  - Added ObjectListView.SmoothingMode to control the smoothing of all graphics
  *                    operations
- *                  - Columns now cache their group item format strings so that they still work as 
+ *                  - Columns now cache their group item format strings so that they still work as
  *                    grouping columns after they have been removed from the listview. This cached
  *                    value is only used when the column is not part of the listview.
  * 2010-07-25  JPP  - Correctly trigger a Click event when the mouse is clicked.
@@ -191,7 +191,7 @@
  *                  - Renamed IsVista property to IsVistaOrLater which more accurately describes its function.
  * v2.4
  * 2010-04-14  JPP  - Prevent object disposed errors when mouse event handlers cause the
- *                    ObjectListView to be destroyed (e.g. closing a form during a 
+ *                    ObjectListView to be destroyed (e.g. closing a form during a
  *                    double click event).
  *                  - Avoid checkbox munging bug in standard ListView when shift clicking on non-primary
  *                    columns when FullRowSelect is true.
@@ -202,7 +202,7 @@
  *                  - ShowHeaderInAllViews is better but still not working reliably.
  *                    See comments on property for more details.
  * 2010-03-23  JPP  - Added ObjectListView.HeaderFormatStyle and OLVColumn.HeaderFormatStyle.
- *                    This makes HeaderFont and HeaderForeColor properties unnecessary -- 
+ *                    This makes HeaderFont and HeaderForeColor properties unnecessary --
  *                    they will be marked obsolete in the next version and removed after that.
  * 2010-03-16  JPP  - Changed object checking so that objects can be pre-checked before they
  *                    are added to the list. Normal ObjectListViews managed "checkedness" in
@@ -581,12 +581,13 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Runtime.Serialization.Formatters;
 using System.Runtime.Serialization.Formatters.Binary;
+using System.Threading;
 using System.Windows.Forms;
 using System.Windows.Forms.VisualStyles;
-using System.Runtime.Serialization.Formatters;
-using System.Threading;
 using System.Xml.Serialization;
+
 using MethodInvoker = System.Windows.Forms.MethodInvoker;
 
 namespace BrightIdeasSoftware
@@ -596,7 +597,7 @@ namespace BrightIdeasSoftware
     /// </summary>
     /// <remarks>
     /// <para>
-    /// An ObjectListView automatically populates a ListView control with information taken 
+    /// An ObjectListView automatically populates a ListView control with information taken
     /// from a given collection of objects. It can do this because each column is configured
     /// to know which bit of the model object (the "aspect") it should be displaying. Columns similarly
     /// understand how to sort the list based on their aspect, and how to construct groups
@@ -609,13 +610,13 @@ namespace BrightIdeasSoftware
     /// Aspects can also be extracted by installing a delegate.
     /// </para>
     /// <para>
-    /// An ObjectListView can show a "this list is empty" message when there is nothing to show in the list, 
+    /// An ObjectListView can show a "this list is empty" message when there is nothing to show in the list,
     /// so that the user knows the control is supposed to be empty.
     /// </para>
     /// <para>
     /// Right clicking on a column header should present a menu which can contain:
     /// commands (sort, group, ungroup); filtering; and column selection. Whether these
-    /// parts of the menu appear is controlled by ShowCommandMenuOnRightClick, 
+    /// parts of the menu appear is controlled by ShowCommandMenuOnRightClick,
     /// ShowFilterMenuOnRightClick and SelectColumnsOnRightClick respectively.
     /// </para>
     /// <para>
@@ -624,11 +625,11 @@ namespace BrightIdeasSoftware
     /// interfaces, these groups can even on virtual lists.
     /// </para>
     /// <para>
-    /// ObjectListView supports dragging rows to other places, including other application. 
-    /// Special support is provide for drops from other ObjectListViews in the same application. 
-    /// In many cases, an ObjectListView becomes a full drag source by setting <see cref="IsSimpleDragSource"/> to 
-    /// true. Similarly, to accept drops, it is usually enough to set <see cref="IsSimpleDropSink"/> to true, 
-    /// and then handle the <see cref="CanDrop"/>  and <see cref="Dropped"/>  events (or the <see cref="ModelCanDrop"/>  and 
+    /// ObjectListView supports dragging rows to other places, including other application.
+    /// Special support is provide for drops from other ObjectListViews in the same application.
+    /// In many cases, an ObjectListView becomes a full drag source by setting <see cref="IsSimpleDragSource"/> to
+    /// true. Similarly, to accept drops, it is usually enough to set <see cref="IsSimpleDropSink"/> to true,
+    /// and then handle the <see cref="CanDrop"/>  and <see cref="Dropped"/>  events (or the <see cref="ModelCanDrop"/>  and
     /// <see cref="ModelDropped"/> events, if you only want to handle drops from other ObjectListViews in your application).
     /// </para>
     /// <para>
@@ -645,7 +646,6 @@ namespace BrightIdeasSoftware
     [Designer(typeof(Design.ObjectListViewDesigner))]
     public partial class ObjectListView : ListView, ISupportInitialize
     {
-
         #region Life and death
 
         /// <summary>
@@ -694,7 +694,7 @@ namespace BrightIdeasSoftware
             UnsubscribeNotifications(null);
         }
 
-        #endregion
+        #endregion Life and death
 
         // TODO
         //public CheckBoxSettings CheckBoxSettings {
@@ -724,6 +724,7 @@ namespace BrightIdeasSoftware
                 return sIsVistaOrLater.Value;
             }
         }
+
         private static bool? sIsVistaOrLater;
 
         /// <summary>
@@ -742,6 +743,7 @@ namespace BrightIdeasSoftware
                 return sIsWin7OrLater.Value;
             }
         }
+
         private static bool? sIsWin7OrLater;
 
         /// <summary>
@@ -752,6 +754,7 @@ namespace BrightIdeasSoftware
             get { return sSmoothingMode; }
             set { sSmoothingMode = value; }
         }
+
         private static System.Drawing.Drawing2D.SmoothingMode sSmoothingMode =
             System.Drawing.Drawing2D.SmoothingMode.HighQuality;
 
@@ -763,6 +766,7 @@ namespace BrightIdeasSoftware
             get { return sTextRendereringHint; }
             set { sTextRendereringHint = value; }
         }
+
         private static System.Drawing.Text.TextRenderingHint sTextRendereringHint =
             System.Drawing.Text.TextRenderingHint.SystemDefault;
 
@@ -775,6 +779,7 @@ namespace BrightIdeasSoftware
             get { return sGroupTitleDefault; }
             set { sGroupTitleDefault = value ?? "{null}"; }
         }
+
         private static string sGroupTitleDefault = "{null}";
 
         /// <summary>
@@ -810,7 +815,6 @@ namespace BrightIdeasSoftware
             return newObjects;
         }
 
-
         /// <summary>
         /// Return the count of items in the given enumerable
         /// </summary>
@@ -833,7 +837,7 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// Return whether or not the given enumerable is empty. A string is regarded as 
+        /// Return whether or not the given enumerable is empty. A string is regarded as
         /// an empty collection.
         /// </summary>
         /// <param name="collection"></param>
@@ -853,7 +857,7 @@ namespace BrightIdeasSoftware
         /// <para>
         /// By default, if an ObjectListView is asked to display an aspect
         /// (i.e. a field/property/method)
-        /// that does not exist from a model, it displays an error message in that cell, since that 
+        /// that does not exist from a model, it displays an error message in that cell, since that
         /// condition is normally a programming error. There are some use cases where
         /// this is not an error -- in those cases, set this to true and ObjectListView will
         /// simply display an empty cell.
@@ -881,6 +885,7 @@ namespace BrightIdeasSoftware
             get { return sShowCellPaddingBounds; }
             set { sShowCellPaddingBounds = value; }
         }
+
         private static bool sShowCellPaddingBounds;
 
         /// <summary>
@@ -898,6 +903,7 @@ namespace BrightIdeasSoftware
                 return sDefaultDisabledItemStyle;
             }
         }
+
         private static SimpleItemStyle sDefaultDisabledItemStyle;
 
         /// <summary>
@@ -915,9 +921,10 @@ namespace BrightIdeasSoftware
                 return sDefaultHotItemStyle;
             }
         }
+
         private static HotItemStyle sDefaultHotItemStyle;
 
-        #endregion
+        #endregion Static properties
 
         #region Public properties
 
@@ -939,6 +946,7 @@ namespace BrightIdeasSoftware
                 UpdateColumnFiltering();
             }
         }
+
         private IModelFilter additionalFilter;
 
         /// <summary>
@@ -961,10 +969,11 @@ namespace BrightIdeasSoftware
             get { return allColumns; }
             set { allColumns = value ?? new List<OLVColumn>(); }
         }
+
         private List<OLVColumn> allColumns = new();
 
         /// <summary>
-        /// Gets or sets the background color of every second row 
+        /// Gets or sets the background color of every second row
         /// </summary>
         [Category("ObjectListView"),
          Description("If using alternate colors, what color should the background of alterate rows be?"),
@@ -974,6 +983,7 @@ namespace BrightIdeasSoftware
             get { return alternateRowBackColor; }
             set { alternateRowBackColor = value; }
         }
+
         private Color alternateRowBackColor = Color.Empty;
 
         /// <summary>
@@ -998,6 +1008,7 @@ namespace BrightIdeasSoftware
             get { return alwaysGroupByColumn; }
             set { alwaysGroupByColumn = value; }
         }
+
         private OLVColumn alwaysGroupByColumn;
 
         /// <summary>
@@ -1012,6 +1023,7 @@ namespace BrightIdeasSoftware
             get { return alwaysGroupBySortOrder; }
             set { alwaysGroupBySortOrder = value; }
         }
+
         private SortOrder alwaysGroupBySortOrder = SortOrder.None;
 
         /// <summary>
@@ -1047,6 +1059,7 @@ namespace BrightIdeasSoftware
                     Invalidate();
             }
         }
+
         private CellEditActivateMode cellEditActivation = CellEditActivateMode.None;
 
         /// <summary>
@@ -1056,7 +1069,7 @@ namespace BrightIdeasSoftware
         /// <remarks>
         /// <para>This is always treated as true when the control is NOT owner drawn.</para>
         /// <para>
-        /// When this is false and the control is owner drawn, 
+        /// When this is false and the control is owner drawn,
         /// ObjectListView will try to calculate the width of the cell's
         /// actual contents, and then size the editing control to be just the right width. If this is true,
         /// the whole width of the cell will be used, regardless of the cell's contents.
@@ -1074,6 +1087,7 @@ namespace BrightIdeasSoftware
             get { return cellEditUseWholeCell; }
             set { cellEditUseWholeCell = value; }
         }
+
         private bool cellEditUseWholeCell;
 
         /// <summary>
@@ -1087,6 +1101,7 @@ namespace BrightIdeasSoftware
             get { return cellEditKeyEngine ?? (cellEditKeyEngine = new CellEditKeyEngine()); }
             set { cellEditKeyEngine = value; }
         }
+
         private CellEditKeyEngine cellEditKeyEngine;
 
         /// <summary>
@@ -1105,8 +1120,8 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the behaviour of the Tab key when editing a cell on the left or right
         /// edge of the control. If this is false (the default), pressing Tab will wrap to the other side
-        /// of the same row. If this is true, pressing Tab when editing the right most cell will advance 
-        /// to the next row 
+        /// of the same row. If this is true, pressing Tab when editing the right most cell will advance
+        /// to the next row
         /// and Shift-Tab when editing the left-most cell will change to the previous row.
         /// </summary>
         [Category("ObjectListView"),
@@ -1130,6 +1145,7 @@ namespace BrightIdeasSoftware
                 }
             }
         }
+
         private bool cellEditTabChangesRows;
 
         /// <summary>
@@ -1159,6 +1175,7 @@ namespace BrightIdeasSoftware
                 }
             }
         }
+
         private bool cellEditEnterChangesRows;
 
         /// <summary>
@@ -1176,6 +1193,7 @@ namespace BrightIdeasSoftware
                 return cellToolTip;
             }
         }
+
         private ToolTipControl cellToolTip;
 
         /// <summary>
@@ -1208,6 +1226,7 @@ namespace BrightIdeasSoftware
             get { return cellPadding; }
             set { cellPadding = value; }
         }
+
         private Rectangle? cellPadding;
 
         /// <summary>
@@ -1223,6 +1242,7 @@ namespace BrightIdeasSoftware
             get { return cellVerticalAlignment; }
             set { cellVerticalAlignment = value; }
         }
+
         private StringAlignment cellVerticalAlignment = StringAlignment.Center;
 
         /// <summary>
@@ -1357,7 +1377,6 @@ namespace BrightIdeasSoftware
                 EndUpdate();
 
                 Debug.WriteLine(String.Format("PERF - Setting CheckedObjects on {2} objects took {0}ms / {1} ticks", sw.ElapsedMilliseconds, sw.ElapsedTicks, GetItemCount()));
-
             }
         }
 
@@ -1425,7 +1444,6 @@ namespace BrightIdeasSoftware
             }
         }
 
-
         /// <summary>
         /// Get the area of the control that shows the list, minus any header control
         /// </summary>
@@ -1460,14 +1478,14 @@ namespace BrightIdeasSoftware
             get { return copySelectionOnControlC; }
             set { copySelectionOnControlC = value; }
         }
-        private bool copySelectionOnControlC = true;
 
+        private bool copySelectionOnControlC = true;
 
         /// <summary>
         /// Gets or sets whether the Control-C copy to clipboard functionality should use
         /// the installed DragSource to create the data object that is placed onto the clipboard.
         /// </summary>
-        /// <remarks>This is normally what is desired, unless a custom DragSource is installed 
+        /// <remarks>This is normally what is desired, unless a custom DragSource is installed
         /// that does some very specialized drag-drop behaviour.</remarks>
         [Category("ObjectListView"),
         Description("Should the Ctrl-C copy process use the DragSource to create the Clipboard data object?"),
@@ -1477,6 +1495,7 @@ namespace BrightIdeasSoftware
             get { return copySelectionOnControlCUsesDragSource; }
             set { copySelectionOnControlCUsesDragSource = value; }
         }
+
         private bool copySelectionOnControlCUsesDragSource = true;
 
         /// <summary>
@@ -1495,6 +1514,7 @@ namespace BrightIdeasSoftware
         {
             get { return decorations; }
         }
+
         private readonly List<IDecoration> decorations = new();
 
         /// <summary>
@@ -1509,6 +1529,7 @@ namespace BrightIdeasSoftware
             get { return defaultRenderer; }
             set { defaultRenderer = value ?? new HighlightTextRenderer(); }
         }
+
         private IRenderer defaultRenderer = new HighlightTextRenderer();
 
         /// <summary>
@@ -1535,6 +1556,7 @@ namespace BrightIdeasSoftware
             get { return disabledItemStyle; }
             set { disabledItemStyle = value; }
         }
+
         private SimpleItemStyle disabledItemStyle;
 
         /// <summary>
@@ -1555,6 +1577,7 @@ namespace BrightIdeasSoftware
                 DisableObjects(value);
             }
         }
+
         private readonly Hashtable disabledObjects = new();
 
         /// <summary>
@@ -1646,6 +1669,7 @@ namespace BrightIdeasSoftware
             get { return dragSource; }
             set { dragSource = value; }
         }
+
         private IDragSource dragSource;
 
         /// <summary>
@@ -1694,16 +1718,26 @@ namespace BrightIdeasSoftware
                 }
             }
         }
+
         private IDropSink dropSink;
 
         // Forward events from the drop sink to the control itself
         private void DropSinkCanDrop(object sender, OlvDropEventArgs e) { OnCanDrop(e); }
 
-        private void DropSinkDropped(object sender, OlvDropEventArgs e) { OnDropped(e); }
+        private void DropSinkDropped(object sender, OlvDropEventArgs e)
+        {
+            OnDropped(e);
+        }
 
-        private void DropSinkModelCanDrop(object sender, ModelDropEventArgs e) { OnModelCanDrop(e); }
+        private void DropSinkModelCanDrop(object sender, ModelDropEventArgs e)
+        {
+            OnModelCanDrop(e);
+        }
 
-        private void DropSinkModelDropped(object sender, ModelDropEventArgs e) { OnModelDropped(e); }
+        private void DropSinkModelDropped(object sender, ModelDropEventArgs e)
+        {
+            OnModelDropped(e);
+        }
 
         /// <summary>
         /// This registry decides what control should be used to edit what cells, based
@@ -1713,6 +1747,7 @@ namespace BrightIdeasSoftware
         /// <remarks>All instances of ObjectListView share the same editor registry.</remarks>
 // ReSharper disable FieldCanBeMadeReadOnly.Global
         public static EditorRegistry EditorRegistry = new();
+
         // ReSharper restore FieldCanBeMadeReadOnly.Global
 
         /// <summary>
@@ -1790,6 +1825,7 @@ namespace BrightIdeasSoftware
                 }
             }
         }
+
         private IOverlay emptyListMsgOverlay;
 
         /// <summary>
@@ -1797,8 +1833,8 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This collection is the result of filtering the current list of objects. 
-        /// It is not a snapshot of the filtered list that was last used to build the control. 
+        /// This collection is the result of filtering the current list of objects.
+        /// It is not a snapshot of the filtered list that was last used to build the control.
         /// </para>
         /// <para>
         /// Normal warnings apply when using this with virtual lists. It will work, but it
@@ -1829,6 +1865,7 @@ namespace BrightIdeasSoftware
             get { return filterMenuBuilder; }
             set { filterMenuBuilder = value; }
         }
+
         private FilterMenuBuilder filterMenuBuilder = new();
 
         /// <summary>
@@ -1885,6 +1922,7 @@ namespace BrightIdeasSoftware
                 }
             }
         }
+
         private ImageList groupImageList;
 
         /// <summary>
@@ -1908,6 +1946,7 @@ namespace BrightIdeasSoftware
             get { return groupWithItemCountFormat; }
             set { groupWithItemCountFormat = value; }
         }
+
         private string groupWithItemCountFormat;
 
         /// <summary>
@@ -1942,6 +1981,7 @@ namespace BrightIdeasSoftware
             get { return groupWithItemCountSingularFormat; }
             set { groupWithItemCountSingularFormat = value; }
         }
+
         private string groupWithItemCountSingularFormat;
 
         /// <summary>
@@ -1971,6 +2011,7 @@ namespace BrightIdeasSoftware
             get { return hasCollapsibleGroups; }
             set { hasCollapsibleGroups = value; }
         }
+
         private bool hasCollapsibleGroups = true;
 
         /// <summary>
@@ -2004,6 +2045,7 @@ namespace BrightIdeasSoftware
         {
             get { return headerControl ?? (headerControl = new HeaderControl(this)); }
         }
+
         private HeaderControl headerControl;
 
         /// <summary>
@@ -2047,6 +2089,7 @@ namespace BrightIdeasSoftware
             get { return headerFormatStyle; }
             set { headerFormatStyle = value; }
         }
+
         private HeaderFormatStyle headerFormatStyle;
 
         /// <summary>
@@ -2060,6 +2103,7 @@ namespace BrightIdeasSoftware
             get { return headerMaximumHeight; }
             set { headerMaximumHeight = value; }
         }
+
         private int headerMaximumHeight = -1;
 
         /// <summary>
@@ -2073,10 +2117,11 @@ namespace BrightIdeasSoftware
             get { return headerMinimumHeight; }
             set { headerMinimumHeight = value; }
         }
+
         private int headerMinimumHeight = -1;
 
         /// <summary>
-        /// Gets or sets whether the header will be drawn strictly according to the OS's theme. 
+        /// Gets or sets whether the header will be drawn strictly according to the OS's theme.
         /// </summary>
         /// <remarks>
         /// <para>
@@ -2090,7 +2135,7 @@ namespace BrightIdeasSoftware
         /// </para>
         /// <para>
         /// The effect of not being themed will be different from OS to OS. At
-        /// very least, the sort indicator will not be standard. 
+        /// very least, the sort indicator will not be standard.
         /// </para>
         /// </remarks>
         [Category("ObjectListView"),
@@ -2101,6 +2146,7 @@ namespace BrightIdeasSoftware
             get { return headerUsesThemes; }
             set { headerUsesThemes = value; }
         }
+
         private bool headerUsesThemes;
 
         /// <summary>
@@ -2127,6 +2173,7 @@ namespace BrightIdeasSoftware
                     headerControl.WordWrap = value;
             }
         }
+
         private bool headerWordWrap;
 
         /// <summary>
@@ -2151,6 +2198,7 @@ namespace BrightIdeasSoftware
             get { return hotRowIndex; }
             protected set { hotRowIndex = value; }
         }
+
         private int hotRowIndex;
 
         /// <summary>
@@ -2163,6 +2211,7 @@ namespace BrightIdeasSoftware
             get { return hotColumnIndex; }
             protected set { hotColumnIndex = value; }
         }
+
         private int hotColumnIndex;
 
         /// <summary>
@@ -2175,6 +2224,7 @@ namespace BrightIdeasSoftware
             get { return hotCellHitLocation; }
             protected set { hotCellHitLocation = value; }
         }
+
         private HitTestLocation hotCellHitLocation;
 
         /// <summary>
@@ -2187,6 +2237,7 @@ namespace BrightIdeasSoftware
             get { return hotCellHitLocationEx; }
             protected set { hotCellHitLocationEx = value; }
         }
+
         private HitTestLocationEx hotCellHitLocationEx;
 
         /// <summary>
@@ -2199,6 +2250,7 @@ namespace BrightIdeasSoftware
             get { return hotGroup; }
             internal set { hotGroup = value; }
         }
+
         private OLVGroup hotGroup;
 
         /// <summary>
@@ -2236,6 +2288,7 @@ namespace BrightIdeasSoftware
                     AddOverlay(HotItemStyle.Overlay);
             }
         }
+
         private HotItemStyle hotItemStyle;
 
         /// <summary>
@@ -2259,6 +2312,7 @@ namespace BrightIdeasSoftware
             get { return hyperlinkStyle; }
             set { hyperlinkStyle = value; }
         }
+
         private HyperlinkStyle hyperlinkStyle;
 
         /// <summary>
@@ -2272,6 +2326,7 @@ namespace BrightIdeasSoftware
             get { return selectedBackColor; }
             set { selectedBackColor = value; }
         }
+
         private Color selectedBackColor = Color.Empty;
 
         /// <summary>
@@ -2297,6 +2352,7 @@ namespace BrightIdeasSoftware
             get { return selectedForeColor; }
             set { selectedForeColor = value; }
         }
+
         private Color selectedForeColor = Color.Empty;
 
         /// <summary>
@@ -2313,31 +2369,39 @@ namespace BrightIdeasSoftware
 
         [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         [Obsolete("Use SelectedBackColor instead")]
-        public virtual Color HighlightBackgroundColor { get { return SelectedBackColor; } set { SelectedBackColor = value; } }
+        public virtual Color HighlightBackgroundColor
+        { get { return SelectedBackColor; } set { SelectedBackColor = value; } }
 
         [Obsolete("Use SelectedBackColorOrDefault instead")]
-        public virtual Color HighlightBackgroundColorOrDefault { get { return SelectedBackColorOrDefault; } }
+        public virtual Color HighlightBackgroundColorOrDefault
+        { get { return SelectedBackColorOrDefault; } }
 
         [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         [Obsolete("Use SelectedForeColor instead")]
-        public virtual Color HighlightForegroundColor { get { return SelectedForeColor; } set { SelectedForeColor = value; } }
+        public virtual Color HighlightForegroundColor
+        { get { return SelectedForeColor; } set { SelectedForeColor = value; } }
 
         [Obsolete("Use SelectedForeColorOrDefault instead")]
-        public virtual Color HighlightForegroundColorOrDefault { get { return SelectedForeColorOrDefault; } }
+        public virtual Color HighlightForegroundColorOrDefault
+        { get { return SelectedForeColorOrDefault; } }
 
         [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         [Obsolete("Use UnfocusedSelectedBackColor instead")]
-        public virtual Color UnfocusedHighlightBackgroundColor { get { return UnfocusedSelectedBackColor; } set { UnfocusedSelectedBackColor = value; } }
+        public virtual Color UnfocusedHighlightBackgroundColor
+        { get { return UnfocusedSelectedBackColor; } set { UnfocusedSelectedBackColor = value; } }
 
         [Obsolete("Use UnfocusedSelectedBackColorOrDefault instead")]
-        public virtual Color UnfocusedHighlightBackgroundColorOrDefault { get { return UnfocusedSelectedBackColorOrDefault; } }
+        public virtual Color UnfocusedHighlightBackgroundColorOrDefault
+        { get { return UnfocusedSelectedBackColorOrDefault; } }
 
         [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         [Obsolete("Use UnfocusedSelectedForeColor instead")]
-        public virtual Color UnfocusedHighlightForegroundColor { get { return UnfocusedSelectedForeColor; } set { UnfocusedSelectedForeColor = value; } }
+        public virtual Color UnfocusedHighlightForegroundColor
+        { get { return UnfocusedSelectedForeColor; } set { UnfocusedSelectedForeColor = value; } }
 
         [Obsolete("Use UnfocusedSelectedForeColorOrDefault instead")]
-        public virtual Color UnfocusedHighlightForegroundColorOrDefault { get { return UnfocusedSelectedForeColorOrDefault; } }
+        public virtual Color UnfocusedHighlightForegroundColorOrDefault
+        { get { return UnfocusedSelectedForeColorOrDefault; } }
 
         /// <summary>
         /// Gets or sets whether or not hidden columns should be included in the text representation
@@ -2352,6 +2416,7 @@ namespace BrightIdeasSoftware
             get { return includeHiddenColumnsInDataTransfer; }
             set { includeHiddenColumnsInDataTransfer = value; }
         }
+
         private bool includeHiddenColumnsInDataTransfer;
 
         /// <summary>
@@ -2367,6 +2432,7 @@ namespace BrightIdeasSoftware
             get { return includeColumnHeadersInCopy; }
             set { includeColumnHeadersInCopy = value; }
         }
+
         private bool includeColumnHeadersInCopy;
 
         /// <summary>
@@ -2410,6 +2476,7 @@ namespace BrightIdeasSoftware
             get { return isSearchOnSortColumn; }
             set { isSearchOnSortColumn = value; }
         }
+
         private bool isSearchOnSortColumn = true;
 
         /// <summary>
@@ -2475,6 +2542,7 @@ namespace BrightIdeasSoftware
             get { return itemRenderer; }
             set { itemRenderer = value; }
         }
+
         private IRenderer itemRenderer;
 
         /// <summary>
@@ -2505,7 +2573,7 @@ namespace BrightIdeasSoftware
         /// Gets or  sets the filter that is applied to our whole list of objects.
         /// </summary>
         /// <remarks>
-        /// The list is updated immediately to reflect this filter. 
+        /// The list is updated immediately to reflect this filter.
         /// </remarks>
         [Browsable(false),
         DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
@@ -2519,6 +2587,7 @@ namespace BrightIdeasSoftware
                     UpdateFiltering();
             }
         }
+
         private IListFilter listFilter;
 
         /// <summary>
@@ -2529,7 +2598,7 @@ namespace BrightIdeasSoftware
         /// since AdditionalFilter combines with column filtering at runtime. Setting this property simply
         /// replaces any column filter the user may have given.</para>
         /// <para>
-        /// The list is updated immediately to reflect this filter. 
+        /// The list is updated immediately to reflect this filter.
         /// </para>
         /// </remarks>
         [Browsable(false),
@@ -2552,6 +2621,7 @@ namespace BrightIdeasSoftware
                 }
             }
         }
+
         private IModelFilter modelFilter;
 
         /// <summary>
@@ -2565,6 +2635,7 @@ namespace BrightIdeasSoftware
             get { return mouseMoveHitTest; }
             private set { mouseMoveHitTest = value; }
         }
+
         private OlvListViewHitTestInfo mouseMoveHitTest;
 
         /// <summary>
@@ -2586,6 +2657,7 @@ namespace BrightIdeasSoftware
             get { return olvGroups; }
             set { olvGroups = value; }
         }
+
         private IList<OLVGroup> olvGroups;
 
         /// <summary>
@@ -2621,7 +2693,6 @@ namespace BrightIdeasSoftware
                 {
                     group.Collapsed = shouldCollapse.ContainsKey(group.Key);
                 }
-
             }
         }
 
@@ -2642,6 +2713,7 @@ namespace BrightIdeasSoftware
             get { return ownerDrawnHeader; }
             set { ownerDrawnHeader = value; }
         }
+
         private bool ownerDrawnHeader;
 
         /// <summary>
@@ -2667,6 +2739,7 @@ namespace BrightIdeasSoftware
             get { return objects; }
             set { SetObjects(value, true); }
         }
+
         private IEnumerable objects;
 
         /// <summary>
@@ -2699,6 +2772,7 @@ namespace BrightIdeasSoftware
                 AddOverlay(imageOverlay);
             }
         }
+
         private ImageOverlay imageOverlay;
 
         /// <summary>
@@ -2720,6 +2794,7 @@ namespace BrightIdeasSoftware
                 AddOverlay(textOverlay);
             }
         }
+
         private TextOverlay textOverlay;
 
         /// <summary>
@@ -2736,6 +2811,7 @@ namespace BrightIdeasSoftware
             get { return overlayTransparency; }
             set { overlayTransparency = Math.Min(255, Math.Max(0, value)); }
         }
+
         private int overlayTransparency = 128;
 
         /// <summary>
@@ -2750,6 +2826,7 @@ namespace BrightIdeasSoftware
         {
             get { return overlays; }
         }
+
         private readonly List<IOverlay> overlays = new();
 
         /// <summary>
@@ -2780,7 +2857,7 @@ namespace BrightIdeasSoftware
         /// <para>
         /// This property is only useful when you don't explicitly set CheckStateGetter/Putter.
         /// If you use CheckStateGetter/Putter, the checkedness of a row will already be persisted
-        /// by those methods. 
+        /// by those methods.
         /// </para>
         /// <para>This defaults to true. If this is false, checkboxes will lose their values when the
         /// list if rebuild or filtered.
@@ -2801,6 +2878,7 @@ namespace BrightIdeasSoftware
                 ClearPersistentCheckState();
             }
         }
+
         private bool persistentCheckBoxes = true;
 
         /// <summary>
@@ -2812,10 +2890,11 @@ namespace BrightIdeasSoftware
             get { return checkStateMap ?? (checkStateMap = new Dictionary<object, CheckState>()); }
             set { checkStateMap = value; }
         }
+
         private Dictionary<Object, CheckState> checkStateMap;
 
         /// <summary>
-        /// Get checked objects even if they are filtered and currently not visible on the list. 
+        /// Get checked objects even if they are filtered and currently not visible on the list.
         /// This works only when PersistentCheckBoxes is true and for virtual lists.
         /// </summary>
         public IEnumerable GetAllObjectsWithMappedCheckState(CheckState state)
@@ -2838,6 +2917,7 @@ namespace BrightIdeasSoftware
                     SelectedColumn = value;
             }
         }
+
         private OLVColumn primarySortColumn;
 
         /// <summary>
@@ -2850,6 +2930,7 @@ namespace BrightIdeasSoftware
             get { return primarySortOrder; }
             set { primarySortOrder = value; }
         }
+
         private SortOrder primarySortOrder;
 
         /// <summary>
@@ -2866,6 +2947,7 @@ namespace BrightIdeasSoftware
             get { return renderNonEditableCheckboxesAsDisabled; }
             set { renderNonEditableCheckboxesAsDisabled = value; }
         }
+
         private bool renderNonEditableCheckboxesAsDisabled;
 
         /// <summary>
@@ -2897,6 +2979,7 @@ namespace BrightIdeasSoftware
                     InitializeStateImageList();
             }
         }
+
         private int rowHeight = -1;
 
         /// <summary>
@@ -2953,6 +3036,7 @@ namespace BrightIdeasSoftware
             get { return secondarySortColumn; }
             set { secondarySortColumn = value; }
         }
+
         private OLVColumn secondarySortColumn;
 
         /// <summary>
@@ -2965,6 +3049,7 @@ namespace BrightIdeasSoftware
             get { return secondarySortOrder; }
             set { secondarySortOrder = value; }
         }
+
         private SortOrder secondarySortOrder = SortOrder.None;
 
         /// <summary>
@@ -2978,6 +3063,7 @@ namespace BrightIdeasSoftware
             get { return selectAllOnControlA; }
             set { selectAllOnControlA = value; }
         }
+
         private bool selectAllOnControlA = true;
 
         /// <summary>
@@ -3017,6 +3103,7 @@ namespace BrightIdeasSoftware
             get { return selectColumnsOnRightClickBehaviour; }
             set { selectColumnsOnRightClickBehaviour = value; }
         }
+
         private ColumnSelectBehaviour selectColumnsOnRightClickBehaviour = ColumnSelectBehaviour.InlineMenu;
 
         /// <summary>
@@ -3033,6 +3120,7 @@ namespace BrightIdeasSoftware
             get { return selectColumnsMenuStaysOpen; }
             set { selectColumnsMenuStaysOpen = value; }
         }
+
         private bool selectColumnsMenuStaysOpen = true;
 
         /// <summary>
@@ -3066,6 +3154,7 @@ namespace BrightIdeasSoftware
                 }
             }
         }
+
         private OLVColumn selectedColumn;
         private readonly TintedColumnDecoration selectedColumnDecoration = new();
 
@@ -3079,6 +3168,7 @@ namespace BrightIdeasSoftware
             get { return selectedRowDecoration; }
             set { selectedRowDecoration = value; }
         }
+
         private IDecoration selectedRowDecoration;
 
         /// <summary>
@@ -3100,10 +3190,11 @@ namespace BrightIdeasSoftware
                 selectedColumnDecoration.Tint = selectedColumnTint;
             }
         }
+
         private Color selectedColumnTint = Color.Empty;
 
         /// <summary>
-        /// Gets or sets the index of the row that is currently selected. 
+        /// Gets or sets the index of the row that is currently selected.
         /// When getting the index, if no row is selected,or more than one is selected, return -1.
         /// </summary>
         [Browsable(false),
@@ -3139,9 +3230,9 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// Gets the model object from the currently selected row, if there is only one row selected. 
+        /// Gets the model object from the currently selected row, if there is only one row selected.
         /// If no row is selected, or more than one is selected, returns null.
-        /// When setting, this will select the row that is displaying the given model object and focus on it. 
+        /// When setting, this will select the row that is displaying the given model object and focus on it.
         /// All other rows are deselected.
         /// </summary>
         [Browsable(false),
@@ -3198,6 +3289,7 @@ namespace BrightIdeasSoftware
             get { return showCommandMenuOnRightClick; }
             set { showCommandMenuOnRightClick = value; }
         }
+
         private bool showCommandMenuOnRightClick;
 
         /// <summary>
@@ -3212,6 +3304,7 @@ namespace BrightIdeasSoftware
             get { return showFilterMenuOnRightClick; }
             set { showFilterMenuOnRightClick = value; }
         }
+
         private bool showFilterMenuOnRightClick = true;
 
         /// <summary>
@@ -3220,7 +3313,7 @@ namespace BrightIdeasSoftware
         [Category("Appearance"),
          Description("Should the list view show items in groups?"),
          DefaultValue(true)]
-        public new virtual bool ShowGroups
+        public virtual new bool ShowGroups
         {
             get { return base.ShowGroups; }
             set
@@ -3247,6 +3340,7 @@ namespace BrightIdeasSoftware
             get { return showSortIndicators; }
             set { showSortIndicators = value; }
         }
+
         private bool showSortIndicators;
 
         /// <summary>
@@ -3270,6 +3364,7 @@ namespace BrightIdeasSoftware
                     OwnerDraw = true;
             }
         }
+
         private bool showImagesOnSubItems;
 
         /// <summary>
@@ -3286,6 +3381,7 @@ namespace BrightIdeasSoftware
             get { return showItemCountOnGroups; }
             set { showItemCountOnGroups = value; }
         }
+
         private bool showItemCountOnGroups;
 
         /// <summary>
@@ -3304,8 +3400,8 @@ namespace BrightIdeasSoftware
         /// are complicated. If it is off and we want it on, we have
         /// to change the View and the header will appear. If it is currently
         /// on and we want to turn it off, we have to both change the view
-        /// AND recreate the handle. Recreating the handle is a problem 
-        /// since it makes our checkbox style disappear. 
+        /// AND recreate the handle. Recreating the handle is a problem
+        /// since it makes our checkbox style disappear.
         /// </para>
         /// <para>
         /// This property doesn't work on XP.</para>
@@ -3343,6 +3439,7 @@ namespace BrightIdeasSoftware
                 }
             }
         }
+
         private bool showHeaderInAllViews = true;
 
         /// <summary>
@@ -3366,6 +3463,7 @@ namespace BrightIdeasSoftware
                 SetupBaseImageList();
             }
         }
+
         private ImageList shadowedImageList;
 
         /// <summary>
@@ -3392,6 +3490,7 @@ namespace BrightIdeasSoftware
             get { return sortGroupItemsByPrimaryColumn; }
             set { sortGroupItemsByPrimaryColumn = value; }
         }
+
         private bool sortGroupItemsByPrimaryColumn = true;
 
         /// <summary>
@@ -3413,6 +3512,7 @@ namespace BrightIdeasSoftware
                 SetGroupSpacing();
             }
         }
+
         private int spaceBetweenGroups;
 
         private void SetGroupSpacing()
@@ -3445,6 +3545,7 @@ namespace BrightIdeasSoftware
                     SelectedColumn = null;
             }
         }
+
         private bool tintSortColumn;
 
         /// <summary>
@@ -3469,6 +3570,7 @@ namespace BrightIdeasSoftware
                 InitializeStateImageList();
             }
         }
+
         private bool triStateCheckBoxes;
 
         /// <summary>
@@ -3525,7 +3627,7 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <remarks>
         /// Moving the mouse over the header did not previously trigger CellOver events, since the
-        /// header is considered a separate control. 
+        /// header is considered a separate control.
         /// If this change in behaviour causes your application problems, set this to false.
         /// If you are interested in knowing when the mouse moves over the header, set this property to true (the default).
         /// </remarks>
@@ -3537,6 +3639,7 @@ namespace BrightIdeasSoftware
             get { return triggerCellOverEventsWhenOverHeader; }
             set { triggerCellOverEventsWhenOverHeader = value; }
         }
+
         private bool triggerCellOverEventsWhenOverHeader = true;
 
         /// <summary>
@@ -3547,11 +3650,11 @@ namespace BrightIdeasSoftware
         /// <remarks>
         /// <para>
         /// If you have a space filling column
-        /// is in the left of the column that is being resized, this will look odd: 
+        /// is in the left of the column that is being resized, this will look odd:
         /// the right edge of the column will be dragged, but
         /// its <b>left</b> edge will move since the space filling column is shrinking.
         /// </para>
-        /// <para>This is logical behaviour -- it just looks wrong.   
+        /// <para>This is logical behaviour -- it just looks wrong.
         /// </para>
         /// <para>
         /// Given the above behavior is probably best to turn this property off if your space filling
@@ -3565,6 +3668,7 @@ namespace BrightIdeasSoftware
             get { return updateSpaceFillingColumnsWhenDraggingColumnDivider; }
             set { updateSpaceFillingColumnsWhenDraggingColumnDivider = value; }
         }
+
         private bool updateSpaceFillingColumnsWhenDraggingColumnDivider = true;
 
         /// <summary>
@@ -3578,6 +3682,7 @@ namespace BrightIdeasSoftware
             get { return unfocusedSelectedBackColor; }
             set { unfocusedSelectedBackColor = value; }
         }
+
         private Color unfocusedSelectedBackColor = Color.Empty;
 
         /// <summary>
@@ -3603,6 +3708,7 @@ namespace BrightIdeasSoftware
             get { return unfocusedSelectedForeColor; }
             set { unfocusedSelectedForeColor = value; }
         }
+
         private Color unfocusedSelectedForeColor = Color.Empty;
 
         /// <summary>
@@ -3631,6 +3737,7 @@ namespace BrightIdeasSoftware
             get { return useAlternatingBackColors; }
             set { useAlternatingBackColors = value; }
         }
+
         private bool useAlternatingBackColors;
 
         /// <summary>
@@ -3657,6 +3764,7 @@ namespace BrightIdeasSoftware
             get { return useCellFormatEvents; }
             set { useCellFormatEvents = value; }
         }
+
         private bool useCellFormatEvents;
 
         /// <summary>
@@ -3674,7 +3782,7 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// Gets or sets whether this ObjectListView will use the same hot item and selection 
+        /// Gets or sets whether this ObjectListView will use the same hot item and selection
         /// mechanism that Vista Explorer does.
         /// </summary>
         /// <remarks>
@@ -3689,7 +3797,7 @@ namespace BrightIdeasSoftware
         /// do all the drawing). As such, it won't work with TreeListView's since they *have to be*
         /// owner drawn. You can still set it, but it's just not going to be happy.</description></item>
         /// </list>
-        /// But if you absolutely have to look like Vista/Win7, this is your property. 
+        /// But if you absolutely have to look like Vista/Win7, this is your property.
         /// Do not complain if settings this messes up other things.
         /// </para>
         /// <para>
@@ -3712,6 +3820,7 @@ namespace BrightIdeasSoftware
                 OwnerDraw = !value;
             }
         }
+
         private bool useExplorerTheme;
 
         /// <summary>
@@ -3731,6 +3840,7 @@ namespace BrightIdeasSoftware
                 UpdateFiltering();
             }
         }
+
         private bool useFiltering;
 
         /// <summary>
@@ -3755,6 +3865,7 @@ namespace BrightIdeasSoftware
                 Invalidate();
             }
         }
+
         private bool useFilterIndicator;
 
         /// <summary>
@@ -3775,6 +3886,7 @@ namespace BrightIdeasSoftware
             get { return useHotControls; }
             set { useHotControls = value; }
         }
+
         private bool useHotControls = true;
 
         /// <summary>
@@ -3795,6 +3907,7 @@ namespace BrightIdeasSoftware
                     RemoveOverlay(HotItemStyleOrDefault.Overlay);
             }
         }
+
         private bool useHotItem;
 
         /// <summary>
@@ -3813,6 +3926,7 @@ namespace BrightIdeasSoftware
                     HyperlinkStyle = new HyperlinkStyle();
             }
         }
+
         private bool useHyperlinks;
 
         /// <summary>
@@ -3828,6 +3942,7 @@ namespace BrightIdeasSoftware
             get { return useOverlays; }
             set { useOverlays = value; }
         }
+
         private bool useOverlays = true;
 
         /// <summary>
@@ -3849,6 +3964,7 @@ namespace BrightIdeasSoftware
                     SetupSubItemCheckBoxes();
             }
         }
+
         private bool useSubItemCheckBoxes;
 
         /// <summary>
@@ -3863,7 +3979,7 @@ namespace BrightIdeasSoftware
         /// This will replace any SelectedRowDecoration that has been installed.
         /// </para>
         /// <para>
-        /// If you don't like the colours used for the selection, ignore this property and 
+        /// If you don't like the colours used for the selection, ignore this property and
         /// just create your own RowBorderDecoration and assigned it to SelectedRowDecoration,
         /// just like this property setter does.
         /// </para>
@@ -3890,6 +4006,7 @@ namespace BrightIdeasSoftware
                     SelectedRowDecoration = null;
             }
         }
+
         private bool useTranslucentSelection;
 
         /// <summary>
@@ -3900,7 +4017,7 @@ namespace BrightIdeasSoftware
         /// Setting this will replace any HotItemStyle that has been installed.
         /// </para>
         /// <para>
-        /// If you don't like the colours used for the hot item, ignore this property and 
+        /// If you don't like the colours used for the hot item, ignore this property and
         /// just create your own HotItemStyle, fill in the values you want, and assigned it to HotItemStyle property,
         /// just like this property setter does.
         /// </para>
@@ -3931,6 +4048,7 @@ namespace BrightIdeasSoftware
                 UseHotItem = value;
             }
         }
+
         private bool useTranslucentHotItem;
 
         /// <summary>
@@ -3968,7 +4086,7 @@ namespace BrightIdeasSoftware
             }
         }
 
-        #endregion
+        #endregion Public properties
 
         #region Callbacks
 
@@ -4052,10 +4170,11 @@ namespace BrightIdeasSoftware
             get { return canUseApplicationIdle; }
             set { canUseApplicationIdle = value; }
         }
+
         private bool canUseApplicationIdle = true;
 
         /// <summary>
-        /// This delegate fetches the renderer for a particular cell. 
+        /// This delegate fetches the renderer for a particular cell.
         /// </summary>
         /// <remarks>
         /// <para>
@@ -4063,7 +4182,7 @@ namespace BrightIdeasSoftware
         /// If the column renderer is null, then <seealso cref="DefaultRenderer"/> will be used.
         /// </para>
         /// <para>
-        /// This is called every time any cell is drawn. It must be efficient! 
+        /// This is called every time any cell is drawn. It must be efficient!
         /// </para>
         /// </remarks>
         [Browsable(false),
@@ -4073,6 +4192,7 @@ namespace BrightIdeasSoftware
             get { return cellRendererGetter; }
             set { cellRendererGetter = value; }
         }
+
         private CellRendererGetterDelegate cellRendererGetter;
 
         /// <summary>
@@ -4091,6 +4211,7 @@ namespace BrightIdeasSoftware
             get { return cellToolTipGetter; }
             set { cellToolTipGetter = value; }
         }
+
         private CellToolTipGetterDelegate cellToolTipGetter;
 
         /// <summary>
@@ -4138,6 +4259,7 @@ namespace BrightIdeasSoftware
                 }
             }
         }
+
         private string checkedAspectName;
         private Munger checkedAspectMunger;
 
@@ -4156,6 +4278,7 @@ namespace BrightIdeasSoftware
             get { return checkStateGetter; }
             set { checkStateGetter = value; }
         }
+
         private CheckStateGetterDelegate checkStateGetter;
 
         /// <summary>
@@ -4170,6 +4293,7 @@ namespace BrightIdeasSoftware
             get { return checkStatePutter; }
             set { checkStatePutter = value; }
         }
+
         private CheckStatePutterDelegate checkStatePutter;
 
         /// <summary>
@@ -4193,6 +4317,7 @@ namespace BrightIdeasSoftware
             get { return customSorter; }
             set { customSorter = value; }
         }
+
         private SortDelegate customSorter;
 
         /// <summary>
@@ -4210,6 +4335,7 @@ namespace BrightIdeasSoftware
             get { return headerToolTipGetter; }
             set { headerToolTipGetter = value; }
         }
+
         private HeaderToolTipGetterDelegate headerToolTipGetter;
 
         /// <summary>
@@ -4237,9 +4363,10 @@ namespace BrightIdeasSoftware
             get { return rowFormatter; }
             set { rowFormatter = value; }
         }
+
         private RowFormatterDelegate rowFormatter;
 
-        #endregion
+        #endregion Callbacks
 
         #region List commands
 
@@ -4279,7 +4406,7 @@ namespace BrightIdeasSoftware
 
         /// <summary>
         /// Resize the columns to the maximum of the header width and the data.
-        /// </summary>		
+        /// </summary>
         public virtual void AutoResizeColumns()
         {
             foreach (OLVColumn c in Columns)
@@ -4289,19 +4416,19 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// Set up any automatically initialized column widths (columns that 
-        /// have a width of 0 or -1 will be resized to the width of their 
+        /// Set up any automatically initialized column widths (columns that
+        /// have a width of 0 or -1 will be resized to the width of their
         /// contents or header respectively).
         /// </summary>
         /// <remarks>
         /// Obviously, this will only work once. Once it runs, the columns widths will
-        /// be changed to something else (other than 0 or -1), so it wont do anything the 
+        /// be changed to something else (other than 0 or -1), so it wont do anything the
         /// second time through. Use <see cref="AutoResizeColumns()"/> to force all columns
         /// to change their size.
         /// </remarks>
         public virtual void AutoSizeColumns()
         {
-            // If we are supposed to resize to content, but if there is no content, 
+            // If we are supposed to resize to content, but if there is no content,
             // resize to the header size instead.
             ColumnHeaderAutoResizeStyle resizeToContentStyle = GetItemCount() == 0 ?
                 ColumnHeaderAutoResizeStyle.HeaderSize :
@@ -4313,6 +4440,7 @@ namespace BrightIdeasSoftware
                     case 0:
                         AutoResizeColumn(column.Index, resizeToContentStyle);
                         break;
+
                     case -1:
                         AutoResizeColumn(column.Index, ColumnHeaderAutoResizeStyle.HeaderSize);
                         break;
@@ -4436,6 +4564,7 @@ namespace BrightIdeasSoftware
             OnAfterCreatingGroups(args);
             lastGroupingParameters = args.Parameters;
         }
+
         private GroupingParameters lastGroupingParameters;
 
         /// <summary>
@@ -4445,7 +4574,6 @@ namespace BrightIdeasSoftware
         protected virtual GroupingParameters CollectGroupingParameters(OLVColumn groupByColumn, SortOrder groupByOrder,
             OLVColumn sortByColumn, SortOrder sortByOrder, OLVColumn secondaryColumn, SortOrder secondaryOrder)
         {
-
             // If the user tries to group by a non-groupable column, keep the current group by
             // settings, but use the non-groupable column for sorting
             if (!groupByColumn.Groupable && lastGroupingParameters != null)
@@ -4473,7 +4601,6 @@ namespace BrightIdeasSoftware
         /// groups created will not be used. They may simply be discarded.</remarks>
         protected virtual IList<OLVGroup> MakeGroups(GroupingParameters parms)
         {
-
             // There is a lot of overlap between this method and FastListGroupingStrategy.MakeGroups()
             // Any changes made here may need to be reflected there
 
@@ -4660,7 +4787,7 @@ namespace BrightIdeasSoftware
         /// <para>
         /// Normally, we would override CreateParms property and update
         /// the ExStyle member, but ListView seems to ignore all ExStyles that
-        /// it doesn't already know about. Worse, when we set the LVS_EX_HEADERINALLVIEWS 
+        /// it doesn't already know about. Worse, when we set the LVS_EX_HEADERINALLVIEWS
         /// value, bad things happen (the control crashes!).
         /// </para>
         /// </remarks>
@@ -4725,10 +4852,10 @@ namespace BrightIdeasSoftware
                     if (columns[index].LastDisplayIndex == -1)
                         columns[index].LastDisplayIndex = index;
                 }
-                // ListView will ignore DisplayIndex FOR ALL COLUMNS if there are any errors, 
-                // e.g. duplicates (two columns with the same DisplayIndex) or gaps. 
+                // ListView will ignore DisplayIndex FOR ALL COLUMNS if there are any errors,
+                // e.g. duplicates (two columns with the same DisplayIndex) or gaps.
                 // LastDisplayIndex isn't guaranteed to be unique, so we just sort the columns by
-                // the last position they were displayed and use that to generate a sequence 
+                // the last position they were displayed and use that to generate a sequence
                 // we can use for the DisplayIndex values.
                 List<OLVColumn> columnsInDisplayOrder = new List<OLVColumn>(columns);
                 columnsInDisplayOrder.Sort(delegate (OLVColumn x, OLVColumn y) { return (x.LastDisplayIndex - y.LastDisplayIndex); });
@@ -5097,7 +5224,7 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// Return a point that represents the current horizontal and vertical scroll positions 
+        /// Return a point that represents the current horizontal and vertical scroll positions
         /// </summary>
         [Browsable(false),
         DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
@@ -5127,7 +5254,6 @@ namespace BrightIdeasSoftware
         /// <param name="modelObjects"></param>
         public virtual void MoveObjects(int index, ICollection modelObjects)
         {
-
             // We are going to remove all the given objects from our list
             // and then insert them at the given location
             TakeOwnershipOfObjects();
@@ -5197,7 +5323,6 @@ namespace BrightIdeasSoftware
         /// <returns></returns>
         protected OlvListViewHitTestInfo LowLevelHitTest(int x, int y)
         {
-
             // If it's not even in the control, don't bother with anything else
             if (!ClientRectangle.Contains(x, y))
                 return new OlvListViewHitTestInfo(null, null, 0, null, 0);
@@ -5335,7 +5460,6 @@ namespace BrightIdeasSoftware
         /// <param name="y"></param>
         protected virtual void CalculateStandardHitTest(OlvListViewHitTestInfo hti, int x, int y)
         {
-
             // Standard hit test works fine for the primary column
             if (View != View.Details || hti.ColumnIndex == 0 ||
                 hti.SubItem == null || hti.Column == null)
@@ -5382,6 +5506,7 @@ namespace BrightIdeasSoftware
                 case HorizontalAlignment.Center:
                     textBounds.X += (cellBounds.Right - cellBounds.Left - textSize.Width) / 2;
                     break;
+
                 case HorizontalAlignment.Right:
                     textBounds.X = cellBounds.Right - textSize.Width;
                     break;
@@ -5530,7 +5655,7 @@ namespace BrightIdeasSoftware
         /// <remarks>
         /// <para>
         /// This method uses ListView's native ability to display a background image.
-        /// It has a few limitations: 
+        /// It has a few limitations:
         /// </para>
         /// <list type="bullet">
         /// <item><description>It doesn't work well with owner drawn mode. In owner drawn mode, each cell draws itself,
@@ -5560,7 +5685,7 @@ namespace BrightIdeasSoftware
         /// <para>This has the same limitations as described in <see cref="SetNativeBackgroundWatermark"/>. Make sure those limitations
         /// are understood before using the method.</para>
         /// <para>This is very similar to setting the <see cref="System.Windows.Forms.Control.BackgroundImage"/> property of the standard .NET ListView, except that the standard
-        /// BackgroundImage does not handle images with transparent areas properly -- it renders transparent areas as black. This 
+        /// BackgroundImage does not handle images with transparent areas properly -- it renders transparent areas as black. This
         /// method does not have that problem.</para>
         /// <para>Setting this clears any background watermark.</para>
         /// </remarks>
@@ -5741,7 +5866,7 @@ namespace BrightIdeasSoftware
         /// This should be set before calling SetObjects(). If you set this to false,
         /// ObjectListView will unsubscribe to all current model objects.
         /// </para>
-        /// <para>If you set this to true on a virtual list, the ObjectListView will 
+        /// <para>If you set this to true on a virtual list, the ObjectListView will
         /// walk all the objects in the list trying to subscribe to change notifications.
         /// If you have 10,000,000 items in your virtual list, this may take some time.</para>
         /// </remarks>
@@ -5762,6 +5887,7 @@ namespace BrightIdeasSoftware
                     UnsubscribeNotifications(null);
             }
         }
+
         private bool useNotifyPropertyChanged;
 
         /// <summary>
@@ -5818,7 +5944,7 @@ namespace BrightIdeasSoftware
 
         private Hashtable subscribedModels = new();
 
-        #endregion
+        #endregion List commands
 
         #region Save/Restore State
 
@@ -5942,20 +6068,24 @@ namespace BrightIdeasSoftware
         {
             // ReSharper disable NotAccessedField.Global
             public int VersionNumber = 1;
+
             // ReSharper restore NotAccessedField.Global
             public int NumberOfColumns = 1;
+
             public View CurrentView;
             public int SortColumn = -1;
             public bool IsShowingGroups;
             public SortOrder LastSortOrder = SortOrder.None;
+
             // ReSharper disable FieldCanBeMadeReadOnly.Global
             public ArrayList ColumnIsVisible = new();
+
             public ArrayList ColumnDisplayIndicies = new();
             public ArrayList ColumnWidths = new();
             // ReSharper restore FieldCanBeMadeReadOnly.Global
         }
 
-        #endregion
+        #endregion Save/Restore State
 
         #region Event handlers
 
@@ -6134,7 +6264,7 @@ namespace BrightIdeasSoftware
             }
         }
 
-        #endregion
+        #endregion Event handlers
 
         #region Low level Windows Message handling
 
@@ -6161,65 +6291,80 @@ namespace BrightIdeasSoftware
                         if (!HandlePaint(ref m))
                             base.WndProc(ref m);
                         break;
+
                     case 0x46: // WM_WINDOWPOSCHANGING
                         if (PossibleFinishCellEditing() && !HandleWindowPosChanging(ref m))
                             base.WndProc(ref m);
                         break;
+
                     case 0x4E: // WM_NOTIFY
                         if (!HandleNotify(ref m))
                             base.WndProc(ref m);
                         break;
+
                     case 0x0100: // WM_KEY_DOWN
                         if (!HandleKeyDown(ref m))
                             base.WndProc(ref m);
                         break;
+
                     case 0x0102: // WM_CHAR
                         if (!HandleChar(ref m))
                             base.WndProc(ref m);
                         break;
+
                     case 0x0200: // WM_MOUSEMOVE
                         if (!HandleMouseMove(ref m))
                             base.WndProc(ref m);
                         break;
+
                     case 0x0201: // WM_LBUTTONDOWN
                         if (PossibleFinishCellEditing() && !HandleLButtonDown(ref m))
                             base.WndProc(ref m);
                         break;
+
                     case 0x202:  // WM_LBUTTONUP
                         if (PossibleFinishCellEditing() && !HandleLButtonUp(ref m))
                             base.WndProc(ref m);
                         break;
+
                     case 0x0203: // WM_LBUTTONDBLCLK
                         if (PossibleFinishCellEditing() && !HandleLButtonDoubleClick(ref m))
                             base.WndProc(ref m);
                         break;
+
                     case 0x0204: // WM_RBUTTONDOWN
                         if (PossibleFinishCellEditing() && !HandleRButtonDown(ref m))
                             base.WndProc(ref m);
                         break;
+
                     case 0x0206: // WM_RBUTTONDBLCLK
                         if (PossibleFinishCellEditing() && !HandleRButtonDoubleClick(ref m))
                             base.WndProc(ref m);
                         break;
+
                     case 0x204E: // WM_REFLECT_NOTIFY
                         if (!HandleReflectNotify(ref m))
                             base.WndProc(ref m);
                         break;
+
                     case 0x114: // WM_HSCROLL:
                     case 0x115: // WM_VSCROLL:
                                 //System.Diagnostics.Debug.WriteLine("WM_VSCROLL");
                         if (PossibleFinishCellEditing())
                             base.WndProc(ref m);
                         break;
+
                     case 0x20A: // WM_MOUSEWHEEL:
                     case 0x20E: // WM_MOUSEHWHEEL:
                         if (PossibleFinishCellEditing())
                             base.WndProc(ref m);
                         break;
+
                     case 0x7B: // WM_CONTEXTMENU
                         if (!HandleContextMenu(ref m))
                             base.WndProc(ref m);
                         break;
+
                     case 0x1000 + 18: // LVM_HITTEST:
                                       //System.Diagnostics.Debug.WriteLine("LVM_HITTEST");
                         if (skipNextHitTest)
@@ -6232,6 +6377,7 @@ namespace BrightIdeasSoftware
                             base.WndProc(ref m);
                         }
                         break;
+
                     default:
                         base.WndProc(ref m);
                         break;
@@ -6271,7 +6417,6 @@ namespace BrightIdeasSoftware
         /// <returns>bool to indicate if the msg has been handled</returns>
         protected virtual bool HandleChar(ref Message m)
         {
-
             // Trigger a normal KeyPress event, which listeners can handle if they want.
             // Handling the event stops ObjectListView's fancy search-by-typing.
             if (ProcessKeyEventArgs(ref m))
@@ -6365,6 +6510,7 @@ namespace BrightIdeasSoftware
             timeLastCharEvent = Environment.TickCount;
             return true;
         }
+
         private int timeLastCharEvent;
         private string lastSearchString;
 
@@ -6576,7 +6722,6 @@ namespace BrightIdeasSoftware
                     // Trigger an event to draw column 0 when it is not at display index 0
                     using (Graphics g = Graphics.FromHdc(nmcustomdraw.nmcd.hdc))
                     {
-
                         // Correctly calculate the bounds of cell 0
                         Rectangle r = item.GetSubItemBounds(0);
 
@@ -6802,7 +6947,6 @@ namespace BrightIdeasSoftware
         /// <returns>True if the msg has been handled</returns>
         protected virtual bool HandleKeyDown(ref Message m)
         {
-
             // If this is a checkbox list, toggle the selected rows when the user presses Space
             if (CheckBoxes && m.WParam.ToInt32() == (int)Keys.Space && SelectedIndices.Count > 0)
             {
@@ -6899,7 +7043,6 @@ namespace BrightIdeasSoftware
         /// <returns>True if the message has been handled</returns>
         protected virtual bool ProcessLButtonDown(OlvListViewHitTestInfo hti)
         {
-
             if (hti.Item == null)
                 return false;
 
@@ -7050,7 +7193,6 @@ namespace BrightIdeasSoftware
         /// <returns>True if the message has been handled</returns>
         protected virtual bool ProcessLButtonDoubleClick(OlvListViewHitTestInfo hti)
         {
-
             // If the user double clicked on a checkbox, ignore it
             return (hti.HitTestLocation == HitTestLocation.CheckBox);
         }
@@ -7076,7 +7218,6 @@ namespace BrightIdeasSoftware
         /// <returns>True if the message has been handled</returns>
         protected virtual bool ProcessRButtonDoubleClick(OlvListViewHitTestInfo hti)
         {
-
             // If the user double clicked on a checkbox, ignore it
             return (hti.HitTestLocation == HitTestLocation.CheckBox);
         }
@@ -7096,6 +7237,7 @@ namespace BrightIdeasSoftware
 
             return false;
         }
+
         //private int lastMouseMoveX = -1;
         //private int lastMouseMoveY = -1;
 
@@ -7137,8 +7279,8 @@ namespace BrightIdeasSoftware
             {
                 case NM_CLICK:
                     // The standard ListView does some strange stuff here when the list has checkboxes.
-                    // If you shift click on non-primary columns when FullRowSelect is true, the 
-                    // checkedness of the selected rows changes. 
+                    // If you shift click on non-primary columns when FullRowSelect is true, the
+                    // checkedness of the selected rows changes.
                     // We can't just not do the base class stuff because it sets up state that is used to
                     // determine mouse up events later on.
                     // So, we sabotage the base class's process of the click event. The base class does a HITTEST
@@ -7285,6 +7427,7 @@ namespace BrightIdeasSoftware
 
             return isMsgHandled;
         }
+
         private bool skipNextHitTest;
 
         private CheckState CalculateCheckState(int state)
@@ -7293,10 +7436,13 @@ namespace BrightIdeasSoftware
             {
                 case 1:
                     return CheckState.Unchecked;
+
                 case 2:
                     return CheckState.Checked;
+
                 case 3:
                     return CheckState.Indeterminate;
+
                 default:
                     return CheckState.Checked;
             }
@@ -7349,7 +7495,6 @@ namespace BrightIdeasSoftware
             // any width, and then spring it back to within bounds once they release the mouse button. UI-wise it's very ugly.
             switch (nmheader.nhdr.code)
             {
-
                 case NM_CUSTOMDRAW:
                     if (!OwnerDrawnHeader)
                         isMsgHandled = HeaderControl.HandleHeaderCustomDraw(ref m);
@@ -7385,11 +7530,13 @@ namespace BrightIdeasSoftware
                         }
                     }
                     break;
+
                 case HDN_ENDTRACKA:
                 case HDN_ENDTRACKW:
                     //if (this.ShowGroups)
                     //    this.ResizeLastGroup();
                     break;
+
                 case HDN_TRACKA:
                 case HDN_TRACKW:
                     if (nmheader.iItem >= 0 && nmheader.iItem < Columns.Count)
@@ -7496,6 +7643,7 @@ namespace BrightIdeasSoftware
             //System.Diagnostics.Debug.WriteLine("< WMPAINT");
             return true;
         }
+
         private int prePaintLevel;
 
         /// <summary>
@@ -7546,7 +7694,7 @@ namespace BrightIdeasSoftware
             return false;
         }
 
-        #endregion
+        #endregion Low level Windows Message handling
 
         #region Column header clicking, column hiding and resizing
 
@@ -7658,10 +7806,11 @@ namespace BrightIdeasSoftware
             get { return menuLabelSortAscending; }
             set { menuLabelSortAscending = value; }
         }
+
         private string menuLabelSortAscending = "Sort ascending by '{0}'";
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         [Category("Labels - ObjectListView"), DefaultValue("Sort descending by '{0}'"), Localizable(true)]
         public string MenuLabelSortDescending
@@ -7669,10 +7818,11 @@ namespace BrightIdeasSoftware
             get { return menuLabelSortDescending; }
             set { menuLabelSortDescending = value; }
         }
+
         private string menuLabelSortDescending = "Sort descending by '{0}'";
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         [Category("Labels - ObjectListView"), DefaultValue("Group by '{0}'"), Localizable(true)]
         public string MenuLabelGroupBy
@@ -7680,10 +7830,11 @@ namespace BrightIdeasSoftware
             get { return menuLabelGroupBy; }
             set { menuLabelGroupBy = value; }
         }
+
         private string menuLabelGroupBy = "Group by '{0}'";
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         [Category("Labels - ObjectListView"), DefaultValue("Lock grouping on '{0}'"), Localizable(true)]
         public string MenuLabelLockGroupingOn
@@ -7691,10 +7842,11 @@ namespace BrightIdeasSoftware
             get { return menuLabelLockGroupingOn; }
             set { menuLabelLockGroupingOn = value; }
         }
+
         private string menuLabelLockGroupingOn = "Lock grouping on '{0}'";
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         [Category("Labels - ObjectListView"), DefaultValue("Unlock grouping from '{0}'"), Localizable(true)]
         public string MenuLabelUnlockGroupingOn
@@ -7702,10 +7854,11 @@ namespace BrightIdeasSoftware
             get { return menuLabelUnlockGroupingOn; }
             set { menuLabelUnlockGroupingOn = value; }
         }
+
         private string menuLabelUnlockGroupingOn = "Unlock grouping from '{0}'";
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         [Category("Labels - ObjectListView"), DefaultValue("Turn off groups"), Localizable(true)]
         public string MenuLabelTurnOffGroups
@@ -7713,10 +7866,11 @@ namespace BrightIdeasSoftware
             get { return menuLabelTurnOffGroups; }
             set { menuLabelTurnOffGroups = value; }
         }
+
         private string menuLabelTurnOffGroups = "Turn off groups";
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         [Category("Labels - ObjectListView"), DefaultValue("Unsort"), Localizable(true)]
         public string MenuLabelUnsort
@@ -7724,10 +7878,11 @@ namespace BrightIdeasSoftware
             get { return menuLabelUnsort; }
             set { menuLabelUnsort = value; }
         }
+
         private string menuLabelUnsort = "Unsort";
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         [Category("Labels - ObjectListView"), DefaultValue("Columns"), Localizable(true)]
         public string MenuLabelColumns
@@ -7735,10 +7890,11 @@ namespace BrightIdeasSoftware
             get { return menuLabelColumns; }
             set { menuLabelColumns = value; }
         }
+
         private string menuLabelColumns = "Columns";
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         [Category("Labels - ObjectListView"), DefaultValue("Select Columns..."), Localizable(true)]
         public string MenuLabelSelectColumns
@@ -7746,6 +7902,7 @@ namespace BrightIdeasSoftware
             get { return menuLabelSelectColumns; }
             set { menuLabelSelectColumns = value; }
         }
+
         private string menuLabelSelectColumns = "Select Columns...";
 
         /// <summary>
@@ -7864,7 +8021,6 @@ namespace BrightIdeasSoftware
         /// <returns>Return the menu to which the items were added</returns>
         public virtual ToolStripDropDown MakeColumnSelectMenu(ToolStripDropDown strip)
         {
-
             Debug.Assert(SelectColumnsOnRightClickBehaviour != ColumnSelectBehaviour.None);
 
             // Append a separator if the menu isn't empty and the last item isn't already a separator
@@ -7901,13 +8057,12 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// Create the menu items that will allow columns to be choosen and add them to the 
+        /// Create the menu items that will allow columns to be choosen and add them to the
         /// given collection
         /// </summary>
         /// <param name="items"></param>
         protected void AddItemsToColumnSelectMenu(ToolStripItemCollection items)
         {
-
             // Sort columns by display order
             List<OLVColumn> columns = new List<OLVColumn>(AllColumns);
             columns.Sort(delegate (OLVColumn x, OLVColumn y) { return (x.LastDisplayIndex - y.LastDisplayIndex); });
@@ -7938,6 +8093,7 @@ namespace BrightIdeasSoftware
             contextMenuStaysOpen = SelectColumnsMenuStaysOpen;
             BeginInvoke(new MethodInvoker(RebuildColumns));
         }
+
         private bool contextMenuStaysOpen;
 
         private void ColumnSelectMenuClosing(object sender, ToolStripDropDownClosingEventArgs e)
@@ -8107,7 +8263,7 @@ namespace BrightIdeasSoftware
             }
         }
 
-        #endregion
+        #endregion Column header clicking, column hiding and resizing
 
         #region Checkboxes
 
@@ -8274,7 +8430,6 @@ namespace BrightIdeasSoftware
         /// <returns>True if the checkedness of the model changed</returns>
         protected virtual bool SetObjectCheckedness(object modelObject, CheckState state)
         {
-
             if (GetCheckState(modelObject) == state)
                 return false;
 
@@ -8410,9 +8565,11 @@ namespace BrightIdeasSoftware
                 case CheckState.Checked:
                     CheckSubItem(rowObject, column);
                     break;
+
                 case CheckState.Indeterminate:
                     CheckIndeterminateSubItem(rowObject, column);
                     break;
+
                 case CheckState.Unchecked:
                     UncheckSubItem(rowObject, column);
                     break;
@@ -8472,7 +8629,7 @@ namespace BrightIdeasSoftware
             RefreshObject(rowObject);
         }
 
-        #endregion
+        #endregion Checkboxes
 
         #region OLV accessing
 
@@ -8590,7 +8747,7 @@ namespace BrightIdeasSoftware
             return olvi == null ? null : olvi.GetSubItem(columnIndex);
         }
 
-        #endregion
+        #endregion OLV accessing
 
         #region Object manipulation
 
@@ -8728,7 +8885,7 @@ namespace BrightIdeasSoftware
         /// </para>
         /// <para>
         /// If you want the given model object to replace the pre-existing model,
-        /// use <see cref="UpdateObject"/>. 
+        /// use <see cref="UpdateObject"/>.
         /// </para>
         /// </remarks>
         public virtual void RefreshObject(object modelObject)
@@ -8831,7 +8988,7 @@ namespace BrightIdeasSoftware
             }
         }
 
-        #endregion
+        #endregion Object manipulation
 
         #region Freezing/Suspending
 
@@ -8860,6 +9017,7 @@ namespace BrightIdeasSoftware
                 }
             }
         }
+
         private int freezeCount;
 
         /// <summary>
@@ -8972,7 +9130,7 @@ namespace BrightIdeasSoftware
             private readonly ObjectListView objectListView;
         }
 
-        #endregion
+        #endregion Freezing/Suspending
 
         #region Column sorting
 
@@ -9220,7 +9378,7 @@ namespace BrightIdeasSoftware
             BuildList();
         }
 
-        #endregion
+        #endregion Column sorting
 
         #region Utilities
 
@@ -9294,6 +9452,7 @@ namespace BrightIdeasSoftware
                         lvi.SubItems.Add(MakeSubItem(rowObject, GetColumn(i)));
                     }
                     break;
+
                 case View.Tile:
                     for (int i = 1; i < Columns.Count; i++)
                     {
@@ -9350,7 +9509,6 @@ namespace BrightIdeasSoftware
 
         private void ApplyHyperlinkStyle(OLVListItem olvi)
         {
-
             for (int i = 0; i < Columns.Count; i++)
             {
                 OLVListSubItem subItem = olvi.GetSubItem(i);
@@ -9361,7 +9519,6 @@ namespace BrightIdeasSoftware
                     ApplyCellStyle(olvi, i, IsUrlVisited(subItem.Url) ? HyperlinkStyle.Visited : HyperlinkStyle.Normal);
             }
         }
-
 
         /// <summary>
         /// Make sure the ListView has the extended style that says to display subitem images.
@@ -9650,7 +9807,6 @@ namespace BrightIdeasSoftware
         /// <param name="olvi"></param>
         protected virtual void TriggerFormatCellEvents(int rowIndex, int displayIndex, OLVListItem olvi)
         {
-
             PropagateFormatFromRowToCells(olvi);
 
             // Fire one event per cell
@@ -9672,7 +9828,7 @@ namespace BrightIdeasSoftware
         {
             // If a cell isn't given its own colors, it *should* use the colors of the item.
             // However, there is a bug in the .NET framework where the cell are given
-            // the colors of the ListView instead of the colors of the row. 
+            // the colors of the ListView instead of the colors of the row.
 
             // If we've already done this, don't do it again
             if (olvi.UseItemStyleForSubItems == false)
@@ -9708,8 +9864,7 @@ namespace BrightIdeasSoftware
             ClearHotItem();
         }
 
-
-        #endregion
+        #endregion Utilities
 
         #region ISupportInitialize Members
 
@@ -9733,7 +9888,7 @@ namespace BrightIdeasSoftware
             Frozen = false;
         }
 
-        #endregion
+        #endregion ISupportInitialize Members
 
         #region Image list manipulation
 
@@ -9837,7 +9992,7 @@ namespace BrightIdeasSoftware
             }
 
             // The internal logic of ListView cycles through the state images when the primary
-            // checkbox is clicked. So we have to get exactly the right number of images in the 
+            // checkbox is clicked. So we have to get exactly the right number of images in the
             // image list.
             if (StateImageList.Images.Count == 0)
                 AddCheckStateBitmap(StateImageList, UNCHECKED_KEY, CheckBoxState.UncheckedNormal);
@@ -9880,7 +10035,7 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// Make sure the small image list for this control has checkbox images 
+        /// Make sure the small image list for this control has checkbox images
         /// (used for sub-item checkboxes).
         /// </summary>
         /// <remarks>
@@ -9889,7 +10044,7 @@ namespace BrightIdeasSoftware
         /// </para>
         /// <para>
         /// ObjectListView has to manage checkboxes on subitems separate from the checkboxes on each row.
-        /// The underlying ListView knows about the per-row checkboxes, and to make them work, OLV has to 
+        /// The underlying ListView knows about the per-row checkboxes, and to make them work, OLV has to
         /// correctly configure the StateImageList. However, the ListView cannot do checkboxes in subitems,
         /// so ObjectListView has to handle them in a differnt fashion. So, per-row checkboxes are controlled
         /// by images in the StateImageList, but per-cell checkboxes are handled by images in the SmallImageList.
@@ -9926,7 +10081,7 @@ namespace BrightIdeasSoftware
             il.Images.Add(key, b);
         }
 
-        #endregion
+        #endregion Image list manipulation
 
         #region Owner drawing
 
@@ -10007,7 +10162,7 @@ namespace BrightIdeasSoftware
             buffer.Dispose();
         }
 
-        #endregion
+        #endregion Owner drawing
 
         #region OnEvent Handling
 
@@ -10021,6 +10176,7 @@ namespace BrightIdeasSoftware
             lastMouseDownClickCount = e.Clicks;
             base.OnMouseDown(e);
         }
+
         private int lastMouseDownClickCount;
 
         /// <summary>
@@ -10059,7 +10215,6 @@ namespace BrightIdeasSoftware
 
         internal void HandleMouseMove(Point pt)
         {
-
             //System.Diagnostics.Debug.WriteLine(String.Format("HandleMouseMove: {0}", pt));
 
             /* Prevent excessive redrawing when mouse is hovering over the listview. Doesn't seem to break anything important.
@@ -10078,7 +10233,6 @@ namespace BrightIdeasSoftware
         /// <param name="e"></param>
         protected override void OnMouseUp(MouseEventArgs e)
         {
-
             //System.Diagnostics.Debug.WriteLine(String.Format("OnMouseUp"));
 
             base.OnMouseUp(e);
@@ -10281,7 +10435,6 @@ namespace BrightIdeasSoftware
         /// </summary>
         protected virtual void OnControlCreated()
         {
-
             //Debug.WriteLine("OnControlCreated");
 
             // Force the header control to be created when the listview handle is
@@ -10303,7 +10456,7 @@ namespace BrightIdeasSoftware
                 ApplyExtendedStyles();
         }
 
-        #endregion
+        #endregion OnEvent Handling
 
         #region Cell editing
 
@@ -10339,7 +10492,6 @@ namespace BrightIdeasSoftware
         /// <returns></returns>
         protected override bool ProcessDialogKey(Keys keyData)
         {
-
             if (IsCellEditing)
                 return CellEditKeyEngine.HandleKey(this, keyData);
 
@@ -10350,7 +10502,7 @@ namespace BrightIdeasSoftware
                 return base.ProcessDialogKey(keyData);
             }
 
-            // Treat Ctrl-C as Copy To Clipboard. 
+            // Treat Ctrl-C as Copy To Clipboard.
             if (CopySelectionOnControlC && keyData == (Keys.C | Keys.Control))
             {
                 CopySelectionToClipboard();
@@ -10453,6 +10605,7 @@ namespace BrightIdeasSoftware
             ConfigureControl();
             PauseAnimations(true);
         }
+
         private Control cellEditor;
         internal CellEditEventArgs CellEditEventArgs;
 
@@ -10519,7 +10672,7 @@ namespace BrightIdeasSoftware
             if (View != View.Details)
                 return cellBounds;
 
-            // Allow for image (if there is one). 
+            // Allow for image (if there is one).
             int offset = 0;
             object imageSelector = null;
             if (subItemIndex == 0)
@@ -10664,7 +10817,6 @@ namespace BrightIdeasSoftware
         /// <returns>A Rectangle</returns>
         public virtual Rectangle CalculateCellBounds(OLVListItem item, int subItemIndex)
         {
-
             // It seems on Win7, GetSubItemBounds() does not have the same problems with
             // column 0 that it did previously.
 
@@ -10724,13 +10876,13 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// Calculate the visible bounds of the given column. The column's bottom edge is 
+        /// Calculate the visible bounds of the given column. The column's bottom edge is
         /// either the bottom of the last row or the bottom of the control.
         /// </summary>
         /// <param name="bounds">The bounds of the control itself</param>
         /// <param name="column">The column</param>
         /// <returns>A Rectangle</returns>
-        /// <remarks>This returns an empty rectnage if the control isn't in Details mode, 
+        /// <remarks>This returns an empty rectnage if the control isn't in Details mode,
         /// OR has doesn't have any rows, OR if the given column is hidden.</remarks>
         public virtual Rectangle CalculateColumnVisibleBounds(Rectangle bounds, OLVColumn column)
         {
@@ -10821,7 +10973,6 @@ namespace BrightIdeasSoftware
             ConfigureAutoComplete(tb, column, 1000);
         }
 
-
         /// <summary>
         /// Configure the given text box to autocomplete unique values
         /// from the given column. At most 1000 rows will be considered.
@@ -10899,7 +11050,7 @@ namespace BrightIdeasSoftware
         /// process can cause the finishing to be aborted. Developers should check the return value
         /// or use IsCellEditing property after calling this method to see if the user is still
         /// editing a cell.</remarks>
-        /// <param name="expectingCellEdit">True if it is likely that another cell is going to be 
+        /// <param name="expectingCellEdit">True if it is likely that another cell is going to be
         /// edited immediately after this cell finishes editing</param>
         public virtual bool PossibleFinishCellEditing(bool expectingCellEdit)
         {
@@ -10933,7 +11084,7 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <remarks>This method does not trigger a Validating event, so it always finishes
         /// the cell edit.</remarks>
-        /// <param name="expectingCellEdit">True if it is likely that another cell is going to be 
+        /// <param name="expectingCellEdit">True if it is likely that another cell is going to be
         /// edited immediately after this cell finishes editing</param>
         public virtual void FinishCellEdit(bool expectingCellEdit)
         {
@@ -10960,7 +11111,7 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Remove all trace of any existing cell edit operation
         /// </summary>
-        /// <param name="expectingCellEdit">True if it is likely that another cell is going to be 
+        /// <param name="expectingCellEdit">True if it is likely that another cell is going to be
         /// edited immediately after this cell finishes editing</param>
         /// <param name="disposeOfCellEditor">True if the cell editor should be disposed </param>
         protected virtual void CleanupCellEdit(bool expectingCellEdit, bool disposeOfCellEditor)
@@ -10973,7 +11124,7 @@ namespace BrightIdeasSoftware
             Control soonToBeOldCellEditor = cellEditor;
             cellEditor = null;
 
-            // Delay cleaning up the cell editor so that if we are immediately going to 
+            // Delay cleaning up the cell editor so that if we are immediately going to
             // start a new cell edit (because the user pressed Tab) the new cell editor
             // has a chance to grab the focus. Without this, the ListView gains focus
             // momentarily (after the cell editor is remove and before the new one is created)
@@ -11003,7 +11154,7 @@ namespace BrightIdeasSoftware
                 toBeRun(null, null);
         }
 
-        #endregion
+        #endregion Cell editing
 
         #region Hot row and cell handling
 
@@ -11046,12 +11197,11 @@ namespace BrightIdeasSoftware
         /// <remarks>This is the main entry point for hot item handling</remarks>
         protected virtual void UpdateHotItem(OlvListViewHitTestInfo hti)
         {
-
-            // We only need to do the work of this method when the list has hot parts 
+            // We only need to do the work of this method when the list has hot parts
             // (i.e. some element whose visual appearance changes when under the mouse)?
             // Hot item decorations and hyperlinks are obvious, but if we have checkboxes
             // or buttons, those are also "hot". It's difficult to quickly detect if there are any
-            // columns that have checkboxes or buttons, so we just abdicate responsibililty and 
+            // columns that have checkboxes or buttons, so we just abdicate responsibililty and
             // provide a property (UseHotControls) which lets the programmer say whether to do
             // the hot processing or not.
             if (!UseHotItem && !UseHyperlinks && !UseHotControls)
@@ -11287,13 +11437,12 @@ namespace BrightIdeasSoftware
             }
         }
 
-
-        #endregion
+        #endregion Hot row and cell handling
 
         #region Drag and drop
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
         protected override void OnItemDrag(ItemDragEventArgs e)
@@ -11312,7 +11461,7 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
         protected override void OnDragEnter(DragEventArgs args)
@@ -11324,7 +11473,7 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
         protected override void OnDragOver(DragEventArgs args)
@@ -11336,7 +11485,7 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
         protected override void OnDragDrop(DragEventArgs args)
@@ -11348,7 +11497,7 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
         protected override void OnDragLeave(EventArgs e)
@@ -11360,7 +11509,7 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
         protected override void OnGiveFeedback(GiveFeedbackEventArgs args)
@@ -11372,7 +11521,7 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
         protected override void OnQueryContinueDrag(QueryContinueDragEventArgs args)
@@ -11383,7 +11532,7 @@ namespace BrightIdeasSoftware
                 DropSink.QueryContinue(args);
         }
 
-        #endregion
+        #endregion Drag and drop
 
         #region Decorations and Overlays
 
@@ -11670,7 +11819,7 @@ namespace BrightIdeasSoftware
             }
         }
 
-        #endregion
+        #endregion Decorations and Overlays
 
         #region Filtering
 
@@ -11798,7 +11947,7 @@ namespace BrightIdeasSoftware
             }
         }
 
-        #endregion
+        #endregion Filtering
 
         #region Persistent check state
 
@@ -11837,9 +11986,10 @@ namespace BrightIdeasSoftware
             CheckStateMap = null;
         }
 
-        #endregion
+        #endregion Persistent check state
 
         private float origFontSize;
+
         protected override void RescaleConstantsForDpi(int deviceDpiOld, int deviceDpiNew)
         {
             base.RescaleConstantsForDpi(deviceDpiOld, deviceDpiNew);
@@ -11885,6 +12035,6 @@ namespace BrightIdeasSoftware
         // TODO
         //private CheckBoxSettings checkBoxSettings = new CheckBoxSettings();
 
-        #endregion
+        #endregion Implementation variables
     }
 }

@@ -41,11 +41,11 @@ namespace Klocman.Localising
                 {
                     throw new InvalidOperationException("Resource of this type doesn\'t contain specified property");
                 }
-                if (property.PropertyType != typeof (string))
+                if (property.PropertyType != typeof(string))
                 {
                     throw new InvalidOperationException("Specified property is not of string type");
                 }
-                return (string) property.GetValue(null, null);
+                return (string)property.GetValue(null, null);
             }
             return string.Empty;
         }

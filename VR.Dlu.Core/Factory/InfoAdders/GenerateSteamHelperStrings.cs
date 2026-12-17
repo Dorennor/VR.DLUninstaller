@@ -13,11 +13,11 @@ namespace UninstallTools.Factory.InfoAdders
         public void AddMissingInformation(ApplicationUninstallerEntry target)
         {
             if (target.UninstallerKind != UninstallerType.Steam) return;
-            
+
             var appId = target.RatingId.Split(new[] { " " }, StringSplitOptions.RemoveEmptyEntries).Last();
             if (!int.TryParse(appId, out _)) return;
 
-            if(!target.UninstallPossible || UninstallToolsGlobalConfig.QuietAutomatization)
+            if (!target.UninstallPossible || UninstallToolsGlobalConfig.QuietAutomatization)
                 target.UninstallString = $"\"{SteamFactory.SteamHelperPath}\" uninstall {appId}";
 
             if (UninstallToolsGlobalConfig.QuietAutomatization)
@@ -28,6 +28,7 @@ namespace UninstallTools.Factory.InfoAdders
             nameof(ApplicationUninstallerEntry.UninstallerKind),
             nameof(ApplicationUninstallerEntry.RatingId)
         };
+
         public bool RequiresAllValues { get; } = true;
         public bool AlwaysRun { get; } = true;
 
@@ -35,6 +36,7 @@ namespace UninstallTools.Factory.InfoAdders
             nameof(ApplicationUninstallerEntry.UninstallString),
             nameof(ApplicationUninstallerEntry.QuietUninstallString)
         };
+
         public InfoAdderPriority Priority { get; } = InfoAdderPriority.RunLast;
     }
 }

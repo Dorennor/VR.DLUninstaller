@@ -39,7 +39,6 @@ namespace Klocman
                 writer.Write(DateTime.UtcNow.ToLongTimeString());
                 writer.Write(" - ");
                 writer.WriteLine(message);
-
             }
             catch (Exception ex)
             {

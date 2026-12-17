@@ -6,7 +6,7 @@
  *
  * Change log:
  * 2011-03-31  JPP  - Split into its own file
- * 
+ *
  * Copyright (C) 2011-2014 Phillip Piper
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,12 +28,13 @@
 using System;
 using System.Windows.Forms;
 
-namespace BrightIdeasSoftware {
-
+namespace BrightIdeasSoftware
+{
     /// <summary>
     /// An indication of where a hit was within ObjectListView cell
     /// </summary>
-    public enum HitTestLocation {
+    public enum HitTestLocation
+    {
         /// <summary>
         /// Nowhere
         /// </summary>
@@ -104,83 +105,100 @@ namespace BrightIdeasSoftware {
     /// A collection of ListViewHitTest constants
     /// </summary>
     [Flags]
-    public enum HitTestLocationEx {
+    public enum HitTestLocationEx
+    {
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_NOWHERE = 0x00000001,
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_ONITEMICON = 0x00000002,
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_ONITEMLABEL = 0x00000004,
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_ONITEMSTATEICON = 0x00000008,
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_ONITEM = (LVHT_ONITEMICON | LVHT_ONITEMLABEL | LVHT_ONITEMSTATEICON),
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_ABOVE = 0x00000008,
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_BELOW = 0x00000010,
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_TORIGHT = 0x00000020,
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_TOLEFT = 0x00000040,
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_EX_GROUP_HEADER = 0x10000000,
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_EX_GROUP_FOOTER = 0x20000000,
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_EX_GROUP_COLLAPSE = 0x40000000,
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_EX_GROUP_BACKGROUND = -2147483648, // 0x80000000
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_EX_GROUP_STATEICON = 0x01000000,
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_EX_GROUP_SUBSETLINK = 0x02000000,
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_EX_GROUP = (LVHT_EX_GROUP_BACKGROUND | LVHT_EX_GROUP_COLLAPSE | LVHT_EX_GROUP_FOOTER | LVHT_EX_GROUP_HEADER | LVHT_EX_GROUP_STATEICON | LVHT_EX_GROUP_SUBSETLINK),
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_EX_GROUP_MINUS_FOOTER_AND_BKGRD = (LVHT_EX_GROUP_COLLAPSE | LVHT_EX_GROUP_HEADER | LVHT_EX_GROUP_STATEICON | LVHT_EX_GROUP_SUBSETLINK),
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_EX_ONCONTENTS = 0x04000000, // On item AND not on the background
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         LVHT_EX_FOOTER = 0x08000000,
     }
@@ -191,8 +209,8 @@ namespace BrightIdeasSoftware {
     /// </summary>
     /// <remarks>Custom renderers can use HitTestLocation.UserDefined and the UserData
     /// object to store more specific locations for use during event handlers.</remarks>
-    public class OlvListViewHitTestInfo {
-
+    public class OlvListViewHitTestInfo
+    {
         /// <summary>
         /// Create a OlvListViewHitTestInfo
         /// </summary>
@@ -206,16 +224,20 @@ namespace BrightIdeasSoftware {
             ColumnIndex = iColumn;
             ListView = olvListItem == null ? null : (ObjectListView)olvListItem.ListView;
 
-            switch (location) {
+            switch (location)
+            {
                 case ListViewHitTestLocations.StateImage:
                     HitTestLocation = HitTestLocation.CheckBox;
                     break;
+
                 case ListViewHitTestLocations.Image:
                     HitTestLocation = HitTestLocation.Image;
                     break;
+
                 case ListViewHitTestLocations.Label:
                     HitTestLocation = HitTestLocation.Text;
                     break;
+
                 default:
                     if ((HitTestLocationEx & HitTestLocationEx.LVHT_EX_GROUP_COLLAPSE) == HitTestLocationEx.LVHT_EX_GROUP_COLLAPSE)
                         HitTestLocation = HitTestLocation.GroupExpander;
@@ -230,7 +252,8 @@ namespace BrightIdeasSoftware {
         /// <summary>
         /// Create a OlvListViewHitTestInfo when the header was hit
         /// </summary>
-        public OlvListViewHitTestInfo(ObjectListView olv, int iColumn, bool isOverCheckBox, int iDivider) {
+        public OlvListViewHitTestInfo(ObjectListView olv, int iColumn, bool isOverCheckBox, int iDivider)
+        {
             ListView = olv;
             ColumnIndex = iColumn;
             HeaderDividerIndex = iDivider;
@@ -277,51 +300,61 @@ namespace BrightIdeasSoftware {
         /// </summary>
         public Object UserData;
 
-        #endregion
+        #endregion Public fields
 
         #region Public read-only properties
 
         /// <summary>
         /// Gets the item that was hit
         /// </summary>
-        public OLVListItem Item {
+        public OLVListItem Item
+        {
             get { return item; }
             internal set { item = value; }
         }
+
         private OLVListItem item;
 
         /// <summary>
         /// Gets the subitem that was hit
         /// </summary>
-        public OLVListSubItem SubItem {
+        public OLVListSubItem SubItem
+        {
             get { return subItem; }
             internal set { subItem = value; }
         }
+
         private OLVListSubItem subItem;
 
         /// <summary>
         /// Gets the part of the subitem that was hit
         /// </summary>
-        public ListViewHitTestLocations Location {
+        public ListViewHitTestLocations Location
+        {
             get { return location; }
             internal set { location = value; }
         }
+
         private ListViewHitTestLocations location;
 
         /// <summary>
         /// Gets the ObjectListView that was tested
         /// </summary>
-        public ObjectListView ListView {
+        public ObjectListView ListView
+        {
             get { return listView; }
             internal set { listView = value; }
         }
+
         private ObjectListView listView;
 
         /// <summary>
         /// Gets the model object that was hit
         /// </summary>
-        public Object RowObject {
-            get {
+        public Object RowObject
+        {
+            get
+            {
                 return Item == null ? null : Item.RowObject;
             }
         }
@@ -329,39 +362,46 @@ namespace BrightIdeasSoftware {
         /// <summary>
         /// Gets the index of the row under the hit point or -1
         /// </summary>
-        public int RowIndex {
+        public int RowIndex
+        {
             get { return Item == null ? -1 : Item.Index; }
         }
 
         /// <summary>
         /// Gets the index of the column under the hit point
         /// </summary>
-        public int ColumnIndex {
+        public int ColumnIndex
+        {
             get { return columnIndex; }
             internal set { columnIndex = value; }
         }
+
         private int columnIndex;
 
         /// <summary>
         /// Gets the index of the header divider
         /// </summary>
-        public int HeaderDividerIndex {
+        public int HeaderDividerIndex
+        {
             get { return headerDividerIndex; }
             internal set { headerDividerIndex = value; }
         }
+
         private int headerDividerIndex = -1;
 
         /// <summary>
         /// Gets the column that was hit
         /// </summary>
-        public OLVColumn Column {
-            get {
+        public OLVColumn Column
+        {
+            get
+            {
                 int index = ColumnIndex;
                 return index < 0 || ListView == null ? null : ListView.GetColumn(index);
             }
         }
 
-        #endregion
+        #endregion Public read-only properties
 
         /// <summary>
         /// Returns a string that represents the current object.
@@ -372,7 +412,7 @@ namespace BrightIdeasSoftware {
         /// <filterpriority>2</filterpriority>
         public override string ToString()
         {
-            return string.Format("HitTestLocation: {0}, HitTestLocationEx: {1}, Item: {2}, SubItem: {3}, Location: {4}, Group: {5}, ColumnIndex: {6}", 
+            return string.Format("HitTestLocation: {0}, HitTestLocationEx: {1}, Item: {2}, SubItem: {3}, Location: {4}, Group: {5}, ColumnIndex: {6}",
                 HitTestLocation, HitTestLocationEx, item, subItem, location, Group, ColumnIndex);
         }
 

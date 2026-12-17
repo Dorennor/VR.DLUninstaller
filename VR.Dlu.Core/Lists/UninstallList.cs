@@ -86,7 +86,7 @@ namespace UninstallTools.Lists
             if (string.IsNullOrWhiteSpace(fileName))
                 throw new ArgumentException("File name cannot be empty.", nameof(fileName));
 
-            var serializer = new XmlSerializer(typeof (UninstallList));
+            var serializer = new XmlSerializer(typeof(UninstallList));
             using (var stream = File.OpenRead(fileName))
             {
                 if (stream.Length == 0)
@@ -137,7 +137,7 @@ namespace UninstallTools.Lists
 
         public void SaveToFile(string fileName)
         {
-            var serializer = new XmlSerializer(typeof (UninstallList));
+            var serializer = new XmlSerializer(typeof(UninstallList));
             using (var writer = new XmlTextWriter(fileName, Encoding.Unicode))
             {
                 writer.Formatting = Formatting.Indented;

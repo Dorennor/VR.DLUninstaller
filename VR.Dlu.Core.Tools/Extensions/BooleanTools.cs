@@ -4,6 +4,7 @@
 */
 
 using System.Windows.Forms;
+
 using Klocman.Properties;
 using Klocman.Resources;
 

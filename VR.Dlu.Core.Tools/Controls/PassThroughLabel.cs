@@ -23,7 +23,7 @@ namespace Klocman.Controls
 
             if (m.Msg == WM_NCHITTEST)
             {
-                m.Result = (IntPtr) HTTRANSPARENT;
+                m.Result = (IntPtr)HTTRANSPARENT;
             }
             else
             {

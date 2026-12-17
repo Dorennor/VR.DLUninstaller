@@ -98,6 +98,7 @@ namespace Microsoft.Win32.Interop
         /// <param name="comCode">The ResultCom value to evaluate.</param>
         /// <returns>true if the value represents an error; otherwise, false.</returns>
         public static bool IsError(this ResultCom comCode) => (int)comCode < 0;
+
         /// <summary>
         /// Determines whether the specified ResultCom value represents a success code.
         /// </summary>

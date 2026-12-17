@@ -12,16 +12,19 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+
 using BrightIdeasSoftware;
+
 using Klocman.IO;
 using Klocman.Tools;
+
 using UniversalUninstaller.Properties;
 
 namespace UniversalUninstaller
 {
     public partial class TargetList : UserControl
     {
-        static readonly dynamic FileSystemObject;
+        private static readonly dynamic FileSystemObject;
 
         static TargetList()
         {
@@ -153,7 +156,6 @@ namespace UniversalUninstaller
         {
             return treeListView1.Roots.Cast<TreeEntry>().SelectMany(GetSelectedItems);
         }
-
 
         public IEnumerable<FileSystemInfo> GetSelectedItems(object modelItem)
         {

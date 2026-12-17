@@ -8,14 +8,16 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
+
 using Klocman;
+
 using Microsoft.Win32.Interop;
 
 namespace WinUpdateHelper
 {
     /// <summary>
     ///     https://msdn.microsoft.com/en-us/library/windows/desktop/aa386065(v=vs.85).aspx
-    /// 
+    ///
     ///     Commands
     ///     u[ninstall] UpdateID     - Uninstall an update
     ///     l[ist]                   - List updates
@@ -44,6 +46,7 @@ namespace WinUpdateHelper
                     case QueryType.List:
                         UpdateManager.WriteUpdateList();
                         break;
+
                     default:
                         throw new ArgumentOutOfRangeException(nameof(_queryType), _queryType, null);
                 }

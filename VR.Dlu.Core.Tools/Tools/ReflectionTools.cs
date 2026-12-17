@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+
 using Klocman.Extensions;
 
 namespace Klocman.Tools
@@ -96,7 +97,7 @@ namespace Klocman.Tools
         /// <param name="ignoreAbstract">Filter out abstract types</param>
         /// <param name="ignoreInterfaces">Filter out interfaces</param>
         public static IEnumerable<Type> GetTypesImplementingBase<TBase>(Assembly[] assembliesToSearch,
-            bool ignoreAbstract = true, bool ignoreInterfaces = true) where TBase : class 
+            bool ignoreAbstract = true, bool ignoreInterfaces = true) where TBase : class
         {
             var baseType = typeof(TBase);
             if (baseType.IsSealed)

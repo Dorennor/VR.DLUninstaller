@@ -5,7 +5,9 @@
 
 using System;
 using System.IO;
+
 using Klocman.Tools;
+
 using Microsoft.Win32;
 
 namespace UninstallTools.Junk.Containers

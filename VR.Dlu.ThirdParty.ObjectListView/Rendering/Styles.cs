@@ -15,7 +15,7 @@
  * - These should be more generally available. It should be possible to do something like this:
  *       this.olv.GetItem(i).Style = new ItemStyle();
  *       this.olv.GetItem(i).GetSubItem(j).Style = new CellStyle();
- * 
+ *
  * Copyright (C) 2009-2014 Phillip Piper
  *
  * This program is free software: you can redistribute it and/or modify
@@ -98,7 +98,7 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the color of the text that will be applied by this style
         /// </summary>
-        [DefaultValue(typeof (Color), "")]
+        [DefaultValue(typeof(Color), "")]
         public Color ForeColor
         {
             get { return foreColor; }
@@ -110,7 +110,7 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the background color that will be applied by this style
         /// </summary>
-        [DefaultValue(typeof (Color), "")]
+        [DefaultValue(typeof(Color), "")]
         public Color BackColor
         {
             get { return backColor; }
@@ -119,7 +119,6 @@ namespace BrightIdeasSoftware
 
         private Color backColor;
     }
-
 
     /// <summary>
     /// Instances of this class specify how should "hot items" (non-selected
@@ -132,10 +131,12 @@ namespace BrightIdeasSoftware
         /// </summary>
         [Browsable(false),
          DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public IOverlay Overlay {
+        public IOverlay Overlay
+        {
             get { return overlay; }
             set { overlay = value; }
         }
+
         private IOverlay overlay;
 
         /// <summary>
@@ -145,10 +146,12 @@ namespace BrightIdeasSoftware
         /// scrolls with the listview contents, whilst an overlay does not.</remarks>
         [Browsable(false),
          DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public IDecoration Decoration {
+        public IDecoration Decoration
+        {
             get { return decoration; }
             set { decoration = value; }
         }
+
         private IDecoration decoration;
     }
 
@@ -161,40 +164,48 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the font that will be applied by this style
         /// </summary>
-        public Font Font {
+        public Font Font
+        {
             get { return font; }
             set { font = value; }
         }
+
         private Font font;
 
         /// <summary>
         /// Gets or sets the style of font that will be applied by this style
         /// </summary>
         [DefaultValue(FontStyle.Regular)]
-        public FontStyle FontStyle {
+        public FontStyle FontStyle
+        {
             get { return fontStyle; }
             set { fontStyle = value; }
         }
+
         private FontStyle fontStyle;
 
         /// <summary>
         /// Gets or sets the color of the text that will be applied by this style
         /// </summary>
         [DefaultValue(typeof(Color), "")]
-        public Color ForeColor {
+        public Color ForeColor
+        {
             get { return foreColor; }
             set { foreColor = value; }
         }
+
         private Color foreColor;
 
         /// <summary>
         /// Gets or sets the background color that will be applied by this style
         /// </summary>
         [DefaultValue(typeof(Color), "")]
-        public Color BackColor {
+        public Color BackColor
+        {
             get { return backColor; }
             set { backColor = value; }
         }
+
         private Color backColor;
     }
 
@@ -206,7 +217,8 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Create a HyperlinkStyle
         /// </summary>
-        public HyperlinkStyle() {
+        public HyperlinkStyle()
+        {
             Normal = new CellStyle();
             Normal.ForeColor = Color.Blue;
             Over = new CellStyle();
@@ -227,6 +239,7 @@ namespace BrightIdeasSoftware
             get { return normalStyle; }
             set { normalStyle = value; }
         }
+
         private CellStyle normalStyle;
 
         /// <summary>
@@ -240,6 +253,7 @@ namespace BrightIdeasSoftware
             get { return overStyle; }
             set { overStyle = value; }
         }
+
         private CellStyle overStyle;
 
         /// <summary>
@@ -253,6 +267,7 @@ namespace BrightIdeasSoftware
             get { return visitedStyle; }
             set { visitedStyle = value; }
         }
+
         private CellStyle visitedStyle;
 
         /// <summary>
@@ -266,6 +281,7 @@ namespace BrightIdeasSoftware
             get { return overCursor; }
             set { overCursor = value; }
         }
+
         private Cursor overCursor;
     }
 
@@ -280,50 +296,60 @@ namespace BrightIdeasSoftware
         /// Gets or sets the font that will be applied by this style
         /// </summary>
         [DefaultValue(null)]
-        public Font Font {
+        public Font Font
+        {
             get { return font; }
             set { font = value; }
         }
+
         private Font font;
 
         /// <summary>
         /// Gets or sets the color of the text that will be applied by this style
         /// </summary>
         [DefaultValue(typeof(Color), "")]
-        public Color ForeColor {
+        public Color ForeColor
+        {
             get { return foreColor; }
             set { foreColor = value; }
         }
+
         private Color foreColor;
 
         /// <summary>
         /// Gets or sets the background color that will be applied by this style
         /// </summary>
         [DefaultValue(typeof(Color), "")]
-        public Color BackColor {
+        public Color BackColor
+        {
             get { return backColor; }
             set { backColor = value; }
         }
+
         private Color backColor;
 
         /// <summary>
         /// Gets or sets the color in which a frame will be drawn around the header for this column
         /// </summary>
         [DefaultValue(typeof(Color), "")]
-        public Color FrameColor {
+        public Color FrameColor
+        {
             get { return frameColor; }
             set { frameColor = value; }
         }
+
         private Color frameColor;
 
         /// <summary>
         /// Gets or sets the width of the frame that will be drawn around the header for this column
         /// </summary>
         [DefaultValue(0.0f)]
-        public float FrameWidth {
+        public float FrameWidth
+        {
             get { return frameWidth; }
             set { frameWidth = value; }
         }
+
         private float frameWidth;
     }
 
@@ -335,7 +361,8 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Create a new HeaderFormatStyle
         /// </summary>
-        public HeaderFormatStyle() {
+        public HeaderFormatStyle()
+        {
             Hot = new HeaderStateStyle();
             Normal = new HeaderStateStyle();
             Pressed = new HeaderStateStyle();
@@ -352,6 +379,7 @@ namespace BrightIdeasSoftware
             get { return hotStyle; }
             set { hotStyle = value; }
         }
+
         private HeaderStateStyle hotStyle;
 
         /// <summary>
@@ -365,6 +393,7 @@ namespace BrightIdeasSoftware
             get { return normalStyle; }
             set { normalStyle = value; }
         }
+
         private HeaderStateStyle normalStyle;
 
         /// <summary>
@@ -378,13 +407,15 @@ namespace BrightIdeasSoftware
             get { return pressedStyle; }
             set { pressedStyle = value; }
         }
+
         private HeaderStateStyle pressedStyle;
 
         /// <summary>
         /// Set the font for all three states
         /// </summary>
         /// <param name="font"></param>
-        public void SetFont(Font font) {
+        public void SetFont(Font font)
+        {
             Normal.Font = font;
             Hot.Font = font;
             Pressed.Font = font;
@@ -394,7 +425,8 @@ namespace BrightIdeasSoftware
         /// Set the fore color for all three states
         /// </summary>
         /// <param name="color"></param>
-        public void SetForeColor(Color color) {
+        public void SetForeColor(Color color)
+        {
             Normal.ForeColor = color;
             Hot.ForeColor = color;
             Pressed.ForeColor = color;
@@ -404,7 +436,8 @@ namespace BrightIdeasSoftware
         /// Set the back color for all three states
         /// </summary>
         /// <param name="color"></param>
-        public void SetBackColor(Color color) {
+        public void SetBackColor(Color color)
+        {
             Normal.BackColor = color;
             Hot.BackColor = color;
             Pressed.BackColor = color;

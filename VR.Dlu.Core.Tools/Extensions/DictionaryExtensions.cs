@@ -4,17 +4,16 @@
 */
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Xml.Serialization;
-using System.Collections;
-using System.IO;
 
 namespace Klocman.Extensions
 {
     public static class DictionaryExtensions
     {
-
         public static void Serialize(this IDictionary dictionary, TextWriter writer)
         {
             var entries = new List<Entry>(from object key in dictionary.Keys select new Entry(key, dictionary[key]));

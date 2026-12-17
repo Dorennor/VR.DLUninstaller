@@ -8,8 +8,10 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Threading;
+
 using Klocman.Extensions;
 using Klocman.Tools;
+
 using UninstallTools.Factory;
 
 namespace UninstallTools.Uninstaller

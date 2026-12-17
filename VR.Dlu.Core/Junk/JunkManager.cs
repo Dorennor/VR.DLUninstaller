@@ -7,9 +7,11 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+
 using Klocman.Extensions;
 using Klocman.Forms.Tools;
 using Klocman.Tools;
+
 using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;
 
@@ -33,13 +35,13 @@ namespace UninstallTools.Junk
         {
             if (x is FileSystemJunk fileSystemJunk)
             {
-                return fileSystemJunk.Path == null || 
+                return fileSystemJunk.Path == null ||
                        !fileSystemJunk.Path.FullName.StartsWith(UninstallToolsGlobalConfig.AppLocation, StringComparison.OrdinalIgnoreCase);
             }
 
             if (x is StartupJunkNode startupJunk)
             {
-                return startupJunk.Entry?.CommandFilePath == null || 
+                return startupJunk.Entry?.CommandFilePath == null ||
                        !startupJunk.Entry.CommandFilePath.StartsWith(UninstallToolsGlobalConfig.AppLocation, StringComparison.OrdinalIgnoreCase);
             }
 

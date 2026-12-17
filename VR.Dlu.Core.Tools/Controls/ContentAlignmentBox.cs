@@ -63,27 +63,35 @@ namespace Klocman.Controls
                         case ContentAlignment.TopLeft:
                             checkBox1.Checked = true;
                             break;
+
                         case ContentAlignment.TopCenter:
                             checkBox2.Checked = true;
                             break;
+
                         case ContentAlignment.TopRight:
                             checkBox3.Checked = true;
                             break;
+
                         case ContentAlignment.MiddleLeft:
                             checkBox4.Checked = true;
                             break;
+
                         case ContentAlignment.MiddleCenter:
                             checkBox5.Checked = true;
                             break;
+
                         case ContentAlignment.MiddleRight:
                             checkBox6.Checked = true;
                             break;
+
                         case ContentAlignment.BottomLeft:
                             checkBox7.Checked = true;
                             break;
+
                         case ContentAlignment.BottomCenter:
                             checkBox8.Checked = true;
                             break;
+
                         case ContentAlignment.BottomRight:
                             checkBox9.Checked = true;
                             break;
@@ -104,7 +112,7 @@ namespace Klocman.Controls
                 if (_suppress) return;
                 _suppress = true;
 
-                var box = (CheckBox) sender;
+                var box = (CheckBox)sender;
                 var changed = true;
 
                 if (box.Checked)

@@ -8,9 +8,12 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Security;
+
 using Klocman.Extensions;
 using Klocman.Tools;
+
 using Microsoft.Win32;
+
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;

@@ -12,7 +12,7 @@
  * v2.2
  * 2009-04-15   JPP  - Separated DragSource.cs into DropSink.cs
  * 2009-03-17   JPP  - Initial version
- * 
+ *
  * Copyright (C) 2009-2014 Phillip Piper
  *
  * This program is free software: you can redistribute it and/or modify
@@ -42,7 +42,7 @@ namespace BrightIdeasSoftware
     public interface IDragSource
     {
         /// <summary>
-        /// A drag operation is beginning. Return the data object that will be used 
+        /// A drag operation is beginning. Return the data object that will be used
         /// for data transfer. Return null to prevent the drag from starting. The data
         /// object will normally include all the selected objects.
         /// </summary>
@@ -52,7 +52,7 @@ namespace BrightIdeasSoftware
         /// </remarks>
         /// <param name="olv">What ObjectListView is being dragged from.</param>
         /// <param name="button">Which mouse button is down?</param>
-        /// <param name="item">What item was directly dragged by the user? There may be more than just this 
+        /// <param name="item">What item was directly dragged by the user? There may be more than just this
         /// item selected.</param>
         /// <returns>The data object that will be used for data transfer. This will often be a subclass
         /// of DataObject, but does not need to be.</returns>
@@ -87,7 +87,8 @@ namespace BrightIdeasSoftware
         /// <param name="button"></param>
         /// <param name="item"></param>
         /// <returns></returns>
-        public virtual Object StartDrag(ObjectListView olv, MouseButtons button, OLVListItem item) {
+        public virtual Object StartDrag(ObjectListView olv, MouseButtons button, OLVListItem item)
+        {
             return null;
         }
 
@@ -96,7 +97,8 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="data"></param>
         /// <returns></returns>
-        public virtual DragDropEffects GetAllowedEffects(Object data) {
+        public virtual DragDropEffects GetAllowedEffects(Object data)
+        {
             return DragDropEffects.None;
         }
 
@@ -105,16 +107,17 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="dragObject"></param>
         /// <param name="effect"></param>
-        public virtual void EndDrag(Object dragObject, DragDropEffects effect) {
+        public virtual void EndDrag(Object dragObject, DragDropEffects effect)
+        {
         }
 
-        #endregion
+        #endregion IDragSource Members
     }
 
     /// <summary>
     /// A reasonable implementation of IDragSource that provides normal
     /// drag source functionality. It creates a data object that supports
-    /// inter-application dragging of text and HTML representation of 
+    /// inter-application dragging of text and HTML representation of
     /// the dragged rows. It can optionally force a refresh of all dragged
     /// rows when the drag is complete.
     /// </summary>
@@ -127,7 +130,8 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Construct a SimpleDragSource
         /// </summary>
-        public SimpleDragSource() {
+        public SimpleDragSource()
+        {
         }
 
         /// <summary>
@@ -135,25 +139,28 @@ namespace BrightIdeasSoftware
         /// the drag is complete
         /// </summary>
         /// <param name="refreshAfterDrop"></param>
-        public SimpleDragSource(bool refreshAfterDrop) {
+        public SimpleDragSource(bool refreshAfterDrop)
+        {
             RefreshAfterDrop = refreshAfterDrop;
         }
 
-        #endregion
+        #endregion Constructors
 
         #region Public properties
 
         /// <summary>
-        /// Gets or sets whether the dragged rows should be refreshed when the 
+        /// Gets or sets whether the dragged rows should be refreshed when the
         /// drag operation is complete.
         /// </summary>
-        public bool RefreshAfterDrop {
+        public bool RefreshAfterDrop
+        {
             get { return refreshAfterDrop; }
-            set { refreshAfterDrop = value;  }
+            set { refreshAfterDrop = value; }
         }
+
         private bool refreshAfterDrop;
 
-        #endregion
+        #endregion Public properties
 
         #region IDragSource Members
 
@@ -165,7 +172,8 @@ namespace BrightIdeasSoftware
         /// <param name="button"></param>
         /// <param name="item"></param>
         /// <returns></returns>
-        public virtual Object StartDrag(ObjectListView olv, MouseButtons button, OLVListItem item) {
+        public virtual Object StartDrag(ObjectListView olv, MouseButtons button, OLVListItem item)
+        {
             // We only drag on left mouse
             if (button != MouseButtons.Left)
                 return null;
@@ -178,7 +186,8 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="data"></param>
         /// <returns>All opertions are supported</returns>
-        public virtual DragDropEffects GetAllowedEffects(Object data) {
+        public virtual DragDropEffects GetAllowedEffects(Object data)
+        {
             return DragDropEffects.All | DragDropEffects.Link; // why didn't MS include 'Link' in 'All'??
         }
 
@@ -187,7 +196,8 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="dragObject"></param>
         /// <param name="effect"></param>
-        public virtual void EndDrag(Object dragObject, DragDropEffects effect) {
+        public virtual void EndDrag(Object dragObject, DragDropEffects effect)
+        {
             if (dragObject is not OLVDataObject data)
                 return;
 
@@ -204,10 +214,11 @@ namespace BrightIdeasSoftware
         /// </remarks>
         /// <param name="olv">The ObjectListView that is the source of the drag</param>
         /// <returns>A data object for the drag</returns>
-        protected virtual object CreateDataObject(ObjectListView olv) {
+        protected virtual object CreateDataObject(ObjectListView olv)
+        {
             return new OLVDataObject(olv);
         }
 
-        #endregion
+        #endregion IDragSource Members
     }
 }

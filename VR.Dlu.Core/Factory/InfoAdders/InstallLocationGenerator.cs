@@ -11,7 +11,7 @@ namespace UninstallTools.Factory.InfoAdders
         {
             if (target.UninstallerKind == UninstallerType.Nsis || target.UninstallerKind == UninstallerType.InnoSetup)
             {
-                if(!string.IsNullOrEmpty(target.UninstallerLocation))
+                if (!string.IsNullOrEmpty(target.UninstallerLocation))
                     target.InstallLocation = target.UninstallerLocation;
             }
         }
@@ -20,6 +20,7 @@ namespace UninstallTools.Factory.InfoAdders
             nameof(ApplicationUninstallerEntry.UninstallerKind),
             nameof(ApplicationUninstallerEntry.UninstallerLocation)
         };
+
         public bool RequiresAllValues { get; } = true;
         public bool AlwaysRun { get; } = false;
 

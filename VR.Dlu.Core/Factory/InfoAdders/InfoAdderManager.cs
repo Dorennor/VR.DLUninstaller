@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+
 using Klocman.Extensions;
 using Klocman.Tools;
 
@@ -192,10 +193,10 @@ namespace UninstallTools.Factory.InfoAdders
                 }
                 else
                 {
-                    // Copy new value to base entry if base doesn't have the value set, 
+                    // Copy new value to base entry if base doesn't have the value set,
                     // or if the values are strings and merged value is longer
                     var oldValue = property.CompiledGet(baseEntry);
-                    if (Equals(oldValue, property.Tag) || 
+                    if (Equals(oldValue, property.Tag) ||
                         newValue is string sNew && oldValue is string sOld && sNew.Length > sOld.Length)
                     {
                         property.CompiledSet(baseEntry, newValue);
@@ -206,11 +207,11 @@ namespace UninstallTools.Factory.InfoAdders
             foreach (var property in NonUninstallerProperties)
                 CopyPropertyIfBetter(property, false);
 
-            // Make sure that all uninstaller-related properties are only copied when necessary, and that UninstallerKind 
+            // Make sure that all uninstaller-related properties are only copied when necessary, and that UninstallerKind
             // always changes together with the uninstall strings or we will get bugs elsewhere if there is a mismatch
-            if (baseEntry.UninstallerKind == UninstallerType.Unknown && entryToMerge.UninstallerKind != UninstallerType.Unknown || 
-                baseEntry.UninstallerKind == UninstallerType.SimpleDelete && entryToMerge.UninstallPossible || 
-                !baseEntry.UninstallPossible || 
+            if (baseEntry.UninstallerKind == UninstallerType.Unknown && entryToMerge.UninstallerKind != UninstallerType.Unknown ||
+                baseEntry.UninstallerKind == UninstallerType.SimpleDelete && entryToMerge.UninstallPossible ||
+                !baseEntry.UninstallPossible ||
                 entryToMerge.UninstallerKind == UninstallerType.PowerShell)
             {
                 baseEntry.UninstallerKind = entryToMerge.UninstallerKind;

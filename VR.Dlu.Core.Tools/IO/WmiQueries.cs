@@ -19,8 +19,8 @@ namespace Klocman.IO
         {
             var features = new List<WindowsFeatureInfo>();
 
-            var searcher = new ManagementObjectSearcher(new ManagementScope(), 
-                new ObjectQuery("select * from Win32_OptionalFeature"), 
+            var searcher = new ManagementObjectSearcher(new ManagementScope(),
+                new ObjectQuery("select * from Win32_OptionalFeature"),
                 new EnumerationOptions(null, TimeSpan.FromSeconds(35), 100, false, false, false, false, false, false, false));
             using (var moc = searcher.Get())
             {

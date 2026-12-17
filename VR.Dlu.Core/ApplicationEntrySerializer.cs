@@ -12,6 +12,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.Json;
 using System.Xml.Serialization;
+
 using Klocman.Tools;
 
 namespace UninstallTools
@@ -23,6 +24,7 @@ namespace UninstallTools
             .Where(x => x.CanRead && x.CanWrite && x.GetIndexParameters().Length == 0 &&
                         (x.PropertyType == typeof(string) || x.PropertyType == typeof(string[])))
             .ToArray();
+
         private static readonly MethodInfo MemberwiseCloneMethod = typeof(object)
             .GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic);
 

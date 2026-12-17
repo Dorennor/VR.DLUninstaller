@@ -24,7 +24,7 @@ namespace UninstallTools.Factory.InfoAdders
         bool RequiresAllValues { get; }
 
         /// <summary>
-        /// Always run this adder if the requirements are met. 
+        /// Always run this adder if the requirements are met.
         /// If false, only run this adder if it can produce any missing values.
         /// </summary>
         bool AlwaysRun { get; }

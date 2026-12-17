@@ -8,6 +8,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Threading;
 using System.Windows.Forms;
+
 using Klocman.Tools;
 
 namespace Klocman.Forms
@@ -91,7 +92,6 @@ namespace Klocman.Forms
 
         internal Label StatusLabel => label1;
         internal Label SubStatusLabel => label2;
-
 
         protected override void OnLoad(EventArgs e)
         {
@@ -182,6 +182,7 @@ namespace Klocman.Forms
                 case ContentAlignment.BottomCenter:
                     newPos.X = Owner.Location.X + Owner.Size.Width / 2 - Size.Width / 2;
                     break;
+
                 case ContentAlignment.TopRight:
                 case ContentAlignment.MiddleRight:
                 case ContentAlignment.BottomRight:

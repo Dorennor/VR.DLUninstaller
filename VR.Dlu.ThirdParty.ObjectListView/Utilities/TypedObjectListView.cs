@@ -14,7 +14,7 @@
  * 2008-10-24   JPP  - Generate dynamic methods MkII. This one handles value types
  * 2008-10-21   JPP  - Generate dynamic methods
  * 2008-09-27   JPP  - Separated from ObjectListView.cs
- * 
+ *
  * Copyright (C) 2006-2014 Phillip Piper
  *
  * This program is free software: you can redistribute it and/or modify
@@ -36,9 +36,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Windows.Forms;
 using System.Reflection;
 using System.Reflection.Emit;
+using System.Windows.Forms;
 
 namespace BrightIdeasSoftware
 {
@@ -48,7 +48,7 @@ namespace BrightIdeasSoftware
     /// <remarks>
     /// <para>VCS does not support generics on controls. It can be faked to some degree, but it
     /// cannot be completely overcome. In our case in particular, there is no way to create
-    /// the custom OLVColumn's that we need to truly be generic. So this wrapper is an 
+    /// the custom OLVColumn's that we need to truly be generic. So this wrapper is an
     /// experiment in providing some type-safe access in a way that is useful and available today.</para>
     /// <para>A TypedObjectListView is not more efficient than a normal ObjectListView.
     /// Underneath, the same name of casts are performed. But it is easier to use since you
@@ -77,7 +77,8 @@ namespace BrightIdeasSoftware
         /// Create a typed wrapper around the given list.
         /// </summary>
         /// <param name="olv">The listview to be wrapped</param>
-        public TypedObjectListView(ObjectListView olv) {
+        public TypedObjectListView(ObjectListView olv)
+        {
             this.olv = olv;
         }
 
@@ -88,15 +89,18 @@ namespace BrightIdeasSoftware
         /// Return the model object that is checked, if only one row is checked.
         /// If zero rows are checked, or more than one row, null is returned.
         /// </summary>
-        public virtual T CheckedObject {
+        public virtual T CheckedObject
+        {
             get { return (T)olv.CheckedObject; }
         }
 
         /// <summary>
         /// Return the list of all the checked model objects
         /// </summary>
-        public virtual IList<T> CheckedObjects {
-            get {
+        public virtual IList<T> CheckedObjects
+        {
+            get
+            {
                 IList checkedObjects = olv.CheckedObjects;
                 List<T> objects = new List<T>(checkedObjects.Count);
                 foreach (object x in checkedObjects)
@@ -110,17 +114,21 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// The ObjectListView that is being wrapped
         /// </summary>
-        public virtual ObjectListView ListView {
+        public virtual ObjectListView ListView
+        {
             get { return olv; }
             set { olv = value; }
         }
+
         private ObjectListView olv;
 
         /// <summary>
         /// Get or set the list of all model objects
         /// </summary>
-        public virtual IList<T> Objects {
-            get {
+        public virtual IList<T> Objects
+        {
+            get
+            {
                 List<T> objects = new List<T>(olv.GetItemCount());
                 for (int i = 0; i < olv.GetItemCount(); i++)
                     objects.Add(GetModelObject(i));
@@ -134,7 +142,8 @@ namespace BrightIdeasSoftware
         /// Return the model object that is selected, if only one row is selected.
         /// If zero rows are selected, or more than one row, null is returned.
         /// </summary>
-        public virtual T SelectedObject {
+        public virtual T SelectedObject
+        {
             get { return (T)olv.SelectedObject; }
             set { olv.SelectedObject = value; }
         }
@@ -142,8 +151,10 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// The list of model objects that are selected.
         /// </summary>
-        public virtual IList<T> SelectedObjects {
-            get {
+        public virtual IList<T> SelectedObjects
+        {
+            get
+            {
                 List<T> objects = new List<T>(olv.SelectedIndices.Count);
                 foreach (int index in olv.SelectedIndices)
                     objects.Add((T)olv.GetModelObject(index));
@@ -161,7 +172,8 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="i">The index of the column</param>
         /// <returns>A typed column or null</returns>
-        public virtual TypedColumn<T> GetColumn(int i) {
+        public virtual TypedColumn<T> GetColumn(int i)
+        {
             return new TypedColumn<T>(olv.GetColumn(i));
         }
 
@@ -170,7 +182,8 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="name">The name of the column</param>
         /// <returns>A typed column or null</returns>
-        public virtual TypedColumn<T> GetColumn(string name) {
+        public virtual TypedColumn<T> GetColumn(string name)
+        {
             return new TypedColumn<T>(olv.GetColumn(name));
         }
 
@@ -179,7 +192,8 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="index">The index of the model object</param>
         /// <returns>The model object or null</returns>
-        public virtual T GetModelObject(int index) {
+        public virtual T GetModelObject(int index)
+        {
             return (T)olv.GetModelObject(index);
         }
 
@@ -196,18 +210,22 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the check state getter
         /// </summary>
-        public virtual TypedCheckStateGetterDelegate CheckStateGetter {
+        public virtual TypedCheckStateGetterDelegate CheckStateGetter
+        {
             get { return checkStateGetter; }
-            set {
+            set
+            {
                 checkStateGetter = value;
                 if (value == null)
                     olv.CheckStateGetter = null;
                 else
-                    olv.CheckStateGetter = delegate(object x) {
+                    olv.CheckStateGetter = delegate (object x)
+                    {
                         return checkStateGetter((T)x);
                     };
             }
         }
+
         private TypedCheckStateGetterDelegate checkStateGetter;
 
         /// <summary>
@@ -220,12 +238,15 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the boolean check state getter
         /// </summary>
-        public virtual TypedBooleanCheckStateGetterDelegate BooleanCheckStateGetter {
-            set {
+        public virtual TypedBooleanCheckStateGetterDelegate BooleanCheckStateGetter
+        {
+            set
+            {
                 if (value == null)
                     olv.BooleanCheckStateGetter = null;
                 else
-                    olv.BooleanCheckStateGetter = delegate(object x) {
+                    olv.BooleanCheckStateGetter = delegate (object x)
+                    {
                         return value((T)x);
                     };
             }
@@ -242,18 +263,22 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the check state putter delegate
         /// </summary>
-        public virtual TypedCheckStatePutterDelegate CheckStatePutter {
+        public virtual TypedCheckStatePutterDelegate CheckStatePutter
+        {
             get { return checkStatePutter; }
-            set {
+            set
+            {
                 checkStatePutter = value;
                 if (value == null)
                     olv.CheckStatePutter = null;
                 else
-                    olv.CheckStatePutter = delegate(object x, CheckState newValue) {
+                    olv.CheckStatePutter = delegate (object x, CheckState newValue)
+                    {
                         return checkStatePutter((T)x, newValue);
                     };
             }
         }
+
         private TypedCheckStatePutterDelegate checkStatePutter;
 
         /// <summary>
@@ -267,12 +292,15 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the boolean check state putter
         /// </summary>
-        public virtual TypedBooleanCheckStatePutterDelegate BooleanCheckStatePutter {
-            set {
+        public virtual TypedBooleanCheckStatePutterDelegate BooleanCheckStatePutter
+        {
+            set
+            {
                 if (value == null)
                     olv.BooleanCheckStatePutter = null;
                 else
-                    olv.BooleanCheckStatePutter = delegate(object x, bool newValue) {
+                    olv.BooleanCheckStatePutter = delegate (object x, bool newValue)
+                    {
                         return value((T)x, newValue);
                     };
             }
@@ -289,12 +317,15 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the cell tooltip getter
         /// </summary>
-        public virtual TypedCellToolTipGetterDelegate CellToolTipGetter {
-            set {
+        public virtual TypedCellToolTipGetterDelegate CellToolTipGetter
+        {
+            set
+            {
                 if (value == null)
                     olv.CellToolTipGetter = null;
                 else
-                    olv.CellToolTipGetter = delegate(OLVColumn col, Object x) {
+                    olv.CellToolTipGetter = delegate (OLVColumn col, Object x)
+                    {
                         return value(col, (T)x);
                     };
             }
@@ -303,7 +334,8 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the header tool tip getter
         /// </summary>
-        public virtual HeaderToolTipGetterDelegate HeaderToolTipGetter {
+        public virtual HeaderToolTipGetterDelegate HeaderToolTipGetter
+        {
             get { return olv.HeaderToolTipGetter; }
             set { olv.HeaderToolTipGetter = value; }
         }
@@ -314,7 +346,8 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// This method will generate AspectGetters for any column that has an AspectName.
         /// </summary>
-        public virtual void GenerateAspectGetters() {
+        public virtual void GenerateAspectGetters()
+        {
             for (int i = 0; i < ListView.Columns.Count; i++)
                 GetColumn(i).GenerateAspectGetter();
         }
@@ -330,105 +363,123 @@ namespace BrightIdeasSoftware
         /// Creates a TypedColumn
         /// </summary>
         /// <param name="column"></param>
-        public TypedColumn(OLVColumn column) {
+        public TypedColumn(OLVColumn column)
+        {
             this.column = column;
         }
+
         private OLVColumn column;
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="rowObject"></param>
         /// <returns></returns>
         public delegate Object TypedAspectGetterDelegate(T rowObject);
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="rowObject"></param>
         /// <param name="newValue"></param>
         public delegate void TypedAspectPutterDelegate(T rowObject, Object newValue);
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="rowObject"></param>
         /// <returns></returns>
         public delegate Object TypedGroupKeyGetterDelegate(T rowObject);
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="rowObject"></param>
         /// <returns></returns>
         public delegate Object TypedImageGetterDelegate(T rowObject);
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
-        public TypedAspectGetterDelegate AspectGetter {
+        public TypedAspectGetterDelegate AspectGetter
+        {
             get { return aspectGetter; }
-            set {
+            set
+            {
                 aspectGetter = value;
                 if (value == null)
                     column.AspectGetter = null;
                 else
-                    column.AspectGetter = delegate(object x) {
+                    column.AspectGetter = delegate (object x)
+                    {
                         return x == null ? null : aspectGetter((T)x);
                     };
             }
         }
+
         private TypedAspectGetterDelegate aspectGetter;
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
-        public TypedAspectPutterDelegate AspectPutter {
+        public TypedAspectPutterDelegate AspectPutter
+        {
             get { return aspectPutter; }
-            set {
+            set
+            {
                 aspectPutter = value;
                 if (value == null)
                     column.AspectPutter = null;
                 else
-                    column.AspectPutter = delegate(object x, object newValue) {
+                    column.AspectPutter = delegate (object x, object newValue)
+                    {
                         aspectPutter((T)x, newValue);
                     };
             }
         }
+
         private TypedAspectPutterDelegate aspectPutter;
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
-        public TypedImageGetterDelegate ImageGetter {
+        public TypedImageGetterDelegate ImageGetter
+        {
             get { return imageGetter; }
-            set {
+            set
+            {
                 imageGetter = value;
                 if (value == null)
                     column.ImageGetter = null;
                 else
-                    column.ImageGetter = delegate(object x) {
+                    column.ImageGetter = delegate (object x)
+                    {
                         return imageGetter((T)x);
                     };
             }
         }
+
         private TypedImageGetterDelegate imageGetter;
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
-        public TypedGroupKeyGetterDelegate GroupKeyGetter {
+        public TypedGroupKeyGetterDelegate GroupKeyGetter
+        {
             get { return groupKeyGetter; }
-            set {
+            set
+            {
                 groupKeyGetter = value;
                 if (value == null)
                     column.GroupKeyGetter = null;
                 else
-                    column.GroupKeyGetter = delegate(object x) {
+                    column.GroupKeyGetter = delegate (object x)
+                    {
                         return groupKeyGetter((T)x);
                     };
             }
         }
+
         private TypedGroupKeyGetterDelegate groupKeyGetter;
 
         #region Dynamic methods
@@ -446,11 +497,12 @@ namespace BrightIdeasSoftware
         /// </code>
         /// </para>
         /// <para>
-        /// If AspectName is empty, this method will do nothing, otherwise 
+        /// If AspectName is empty, this method will do nothing, otherwise
         /// this will replace any existing AspectGetter.
         /// </para>
         /// </remarks>
-        public void GenerateAspectGetter() {
+        public void GenerateAspectGetter()
+        {
             if (!String.IsNullOrEmpty(column.AspectName))
                 AspectGetter = GenerateAspectGetter(typeof(T), column.AspectName);
         }
@@ -460,10 +512,11 @@ namespace BrightIdeasSoftware
         /// the given dotted chain of selectors against a model object given at runtime.
         /// </summary>
         /// <param name="type">The type of model object to be passed to the generated method</param>
-        /// <param name="path">A dotted chain of selectors. Each selector can be the name of a 
+        /// <param name="path">A dotted chain of selectors. Each selector can be the name of a
         /// field, property or parameter-less method.</param>
         /// <returns>A typed delegate</returns>
-        private TypedAspectGetterDelegate GenerateAspectGetter(Type type, string path) {
+        private TypedAspectGetterDelegate GenerateAspectGetter(Type type, string path)
+        {
             DynamicMethod getter = new DynamicMethod(String.Empty,
                 typeof(Object), new Type[] { type }, type, true);
             GenerateIL(type, path, getter.GetILGenerator());
@@ -476,13 +529,15 @@ namespace BrightIdeasSoftware
         /// <param name="type"></param>
         /// <param name="path"></param>
         /// <param name="il"></param>
-        private void GenerateIL(Type type, string path, ILGenerator il) {
+        private void GenerateIL(Type type, string path, ILGenerator il)
+        {
             // Push our model object onto the stack
             il.Emit(OpCodes.Ldarg_0);
 
             // Generate the IL to access each part of the dotted chain
             string[] parts = path.Split('.');
-            for (int i = 0; i < parts.Length; i++) {
+            for (int i = 0; i < parts.Length; i++)
+            {
                 type = GeneratePart(il, type, parts[i], (i == parts.Length - 1));
                 if (type == null)
                     break;
@@ -496,12 +551,14 @@ namespace BrightIdeasSoftware
             il.Emit(OpCodes.Ret);
         }
 
-        private Type GeneratePart(ILGenerator il, Type type, string pathPart, bool isLastPart) {
+        private Type GeneratePart(ILGenerator il, Type type, string pathPart, bool isLastPart)
+        {
             // TODO: Generate check for null
 
             // Find the first member with the given nam that is a field, property, or parameter-less method
             List<MemberInfo> infos = new List<MemberInfo>(type.GetMember(pathPart));
-            MemberInfo info = infos.Find(delegate(MemberInfo x) {
+            MemberInfo info = infos.Find(delegate (MemberInfo x)
+            {
                 if (x.MemberType == MemberTypes.Field || x.MemberType == MemberTypes.Property)
                     return true;
                 if (x.MemberType == MemberTypes.Method)
@@ -511,7 +568,8 @@ namespace BrightIdeasSoftware
             });
 
             // If we couldn't find anything with that name, pop the current result and return an error
-            if (info == null) {
+            if (info == null)
+            {
                 il.Emit(OpCodes.Pop);
                 if (Munger.IgnoreMissingAspects)
                     il.Emit(OpCodes.Ldnull);
@@ -523,7 +581,8 @@ namespace BrightIdeasSoftware
             // Generate the correct IL to access the member. We remember the type of object that is going to be returned
             // so that we can do a method lookup on it at the next iteration
             Type resultType = null;
-            switch (info.MemberType) {
+            switch (info.MemberType)
+            {
                 case MemberTypes.Method:
                     MethodInfo mi = (MethodInfo)info;
                     if (mi.IsVirtual)
@@ -532,11 +591,13 @@ namespace BrightIdeasSoftware
                         il.Emit(OpCodes.Call, mi);
                     resultType = mi.ReturnType;
                     break;
+
                 case MemberTypes.Property:
                     PropertyInfo pi = (PropertyInfo)info;
                     il.Emit(OpCodes.Call, pi.GetGetMethod());
                     resultType = pi.PropertyType;
                     break;
+
                 case MemberTypes.Field:
                     FieldInfo fi = (FieldInfo)info;
                     il.Emit(OpCodes.Ldfld, fi);
@@ -546,7 +607,8 @@ namespace BrightIdeasSoftware
 
             // If the method returned a value type, and something is going to call a method on that value,
             // we need to load its address onto the stack, rather than the object itself.
-            if (resultType.IsValueType && !isLastPart) {
+            if (resultType.IsValueType && !isLastPart)
+            {
                 LocalBuilder lb = il.DeclareLocal(resultType);
                 il.Emit(OpCodes.Stloc, lb);
                 il.Emit(OpCodes.Ldloca, lb);
@@ -555,6 +617,6 @@ namespace BrightIdeasSoftware
             return resultType;
         }
 
-        #endregion
+        #endregion Dynamic methods
     }
 }

@@ -6,6 +6,7 @@
 using System;
 using System.Management;
 using System.Runtime.InteropServices;
+
 using Microsoft.Win32;
 
 namespace Klocman.IO
@@ -32,10 +33,13 @@ namespace Klocman.IO
 
         private const short AccessibilitySetting = 3; /* not implemented */
         private const short ApplicationRun = 5; /* not implemented */
+
         // Windows XP only - used to prevent the restore points intertwined
         private const short BeginNestedSystemChange = 102;
+
         // Constants
         private const short BeginSystemChange = 100; // Start of operation
+
         private const short DesktopSetting = 2; /* not implemented */
         private const short EndNestedSystemChange = 103;
         private const short EndSystemChange = 101; // End of operation
@@ -46,7 +50,7 @@ namespace Klocman.IO
         private const short WindowsShutdown = 8; /* not implemented */
 
         /// <summary>
-        ///     Attempts to cancel the creation of a restore point. 
+        ///     Attempts to cancel the creation of a restore point.
         ///     Note: Due to Windows API limitations, the restore point will still appear in the restore point list,
         ///     but will be marked as canceled for the application. It is not deleted.
         /// </summary>
@@ -102,7 +106,7 @@ namespace Klocman.IO
         /// <param name="strDescription">The description of the restore</param>
         /// <param name="lSeqNum">Returns the sequence number</param>
         /// <param name="creationFrequency">
-        ///     Under Win 8 or newer - Minimal amount of minutes since last restore point for this point to be created. 
+        ///     Under Win 8 or newer - Minimal amount of minutes since last restore point for this point to be created.
         ///     0 to always create, number for amount of minutes, -1 for default behaviour (24 hours).
         /// </param>
         /// <returns>The status of call</returns>

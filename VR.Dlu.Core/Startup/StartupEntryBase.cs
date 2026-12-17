@@ -5,6 +5,7 @@
 
 using System.Diagnostics;
 using System.IO;
+
 using Klocman.Tools;
 
 namespace UninstallTools.Startup

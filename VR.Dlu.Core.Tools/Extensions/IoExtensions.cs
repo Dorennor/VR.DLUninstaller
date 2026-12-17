@@ -24,8 +24,8 @@ namespace Klocman.Extensions
             if (!file.Exists)
                 throw new ArgumentException(@"Requested file doesn't exist", nameof(file));
 
-            var lq = from property in typeof (FileInfo).GetProperties()
-                select new KeyValuePair<string, object>(property.Name, property.GetValue(file, new object[] {}));
+            var lq = from property in typeof(FileInfo).GetProperties()
+                     select new KeyValuePair<string, object>(property.Name, property.GetValue(file, new object[] { }));
 
             return lq;
         }
@@ -113,7 +113,7 @@ namespace Klocman.Extensions
 
             return obj.Directory.RootEquals(target.Directory);
         }
-        
+
         public static string GetNameWithoutExtension(this FileSystemInfo obj)
         {
             return Path.GetFileNameWithoutExtension(obj.Name);

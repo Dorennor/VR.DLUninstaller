@@ -6,7 +6,7 @@
  *
  * Change log:
  * v2.8.0
- * 2014-05-20   JPP  - Added IsHyperlinkEventArgs.IsHyperlink 
+ * 2014-05-20   JPP  - Added IsHyperlinkEventArgs.IsHyperlink
  * v2.6
  * 2012-04-17   JPP  - Added group state change and group expansion events
  * v2.5
@@ -32,7 +32,7 @@
  * 2008-12-06   JPP  - Added searching events
  * 2008-12-01   JPP  - Added secondary sort information to Before/AfterSorting events
  * 2008-10-17   JPP  - Separated from ObjectListView.cs
- * 
+ *
  * Copyright (C) 2006-2014 Phillip Piper
  *
  * This program is free software: you can redistribute it and/or modify
@@ -63,7 +63,7 @@ namespace BrightIdeasSoftware
     /// <summary>
     /// The callbacks for CellEditing events
     /// </summary>
-    /// <remarks> this 
+    /// <remarks> this
     /// We could replace this with EventHandler&lt;CellEditEventArgs&gt; but that would break all
     /// cell editing event code from v1.x.
     /// </remarks>
@@ -72,6 +72,7 @@ namespace BrightIdeasSoftware
     public partial class ObjectListView
     {
         //-----------------------------------------------------------------------------------
+
         #region Events
 
         /// <summary>
@@ -399,76 +400,84 @@ namespace BrightIdeasSoftware
         Description("This event is triggered when the contents of the ObjectListView has scrolled.")]
         public event EventHandler<ScrollEventArgs> Scroll;
 
-        #endregion
+        #endregion Events
 
         //-----------------------------------------------------------------------------------
+
         #region OnEvents
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnAboutToCreateGroups(CreateGroupsEventArgs e) {
+        protected virtual void OnAboutToCreateGroups(CreateGroupsEventArgs e)
+        {
             if (AboutToCreateGroups != null)
                 AboutToCreateGroups(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnBeforeCreatingGroups(CreateGroupsEventArgs e) {
+        protected virtual void OnBeforeCreatingGroups(CreateGroupsEventArgs e)
+        {
             if (BeforeCreatingGroups != null)
                 BeforeCreatingGroups(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnAfterCreatingGroups(CreateGroupsEventArgs e) {
+        protected virtual void OnAfterCreatingGroups(CreateGroupsEventArgs e)
+        {
             if (AfterCreatingGroups != null)
                 AfterCreatingGroups(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnAfterSearching(AfterSearchingEventArgs e) {
+        protected virtual void OnAfterSearching(AfterSearchingEventArgs e)
+        {
             if (AfterSearching != null)
                 AfterSearching(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnAfterSorting(AfterSortingEventArgs e) {
+        protected virtual void OnAfterSorting(AfterSortingEventArgs e)
+        {
             if (AfterSorting != null)
                 AfterSorting(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnBeforeSearching(BeforeSearchingEventArgs e) {
+        protected virtual void OnBeforeSearching(BeforeSearchingEventArgs e)
+        {
             if (BeforeSearching != null)
                 BeforeSearching(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnBeforeSorting(BeforeSortingEventArgs e) {
+        protected virtual void OnBeforeSorting(BeforeSortingEventArgs e)
+        {
             if (BeforeSorting != null)
                 BeforeSorting(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
         protected virtual void OnButtonClick(CellClickEventArgs args)
@@ -478,115 +487,127 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
-        protected virtual void OnCanDrop(OlvDropEventArgs args) {
+        protected virtual void OnCanDrop(OlvDropEventArgs args)
+        {
             if (CanDrop != null)
                 CanDrop(this, args);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
-        protected virtual void OnCellClick(CellClickEventArgs args) {
+        protected virtual void OnCellClick(CellClickEventArgs args)
+        {
             if (CellClick != null)
                 CellClick(this, args);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
-        protected virtual void OnCellOver(CellOverEventArgs args) {
+        protected virtual void OnCellOver(CellOverEventArgs args)
+        {
             if (CellOver != null)
                 CellOver(this, args);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
-        protected virtual void OnCellRightClick(CellRightClickEventArgs args) {
+        protected virtual void OnCellRightClick(CellRightClickEventArgs args)
+        {
             if (CellRightClick != null)
                 CellRightClick(this, args);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
-        protected virtual void OnCellToolTip(ToolTipShowingEventArgs args) {
+        protected virtual void OnCellToolTip(ToolTipShowingEventArgs args)
+        {
             if (CellToolTipShowing != null)
                 CellToolTipShowing(this, args);
         }
-        
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
-        protected virtual void OnSubItemChecking(SubItemCheckingEventArgs args) {
+        protected virtual void OnSubItemChecking(SubItemCheckingEventArgs args)
+        {
             if (SubItemChecking != null)
                 SubItemChecking(this, args);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnColumnRightClick(ColumnClickEventArgs e) {
+        protected virtual void OnColumnRightClick(ColumnClickEventArgs e)
+        {
             if (ColumnRightClick != null)
                 ColumnRightClick(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
-        protected virtual void OnDropped(OlvDropEventArgs args) {
+        protected virtual void OnDropped(OlvDropEventArgs args)
+        {
             if (Dropped != null)
                 Dropped(this, args);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        internal protected virtual void OnFilter(FilterEventArgs e) {
+        internal protected virtual void OnFilter(FilterEventArgs e)
+        {
             if (Filter != null)
                 Filter(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
-        protected virtual void OnFormatCell(FormatCellEventArgs args) {
+        protected virtual void OnFormatCell(FormatCellEventArgs args)
+        {
             if (FormatCell != null)
                 FormatCell(this, args);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
-        protected virtual void OnFormatRow(FormatRowEventArgs args) {
+        protected virtual void OnFormatRow(FormatRowEventArgs args)
+        {
             if (FormatRow != null)
                 FormatRow(this, args);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
-        protected virtual void OnFreezing(FreezeEventArgs args) {
+        protected virtual void OnFreezing(FreezeEventArgs args)
+        {
             if (Freezing != null)
                 Freezing(this, args);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
         protected virtual void OnGroupExpandingCollapsing(GroupExpandingCollapsingEventArgs args)
@@ -596,7 +617,7 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
         protected virtual void OnGroupStateChanged(GroupStateChangedEventArgs args)
@@ -606,7 +627,7 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
         protected virtual void OnHeaderCheckBoxChanging(HeaderCheckBoxChangingEventArgs args)
@@ -616,7 +637,7 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
         protected virtual void OnHeaderToolTip(ToolTipShowingEventArgs args)
@@ -626,118 +647,130 @@ namespace BrightIdeasSoftware
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnHotItemChanged(HotItemChangedEventArgs e) {
+        protected virtual void OnHotItemChanged(HotItemChangedEventArgs e)
+        {
             if (HotItemChanged != null)
                 HotItemChanged(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnHyperlinkClicked(HyperlinkClickedEventArgs e) {
+        protected virtual void OnHyperlinkClicked(HyperlinkClickedEventArgs e)
+        {
             if (HyperlinkClicked != null)
                 HyperlinkClicked(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnGroupTaskClicked(GroupTaskClickedEventArgs e) {
+        protected virtual void OnGroupTaskClicked(GroupTaskClickedEventArgs e)
+        {
             if (GroupTaskClicked != null)
                 GroupTaskClicked(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnIsHyperlink(IsHyperlinkEventArgs e) {
+        protected virtual void OnIsHyperlink(IsHyperlinkEventArgs e)
+        {
             if (IsHyperlink != null)
                 IsHyperlink(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnItemsAdding(ItemsAddingEventArgs e) {
+        protected virtual void OnItemsAdding(ItemsAddingEventArgs e)
+        {
             if (ItemsAdding != null)
                 ItemsAdding(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnItemsChanged(ItemsChangedEventArgs e) {
+        protected virtual void OnItemsChanged(ItemsChangedEventArgs e)
+        {
             if (ItemsChanged != null)
                 ItemsChanged(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnItemsChanging(ItemsChangingEventArgs e) {
+        protected virtual void OnItemsChanging(ItemsChangingEventArgs e)
+        {
             if (ItemsChanging != null)
                 ItemsChanging(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnItemsRemoving(ItemsRemovingEventArgs e) {
+        protected virtual void OnItemsRemoving(ItemsRemovingEventArgs e)
+        {
             if (ItemsRemoving != null)
                 ItemsRemoving(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
-        protected virtual void OnModelCanDrop(ModelDropEventArgs args) {
+        protected virtual void OnModelCanDrop(ModelDropEventArgs args)
+        {
             if (ModelCanDrop != null)
                 ModelCanDrop(this, args);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="args"></param>
-        protected virtual void OnModelDropped(ModelDropEventArgs args) {
+        protected virtual void OnModelDropped(ModelDropEventArgs args)
+        {
             if (ModelDropped != null)
                 ModelDropped(this, args);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnSelectionChanged(EventArgs e) {
+        protected virtual void OnSelectionChanged(EventArgs e)
+        {
             if (SelectionChanged != null)
                 SelectionChanged(this, e);
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnScroll(ScrollEventArgs e) {
+        protected virtual void OnScroll(ScrollEventArgs e)
+        {
             if (Scroll != null)
                 Scroll(this, e);
         }
 
-
         /// <summary>
         /// Tell the world when a cell is about to be edited.
         /// </summary>
-        protected virtual void OnCellEditStarting(CellEditEventArgs e) {
+        protected virtual void OnCellEditStarting(CellEditEventArgs e)
+        {
             if (CellEditStarting != null)
                 CellEditStarting(this, e);
         }
@@ -745,7 +778,8 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Tell the world when a cell is about to finish being edited.
         /// </summary>
-        protected virtual void OnCellEditorValidating(CellEditEventArgs e) {
+        protected virtual void OnCellEditorValidating(CellEditEventArgs e)
+        {
             // Hack. ListView is an imperfect control container. It does not manage validation
             // perfectly. If the ListView is part of a TabControl, and the cell editor loses
             // focus by the user clicking on another tab, the TabControl processes the click
@@ -755,7 +789,7 @@ namespace BrightIdeasSoftware
             // controls, DateTimePicker and ComboBoxes do not work properly. Specifically,
             // keyboard input still works fine, but the controls do not respond to mouse
             // input. SO, if the validation fails, we have to specifically give focus back to
-            // the cell editor. (this is the Select() call in the code below). 
+            // the cell editor. (this is the Select() call in the code below).
             // But (there is always a 'but'), doing that changes the focus so the cell editor
             // triggers another Validating event -- which fails again. From the user's point
             // of view, they click away from the cell editor, and the validating code
@@ -766,21 +800,26 @@ namespace BrightIdeasSoftware
             // Also, this timed response stops us from sending a series of validation events
             // if the user clicks and holds on the OLV scroll bar.
             //System.Diagnostics.Debug.WriteLine(Environment.TickCount - lastValidatingEvent);
-            if ((Environment.TickCount - lastValidatingEvent) < 100) {
+            if ((Environment.TickCount - lastValidatingEvent) < 100)
+            {
                 e.Cancel = true;
-            } else {
+            }
+            else
+            {
                 lastValidatingEvent = Environment.TickCount;
                 if (CellEditValidating != null)
                     CellEditValidating(this, e);
             }
             lastValidatingEvent = Environment.TickCount;
         }
+
         private int lastValidatingEvent = 0;
 
         /// <summary>
         /// Tell the world when a cell is about to finish being edited.
         /// </summary>
-        protected virtual void OnCellEditFinishing(CellEditEventArgs e) {
+        protected virtual void OnCellEditFinishing(CellEditEventArgs e)
+        {
             if (CellEditFinishing != null)
                 CellEditFinishing(this, e);
         }
@@ -788,17 +827,17 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Tell the world when a cell has finished being edited.
         /// </summary>
-        protected virtual void OnCellEditFinished(CellEditEventArgs e) {
+        protected virtual void OnCellEditFinished(CellEditEventArgs e)
+        {
             if (CellEditFinished != null)
                 CellEditFinished(this, e);
         }
 
-        #endregion
+        #endregion OnEvents
     }
-    
+
     public partial class TreeListView
     {
-
         #region Events
 
         /// <summary>
@@ -807,37 +846,38 @@ namespace BrightIdeasSoftware
         [Category("ObjectListView"),
         Description("This event is triggered when a branch is about to expand.")]
         public event EventHandler<TreeBranchExpandingEventArgs> Expanding;
- 
+
         /// <summary>
         /// This event is triggered when user input requests the collapse of a list item.
         /// </summary>
         [Category("ObjectListView"),
         Description("This event is triggered when a branch is about to collapsed.")]
         public event EventHandler<TreeBranchCollapsingEventArgs> Collapsing;
- 
+
         /// <summary>
         /// This event is triggered after the expansion of a list item due to user input.
         /// </summary>
         [Category("ObjectListView"),
         Description("This event is triggered when a branch has been expanded.")]
         public event EventHandler<TreeBranchExpandedEventArgs> Expanded;
- 
+
         /// <summary>
         /// This event is triggered after the collapse of a list item due to user input.
         /// </summary>
         [Category("ObjectListView"),
         Description("This event is triggered when a branch has been collapsed.")]
         public event EventHandler<TreeBranchCollapsedEventArgs> Collapsed;
- 
-        #endregion
- 
+
+        #endregion Events
+
         #region OnEvents
 
         /// <summary>
         /// Trigger the expanding event
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnExpanding(TreeBranchExpandingEventArgs e) {
+        protected virtual void OnExpanding(TreeBranchExpandingEventArgs e)
+        {
             if (Expanding != null)
                 Expanding(this, e);
         }
@@ -846,7 +886,8 @@ namespace BrightIdeasSoftware
         /// Trigger the collapsing event
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnCollapsing(TreeBranchCollapsingEventArgs e) {
+        protected virtual void OnCollapsing(TreeBranchCollapsingEventArgs e)
+        {
             if (Collapsing != null)
                 Collapsing(this, e);
         }
@@ -855,24 +896,27 @@ namespace BrightIdeasSoftware
         /// Trigger the expanded event
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnExpanded(TreeBranchExpandedEventArgs e) {
-             if (Expanded != null)
-                 Expanded(this, e);
+        protected virtual void OnExpanded(TreeBranchExpandedEventArgs e)
+        {
+            if (Expanded != null)
+                Expanded(this, e);
         }
 
         /// <summary>
         /// Trigger the collapsed event
         /// </summary>
         /// <param name="e"></param>
-        protected virtual void OnCollapsed(TreeBranchCollapsedEventArgs e) {
+        protected virtual void OnCollapsed(TreeBranchCollapsedEventArgs e)
+        {
             if (Collapsed != null)
                 Collapsed(this, e);
         }
- 
-         #endregion
+
+        #endregion OnEvents
     }
 
     //-----------------------------------------------------------------------------------
+
     #region Event Parameter Blocks
 
     /// <summary>
@@ -888,7 +932,8 @@ namespace BrightIdeasSoftware
         /// <param name="cellBounds"></param>
         /// <param name="item"></param>
         /// <param name="subItemIndex"></param>
-        public CellEditEventArgs(OLVColumn column, Control control, Rectangle cellBounds, OLVListItem item, int subItemIndex) {
+        public CellEditEventArgs(OLVColumn column, Control control, Rectangle cellBounds, OLVListItem item, int subItemIndex)
+        {
             Control = control;
             this.column = column;
             this.cellBounds = cellBounds;
@@ -922,59 +967,73 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// The column of the cell that is going to be or has been edited.
         /// </summary>
-        public OLVColumn Column {
+        public OLVColumn Column
+        {
             get { return column; }
         }
+
         private OLVColumn column;
 
         /// <summary>
         /// The model object of the row of the cell that is going to be or has been edited.
         /// </summary>
-        public Object RowObject {
+        public Object RowObject
+        {
             get { return rowObject; }
         }
+
         private Object rowObject;
 
         /// <summary>
         /// The listview item of the cell that is going to be or has been edited.
         /// </summary>
-        public OLVListItem ListViewItem {
+        public OLVListItem ListViewItem
+        {
             get { return listViewItem; }
         }
+
         private OLVListItem listViewItem;
 
         /// <summary>
         /// The data value of the cell as it stands in the control.
         /// </summary>
         /// <remarks>Only validate during Validating and Finishing events.</remarks>
-        public Object NewValue {
+        public Object NewValue
+        {
             get { return newValue; }
             set { newValue = value; }
         }
+
         private Object newValue;
 
         /// <summary>
         /// The index of the cell that is going to be or has been edited.
         /// </summary>
-        public int SubItemIndex {
+        public int SubItemIndex
+        {
             get { return subItemIndex; }
         }
+
         private int subItemIndex;
 
         /// <summary>
         /// The data value of the cell before the edit operation began.
         /// </summary>
-        public Object Value {
+        public Object Value
+        {
             get { return value; }
         }
+
         private Object value;
 
         /// <summary>
         /// The bounds of the cell that is going to be or has been edited.
         /// </summary>
-        public Rectangle CellBounds {
+        public Rectangle CellBounds
+        {
             get { return cellBounds; }
         }
+
         private Rectangle cellBounds;
 
         /// <summary>
@@ -983,10 +1042,12 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <remarks>If the control is expensive to create, you might want to cache it and reuse for
         /// for various cells. If so, you don't want ObjectListView to dispose of the control automatically</remarks>
-        public bool AutoDispose {
+        public bool AutoDispose
+        {
             get { return autoDispose; }
             set { autoDispose = value; }
         }
+
         private bool autoDispose = true;
     }
 
@@ -1013,7 +1074,8 @@ namespace BrightIdeasSoftware
         /// <param name="order"></param>
         /// <param name="column2"></param>
         /// <param name="order2"></param>
-        public BeforeSortingEventArgs(OLVColumn column, SortOrder order, OLVColumn column2, SortOrder order2) {
+        public BeforeSortingEventArgs(OLVColumn column, SortOrder order, OLVColumn column2, SortOrder order2)
+        {
             ColumnToGroupBy = column;
             GroupByOrder = order;
             ColumnToSort = column;
@@ -1031,7 +1093,8 @@ namespace BrightIdeasSoftware
         /// <param name="order"></param>
         /// <param name="column2"></param>
         /// <param name="order2"></param>
-        public BeforeSortingEventArgs(OLVColumn groupColumn, SortOrder groupOrder, OLVColumn column, SortOrder order, OLVColumn column2, SortOrder order2) {
+        public BeforeSortingEventArgs(OLVColumn groupColumn, SortOrder groupOrder, OLVColumn column, SortOrder order, OLVColumn column2, SortOrder order2)
+        {
             ColumnToGroupBy = groupColumn;
             GroupByOrder = groupOrder;
             ColumnToSort = column;
@@ -1090,7 +1153,8 @@ namespace BrightIdeasSoftware
         /// <param name="order"></param>
         /// <param name="column2"></param>
         /// <param name="order2"></param>
-        public AfterSortingEventArgs(OLVColumn groupColumn, SortOrder groupOrder, OLVColumn column, SortOrder order, OLVColumn column2, SortOrder order2) {
+        public AfterSortingEventArgs(OLVColumn groupColumn, SortOrder groupOrder, OLVColumn column, SortOrder order, OLVColumn column2, SortOrder order2)
+        {
             columnToGroupBy = groupColumn;
             groupByOrder = groupOrder;
             columnToSort = column;
@@ -1103,7 +1167,8 @@ namespace BrightIdeasSoftware
         /// Create a AfterSortingEventArgs
         /// </summary>
         /// <param name="args"></param>
-        public AfterSortingEventArgs(BeforeSortingEventArgs args) {
+        public AfterSortingEventArgs(BeforeSortingEventArgs args)
+        {
             columnToGroupBy = args.ColumnToGroupBy;
             groupByOrder = args.GroupByOrder;
             columnToSort = args.ColumnToSort;
@@ -1115,52 +1180,64 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// What column was used for grouping?
         /// </summary>
-        public OLVColumn ColumnToGroupBy {
+        public OLVColumn ColumnToGroupBy
+        {
             get { return columnToGroupBy; }
         }
+
         private OLVColumn columnToGroupBy;
 
         /// <summary>
         /// What ordering was used for grouping?
         /// </summary>
-        public SortOrder GroupByOrder {
+        public SortOrder GroupByOrder
+        {
             get { return groupByOrder; }
         }
+
         private SortOrder groupByOrder;
 
         /// <summary>
         /// What column was used for sorting?
         /// </summary>
-        public OLVColumn ColumnToSort {
+        public OLVColumn ColumnToSort
+        {
             get { return columnToSort; }
         }
+
         private OLVColumn columnToSort;
 
         /// <summary>
         /// What ordering was used for sorting?
         /// </summary>
-        public SortOrder SortOrder {
+        public SortOrder SortOrder
+        {
             get { return sortOrder; }
         }
+
         private SortOrder sortOrder;
 
         /// <summary>
         /// What column was used for secondary sorting?
         /// </summary>
-        public OLVColumn SecondaryColumnToSort {
+        public OLVColumn SecondaryColumnToSort
+        {
             get { return secondaryColumnToSort; }
         }
+
         private OLVColumn secondaryColumnToSort;
 
         /// <summary>
         /// What order was used for secondary sorting?
         /// </summary>
-        public SortOrder SecondarySortOrder {
+        public SortOrder SecondarySortOrder
+        {
             get { return secondarySortOrder; }
         }
+
         private SortOrder secondarySortOrder;
     }
-    
+
     /// <summary>
     /// This event is triggered when the contents of a list have changed
     /// and we want the world to have a chance to filter the list.
@@ -1171,7 +1248,8 @@ namespace BrightIdeasSoftware
         /// Create a FilterEventArgs
         /// </summary>
         /// <param name="objects"></param>
-        public FilterEventArgs(IEnumerable objects) {
+        public FilterEventArgs(IEnumerable objects)
+        {
             Objects = objects;
         }
 
@@ -1195,7 +1273,8 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Create a ItemsChangedEventArgs
         /// </summary>
-        public ItemsChangedEventArgs() {
+        public ItemsChangedEventArgs()
+        {
         }
 
         /// <summary>
@@ -1203,7 +1282,8 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="oldObjectCount"></param>
         /// <param name="newObjectCount"></param>
-        public ItemsChangedEventArgs(int oldObjectCount, int newObjectCount) {
+        public ItemsChangedEventArgs(int oldObjectCount, int newObjectCount)
+        {
             this.oldObjectCount = oldObjectCount;
             this.newObjectCount = newObjectCount;
         }
@@ -1211,17 +1291,21 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets how many items were in the list before it changed
         /// </summary>
-        public int OldObjectCount {
+        public int OldObjectCount
+        {
             get { return oldObjectCount; }
         }
+
         private int oldObjectCount;
 
         /// <summary>
         /// Gets how many objects are in the list after the change.
         /// </summary>
-        public int NewObjectCount {
+        public int NewObjectCount
+        {
             get { return newObjectCount; }
         }
+
         private int newObjectCount;
     }
 
@@ -1238,7 +1322,7 @@ namespace BrightIdeasSoftware
         {
             ObjectsToAdd = objectsToAdd;
         }
-        
+
         /// <summary>
         /// Create an ItemsAddingEventArgs
         /// </summary>
@@ -1274,7 +1358,8 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="oldObjects"></param>
         /// <param name="newObjects"></param>
-        public ItemsChangingEventArgs(IEnumerable oldObjects, IEnumerable newObjects) {
+        public ItemsChangingEventArgs(IEnumerable oldObjects, IEnumerable newObjects)
+        {
             this.oldObjects = oldObjects;
             NewObjects = newObjects;
         }
@@ -1283,9 +1368,11 @@ namespace BrightIdeasSoftware
         /// Gets the objects that were in the list before it change.
         /// For virtual lists, this will always be null.
         /// </summary>
-        public IEnumerable OldObjects {
+        public IEnumerable OldObjects
+        {
             get { return oldObjects; }
         }
+
         private IEnumerable oldObjects;
 
         /// <summary>
@@ -1303,7 +1390,8 @@ namespace BrightIdeasSoftware
         /// Create an ItemsRemovingEventArgs
         /// </summary>
         /// <param name="objectsToRemove"></param>
-        public ItemsRemovingEventArgs(ICollection objectsToRemove) {
+        public ItemsRemovingEventArgs(ICollection objectsToRemove)
+        {
             ObjectsToRemove = objectsToRemove;
         }
 
@@ -1323,7 +1411,8 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="stringToFind"></param>
         /// <param name="indexSelected"></param>
-        public AfterSearchingEventArgs(string stringToFind, int indexSelected) {
+        public AfterSearchingEventArgs(string stringToFind, int indexSelected)
+        {
             this.stringToFind = stringToFind;
             this.indexSelected = indexSelected;
         }
@@ -1331,9 +1420,11 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets the string that was actually searched for
         /// </summary>
-        public string StringToFind {
+        public string StringToFind
+        {
             get { return stringToFind; }
         }
+
         private string stringToFind;
 
         /// <summary>
@@ -1345,9 +1436,11 @@ namespace BrightIdeasSoftware
         /// Gets the index of the row that was selected by the search.
         /// -1 means that no row was matched
         /// </summary>
-        public int IndexSelected {
+        public int IndexSelected
+        {
             get { return indexSelected; }
         }
+
         private int indexSelected;
     }
 
@@ -1361,7 +1454,8 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="stringToFind"></param>
         /// <param name="startSearchFrom"></param>
-        public BeforeSearchingEventArgs(string stringToFind, int startSearchFrom) {
+        public BeforeSearchingEventArgs(string stringToFind, int startSearchFrom)
+        {
             StringToFind = stringToFind;
             StartSearchFrom = startSearchFrom;
         }
@@ -1369,8 +1463,8 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the string that will be found by the search routine
         /// </summary>
-        /// <remarks>Modifying this value does not modify the memory of what the user has typed. 
-        /// When the user next presses a character, the search string will revert to what 
+        /// <remarks>Modifying this value does not modify the memory of what the user has typed.
+        /// When the user next presses a character, the search string will revert to what
         /// the user has actually typed.</remarks>
         public string StringToFind;
 
@@ -1388,97 +1482,117 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets the ObjectListView that is the source of the event
         /// </summary>
-        public ObjectListView ListView {
+        public ObjectListView ListView
+        {
             get { return listView; }
             internal set { listView = value; }
         }
+
         private ObjectListView listView;
 
         /// <summary>
         /// Gets the model object under the cell
         /// </summary>
         /// <remarks>This is null for events triggered by the header.</remarks>
-        public object Model {
+        public object Model
+        {
             get { return model; }
             internal set { model = value; }
         }
+
         private object model;
 
         /// <summary>
         /// Gets the row index of the cell
         /// </summary>
         /// <remarks>This is -1 for events triggered by the header.</remarks>
-        public int RowIndex {
+        public int RowIndex
+        {
             get { return rowIndex; }
             internal set { rowIndex = value; }
         }
+
         private int rowIndex = -1;
 
         /// <summary>
         /// Gets the column index of the cell
         /// </summary>
         /// <remarks>This is -1 when the view is not in details view.</remarks>
-        public int ColumnIndex {
+        public int ColumnIndex
+        {
             get { return columnIndex; }
             internal set { columnIndex = value; }
         }
+
         private int columnIndex = -1;
 
         /// <summary>
-        /// Gets the column of the cell 
+        /// Gets the column of the cell
         /// </summary>
         /// <remarks>This is null when the view is not in details view.</remarks>
-        public OLVColumn Column {
+        public OLVColumn Column
+        {
             get { return column; }
             internal set { column = value; }
         }
+
         private OLVColumn column;
 
         /// <summary>
         /// Gets the location of the mouse at the time of the event
         /// </summary>
-        public Point Location {
+        public Point Location
+        {
             get { return location; }
             internal set { location = value; }
         }
+
         private Point location;
 
         /// <summary>
         /// Gets the state of the modifier keys at the time of the event
         /// </summary>
-        public Keys ModifierKeys {
+        public Keys ModifierKeys
+        {
             get { return modifierKeys; }
             internal set { modifierKeys = value; }
         }
+
         private Keys modifierKeys;
 
         /// <summary>
         /// Gets the item of the cell
         /// </summary>
-        public OLVListItem Item {
+        public OLVListItem Item
+        {
             get { return item; }
             internal set { item = value; }
         }
+
         private OLVListItem item;
 
         /// <summary>
         /// Gets the subitem of the cell
         /// </summary>
-        /// <remarks>This is null when the view is not in details view and 
+        /// <remarks>This is null when the view is not in details view and
         /// for event triggered by the header</remarks>
-        public OLVListSubItem SubItem {
+        public OLVListSubItem SubItem
+        {
             get { return subItem; }
             internal set { subItem = value; }
         }
+
         private OLVListSubItem subItem;
 
         /// <summary>
         /// Gets the HitTest object that determined which cell was hit
         /// </summary>
-        public OlvListViewHitTestInfo HitTest {
+        public OlvListViewHitTestInfo HitTest
+        {
             get { return hitTest; }
-            internal set { hitTest = value;  }
+            internal set { hitTest = value; }
         }
+
         private OlvListViewHitTestInfo hitTest;
 
         /// <summary>
@@ -1496,10 +1610,12 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the number of clicks associated with this event
         /// </summary>
-        public int ClickCount {
+        public int ClickCount
+        {
             get { return clickCount; }
             set { clickCount = value; }
         }
+
         private int clickCount;
     }
 
@@ -1532,18 +1648,21 @@ namespace BrightIdeasSoftware
         /// Make a FreezeEventArgs
         /// </summary>
         /// <param name="freeze"></param>
-        public FreezeEventArgs(int freeze) {
+        public FreezeEventArgs(int freeze)
+        {
             FreezeLevel = freeze;
         }
 
         /// <summary>
-        /// How frozen is the control? 0 means that the control is unfrozen, 
+        /// How frozen is the control? 0 means that the control is unfrozen,
         /// more than 0 indicates froze.
         /// </summary>
-        public int FreezeLevel {
+        public int FreezeLevel
+        {
             get { return freezeLevel; }
             set { freezeLevel = value; }
         }
+
         private int freezeLevel;
     }
 
@@ -1555,10 +1674,12 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets the tooltip control that is triggering the tooltip event
         /// </summary>
-        public ToolTipControl ToolTipControl {
+        public ToolTipControl ToolTipControl
+        {
             get { return toolTipControl; }
             internal set { toolTipControl = value; }
         }
+
         private ToolTipControl toolTipControl;
 
         /// <summary>
@@ -1622,76 +1743,92 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets the ObjectListView that is the source of the event
         /// </summary>
-        public ObjectListView ListView {
+        public ObjectListView ListView
+        {
             get { return listView; }
             internal set { listView = value; }
         }
+
         private ObjectListView listView;
 
         /// <summary>
         /// Gets the model object under the cell
         /// </summary>
-        public object Model {
+        public object Model
+        {
             get { return model; }
             internal set { model = value; }
         }
+
         private object model;
 
         /// <summary>
         /// Gets the row index of the cell
         /// </summary>
-        public int RowIndex {
+        public int RowIndex
+        {
             get { return rowIndex; }
             internal set { rowIndex = value; }
         }
+
         private int rowIndex = -1;
 
         /// <summary>
         /// Gets the column index of the cell
         /// </summary>
         /// <remarks>This is -1 when the view is not in details view.</remarks>
-        public int ColumnIndex {
+        public int ColumnIndex
+        {
             get { return columnIndex; }
             internal set { columnIndex = value; }
         }
+
         private int columnIndex = -1;
 
         /// <summary>
-        /// Gets the column of the cell 
+        /// Gets the column of the cell
         /// </summary>
         /// <remarks>This is null when the view is not in details view.</remarks>
-        public OLVColumn Column {
+        public OLVColumn Column
+        {
             get { return column; }
             internal set { column = value; }
         }
+
         private OLVColumn column;
 
         /// <summary>
         /// Gets the item of the cell
         /// </summary>
-        public OLVListItem Item {
+        public OLVListItem Item
+        {
             get { return item; }
             internal set { item = value; }
         }
+
         private OLVListItem item;
 
         /// <summary>
         /// Gets the subitem of the cell
         /// </summary>
         /// <remarks>This is null when the view is not in details view</remarks>
-        public OLVListSubItem SubItem {
+        public OLVListSubItem SubItem
+        {
             get { return subItem; }
             internal set { subItem = value; }
         }
+
         private OLVListSubItem subItem;
 
         /// <summary>
         /// Gets the ObjectListView that is the source of the event
         /// </summary>
-        public string Url {
+        public string Url
+        {
             get { return url; }
             internal set { url = value; }
         }
+
         private string url;
 
         /// <summary>
@@ -1703,71 +1840,79 @@ namespace BrightIdeasSoftware
             get { return handled; }
             set { handled = value; }
         }
+
         private bool handled;
-        
     }
 
     /// <summary>
-    /// 
+    ///
     /// </summary>
     public class IsHyperlinkEventArgs : EventArgs
     {
         /// <summary>
         /// Gets the ObjectListView that is the source of the event
         /// </summary>
-        public ObjectListView ListView {
+        public ObjectListView ListView
+        {
             get { return listView; }
             internal set { listView = value; }
         }
+
         private ObjectListView listView;
 
         /// <summary>
         /// Gets the model object under the cell
         /// </summary>
-        public object Model {
+        public object Model
+        {
             get { return model; }
             internal set { model = value; }
         }
+
         private object model;
 
         /// <summary>
-        /// Gets the column of the cell 
+        /// Gets the column of the cell
         /// </summary>
         /// <remarks>This is null when the view is not in details view.</remarks>
-        public OLVColumn Column {
+        public OLVColumn Column
+        {
             get { return column; }
             internal set { column = value; }
         }
+
         private OLVColumn column;
 
         /// <summary>
-        /// Gets the text of the cell 
+        /// Gets the text of the cell
         /// </summary>
         public string Text
         {
             get { return text; }
             internal set { text = value; }
         }
+
         private string text;
 
         /// <summary>
         /// Gets or sets whether or not this cell is a hyperlink.
-        /// Defaults to true for enabled rows and false for disabled rows. 
+        /// Defaults to true for enabled rows and false for disabled rows.
         /// </summary>
         public bool IsHyperlink
         {
             get { return isHyperlink; }
             set { isHyperlink = value; }
         }
+
         private bool isHyperlink;
-        
+
         /// <summary>
         /// Gets or sets the url that should be invoked when this cell is clicked.
         /// </summary>
         /// <remarks>Setting this to None or String.Empty means that this cell is not a hyperlink</remarks>
         public string Url;
     }
-    
+
     /// <summary>
     /// </summary>
     public class FormatRowEventArgs : EventArgs
@@ -1777,44 +1922,53 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets the ObjectListView that is the source of the event
         /// </summary>
-        public ObjectListView ListView {
+        public ObjectListView ListView
+        {
             get { return listView; }
             internal set { listView = value; }
         }
+
         private ObjectListView listView;
 
         /// <summary>
         /// Gets the item of the cell
         /// </summary>
-        public OLVListItem Item {
+        public OLVListItem Item
+        {
             get { return item; }
             internal set { item = value; }
         }
+
         private OLVListItem item;
 
         /// <summary>
         /// Gets the model object under the cell
         /// </summary>
-        public object Model {
+        public object Model
+        {
             get { return Item.RowObject; }
         }
 
         /// <summary>
         /// Gets the row index of the cell
         /// </summary>
-        public int RowIndex {
+        public int RowIndex
+        {
             get { return rowIndex; }
             internal set { rowIndex = value; }
         }
+
         private int rowIndex = -1;
 
         /// <summary>
         /// Gets the display index of the row
         /// </summary>
-        public int DisplayIndex {
+        public int DisplayIndex
+        {
             get { return displayIndex; }
             internal set { displayIndex = value; }
-        }   
+        }
+
         private int displayIndex = -1;
 
         /// <summary>
@@ -1825,6 +1979,7 @@ namespace BrightIdeasSoftware
             get { return useCellFormatEvents; }
             set { useCellFormatEvents = value; }
         }
+
         private bool useCellFormatEvents;
     }
 
@@ -1837,37 +1992,44 @@ namespace BrightIdeasSoftware
         /// Gets the column index of the cell
         /// </summary>
         /// <remarks>This is -1 when the view is not in details view.</remarks>
-        public int ColumnIndex {
+        public int ColumnIndex
+        {
             get { return columnIndex; }
             internal set { columnIndex = value; }
         }
+
         private int columnIndex = -1;
 
         /// <summary>
-        /// Gets the column of the cell 
+        /// Gets the column of the cell
         /// </summary>
         /// <remarks>This is null when the view is not in details view.</remarks>
-        public OLVColumn Column {
+        public OLVColumn Column
+        {
             get { return column; }
             internal set { column = value; }
         }
+
         private OLVColumn column;
 
         /// <summary>
         /// Gets the subitem of the cell
         /// </summary>
         /// <remarks>This is null when the view is not in details view</remarks>
-        public OLVListSubItem SubItem {
+        public OLVListSubItem SubItem
+        {
             get { return subItem; }
             internal set { subItem = value; }
         }
+
         private OLVListSubItem subItem;
 
         /// <summary>
         /// Gets the model value that is being displayed by the cell.
         /// </summary>
         /// <remarks>This is null when the view is not in details view</remarks>
-        public object CellValue {
+        public object CellValue
+        {
             get { return SubItem == null ? null : SubItem.ModelValue; }
         }
     }
@@ -1885,31 +2047,35 @@ namespace BrightIdeasSoftware
             get { return url; }
             set { url = value; }
         }
+
         private string url;
-        
     }
 
     /// <summary>
     /// The event args when the check box in a column header is changing
     /// </summary>
-    public class HeaderCheckBoxChangingEventArgs : CancelEventArgs {
-
+    public class HeaderCheckBoxChangingEventArgs : CancelEventArgs
+    {
         /// <summary>
         /// Get the column whose checkbox is changing
         /// </summary>
-        public OLVColumn Column {
+        public OLVColumn Column
+        {
             get { return column; }
             internal set { column = value; }
         }
+
         private OLVColumn column;
 
         /// <summary>
         /// Get or set the new state that should be used by the column
         /// </summary>
-        public CheckState NewCheckState {
+        public CheckState NewCheckState
+        {
             get { return newCheckState; }
             set { newCheckState = value; }
         }
+
         private CheckState newCheckState;
     }
 
@@ -1927,15 +2093,18 @@ namespace BrightIdeasSoftware
             get { return handled; }
             set { handled = value; }
         }
+
         private bool handled;
-            
+
         /// <summary>
         /// Gets the part of the cell that the mouse is over
         /// </summary>
-        public HitTestLocation HotCellHitLocation {
+        public HitTestLocation HotCellHitLocation
+        {
             get { return newHotCellHitLocation; }
             internal set { newHotCellHitLocation = value; }
         }
+
         private HitTestLocation newHotCellHitLocation;
 
         /// <summary>
@@ -1946,25 +2115,30 @@ namespace BrightIdeasSoftware
             get { return hotCellHitLocationEx; }
             internal set { hotCellHitLocationEx = value; }
         }
+
         private HitTestLocationEx hotCellHitLocationEx;
 
         /// <summary>
         /// Gets the index of the column that the mouse is over
         /// </summary>
         /// <remarks>In non-details view, this will always be 0.</remarks>
-        public int HotColumnIndex {
+        public int HotColumnIndex
+        {
             get { return newHotColumnIndex; }
             internal set { newHotColumnIndex = value; }
         }
+
         private int newHotColumnIndex;
 
         /// <summary>
         /// Gets the index of the row that the mouse is over
         /// </summary>
-        public int HotRowIndex {
+        public int HotRowIndex
+        {
             get { return newHotRowIndex; }
             internal set { newHotRowIndex = value; }
         }
+
         private int newHotRowIndex;
 
         /// <summary>
@@ -1975,15 +2149,18 @@ namespace BrightIdeasSoftware
             get { return hotGroup; }
             internal set { hotGroup = value; }
         }
+
         private OLVGroup hotGroup;
 
         /// <summary>
         /// Gets the part of the cell that the mouse used to be over
         /// </summary>
-        public HitTestLocation OldHotCellHitLocation {
+        public HitTestLocation OldHotCellHitLocation
+        {
             get { return oldHotCellHitLocation; }
             internal set { oldHotCellHitLocation = value; }
         }
+
         private HitTestLocation oldHotCellHitLocation;
 
         /// <summary>
@@ -1994,24 +2171,29 @@ namespace BrightIdeasSoftware
             get { return oldHotCellHitLocationEx; }
             internal set { oldHotCellHitLocationEx = value; }
         }
+
         private HitTestLocationEx oldHotCellHitLocationEx;
 
         /// <summary>
         /// Gets the index of the column that the mouse used to be over
         /// </summary>
-        public int OldHotColumnIndex {
+        public int OldHotColumnIndex
+        {
             get { return oldHotColumnIndex; }
             internal set { oldHotColumnIndex = value; }
         }
+
         private int oldHotColumnIndex;
 
         /// <summary>
         /// Gets the index of the row that the mouse used to be over
         /// </summary>
-        public int OldHotRowIndex {
+        public int OldHotRowIndex
+        {
             get { return oldHotRowIndex; }
             internal set { oldHotRowIndex = value; }
         }
+
         private int oldHotRowIndex;
 
         /// <summary>
@@ -2022,6 +2204,7 @@ namespace BrightIdeasSoftware
             get { return oldHotGroup; }
             internal set { oldHotGroup = value; }
         }
+
         private OLVGroup oldHotGroup;
 
         /// <summary>
@@ -2031,11 +2214,12 @@ namespace BrightIdeasSoftware
         /// A string that represents the current object.
         /// </returns>
         /// <filterpriority>2</filterpriority>
-        public override string ToString() {
+        public override string ToString()
+        {
             return string.Format("NewHotCellHitLocation: {0}, HotCellHitLocationEx: {1}, NewHotColumnIndex: {2}, NewHotRowIndex: {3}, HotGroup: {4}", newHotCellHitLocation, hotCellHitLocationEx, newHotColumnIndex, newHotRowIndex, hotGroup);
         }
     }
-    
+
     /// <summary>
     /// Let the world know that a checkbox on a subitem is changing
     /// </summary>
@@ -2049,7 +2233,8 @@ namespace BrightIdeasSoftware
         /// <param name="subItemIndex"></param>
         /// <param name="currentValue"></param>
         /// <param name="newValue"></param>
-        public SubItemCheckingEventArgs(OLVColumn column, OLVListItem item, int subItemIndex, CheckState currentValue, CheckState newValue) {
+        public SubItemCheckingEventArgs(OLVColumn column, OLVListItem item, int subItemIndex, CheckState currentValue, CheckState newValue)
+        {
             this.column = column;
             listViewItem = item;
             this.subItemIndex = subItemIndex;
@@ -2060,49 +2245,60 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// The column of the cell that is having its checkbox changed.
         /// </summary>
-        public OLVColumn Column {
+        public OLVColumn Column
+        {
             get { return column; }
         }
+
         private OLVColumn column;
 
         /// <summary>
         /// The model object of the row of the cell that is having its checkbox changed.
         /// </summary>
-        public Object RowObject {
+        public Object RowObject
+        {
             get { return listViewItem.RowObject; }
         }
 
         /// <summary>
         /// The listview item of the cell that is having its checkbox changed.
         /// </summary>
-        public OLVListItem ListViewItem {
+        public OLVListItem ListViewItem
+        {
             get { return listViewItem; }
         }
+
         private OLVListItem listViewItem;
 
         /// <summary>
         /// The current check state of the cell.
         /// </summary>
-        public CheckState CurrentValue {
+        public CheckState CurrentValue
+        {
             get { return currentValue; }
         }
+
         private CheckState currentValue;
 
         /// <summary>
         /// The proposed new check state of the cell.
         /// </summary>
-        public CheckState NewValue {
+        public CheckState NewValue
+        {
             get { return newValue; }
             set { newValue = value; }
         }
+
         private CheckState newValue;
 
         /// <summary>
         /// The index of the cell that is going to be or has been edited.
         /// </summary>
-        public int SubItemIndex {
+        public int SubItemIndex
+        {
             get { return subItemIndex; }
         }
+
         private int subItemIndex;
     }
 
@@ -2115,25 +2311,30 @@ namespace BrightIdeasSoftware
         /// Create a CreateGroupsEventArgs
         /// </summary>
         /// <param name="parms"></param>
-        public CreateGroupsEventArgs(GroupingParameters parms) {
+        public CreateGroupsEventArgs(GroupingParameters parms)
+        {
             parameters = parms;
         }
 
         /// <summary>
         /// Gets the settings that control the creation of groups
         /// </summary>
-        public GroupingParameters Parameters {
+        public GroupingParameters Parameters
+        {
             get { return parameters; }
         }
+
         private GroupingParameters parameters;
 
         /// <summary>
         /// Gets or sets the groups that should be used
         /// </summary>
-        public IList<OLVGroup> Groups {
+        public IList<OLVGroup> Groups
+        {
             get { return groups; }
             set { groups = value; }
         }
+
         private IList<OLVGroup> groups;
 
         /// <summary>
@@ -2144,8 +2345,8 @@ namespace BrightIdeasSoftware
             get { return canceled; }
             set { canceled = value; }
         }
+
         private bool canceled;
-        
     }
 
     /// <summary>
@@ -2169,6 +2370,7 @@ namespace BrightIdeasSoftware
         {
             get { return group; }
         }
+
         private readonly OLVGroup group;
     }
 
@@ -2181,7 +2383,8 @@ namespace BrightIdeasSoftware
         /// Create a GroupExpandingCollapsingEventArgs
         /// </summary>
         /// <param name="group"> </param>
-        public GroupExpandingCollapsingEventArgs(OLVGroup group) {
+        public GroupExpandingCollapsingEventArgs(OLVGroup group)
+        {
             olvGroup = @group ?? throw new ArgumentNullException("group");
         }
 
@@ -2192,13 +2395,15 @@ namespace BrightIdeasSoftware
         {
             get { return olvGroup; }
         }
+
         private readonly OLVGroup olvGroup;
 
         /// <summary>
         /// Gets whether this event is going to expand the group.
         /// If this is false, the group must be collapsing.
         /// </summary>
-        public bool IsExpanding {
+        public bool IsExpanding
+        {
             get { return Group.Collapsed; }
         }
     }
@@ -2206,14 +2411,16 @@ namespace BrightIdeasSoftware
     /// <summary>
     /// This event argument block is used when the state of group has changed (collapsed, selected)
     /// </summary>
-    public class GroupStateChangedEventArgs : EventArgs {
+    public class GroupStateChangedEventArgs : EventArgs
+    {
         /// <summary>
         /// Create a GroupStateChangedEventArgs
         /// </summary>
         /// <param name="group"></param>
         /// <param name="oldState"> </param>
         /// <param name="newState"> </param>
-        public GroupStateChangedEventArgs(OLVGroup group, GroupState oldState, GroupState newState) {
+        public GroupStateChangedEventArgs(OLVGroup group, GroupState oldState, GroupState newState)
+        {
             this.group = group;
             this.oldState = oldState;
             this.newState = newState;
@@ -2222,8 +2429,10 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets whether the group was collapsed by this event
         /// </summary>
-        public bool Collapsed {
-            get {
+        public bool Collapsed
+        {
+            get
+            {
                 return ((oldState & GroupState.LVGS_COLLAPSED) != GroupState.LVGS_COLLAPSED) &&
                        ((newState & GroupState.LVGS_COLLAPSED) == GroupState.LVGS_COLLAPSED);
             }
@@ -2232,8 +2441,10 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets whether the group was focused by this event
         /// </summary>
-        public bool Focused {
-            get {
+        public bool Focused
+        {
+            get
+            {
                 return ((oldState & GroupState.LVGS_FOCUSED) != GroupState.LVGS_FOCUSED) &&
                        ((newState & GroupState.LVGS_FOCUSED) == GroupState.LVGS_FOCUSED);
             }
@@ -2242,8 +2453,10 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets whether the group was selected by this event
         /// </summary>
-        public bool Selected {
-            get {
+        public bool Selected
+        {
+            get
+            {
                 return ((oldState & GroupState.LVGS_SELECTED) != GroupState.LVGS_SELECTED) &&
                        ((newState & GroupState.LVGS_SELECTED) == GroupState.LVGS_SELECTED);
             }
@@ -2252,8 +2465,10 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets whether the group was uncollapsed by this event
         /// </summary>
-        public bool Uncollapsed {
-            get {
+        public bool Uncollapsed
+        {
+            get
+            {
                 return ((oldState & GroupState.LVGS_COLLAPSED) == GroupState.LVGS_COLLAPSED) &&
                        ((newState & GroupState.LVGS_COLLAPSED) != GroupState.LVGS_COLLAPSED);
             }
@@ -2286,7 +2501,8 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets which group had its state changed
         /// </summary>
-        public OLVGroup Group {
+        public OLVGroup Group
+        {
             get { return group; }
         }
 
@@ -2295,17 +2511,18 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets the previous state of the group
         /// </summary>
-        public GroupState OldState {
+        public GroupState OldState
+        {
             get { return oldState; }
         }
 
         private readonly GroupState oldState;
 
-
         /// <summary>
         /// Gets the new state of the group
         /// </summary>
-        public GroupState NewState {
+        public GroupState NewState
+        {
             get { return newState; }
         }
 
@@ -2336,6 +2553,7 @@ namespace BrightIdeasSoftware
             get { return model; }
             private set { model = value; }
         }
+
         private object model;
 
         /// <summary>
@@ -2346,8 +2564,8 @@ namespace BrightIdeasSoftware
             get { return item; }
             private set { item = value; }
         }
-        private OLVListItem item;
 
+        private OLVListItem item;
     }
 
     /// <summary>
@@ -2374,6 +2592,7 @@ namespace BrightIdeasSoftware
             get { return model; }
             private set { model = value; }
         }
+
         private object model;
 
         /// <summary>
@@ -2384,8 +2603,8 @@ namespace BrightIdeasSoftware
             get { return item; }
             private set { item = value; }
         }
-        private OLVListItem item;
 
+        private OLVListItem item;
     }
 
     /// <summary>
@@ -2412,6 +2631,7 @@ namespace BrightIdeasSoftware
             get { return model; }
             private set { model = value; }
         }
+
         private object model;
 
         /// <summary>
@@ -2422,9 +2642,9 @@ namespace BrightIdeasSoftware
             get { return item; }
             private set { item = value; }
         }
+
         private OLVListItem item;
     }
-
 
     /// <summary>
     /// This event argument block is used when a branch of a tree has just been collapsed
@@ -2450,6 +2670,7 @@ namespace BrightIdeasSoftware
             get { return model; }
             private set { model = value; }
         }
+
         private object model;
 
         /// <summary>
@@ -2460,11 +2681,9 @@ namespace BrightIdeasSoftware
             get { return item; }
             private set { item = value; }
         }
-        private OLVListItem item;
 
+        private OLVListItem item;
     }
 
-    #endregion
-
-
+    #endregion Event Parameter Blocks
 }

@@ -6,8 +6,10 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+
 using Klocman.Extensions;
 using Klocman.Tools;
+
 using UninstallTools.Factory.InfoAdders;
 using UninstallTools.Properties;
 
@@ -16,6 +18,7 @@ namespace UninstallTools.Factory
     public class OculusFactory : IIndependantUninstallerFactory
     {
         private static string HelperPath { get; } = Path.Combine(UninstallToolsGlobalConfig.AssemblyLocation, @"OculusHelper.exe");
+
         private static bool IsHelperAvailable() => File.Exists(HelperPath);
 
         public IList<ApplicationUninstallerEntry> GetUninstallerEntries(ListGenerationProgress.ListGenerationCallback progressCallback)
@@ -66,6 +69,7 @@ namespace UninstallTools.Factory
         }
 
         public bool IsEnabled() => UninstallToolsGlobalConfig.ScanOculus;
+
         public string DisplayName => Localisation.Progress_AppStores_Oculus;
     }
 }

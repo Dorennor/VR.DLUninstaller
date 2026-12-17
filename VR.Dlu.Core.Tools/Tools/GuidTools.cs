@@ -27,10 +27,10 @@ namespace Klocman.Tools
 
             try
             {
-                var braceIndex = source.IndexOfAny(new[] {'{', '('});
+                var braceIndex = source.IndexOfAny(new[] { '{', '(' });
                 if (braceIndex >= 0)
                 {
-                    var endingBraceIndex = source.IndexOfAny(new[] {'}', ')'});
+                    var endingBraceIndex = source.IndexOfAny(new[] { '}', ')' });
                     if (endingBraceIndex < 0)
                         throw new ArgumentException("Invalid brace format");
 
@@ -69,10 +69,10 @@ namespace Klocman.Tools
             if (string.IsNullOrEmpty(source))
                 return false;
 
-            var braceIndex = source.IndexOfAny(new[] {'{', '('});
+            var braceIndex = source.IndexOfAny(new[] { '{', '(' });
             if (braceIndex >= 0)
             {
-                var endingBraceIndex = source.IndexOfAny(new[] {'}', ')'});
+                var endingBraceIndex = source.IndexOfAny(new[] { '}', ')' });
                 source = endingBraceIndex > braceIndex
                     ? source.Substring(braceIndex, endingBraceIndex - braceIndex + 1)
                     : source.Substring(braceIndex + 1);

@@ -6,7 +6,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+
 using Klocman.Tools;
+
 using UninstallTools.Junk.Containers;
 
 namespace UninstallTools.Junk.Confidence

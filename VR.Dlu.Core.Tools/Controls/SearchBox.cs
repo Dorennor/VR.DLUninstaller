@@ -97,6 +97,7 @@ namespace Klocman.Controls
         public string SearchString { get; private set; } = string.Empty;
 
         public event EventHandler FocusSearchTarget;
+
         public event EventHandler<SearchEventArgs> SearchTextChanged;
 
         public void ClearSearchBox()

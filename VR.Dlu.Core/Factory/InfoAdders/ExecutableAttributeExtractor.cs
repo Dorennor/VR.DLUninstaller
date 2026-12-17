@@ -6,6 +6,7 @@
 using System;
 using System.Diagnostics;
 using System.Linq;
+
 using Klocman.Tools;
 
 namespace UninstallTools.Factory.InfoAdders
@@ -23,6 +24,7 @@ namespace UninstallTools.Factory.InfoAdders
         public string[] RequiredValueNames { get; } = {
             nameof(ApplicationUninstallerEntry.SortedExecutables)
         };
+
         public bool RequiresAllValues { get; } = true;
         public bool AlwaysRun { get; } = false;
 
@@ -32,8 +34,8 @@ namespace UninstallTools.Factory.InfoAdders
             nameof(ApplicationUninstallerEntry.Publisher)
             //nameof(ApplicationUninstallerEntry.Comment)
         };
-        public InfoAdderPriority Priority { get; } = InfoAdderPriority.RunLast;
 
+        public InfoAdderPriority Priority { get; } = InfoAdderPriority.RunLast;
 
         /// <summary>
         /// Add information from FileVersionInfo of specified file to the targetEntry

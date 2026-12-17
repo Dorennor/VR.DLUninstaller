@@ -16,6 +16,7 @@ namespace WinUpdateHelper
      *     result.Add("case " + f[i++] + ": return \"" + f[i++] + " - " + f[i++] + "\";");
      * File.WriteAllLines(path + "_out", result);
      */
+
     internal static class Hresult
     {
         public static string ConvertHresultToDetails(int errorCode)

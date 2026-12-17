@@ -9,7 +9,9 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Security;
+
 using Klocman.IO;
+
 using UninstallTools.Junk;
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
@@ -93,14 +95,19 @@ namespace UninstallTools.Factory
         }
 
         public bool IsEnabled() => UninstallToolsGlobalConfig.ScanSteam;
+
         public string DisplayName => Localisation.Progress_AppStores_Steam;
 
-        #endregion
+        #endregion IIndependantUninstallerFactory
 
         #region IJunkCreator
 
         private static readonly string[] TempFolderNames = { "downloading", "shadercache", "temp" };
-        public void Setup(ICollection<ApplicationUninstallerEntry> allUninstallers) { }
+
+        public void Setup(ICollection<ApplicationUninstallerEntry> allUninstallers)
+        {
+        }
+
         public IEnumerable<IJunkResult> FindJunk(ApplicationUninstallerEntry target)
         {
             if (target.UninstallerKind != UninstallerType.Steam || string.IsNullOrEmpty(target.InstallLocation))
@@ -132,7 +139,6 @@ namespace UninstallTools.Factory
                 {
                     Debug.Fail(target.InstallLocation + " does not point inside of a steam library's common folder");
                 }
-
             }
             catch (SystemException e)
             {
@@ -143,6 +149,6 @@ namespace UninstallTools.Factory
 
         public string CategoryName { get; } = Localisation.UninstallerType_Steam;
 
-        #endregion
+        #endregion IJunkCreator
     }
 }

@@ -5,9 +5,11 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+
 using Klocman.Extensions;
 using Klocman.Native;
 using Klocman.Tools;
+
 using UninstallTools.Factory;
 
 namespace UninstallTools
@@ -135,6 +137,7 @@ namespace UninstallTools
         ///     Path to directory this assembly sits in.
         /// </summary>
         internal static string AssemblyLocation { get; }
+
         internal static string AppLocation { get; }
 
         public static bool AutoDetectCustomProgramFiles { get; set; }
@@ -260,6 +263,7 @@ namespace UninstallTools
         }
 
         public static bool IsKnownFolder(string itemParentPath) => KnownFolderList.Any(y => PathTools.PathsEqual(y, itemParentPath));
+
         public static bool IsKnownFolder(DirectoryInfo dir) => KnownFolderList.Any(y => PathTools.PathsEqual(y, dir.FullName));
 
         /// <summary>

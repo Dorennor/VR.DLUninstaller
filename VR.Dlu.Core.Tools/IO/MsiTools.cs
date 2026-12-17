@@ -12,9 +12,11 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
+
 using Klocman.Extensions;
 using Klocman.Native;
 using Klocman.Tools;
+
 using Microsoft.Win32.Interop;
 
 namespace Klocman.IO
@@ -206,6 +208,7 @@ namespace Klocman.IO
         private static Dictionary<string, string> _reverseComponentLookup;
         private static readonly ConcurrentDictionary<string, string> ComponentPathLookup = new();
         private static readonly ConcurrentDictionary<string, string> ComponentRegistryData = new(StringComparer.OrdinalIgnoreCase);
+
         public static void InitLookups()
         {
             lock (GuidRegistryFormatPattern)

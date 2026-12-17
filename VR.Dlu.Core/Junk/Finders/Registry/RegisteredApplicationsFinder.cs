@@ -7,8 +7,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+
 using Klocman.Extensions;
 using Klocman.Tools;
+
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 
@@ -51,7 +53,7 @@ namespace UninstallTools.Junk.Finders.Registry
         }
 
         private const string RegAppsSubKeyPath = @"Software\RegisteredApplications";
-        List<RegAppEntry> _regAppsValueCache;
+        private List<RegAppEntry> _regAppsValueCache;
 
         public override void Setup(ICollection<ApplicationUninstallerEntry> allUninstallers)
         {

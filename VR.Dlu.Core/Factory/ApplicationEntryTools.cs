@@ -6,6 +6,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+
 using Klocman.Extensions;
 using Klocman.Tools;
 
@@ -39,20 +40,20 @@ namespace UninstallTools.Factory
                 if (PathTools.PathsEqual(baseEntry.UninstallString, otherEntry.UninstallString))
                     return 100;
 
-                if (otherEntry.IsOrphaned 
-                    && !string.IsNullOrEmpty(otherEntry.InstallLocation) 
+                if (otherEntry.IsOrphaned
+                    && !string.IsNullOrEmpty(otherEntry.InstallLocation)
                     && baseEntry.UninstallString.Contains(otherEntry.InstallLocation, StringComparison.InvariantCultureIgnoreCase))
                     return 100;
             }
 
-            if (otherEntry.IsOrphaned 
+            if (otherEntry.IsOrphaned
                 && !string.IsNullOrEmpty(baseEntry.UninstallerLocation) && !string.IsNullOrEmpty(otherEntry.InstallLocation)
                 && baseEntry.UninstallerLocation.StartsWith(otherEntry.InstallLocation, StringComparison.InvariantCultureIgnoreCase))
                 return 100;
-            
+
             var score = 0;
 
-            if(!string.IsNullOrEmpty(baseEntry.RatingId) && !string.IsNullOrEmpty(otherEntry.RatingId))
+            if (!string.IsNullOrEmpty(baseEntry.RatingId) && !string.IsNullOrEmpty(otherEntry.RatingId))
                 AddScore(ref score, -5, 0, 10, baseEntry.RatingId == otherEntry.RatingId);
 
             if (!string.IsNullOrEmpty(baseEntry.InstallLocation) && !string.IsNullOrEmpty(otherEntry.InstallLocation))
@@ -85,7 +86,7 @@ namespace UninstallTools.Factory
 
             try
             {
-                AddScore(ref score, -2, -2, 5, CompareStrings(baseEntry.DisplayNameTrimmed.Length < 5 ? 
+                AddScore(ref score, -2, -2, 5, CompareStrings(baseEntry.DisplayNameTrimmed.Length < 5 ?
                     baseEntry.DisplayName : baseEntry.DisplayNameTrimmed, Path.GetFileName(otherEntry.InstallLocation)));
             }
             catch (Exception ex)

@@ -10,7 +10,7 @@
  *
  * TO DO:
 
- * 
+ *
  * Copyright (C) 2012 Phillip Piper
  *
  * This program is free software: you can redistribute it and/or modify
@@ -44,9 +44,9 @@ namespace BrightIdeasSoftware
     /// </summary>
     /// <remarks>
     /// <para>Like a <see cref="DataListView"/>, a DataTreeListView sources all its information
-    /// from a combination of <see cref="DataSource"/> and <see cref="DataMember"/>. 
+    /// from a combination of <see cref="DataSource"/> and <see cref="DataMember"/>.
     /// <see cref="DataSource"/> can be a DataTable, DataSet,
-    /// or anything that implements <see cref="IList"/>. 
+    /// or anything that implements <see cref="IList"/>.
     /// </para>
     /// <para>
     /// To function properly, the DataTreeListView requires:
@@ -66,7 +66,7 @@ namespace BrightIdeasSoftware
 
         /// <summary>
         /// Gets or sets whether or not columns will be automatically generated to show the
-        /// columns when the DataSource is set. 
+        /// columns when the DataSource is set.
         /// </summary>
         /// <remarks>This must be set before the DataSource is set. It has no effect afterwards.</remarks>
         [Category("Data"),
@@ -114,7 +114,8 @@ namespace BrightIdeasSoftware
         [Category("Data"),
          Editor("System.Windows.Forms.Design.DataMemberListEditor, System.Design", typeof(UITypeEditor)),
          DefaultValue("")]
-        public virtual string DataMember {
+        public virtual string DataMember
+        {
             get { return Adapter.DataMember; }
             set { Adapter.DataMember = value; }
         }
@@ -124,7 +125,7 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <remarks>
         /// <para>
-        /// The value contained by this column must be unique across all rows 
+        /// The value contained by this column must be unique across all rows
         /// in the data source. Odd and unpredictable things will happen if two
         /// rows have the same id.
         /// </para>
@@ -133,7 +134,8 @@ namespace BrightIdeasSoftware
         [Category("Data"),
          Description("The name of the property/column that holds the key of a row"),
          DefaultValue(null)]
-        public virtual string KeyAspectName {
+        public virtual string KeyAspectName
+        {
             get { return Adapter.KeyAspectName; }
             set { Adapter.KeyAspectName = value; }
         }
@@ -156,7 +158,8 @@ namespace BrightIdeasSoftware
         [Category("Data"),
          Description("The name of the property/column that holds the key of the parent of a row"),
          DefaultValue(null)]
-        public virtual string ParentKeyAspectName {
+        public virtual string ParentKeyAspectName
+        {
             get { return Adapter.ParentKeyAspectName; }
             set { Adapter.ParentKeyAspectName = value; }
         }
@@ -174,14 +177,15 @@ namespace BrightIdeasSoftware
         /// Object.Equals(candidateRow[this.ParentKeyAspectName], this.RootKeyValue)
         /// </code>
         /// </para>
-        /// <para>The RootKeyValue can be null. Actually, it can be any value that can 
+        /// <para>The RootKeyValue can be null. Actually, it can be any value that can
         /// be compared for equality against a basic type.</para>
         /// <para>If this is set to the wrong value (i.e. to a value that no row
         /// has in the parent id column), the list will be empty.</para>
         /// </remarks>
         [Browsable(false),
         DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public virtual object RootKeyValue {
+        public virtual object RootKeyValue
+        {
             get { return Adapter.RootKeyValue; }
             set { Adapter.RootKeyValue = value; }
         }
@@ -199,7 +203,8 @@ namespace BrightIdeasSoftware
         [Category("Data"),
         Description("The parent id value that identifies a row as a root object"),
         DefaultValue(null)]
-        public virtual string RootKeyValueString {
+        public virtual string RootKeyValueString
+        {
             get { return Convert.ToString(Adapter.RootKeyValue); }
             set { Adapter.RootKeyValue = value; }
         }
@@ -213,12 +218,13 @@ namespace BrightIdeasSoftware
         [Category("Data"),
          Description("Should the keys columns (id and parent id) be shown to the user?"),
          DefaultValue(true)]
-        public virtual bool ShowKeyColumns {
+        public virtual bool ShowKeyColumns
+        {
             get { return Adapter.ShowKeyColumns; }
             set { Adapter.ShowKeyColumns = value; }
         }
 
-        #endregion
+        #endregion Public Properties
 
         #region Implementation properties
 
@@ -226,16 +232,19 @@ namespace BrightIdeasSoftware
         /// Gets or sets the DataSourceAdaptor that does the bulk of the work needed
         /// for data binding.
         /// </summary>
-        protected TreeDataSourceAdapter Adapter {
-            get {
+        protected TreeDataSourceAdapter Adapter
+        {
+            get
+            {
                 if (adapter == null)
                     adapter = new TreeDataSourceAdapter(this);
                 return adapter;
             }
             set { adapter = value; }
         }
+
         private TreeDataSourceAdapter adapter;
 
-        #endregion
+        #endregion Implementation properties
     }
 }

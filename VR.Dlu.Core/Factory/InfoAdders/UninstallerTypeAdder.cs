@@ -9,6 +9,7 @@ using System.IO;
 using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
+
 using Klocman.Extensions;
 using Klocman.Tools;
 
@@ -23,8 +24,8 @@ namespace UninstallTools.Factory.InfoAdders
             if (target.UninstallerKind != UninstallerType.Unknown)
                 return;
 
-            var uninstallString = !string.IsNullOrEmpty(target.UninstallString) 
-                ? target.UninstallString 
+            var uninstallString = !string.IsNullOrEmpty(target.UninstallString)
+                ? target.UninstallString
                 : target.QuietUninstallString;
 
             if (!string.IsNullOrEmpty(uninstallString))
@@ -43,6 +44,7 @@ namespace UninstallTools.Factory.InfoAdders
             nameof(ApplicationUninstallerEntry.QuietUninstallString),
             nameof(ApplicationUninstallerEntry.InstallLocation)
         };
+
         public bool RequiresAllValues { get; } = false;
         public bool AlwaysRun { get; } = false;
 
@@ -99,8 +101,8 @@ namespace UninstallTools.Factory.InfoAdders
                 uninstallString.Contains(".ps1", StringComparison.OrdinalIgnoreCase))
                 return UninstallerType.PowerShell;
 
-            if (ProcessStartCommand.TryParse(uninstallString, out var ps) 
-                && Path.IsPathRooted(ps.FileName) 
+            if (ProcessStartCommand.TryParse(uninstallString, out var ps)
+                && Path.IsPathRooted(ps.FileName)
                 && File.Exists(ps.FileName))
             {
                 try

@@ -1,4 +1,5 @@
 ﻿using Klocman.Forms.Tools;
+
 using UninstallTools.Properties;
 
 namespace UninstallTools.Uninstaller;

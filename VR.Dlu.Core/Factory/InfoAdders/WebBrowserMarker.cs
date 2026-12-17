@@ -4,6 +4,7 @@
 */
 
 using System.Linq;
+
 using Klocman.Tools;
 
 namespace UninstallTools.Factory.InfoAdders
@@ -24,6 +25,7 @@ namespace UninstallTools.Factory.InfoAdders
         public string[] RequiredValueNames { get; } = {
             nameof(ApplicationUninstallerEntry.SortedExecutables)
         };
+
         public string[] CanProduceValueNames { get; } = {
             nameof(ApplicationUninstallerEntry.IsWebBrowser)
         };

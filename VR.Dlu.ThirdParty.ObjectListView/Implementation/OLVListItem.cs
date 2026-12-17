@@ -12,7 +12,7 @@
  * 2014-05-06  JPP  - Added OLVListItem.Enabled flag
  * vOld
  * 2011-03-31  JPP  - Split into its own file
- * 
+ *
  * Copyright (C) 2011-2015 Phillip Piper
  *
  * This program is free software: you can redistribute it and/or modify
@@ -33,24 +33,26 @@
 
 using System;
 using System.Collections.Generic;
-using System.Windows.Forms;
 using System.Drawing;
 using System.Linq;
+using System.Windows.Forms;
 
-namespace BrightIdeasSoftware {
-
+namespace BrightIdeasSoftware
+{
     /// <summary>
     /// OLVListItems are specialized ListViewItems that know which row object they came from,
     /// and the row index at which they are displayed, even when in group view mode. They
     /// also know the image they should draw against themselves
     /// </summary>
-    public class OLVListItem : ListViewItem {
+    public class OLVListItem : ListViewItem
+    {
         #region Constructors
 
         /// <summary>
         /// Create a OLVListItem for the given row object
         /// </summary>
-        public OLVListItem(object rowObject) {
+        public OLVListItem(object rowObject)
+        {
             this.rowObject = rowObject;
         }
 
@@ -58,24 +60,29 @@ namespace BrightIdeasSoftware {
         /// Create a OLVListItem for the given row object, represented by the given string and image
         /// </summary>
         public OLVListItem(object rowObject, string text, Object image)
-            : base(text, -1) {
+            : base(text, -1)
+        {
             this.rowObject = rowObject;
             imageSelector = image;
         }
 
-        #endregion.
+        #endregion Constructors
 
         #region Properties
 
         /// <summary>
         /// Gets the bounding rectangle of the item, including all subitems
         /// </summary>
-        new public Rectangle Bounds {
-            get {
-                try {
+        public new Rectangle Bounds
+        {
+            get
+            {
+                try
+                {
                     return base.Bounds;
                 }
-                catch (ArgumentException) {
+                catch (ArgumentException)
+                {
                     // If the item is part of a collapsed group, Bounds will throw an exception
                     return Rectangle.Empty;
                 }
@@ -86,20 +93,24 @@ namespace BrightIdeasSoftware {
         /// Gets or sets how many pixels will be left blank around each cell of this item
         /// </summary>
         /// <remarks>This setting only takes effect when the control is owner drawn.</remarks>
-        public Rectangle? CellPadding {
+        public Rectangle? CellPadding
+        {
             get { return cellPadding; }
             set { cellPadding = value; }
         }
+
         private Rectangle? cellPadding;
 
         /// <summary>
         /// Gets or sets how the cells of this item will be vertically aligned
         /// </summary>
         /// <remarks>This setting only takes effect when the control is owner drawn.</remarks>
-        public StringAlignment? CellVerticalAlignment {
+        public StringAlignment? CellVerticalAlignment
+        {
             get { return cellVerticalAlignment; }
             set { cellVerticalAlignment = value; }
         }
+
         private StringAlignment? cellVerticalAlignment;
 
         /// <summary>
@@ -111,12 +122,16 @@ namespace BrightIdeasSoftware {
         /// Unfortunately, this won't work if this property is set through the base class, since
         /// the property is not declared as virtual.
         /// </remarks>
-        new public bool Checked {
-            get {
+        public new bool Checked
+        {
+            get
+            {
                 return base.Checked;
             }
-            set {
-                if (Checked != value) {
+            set
+            {
+                if (Checked != value)
+                {
                     if (value)
                         ((ObjectListView)ListView).CheckObject(RowObject);
                     else
@@ -130,27 +145,37 @@ namespace BrightIdeasSoftware {
         /// </summary>
         /// <remarks>.NET's Checked property was not built to handle tri-state checkboxes,
         /// and will return True for both Checked and Indeterminate states.</remarks>
-        public CheckState CheckState {
-            get {
-                switch (StateImageIndex) {
+        public CheckState CheckState
+        {
+            get
+            {
+                switch (StateImageIndex)
+                {
                     case 0:
                         return CheckState.Unchecked;
+
                     case 1:
                         return CheckState.Checked;
+
                     case 2:
                         return CheckState.Indeterminate;
+
                     default:
                         return CheckState.Unchecked;
                 }
             }
-            set {
-                switch (value) {
+            set
+            {
+                switch (value)
+                {
                     case CheckState.Unchecked:
                         StateImageIndex = 0;
                         break;
+
                     case CheckState.Checked:
                         StateImageIndex = 1;
                         break;
+
                     case CheckState.Indeterminate:
                         StateImageIndex = 2;
                         break;
@@ -161,8 +186,10 @@ namespace BrightIdeasSoftware {
         /// <summary>
         /// Gets if this item has any decorations set for it.
         /// </summary>
-        public bool HasDecoration {
-            get {
+        public bool HasDecoration
+        {
+            get
+            {
                 return decorations != null && decorations.Count > 0;
             }
         }
@@ -171,14 +198,17 @@ namespace BrightIdeasSoftware {
         /// Gets or sets the decoration that will be drawn over this item
         /// </summary>
         /// <remarks>Setting this replaces all other decorations</remarks>
-        public IDecoration Decoration {
-            get {
+        public IDecoration Decoration
+        {
+            get
+            {
                 if (HasDecoration)
                     return Decorations[0];
                 else
                     return null;
             }
-            set {
+            set
+            {
                 Decorations.Clear();
                 if (value != null)
                     Decorations.Add(value);
@@ -188,13 +218,16 @@ namespace BrightIdeasSoftware {
         /// <summary>
         /// Gets the collection of decorations that will be drawn over this item
         /// </summary>
-        public IList<IDecoration> Decorations {
-            get {
+        public IList<IDecoration> Decorations
+        {
+            get
+            {
                 if (decorations == null)
                     decorations = new List<IDecoration>();
                 return decorations;
             }
         }
+
         private IList<IDecoration> decorations;
 
         /// <summary>
@@ -205,12 +238,14 @@ namespace BrightIdeasSoftware {
             get { return enabled; }
             internal set { enabled = value; }
         }
+
         private bool enabled;
 
         /// <summary>
         /// Gets whether any cell on this item is showing a hyperlink
         /// </summary>
-        public bool HasAnyHyperlinks {
+        public bool HasAnyHyperlinks
+        {
             get
             {
                 return SubItems.OfType<OLVListSubItem>().Any(subItem => !string.IsNullOrEmpty(subItem.Url));
@@ -222,9 +257,11 @@ namespace BrightIdeasSoftware {
         /// </summary>
         /// <remarks><para>This can be an Image, a string or an int. A string or an int will
         /// be used as an index into the small image list.</para></remarks>
-        public Object ImageSelector {
+        public Object ImageSelector
+        {
             get { return imageSelector; }
-            set {
+            set
+            {
                 imageSelector = value;
                 if (value is Int32)
                     ImageIndex = (Int32)value;
@@ -234,19 +271,22 @@ namespace BrightIdeasSoftware {
                     ImageIndex = -1;
             }
         }
+
         private Object imageSelector;
 
         /// <summary>
         /// Gets or sets the the model object that is source of the data for this list item.
         /// </summary>
-        public object RowObject {
+        public object RowObject
+        {
             get { return rowObject; }
             set { rowObject = value; }
         }
+
         private object rowObject;
 
         /// <summary>
-        /// Gets or sets the color that will be used for this row's background when it is selected and 
+        /// Gets or sets the color that will be used for this row's background when it is selected and
         /// the control is focused.
         /// </summary>
         /// <remarks>
@@ -255,14 +295,16 @@ namespace BrightIdeasSoftware {
         /// If this is not set, the normal selection BackColor will be used.
         /// </para>
         /// </remarks>
-        public Color? SelectedBackColor {
+        public Color? SelectedBackColor
+        {
             get { return selectedBackColor; }
             set { selectedBackColor = value; }
         }
+
         private Color? selectedBackColor;
 
         /// <summary>
-        /// Gets or sets the color that will be used for this row's foreground when it is selected and 
+        /// Gets or sets the color that will be used for this row's foreground when it is selected and
         /// the control is focused.
         /// </summary>
         /// <remarks>
@@ -276,9 +318,10 @@ namespace BrightIdeasSoftware {
             get { return selectedForeColor; }
             set { selectedForeColor = value; }
         }
+
         private Color? selectedForeColor;
 
-        #endregion
+        #endregion Properties
 
         #region Accessing
 
@@ -287,20 +330,22 @@ namespace BrightIdeasSoftware {
         /// </summary>
         /// <param name="index">Index of the subitem to be returned</param>
         /// <returns>An OLVListSubItem</returns>
-        public virtual OLVListSubItem GetSubItem(int index) {
+        public virtual OLVListSubItem GetSubItem(int index)
+        {
             if (index >= 0 && index < SubItems.Count)
                 return (OLVListSubItem)SubItems[index];
-            
+
             return null;
         }
-
 
         /// <summary>
         /// Return bounds of the given subitem
         /// </summary>
         /// <remarks>This correctly calculates the bounds even for column 0.</remarks>
-        public virtual Rectangle GetSubItemBounds(int subItemIndex) {
-            if (subItemIndex == 0) {
+        public virtual Rectangle GetSubItemBounds(int subItemIndex)
+        {
+            if (subItemIndex == 0)
+            {
                 Rectangle r = Bounds;
                 Point sides = NativeMethods.GetScrolledColumnSides(ListView, subItemIndex);
                 r.X = sides.X + 1;
@@ -312,6 +357,6 @@ namespace BrightIdeasSoftware {
             return subItem == null ? new Rectangle() : subItem.Bounds;
         }
 
-        #endregion
+        #endregion Accessing
     }
 }

@@ -5,7 +5,9 @@
 
 using System.IO;
 using System.Linq;
+
 using Klocman.Tools;
+
 using UninstallTools.Properties;
 
 namespace UninstallTools.Startup.Browser
@@ -24,10 +26,10 @@ namespace UninstallTools.Startup.Browser
             EntryLongName = className;
             _disabled = disabled;
             IsWow = isWow;
-            
+
             CommandFilePath = ProcessCommandString(Command);
 
-            if(CommandFilePath != null)
+            if (CommandFilePath != null)
                 FillInformationFromFile(CommandFilePath);
         }
 

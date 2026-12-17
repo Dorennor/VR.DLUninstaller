@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+
 using Microsoft.Win32;
 
 namespace Klocman.Extensions
@@ -31,7 +32,7 @@ namespace Klocman.Extensions
 
             return obj.GetSubKeyNames().Select(x => obj.OpenSubKey(x, writable));
         }
-        
+
         public static IEnumerable<string> TryGetValueNames(this RegistryKey key)
         {
             try
@@ -45,7 +46,7 @@ namespace Klocman.Extensions
         }
 
         /// <summary>
-        /// Get the specified value as a string. If the value is a string, then it is trimmed up until the 
+        /// Get the specified value as a string. If the value is a string, then it is trimmed up until the
         /// first null character to avoid buggy GetValue returning data after the end of string.
         /// </summary>
         public static string GetStringSafe(this RegistryKey key, string valueName)

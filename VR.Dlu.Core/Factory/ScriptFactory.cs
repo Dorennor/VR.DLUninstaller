@@ -10,7 +10,9 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+
 using Klocman.Tools;
+
 using UninstallTools.Properties;
 
 namespace UninstallTools.Factory
@@ -19,8 +21,9 @@ namespace UninstallTools.Factory
     {
         private static readonly PropertyInfo[] EntryProps;
         //private static readonly PropertyInfo[] SystemIconProps;
-        
+
         private static string HelperPath { get; } = Path.Combine(UninstallToolsGlobalConfig.AssemblyLocation, @"ScriptHelper.exe");
+
         private static bool IsHelperAvailable() => File.Exists(HelperPath);
 
         static ScriptFactory()
@@ -89,6 +92,7 @@ namespace UninstallTools.Factory
         }
 
         public bool IsEnabled() => UninstallToolsGlobalConfig.ScanPreDefined;
+
         public string DisplayName => Localisation.Progress_AppStores_Templates;
     }
 }

@@ -7,6 +7,7 @@ using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows.Forms;
+
 using Klocman.Extensions;
 using Klocman.Tools;
 
@@ -71,12 +72,15 @@ namespace UninstallerAutomatizer
             {
                 case UninstallHandlerUpdateKind.Normal:
                     break;
+
                 case UninstallHandlerUpdateKind.Failed:
                     CloseAfterDelay(3000);
                     break;
+
                 case UninstallHandlerUpdateKind.Succeeded:
                     CloseAfterDelay(1000);
                     break;
+
                 default:
                     throw new InvalidEnumArgumentException();
             }
@@ -88,7 +92,7 @@ namespace UninstallerAutomatizer
             timerClose.Interval = interval;
             timerClose.Start();
         }
-        
+
         [Browsable(false)]
         [ReadOnly(true)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]

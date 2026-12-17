@@ -13,7 +13,7 @@ using System.Windows.Forms;
 namespace Klocman.Subsystems
 {
     /// <summary>
-    /// Used to detect what window is under the cursor and return information about it. 
+    /// Used to detect what window is under the cursor and return information about it.
     /// Can detect any window of any application and return the owning process.
     /// </summary>
     public class WindowHoverSearcher
@@ -52,13 +52,15 @@ namespace Klocman.Subsystems
         private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
 
         public event EventHandler PickingStarted;
+
         public event EventHandler<WindowHoverEventArgs> HoveredWindowChanged;
+
         public event EventHandler<WindowHoverEventArgs> WindowSelected;
 
         private void OnMouseDown(object sender, MouseEventArgs e)
         {
             if (e.Button != MouseButtons.Left) return;
-            
+
             _mouseTarget.Cursor = Cursors.Cross;
 
             PickingStarted?.Invoke(this, EventArgs.Empty);
@@ -144,6 +146,7 @@ namespace Klocman.Subsystems
             public IntPtr Handle { get; }
             public string ClassName => _className ?? (_className = GetWindowClassName(Handle));
             public string WindowText => _windowText ?? (_windowText = GetWindowText(Handle));
+
             public Rectangle WindowRect
                 => !_windowRect.IsEmpty ? _windowRect : (_windowRect = GetWindowRectangle(Handle));
 
@@ -155,7 +158,7 @@ namespace Klocman.Subsystems
                     {
                         uint processId;
                         GetWindowThreadProcessId(Handle, out processId);
-                        _processId = (int) processId;
+                        _processId = (int)processId;
                     }
                     return _processId;
                 }

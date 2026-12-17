@@ -14,7 +14,7 @@
  * 2008-01-16   JPP  - Added EditorRegistry
  * v2.0.1
  * 2008-10-20   JPP  - Separated from ObjectListView.cs
- * 
+ *
  * Copyright (C) 2006-2014 Phillip Piper
  *
  * This program is free software: you can redistribute it and/or modify
@@ -48,22 +48,26 @@ namespace BrightIdeasSoftware
     public class ComboBoxItem
     {
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="key"></param>
         /// <param name="description"></param>
-        public ComboBoxItem(Object key, String description) {
+        public ComboBoxItem(Object key, String description)
+        {
             this.key = key;
             this.description = description;
         }
+
         private readonly String description;
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
-        public Object Key {
+        public Object Key
+        {
             get { return key; }
         }
+
         private readonly Object key;
 
         /// <summary>
@@ -73,16 +77,17 @@ namespace BrightIdeasSoftware
         /// A string that represents the current object.
         /// </returns>
         /// <filterpriority>2</filterpriority>
-        public override string ToString() {
+        public override string ToString()
+        {
             return description;
         }
-    } 
+    }
 
     //-----------------------------------------------------------------------
     // Cell editors
     // These classes are simple cell editors that make it easier to get and set
     // the value that the control is showing.
-    // In many cases, you can intercept the CellEditStarting event to 
+    // In many cases, you can intercept the CellEditStarting event to
     // change the characteristics of the editor. For example, changing
     // the acceptable range for a numeric editor or changing the strings
     // that respresent true and false values for a boolean editor.
@@ -98,13 +103,16 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="lv"></param>
         /// <param name="column"></param>
-        public AutoCompleteCellEditor(ObjectListView lv, OLVColumn column) {
+        public AutoCompleteCellEditor(ObjectListView lv, OLVColumn column)
+        {
             DropDownStyle = ComboBoxStyle.DropDown;
 
             Dictionary<String, bool> alreadySeen = new Dictionary<string, bool>();
-            for (int i = 0; i < Math.Min(lv.GetItemCount(), 1000); i++) {
+            for (int i = 0; i < Math.Min(lv.GetItemCount(), 1000); i++)
+            {
                 String str = column.GetStringValue(lv.GetModelObject(i));
-                if (!alreadySeen.ContainsKey(str)) {
+                if (!alreadySeen.ContainsKey(str))
+                {
                     Items.Add(str);
                     alreadySeen[str] = true;
                 }
@@ -123,10 +131,11 @@ namespace BrightIdeasSoftware
     public class EnumCellEditor : ComboBox
     {
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="type"></param>
-        public EnumCellEditor(Type type) {
+        public EnumCellEditor(Type type)
+        {
             DropDownStyle = ComboBoxStyle.DropDownList;
             ValueMember = "Key";
 
@@ -145,9 +154,10 @@ namespace BrightIdeasSoftware
     public class IntUpDown : NumericUpDown
     {
         /// <summary>
-        /// 
+        ///
         /// </summary>
-        public IntUpDown() {
+        public IntUpDown()
+        {
             DecimalPlaces = 0;
             Minimum = -9999999;
             Maximum = 9999999;
@@ -157,7 +167,7 @@ namespace BrightIdeasSoftware
         /// Gets or sets the value shown by this editor
         /// </summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        new public int Value
+        public new int Value
         {
             get { return Decimal.ToInt32(base.Value); }
             set { base.Value = new Decimal(value); }
@@ -173,14 +183,15 @@ namespace BrightIdeasSoftware
     [ToolboxItem(false)]
     internal class UintUpDown : NumericUpDown
     {
-        public UintUpDown() {
+        public UintUpDown()
+        {
             DecimalPlaces = 0;
             Minimum = 0;
             Maximum = 9999999;
         }
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        new public uint Value
+        public new uint Value
         {
             get { return Decimal.ToUInt32(base.Value); }
             set { base.Value = new Decimal(value); }
@@ -194,9 +205,10 @@ namespace BrightIdeasSoftware
     public class BooleanCellEditor : ComboBox
     {
         /// <summary>
-        /// 
+        ///
         /// </summary>
-        public BooleanCellEditor() {
+        public BooleanCellEditor()
+        {
             DropDownStyle = ComboBoxStyle.DropDownList;
             ValueMember = "Key";
 
@@ -218,17 +230,21 @@ namespace BrightIdeasSoftware
         /// Gets or sets the value shown by this editor
         /// </summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public bool? Value {
-            get {
-                switch (CheckState) {
+        public bool? Value
+        {
+            get
+            {
+                switch (CheckState)
+                {
                     case CheckState.Checked: return true;
                     case CheckState.Indeterminate: return null;
-                    case CheckState.Unchecked: 
+                    case CheckState.Unchecked:
                     default: return false;
                 }
             }
-            set {
-                if (value.HasValue) 
+            set
+            {
+                if (value.HasValue)
                     CheckState = value.Value ? CheckState.Checked : CheckState.Unchecked;
                 else
                     CheckState = CheckState.Indeterminate;
@@ -241,22 +257,28 @@ namespace BrightIdeasSoftware
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public new HorizontalAlignment TextAlign
         {
-            get {
-                switch (CheckAlign) {
+            get
+            {
+                switch (CheckAlign)
+                {
                     case ContentAlignment.MiddleRight: return HorizontalAlignment.Right;
                     case ContentAlignment.MiddleCenter: return HorizontalAlignment.Center;
-                    case ContentAlignment.MiddleLeft: 
+                    case ContentAlignment.MiddleLeft:
                     default: return HorizontalAlignment.Left;
                 }
             }
-            set {
-                switch (value) {
+            set
+            {
+                switch (value)
+                {
                     case HorizontalAlignment.Left:
                         CheckAlign = ContentAlignment.MiddleLeft;
                         break;
+
                     case HorizontalAlignment.Center:
                         CheckAlign = ContentAlignment.MiddleCenter;
                         break;
+
                     case HorizontalAlignment.Right:
                         CheckAlign = ContentAlignment.MiddleRight;
                         break;
@@ -275,9 +297,10 @@ namespace BrightIdeasSoftware
     public class FloatCellEditor : NumericUpDown
     {
         /// <summary>
-        /// 
+        ///
         /// </summary>
-        public FloatCellEditor() {
+        public FloatCellEditor()
+        {
             DecimalPlaces = 2;
             Minimum = -9999999;
             Maximum = 9999999;
@@ -287,7 +310,7 @@ namespace BrightIdeasSoftware
         /// Gets or sets the value shown by this editor
         /// </summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        new public double Value
+        public new double Value
         {
             get { return Convert.ToDouble(base.Value); }
             set { base.Value = Convert.ToDecimal(value); }

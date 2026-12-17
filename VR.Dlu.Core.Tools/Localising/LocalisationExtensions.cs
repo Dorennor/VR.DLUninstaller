@@ -23,7 +23,7 @@ namespace Klocman.Localising
         {
             if (selector.Body is not MemberExpression expression)
                 throw new ArgumentException("Selector is invalid, it has to be in format x => x.Property");
-            
+
             var member = expression.Member;
             return GetLocalisedMemberName(member);
         }
@@ -31,7 +31,7 @@ namespace Klocman.Localising
         /// <summary>
         ///     Get a fancy name of selected property or field
         /// </summary>
-        public static string GetLocalisedMemberName<TContainer, TMember>(Expression<Func<TContainer, TMember>> selector) 
+        public static string GetLocalisedMemberName<TContainer, TMember>(Expression<Func<TContainer, TMember>> selector)
             where TContainer : class
         {
             if (selector.Body is not MemberExpression expression)
@@ -46,7 +46,7 @@ namespace Klocman.Localising
         /// </summary>
         public static string GetLocalisedMemberName(MemberInfo member)
         {
-            return member.GetCustomAttributes(typeof (LocalisedNameAttribute), false)
+            return member.GetCustomAttributes(typeof(LocalisedNameAttribute), false)
                 .FirstOrDefault() is not LocalisedNameAttribute attrib ? member.Name : attrib.GetName();
         }
 
@@ -91,7 +91,7 @@ namespace Klocman.Localising
         /// </summary>
         public static string GetLocalisedName(this PropertyInfo propertyInfo)
         {
-            return propertyInfo.GetCustomAttributes(typeof (LocalisedNameAttribute), false)
+            return propertyInfo.GetCustomAttributes(typeof(LocalisedNameAttribute), false)
                 .FirstOrDefault() is not LocalisedNameAttribute attribute ? propertyInfo.Name : attribute.GetName();
         }
     }

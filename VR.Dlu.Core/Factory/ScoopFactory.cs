@@ -7,8 +7,10 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+
 using Klocman.Native;
 using Klocman.Tools;
+
 using UninstallTools.Factory.InfoAdders;
 using UninstallTools.Factory.Json;
 using UninstallTools.Junk.Confidence;
@@ -145,6 +147,7 @@ namespace UninstallTools.Factory
             //public ExportBucketEntry[] Buckets { get; set; }
             public ExportAppEntry[] Apps { get; set; }
         }
+
         private sealed class ScoopConfig
         {
             [JsonPropertyName("root_path")]
@@ -153,6 +156,7 @@ namespace UninstallTools.Factory
             [JsonPropertyName("global_path")]
             public string GlobalPath { get; set; }
         }
+
         //private sealed class ExportBucketEntry
         //{
         //    public string Name { get; set; }
@@ -267,21 +271,28 @@ namespace UninstallTools.Factory
             public string Bucket { get; set; }
             public string Architecture { get; set; }
         }
+
         private sealed class AppManifest
         {
             public string Homepage { get; set; }
+
             [JsonPropertyName("env_add_path"), JsonConverter(typeof(DynamicStringArrayConverter))]
             public string[] EnvAddPath { get; set; }
+
             [JsonConverter(typeof(DynamicStringArrayConverter))]
             public string[] Bin { get; set; }
+
             public string[][] Shortcuts { get; set; }
             public IDictionary<string, AppManifestArchitecture> Architecture { get; set; }
         }
+
         private sealed class AppManifestArchitecture
         {
             public string[] EnvAddPath { get; set; }
+
             [JsonConverter(typeof(DynamicStringArrayConverter))]
             public string[] Bin { get; set; }
+
             public string[][] Shortcuts { get; set; }
         }
 
@@ -391,6 +402,7 @@ namespace UninstallTools.Factory
         }
 
         public bool IsEnabled() => UninstallToolsGlobalConfig.ScanScoop;
+
         public string DisplayName => Localisation.Progress_AppStores_Scoop;
 
         private static string RunScoopCommand(string scoopArgs)
@@ -415,7 +427,6 @@ namespace UninstallTools.Factory
         {
             return new ProcessStartCommand(_powershellPath, $"-NoProfile -ex unrestricted \"{_scriptPath}\" {scoopArgs}");
         }
-
 
         [JsonSerializable(typeof(ExportInfo))]
         [JsonSerializable(typeof(AppInstall))]

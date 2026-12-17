@@ -59,7 +59,7 @@ namespace Klocman.Tools
                 serializer.Serialize(writer.BaseStream, input);
             }
         }
-        
+
         public static IDictionary<TKey, TValue> DeserializeDictionary<TKey, TValue>(string filename)
         {
             var l = DeserializeFromXml<List<DictSerializeData<TKey, TValue>>>(filename);
@@ -71,7 +71,7 @@ namespace Klocman.Tools
         {
             SerializeToXml(filename, source.Select(x => new DictSerializeData<TKey, TValue>(x.Key, x.Value)).ToList());
         }
-        
+
         [Serializable]
         public class DictSerializeData<TKey, TValue>
         {

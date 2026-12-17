@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
+
 using Microsoft.Win32.Interop;
 
 namespace Klocman
@@ -37,6 +38,7 @@ namespace Klocman
             if (code == ResultWin32.INVALID_ERROR_CODE) return (ResultWin32)error.HResult;
             return code;
         }
+
         /// <summary>
         /// Try to extract the error code from an error message. The message is expected to contain a code in the format 0xXXXXXXXX
         /// where X is a hexadecimal digit. If the code is not found or is invalid, ResultWin32.INVALID_ERROR_CODE is returned.
@@ -53,7 +55,7 @@ namespace Klocman
                 out var errorNumber);
 
             var code = (ResultWin32)errorNumber;
-            
+
             return Enum.IsDefined(code) ? code : ResultWin32.INVALID_ERROR_CODE;
         }
 

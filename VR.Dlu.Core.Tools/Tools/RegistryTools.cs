@@ -12,8 +12,10 @@ using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Text;
+
 using Klocman.Extensions;
 using Klocman.Properties;
+
 using Microsoft.Win32;
 
 namespace Klocman.Tools
@@ -150,7 +152,7 @@ namespace Klocman.Tools
                 builder.AppendLine();
                 builder.AppendFormat(@"[{0}]", containingKeyPath);
                 builder.AppendLine();
-                builder.AppendFormat("\"{0}\"=\"{1}\"", value.Key, 
+                builder.AppendFormat("\"{0}\"=\"{1}\"", value.Key,
                     (value.Value ?? string.Empty).Replace(@"\", @"\\").Replace("\"", "\\\""));
                 builder.AppendLine();
             }
@@ -182,7 +184,7 @@ namespace Klocman.Tools
         /// <param name="ignoreAccessExceptions">If true, return null instead of throwin an exception if the key is inaccessible</param>
         public static RegistryKey OpenRegistryKey(string fullPath, bool writable, bool ignoreAccessExceptions)
         {
-            if(!ignoreAccessExceptions)
+            if (!ignoreAccessExceptions)
                 return OpenRegistryKey(fullPath, writable);
 
             try
@@ -232,16 +234,20 @@ namespace Klocman.Tools
                 case HklmShortRootName:
                     rootKey = Registry.LocalMachine;
                     break;
+
                 case HkcrShortRootName:
                     rootKey = Registry.ClassesRoot;
                     break;
+
                 case HkcuShortRootName:
                     rootKey = Registry.CurrentUser;
                     break;
+
                 case HkuShortRootName:
                 case HkuShortRootName2:
                     rootKey = Registry.Users;
                     break;
+
                 case HkccShortRootName:
                     rootKey = Registry.CurrentConfig;
                     break;
@@ -299,16 +305,20 @@ namespace Klocman.Tools
                 case HklmRootName:
                 case HklmShortRootName:
                     return shortStyle ? HklmShortRootName : HklmRootName;
+
                 case HkcrRootName:
                 case HkcrShortRootName:
                     return shortStyle ? HkcrShortRootName : HkcrRootName;
+
                 case HkcuRootName:
                 case HkcuShortRootName:
                     return shortStyle ? HkcuShortRootName : HkcuRootName;
+
                 case HkuRootName:
                 case HkuShortRootName:
                 case HkuShortRootName2:
                     return shortStyle ? HkuShortRootName : HkuRootName;
+
                 case HkccRootName:
                 case HkccShortRootName:
                     return shortStyle ? HkccShortRootName : HkccRootName;

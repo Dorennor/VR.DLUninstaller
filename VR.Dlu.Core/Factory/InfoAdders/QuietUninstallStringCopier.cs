@@ -15,6 +15,7 @@ namespace UninstallTools.Factory.InfoAdders
         public string[] RequiredValueNames { get; } = {
             nameof(ApplicationUninstallerEntry.QuietUninstallString)
         };
+
         public bool RequiresAllValues { get; } = true;
         public bool AlwaysRun { get; } = false;
 

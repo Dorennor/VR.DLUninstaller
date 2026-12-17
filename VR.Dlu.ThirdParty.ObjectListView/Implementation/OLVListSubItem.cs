@@ -6,7 +6,7 @@
  *
  * Change log:
  * 2011-03-31  JPP  - Split into its own file
- * 
+ *
  * Copyright (C) 2011-2014 Phillip Piper
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,35 +27,38 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
-using System.ComponentModel;
 
-namespace BrightIdeasSoftware {
-
+namespace BrightIdeasSoftware
+{
     /// <summary>
     /// A ListViewSubItem that knows which image should be drawn against it.
     /// </summary>
     [Browsable(false)]
-    public class OLVListSubItem : ListViewItem.ListViewSubItem {
+    public class OLVListSubItem : ListViewItem.ListViewSubItem
+    {
         #region Constructors
 
         /// <summary>
         /// Create a OLVListSubItem
         /// </summary>
-        public OLVListSubItem() {
+        public OLVListSubItem()
+        {
         }
 
         /// <summary>
         /// Create a OLVListSubItem that shows the given string and image
         /// </summary>
-        public OLVListSubItem(object modelValue, string text, Object image) {
+        public OLVListSubItem(object modelValue, string text, Object image)
+        {
             ModelValue = modelValue;
             Text = text;
             ImageSelector = image;
         }
 
-        #endregion
+        #endregion Constructors
 
         #region Properties
 
@@ -63,20 +66,24 @@ namespace BrightIdeasSoftware {
         /// Gets or sets how many pixels will be left blank around this cell
         /// </summary>
         /// <remarks>This setting only takes effect when the control is owner drawn.</remarks>
-        public Rectangle? CellPadding {
+        public Rectangle? CellPadding
+        {
             get { return cellPadding; }
             set { cellPadding = value; }
         }
+
         private Rectangle? cellPadding;
 
         /// <summary>
         /// Gets or sets how this cell will be vertically aligned
         /// </summary>
         /// <remarks>This setting only takes effect when the control is owner drawn.</remarks>
-        public StringAlignment? CellVerticalAlignment {
+        public StringAlignment? CellVerticalAlignment
+        {
             get { return cellVerticalAlignment; }
             set { cellVerticalAlignment = value; }
         }
+
         private StringAlignment? cellVerticalAlignment;
 
         /// <summary>
@@ -87,13 +94,16 @@ namespace BrightIdeasSoftware {
             get { return modelValue; }
             private set { modelValue = value; }
         }
+
         private object modelValue;
 
         /// <summary>
         /// Gets if this subitem has any decorations set for it.
         /// </summary>
-        public bool HasDecoration {
-            get {
+        public bool HasDecoration
+        {
+            get
+            {
                 return decorations != null && decorations.Count > 0;
             }
         }
@@ -102,11 +112,14 @@ namespace BrightIdeasSoftware {
         /// Gets or sets the decoration that will be drawn over this item
         /// </summary>
         /// <remarks>Setting this replaces all other decorations</remarks>
-        public IDecoration Decoration {
-            get {
+        public IDecoration Decoration
+        {
+            get
+            {
                 return HasDecoration ? Decorations[0] : null;
             }
-            set {
+            set
+            {
                 Decorations.Clear();
                 if (value != null)
                     Decorations.Add(value);
@@ -116,13 +129,16 @@ namespace BrightIdeasSoftware {
         /// <summary>
         /// Gets the collection of decorations that will be drawn over this item
         /// </summary>
-        public IList<IDecoration> Decorations {
-            get {
+        public IList<IDecoration> Decorations
+        {
+            get
+            {
                 if (decorations == null)
                     decorations = new List<IDecoration>();
                 return decorations;
             }
         }
+
         private IList<IDecoration> decorations;
 
         /// <summary>
@@ -130,10 +146,12 @@ namespace BrightIdeasSoftware {
         /// </summary>
         /// <remarks><para>This can be an Image, a string or an int. A string or an int will
         /// be used as an index into the small image list.</para></remarks>
-        public Object ImageSelector {
+        public Object ImageSelector
+        {
             get { return imageSelector; }
             set { imageSelector = value; }
         }
+
         private Object imageSelector;
 
         /// <summary>
@@ -144,6 +162,7 @@ namespace BrightIdeasSoftware {
             get { return url; }
             set { url = value; }
         }
+
         private string url;
 
         /// <summary>
@@ -154,9 +173,10 @@ namespace BrightIdeasSoftware {
             get { return selected; }
             set { selected = value; }
         }
+
         private bool selected;
 
-        #endregion
+        #endregion Properties
 
         #region Implementation Properties
 
@@ -166,7 +186,6 @@ namespace BrightIdeasSoftware {
         /// </summary>
         internal ImageRenderer.AnimationState AnimationState;
 
-        #endregion
+        #endregion Implementation Properties
     }
-
 }

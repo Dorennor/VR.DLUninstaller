@@ -29,6 +29,7 @@ namespace UninstallTools.Factory.InfoAdders
             nameof(ApplicationUninstallerEntry.InstallLocation),
             nameof(ApplicationUninstallerEntry.UninstallerFullFilename)
         };
+
         public bool RequiresAllValues { get; } = false;
         public bool AlwaysRun { get; } = false;
 

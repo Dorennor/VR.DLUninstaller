@@ -6,8 +6,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+
 using Klocman.Extensions;
 using Klocman.Tools;
+
 using UninstallTools.Properties;
 
 namespace UninstallTools.Lists
@@ -51,7 +53,6 @@ namespace UninstallTools.Lists
         ///     Comparison rules of this filter
         /// </summary>
         public List<FilterCondition> ComparisonEntries { get; set; } = new();
-
 
         /// <summary>
         ///     Test if the input matches this filter. Returns null if it is impossible to determine.

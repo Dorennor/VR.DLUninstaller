@@ -19,7 +19,7 @@ namespace Klocman.IO
     {
         /// <summary>
         /// Splits the command line. When main(string[] args) is used escaped quotes (ie a path "c:\folder\")
-        /// Will consume all the following command line arguments as the one argument. 
+        /// Will consume all the following command line arguments as the one argument.
         /// This function ignores escaped quotes making handling paths much easier.
         /// </summary>
         /// <param name="commandLine">The command line.</param>
@@ -89,12 +89,14 @@ namespace Klocman.IO
                     case 1:
                         AddValueToWaitingArgument(parts[0]);
                         break;
+
                     case 2:
                         AddWaitingArgumentAsFlag();
 
                         //Because of the split index 0 will be a empty string
                         _waitingParameter = parts[1];
                         break;
+
                     case 3:
                         AddWaitingArgumentAsFlag();
 

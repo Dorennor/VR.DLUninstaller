@@ -8,8 +8,11 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+
 using Klocman.Tools;
+
 using Microsoft.Win32;
+
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;
@@ -310,8 +313,10 @@ namespace UninstallTools.Junk.Finders.Registry
             public readonly List<string> InterfaceNames = new();
 
             public string FullFilename;
+
             //https://docs.microsoft.com/en-us/windows/desktop/com/-progid--key
             public string ProgId;
+
             public string VersionIndependentProgId;
 
             public ComEntry(string guid)

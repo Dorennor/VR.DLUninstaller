@@ -4,6 +4,7 @@
 */
 
 using System;
+
 using Klocman.Properties;
 
 namespace Klocman.Extensions
@@ -28,7 +29,7 @@ namespace Klocman.Extensions
         public static string ToFuzzyTimeSinceString(this DateTime past, DateTime now)
         {
             var difference = now.Subtract(past);
-            var years = difference.Days/365; //no leap year accounting
+            var years = difference.Days / 365; //no leap year accounting
 
             if (years > 0)
             {
@@ -37,7 +38,7 @@ namespace Klocman.Extensions
                 return string.Format(Localisation.ToFuzzyTimeSinceString_Years_Since, years);
             }
 
-            var months = (difference.Days%365)/30; //naive guess at month size
+            var months = (difference.Days % 365) / 30; //naive guess at month size
 
             if (months > 0)
             {

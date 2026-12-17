@@ -15,7 +15,7 @@
  * To do:
  * - Use IPointLocator rather than Corners
  * - Add RotationCenter property ratherr than always using middle center
- * 
+ *
  * Copyright (C) 2009-2014 Phillip Piper
  *
  * This program is free software: you can redistribute it and/or modify
@@ -54,10 +54,12 @@ namespace BrightIdeasSoftware
         /// </summary>
         [Browsable(false),
          DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public ContentAlignment AdornmentCorner {
+        public ContentAlignment AdornmentCorner
+        {
             get { return adornmentCorner; }
             set { adornmentCorner = value; }
         }
+
         private ContentAlignment adornmentCorner = ContentAlignment.MiddleCenter;
 
         /// <summary>
@@ -68,14 +70,17 @@ namespace BrightIdeasSoftware
          Description("How will the adornment be aligned"),
          DefaultValue(ContentAlignment.BottomRight),
          NotifyParentProperty(true)]
-        public ContentAlignment Alignment {
+        public ContentAlignment Alignment
+        {
             get { return alignment; }
-            set { 
+            set
+            {
                 alignment = value;
                 ReferenceCorner = value;
                 AdornmentCorner = value;
             }
         }
+
         private ContentAlignment alignment = ContentAlignment.BottomRight;
 
         /// <summary>
@@ -84,10 +89,12 @@ namespace BrightIdeasSoftware
         [Category("ObjectListView"),
          Description("The offset by which the position of the adornment will be adjusted"),
          DefaultValue(typeof(Size), "0,0")]
-        public Size Offset {
+        public Size Offset
+        {
             get { return offset; }
             set { offset = value; }
         }
+
         private Size offset = new();
 
         /// <summary>
@@ -95,10 +102,12 @@ namespace BrightIdeasSoftware
         /// </summary>
         [Browsable(false),
          DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public ContentAlignment ReferenceCorner {
+        public ContentAlignment ReferenceCorner
+        {
             get { return referenceCorner; }
             set { referenceCorner = value; }
         }
+
         private ContentAlignment referenceCorner = ContentAlignment.MiddleCenter;
 
         /// <summary>
@@ -109,26 +118,30 @@ namespace BrightIdeasSoftware
          Description("The degree of rotation that will be applied to the adornment."),
          DefaultValue(0),
          NotifyParentProperty(true)]
-        public int Rotation {
+        public int Rotation
+        {
             get { return rotation; }
             set { rotation = value; }
         }
+
         private int rotation;
 
         /// <summary>
-        /// Gets or sets the transparency of the overlay. 
+        /// Gets or sets the transparency of the overlay.
         /// 0 is completely transparent, 255 is completely opaque.
         /// </summary>
         [Category("ObjectListView"),
          Description("The transparency of this adornment. 0 is completely transparent, 255 is completely opaque."),
          DefaultValue(128)]
-        public int Transparency {
+        public int Transparency
+        {
             get { return transparency; }
             set { transparency = Math.Min(255, Math.Max(0, value)); }
         }
+
         private int transparency = 128;
 
-        #endregion
+        #endregion Public properties
 
         #region Calculations
 
@@ -143,24 +156,34 @@ namespace BrightIdeasSoftware
         /// <example>CalculateAlignedPosition(new Point(50, 100), new Size(10, 20), System.Drawing.ContentAlignment.TopLeft) -> Point(50, 100)</example>
         /// <example>CalculateAlignedPosition(new Point(50, 100), new Size(10, 20), System.Drawing.ContentAlignment.MiddleCenter) -> Point(45, 90)</example>
         /// <example>CalculateAlignedPosition(new Point(50, 100), new Size(10, 20), System.Drawing.ContentAlignment.BottomRight) -> Point(40, 80)</example>
-        public virtual Point CalculateAlignedPosition(Point pt, Size size, ContentAlignment corner) {
-            switch (corner) {
+        public virtual Point CalculateAlignedPosition(Point pt, Size size, ContentAlignment corner)
+        {
+            switch (corner)
+            {
                 case ContentAlignment.TopLeft:
                     return pt;
+
                 case ContentAlignment.TopCenter:
                     return new Point(pt.X - (size.Width / 2), pt.Y);
+
                 case ContentAlignment.TopRight:
                     return new Point(pt.X - size.Width, pt.Y);
+
                 case ContentAlignment.MiddleLeft:
                     return new Point(pt.X, pt.Y - (size.Height / 2));
+
                 case ContentAlignment.MiddleCenter:
                     return new Point(pt.X - (size.Width / 2), pt.Y - (size.Height / 2));
+
                 case ContentAlignment.MiddleRight:
                     return new Point(pt.X - size.Width, pt.Y - (size.Height / 2));
+
                 case ContentAlignment.BottomLeft:
                     return new Point(pt.X, pt.Y - size.Height);
+
                 case ContentAlignment.BottomCenter:
                     return new Point(pt.X - (size.Width / 2), pt.Y - size.Height);
+
                 case ContentAlignment.BottomRight:
                     return new Point(pt.X - size.Width, pt.Y - size.Height);
             }
@@ -176,7 +199,8 @@ namespace BrightIdeasSoftware
         /// <param name="r"></param>
         /// <param name="sz"></param>
         /// <returns></returns>
-        public virtual Rectangle CreateAlignedRectangle(Rectangle r, Size sz) {
+        public virtual Rectangle CreateAlignedRectangle(Rectangle r, Size sz)
+        {
             return CreateAlignedRectangle(r, sz, ReferenceCorner, AdornmentCorner, Offset);
         }
 
@@ -197,7 +221,8 @@ namespace BrightIdeasSoftware
         /// very neat once you understand it.</para>
         /// </remarks>
         public virtual Rectangle CreateAlignedRectangle(Rectangle r, Size sz,
-            ContentAlignment corner, ContentAlignment referenceCorner, Size offset) {
+            ContentAlignment corner, ContentAlignment referenceCorner, Size offset)
+        {
             Point referencePt = CalculateCorner(r, referenceCorner);
             Point topLeft = CalculateAlignedPosition(referencePt, sz, corner);
             return new Rectangle(topLeft + offset, sz);
@@ -213,28 +238,38 @@ namespace BrightIdeasSoftware
         /// <example>CalculateReferenceLocation(new Rectangle(0, 0, 50, 100), System.Drawing.ContentAlignment.TopLeft) -> Point(0, 0)</example>
         /// <example>CalculateReferenceLocation(new Rectangle(0, 0, 50, 100), System.Drawing.ContentAlignment.MiddleCenter) -> Point(25, 50)</example>
         /// <example>CalculateReferenceLocation(new Rectangle(0, 0, 50, 100), System.Drawing.ContentAlignment.BottomRight) -> Point(50, 100)</example>
-        public virtual Point CalculateCorner(Rectangle r, ContentAlignment corner) {
-            switch (corner) {
+        public virtual Point CalculateCorner(Rectangle r, ContentAlignment corner)
+        {
+            switch (corner)
+            {
                 case ContentAlignment.TopLeft:
                     return new Point(r.Left, r.Top);
+
                 case ContentAlignment.TopCenter:
                     return new Point(r.X + (r.Width / 2), r.Top);
+
                 case ContentAlignment.TopRight:
                     return new Point(r.Right, r.Top);
+
                 case ContentAlignment.MiddleLeft:
                     return new Point(r.Left, r.Top + (r.Height / 2));
+
                 case ContentAlignment.MiddleCenter:
-                    return new Point(r.X + (r.Width / 2), r.Top + (r.Height  / 2));
+                    return new Point(r.X + (r.Width / 2), r.Top + (r.Height / 2));
+
                 case ContentAlignment.MiddleRight:
                     return new Point(r.Right, r.Top + (r.Height / 2));
+
                 case ContentAlignment.BottomLeft:
                     return new Point(r.Left, r.Bottom);
+
                 case ContentAlignment.BottomCenter:
                     return new Point(r.X + (r.Width / 2), r.Bottom);
+
                 case ContentAlignment.BottomRight:
                     return new Point(r.Right, r.Bottom);
             }
-            
+
             // Should never reach here
             return r.Location;
         }
@@ -245,17 +280,18 @@ namespace BrightIdeasSoftware
         /// <param name="item"></param>
         /// <param name="subItem"></param>
         /// <returns></returns>
-        public virtual Rectangle CalculateItemBounds(OLVListItem item, OLVListSubItem subItem) {
+        public virtual Rectangle CalculateItemBounds(OLVListItem item, OLVListSubItem subItem)
+        {
             if (item == null)
                 return Rectangle.Empty;
 
             if (subItem == null)
                 return item.Bounds;
-            
+
             return item.GetSubItemBounds(item.SubItems.IndexOf(subItem));
         }
 
-        #endregion
+        #endregion Calculations
 
         #region Commands
 
@@ -264,7 +300,8 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="g">The Graphics to be transformed</param>
         /// <param name="r">The rotation will be around the centre of this rect</param>
-        protected virtual void ApplyRotation(Graphics g, Rectangle r) {
+        protected virtual void ApplyRotation(Graphics g, Rectangle r)
+        {
             if (Rotation == 0)
                 return;
 
@@ -279,12 +316,13 @@ namespace BrightIdeasSoftware
         /// Reverse the rotation created by ApplyRotation()
         /// </summary>
         /// <param name="g"></param>
-        protected virtual void UnapplyRotation(Graphics g) {
+        protected virtual void UnapplyRotation(Graphics g)
+        {
             if (Rotation != 0)
                 g.ResetTransform();
         }
 
-        #endregion
+        #endregion Commands
     }
 
     /// <summary>
@@ -301,10 +339,12 @@ namespace BrightIdeasSoftware
          Description("The image that will be drawn"),
          DefaultValue(null),
          NotifyParentProperty(true)]
-        public Image Image {
+        public Image Image
+        {
             get { return image; }
             set { image = value; }
         }
+
         private Image image;
 
         /// <summary>
@@ -313,13 +353,15 @@ namespace BrightIdeasSoftware
         [Category("ObjectListView"),
          Description("Will the image be shrunk to fit within its width?"),
          DefaultValue(false)]
-        public bool ShrinkToWidth {
+        public bool ShrinkToWidth
+        {
             get { return shrinkToWidth; }
             set { shrinkToWidth = value; }
         }
+
         private bool shrinkToWidth;
 
-        #endregion
+        #endregion Public properties
 
         #region Commands
 
@@ -328,11 +370,12 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="g">The Graphics used for drawing</param>
         /// <param name="r">The bounds of the rendering</param>
-        public virtual void DrawImage(Graphics g, Rectangle r) {
+        public virtual void DrawImage(Graphics g, Rectangle r)
+        {
             if (ShrinkToWidth)
                 DrawScaledImage(g, r, Image, Transparency);
             else
-                DrawImage(g, r, Image, Transparency); 
+                DrawImage(g, r, Image, Transparency);
         }
 
         /// <summary>
@@ -342,7 +385,8 @@ namespace BrightIdeasSoftware
         /// <param name="g">The Graphics used for drawing</param>
         /// <param name="r">The bounds of the rendering</param>
         /// <param name="transparency">How transparent should the image be (0 is completely transparent, 255 is opaque)</param>
-        public virtual void DrawImage(Graphics g, Rectangle r, Image image, int transparency) {
+        public virtual void DrawImage(Graphics g, Rectangle r, Image image, int transparency)
+        {
             if (image != null)
                 DrawImage(g, r, image, image.Size, transparency);
         }
@@ -355,16 +399,19 @@ namespace BrightIdeasSoftware
         /// <param name="r">The bounds of the rendering</param>
         /// <param name="sz">How big should the image be?</param>
         /// <param name="transparency">How transparent should the image be (0 is completely transparent, 255 is opaque)</param>
-        public virtual void DrawImage(Graphics g, Rectangle r, Image image, Size sz, int transparency) {
+        public virtual void DrawImage(Graphics g, Rectangle r, Image image, Size sz, int transparency)
+        {
             if (image == null)
                 return;
 
             Rectangle adornmentBounds = CreateAlignedRectangle(r, sz);
-            try {
+            try
+            {
                 ApplyRotation(g, adornmentBounds);
                 DrawTransparentBitmap(g, adornmentBounds, image, transparency);
             }
-            finally {
+            finally
+            {
                 UnapplyRotation(g);
             }
         }
@@ -377,14 +424,16 @@ namespace BrightIdeasSoftware
         /// <param name="g">The Graphics used for drawing</param>
         /// <param name="r">The bounds of the rendering</param>
         /// <param name="transparency">How transparent should the image be (0 is completely transparent, 255 is opaque)</param>
-        public virtual void DrawScaledImage(Graphics g, Rectangle r, Image image, int transparency) {
+        public virtual void DrawScaledImage(Graphics g, Rectangle r, Image image, int transparency)
+        {
             if (image == null)
                 return;
 
             // If the image is too wide to be drawn in the space provided, proportionally scale it down.
             // Too tall images are not scaled.
             Size size = image.Size;
-            if (image.Width > r.Width) {
+            if (image.Width > r.Width)
+            {
                 float scaleRatio = (float)r.Width / (float)image.Width;
                 size.Height = (int)((float)image.Height * scaleRatio);
                 size.Width = r.Width - 1;
@@ -400,9 +449,11 @@ namespace BrightIdeasSoftware
         /// <param name="r"></param>
         /// <param name="image"></param>
         /// <param name="transparency"></param>
-        protected virtual void DrawTransparentBitmap(Graphics g, Rectangle r, Image image, int transparency) {
+        protected virtual void DrawTransparentBitmap(Graphics g, Rectangle r, Image image, int transparency)
+        {
             ImageAttributes imageAttributes = null;
-            if (transparency != 255) {
+            if (transparency != 255)
+            {
                 imageAttributes = new ImageAttributes();
                 float a = (float)transparency / 255.0f;
                 float[][] colorMatrixElements = {
@@ -422,7 +473,7 @@ namespace BrightIdeasSoftware
                imageAttributes);
         }
 
-        #endregion
+        #endregion Commands
     }
 
     /// <summary>
@@ -439,18 +490,22 @@ namespace BrightIdeasSoftware
         [Category("ObjectListView"),
          Description("The background color of the text"),
          DefaultValue(typeof(Color), "")]
-        public Color BackColor {
+        public Color BackColor
+        {
             get { return backColor; }
             set { backColor = value; }
         }
+
         private Color backColor = Color.Empty;
 
         /// <summary>
         /// Gets the brush that will be used to paint the text
         /// </summary>
         [Browsable(false)]
-        public Brush BackgroundBrush {
-            get {
+        public Brush BackgroundBrush
+        {
+            get
+            {
                 return new SolidBrush(Color.FromArgb(workingTransparency, BackColor));
             }
         }
@@ -462,18 +517,22 @@ namespace BrightIdeasSoftware
         [Category("ObjectListView"),
          Description("The color of the border around the text"),
          DefaultValue(typeof(Color), "")]
-        public Color BorderColor {
+        public Color BorderColor
+        {
             get { return borderColor; }
             set { borderColor = value; }
         }
+
         private Color borderColor = Color.Empty;
 
         /// <summary>
         /// Gets the brush that will be used to paint the text
         /// </summary>
         [Browsable(false)]
-        public Pen BorderPen {
-            get {
+        public Pen BorderPen
+        {
+            get
+            {
                 return new Pen(Color.FromArgb(workingTransparency, BorderColor), BorderWidth);
             }
         }
@@ -484,10 +543,12 @@ namespace BrightIdeasSoftware
         [Category("ObjectListView"),
          Description("The width of the border around the text"),
          DefaultValue(0.0f)]
-        public float BorderWidth {
+        public float BorderWidth
+        {
             get { return borderWidth; }
             set { borderWidth = value; }
         }
+
         private float borderWidth;
 
         /// <summary>
@@ -498,10 +559,12 @@ namespace BrightIdeasSoftware
          Description("How rounded should the corners of the border be? 0 means no rounding."),
          DefaultValue(16.0f),
          NotifyParentProperty(true)]
-        public float CornerRounding {
+        public float CornerRounding
+        {
             get { return cornerRounding; }
             set { cornerRounding = value; }
         }
+
         private float cornerRounding = 16.0f;
 
         /// <summary>
@@ -511,18 +574,22 @@ namespace BrightIdeasSoftware
          Description("The font that will be used to draw the text"),
          DefaultValue(null),
          NotifyParentProperty(true)]
-        public Font Font {
+        public Font Font
+        {
             get { return font; }
             set { font = value; }
         }
+
         private Font font;
 
         /// <summary>
         /// Gets the font that will be used to draw the text or a reasonable default
         /// </summary>
         [Browsable(false)]
-        public Font FontOrDefault {
-            get {
+        public Font FontOrDefault
+        {
+            get
+            {
                 return Font ?? new Font("Tahoma", 16);
             }
         }
@@ -531,8 +598,10 @@ namespace BrightIdeasSoftware
         /// Does this text have a background?
         /// </summary>
         [Browsable(false)]
-        public bool HasBackground {
-            get {
+        public bool HasBackground
+        {
+            get
+            {
                 return BackColor != Color.Empty;
             }
         }
@@ -541,8 +610,10 @@ namespace BrightIdeasSoftware
         /// Does this overlay have a border?
         /// </summary>
         [Browsable(false)]
-        public bool HasBorder {
-            get {
+        public bool HasBorder
+        {
+            get
+            {
                 return BorderColor != Color.Empty && BorderWidth > 0;
             }
         }
@@ -554,10 +625,12 @@ namespace BrightIdeasSoftware
         [Category("ObjectListView"),
          Description("The maximum width the text (0 means no maximum). Text longer than this will wrap"),
          DefaultValue(0)]
-        public int MaximumTextWidth {
+        public int MaximumTextWidth
+        {
             get { return maximumTextWidth; }
             set { maximumTextWidth = value; }
         }
+
         private int maximumTextWidth;
 
         /// <summary>
@@ -565,9 +638,12 @@ namespace BrightIdeasSoftware
         /// </summary>
         [Browsable(false),
          DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public virtual StringFormat StringFormat {
-            get {
-                if (stringFormat == null) {
+        public virtual StringFormat StringFormat
+        {
+            get
+            {
+                if (stringFormat == null)
+                {
                     stringFormat = new StringFormat();
                     stringFormat.Alignment = StringAlignment.Center;
                     stringFormat.LineAlignment = StringAlignment.Center;
@@ -575,10 +651,11 @@ namespace BrightIdeasSoftware
                     if (!Wrap)
                         stringFormat.FormatFlags = StringFormatFlags.NoWrap;
                 }
-                return stringFormat; 
+                return stringFormat;
             }
             set { stringFormat = value; }
         }
+
         private StringFormat stringFormat;
 
         /// <summary>
@@ -589,18 +666,22 @@ namespace BrightIdeasSoftware
          DefaultValue(null),
          NotifyParentProperty(true),
          Localizable(true)]
-        public string Text {
+        public string Text
+        {
             get { return text; }
             set { text = value; }
         }
+
         private string text;
 
         /// <summary>
         /// Gets the brush that will be used to paint the text
         /// </summary>
         [Browsable(false)]
-        public Brush TextBrush {
-            get {
+        public Brush TextBrush
+        {
+            get
+            {
                 return new SolidBrush(Color.FromArgb(workingTransparency, TextColor));
             }
         }
@@ -612,10 +693,12 @@ namespace BrightIdeasSoftware
          Description("The color of the text"),
          DefaultValue(typeof(Color), "DarkBlue"),
          NotifyParentProperty(true)]
-        public Color TextColor {
+        public Color TextColor
+        {
             get { return textColor; }
             set { textColor = value; }
         }
+
         private Color textColor = Color.DarkBlue;
 
         /// <summary>
@@ -624,13 +707,15 @@ namespace BrightIdeasSoftware
         [Category("ObjectListView"),
          Description("Will the text wrap?"),
          DefaultValue(true)]
-        public bool Wrap {
+        public bool Wrap
+        {
             get { return wrap; }
             set { wrap = value; }
         }
+
         private bool wrap = true;
 
-        #endregion
+        #endregion Public properties
 
         #region Implementation
 
@@ -640,7 +725,8 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="g">The Graphics used for drawing</param>
         /// <param name="r">The reference rectangle in relation to which the text will be drawn</param>
-        public virtual void DrawText(Graphics g, Rectangle r) {
+        public virtual void DrawText(Graphics g, Rectangle r)
+        {
             DrawText(g, r, Text, Transparency);
         }
 
@@ -651,7 +737,8 @@ namespace BrightIdeasSoftware
         /// <param name="r">The reference rectangle in relation to which the text will be drawn</param>
         /// <param name="s">The text to draw</param>
         /// <param name="transparency">How opaque should be text be</param>
-        public virtual void DrawText(Graphics g, Rectangle r, string s, int transparency) {
+        public virtual void DrawText(Graphics g, Rectangle r, string s, int transparency)
+        {
             if (String.IsNullOrEmpty(s))
                 return;
 
@@ -666,16 +753,20 @@ namespace BrightIdeasSoftware
         /// <param name="textRect">The bounds within which the text should be drawn</param>
         /// <param name="text">The text to draw</param>
         /// <param name="transparency">How opaque should be text be</param>
-        protected virtual void DrawBorderedText(Graphics g, Rectangle textRect, string text, int transparency) {
+        protected virtual void DrawBorderedText(Graphics g, Rectangle textRect, string text, int transparency)
+        {
             Rectangle borderRect = textRect;
             borderRect.Inflate((int)BorderWidth / 2, (int)BorderWidth / 2);
             borderRect.Y -= 1; // Looker better a little higher
 
-            try {
+            try
+            {
                 ApplyRotation(g, textRect);
-                using (GraphicsPath path = GetRoundedRect(borderRect, CornerRounding)) {
+                using (GraphicsPath path = GetRoundedRect(borderRect, CornerRounding))
+                {
                     workingTransparency = transparency;
-                    if (HasBackground) {
+                    if (HasBackground)
+                    {
                         using (Brush b = BackgroundBrush)
                             g.FillPath(b, path);
                     }
@@ -683,13 +774,15 @@ namespace BrightIdeasSoftware
                     using (Brush b = TextBrush)
                         g.DrawString(text, FontOrDefault, b, textRect, StringFormat);
 
-                    if (HasBorder) {
+                    if (HasBorder)
+                    {
                         using (Pen p = BorderPen)
                             g.DrawPath(p, path);
                     }
                 }
             }
-            finally {
+            finally
+            {
                 UnapplyRotation(g);
             }
         }
@@ -701,7 +794,8 @@ namespace BrightIdeasSoftware
         /// <param name="r"></param>
         /// <param name="s"></param>
         /// <returns>The bounds of the text</returns>
-        protected virtual Rectangle CalculateTextBounds(Graphics g, Rectangle r, string s) {
+        protected virtual Rectangle CalculateTextBounds(Graphics g, Rectangle r, string s)
+        {
             int maxWidth = MaximumTextWidth <= 0 ? r.Width : MaximumTextWidth;
             SizeF sizeF = g.MeasureString(s, FontOrDefault, maxWidth, StringFormat);
             Size size = new Size(1 + (int)sizeF.Width, 1 + (int)sizeF.Height);
@@ -716,10 +810,12 @@ namespace BrightIdeasSoftware
         /// <returns>A round cornered rectagle path</returns>
         /// <remarks>If I could rely on people using C# 3.0+, this should be
         /// an extension method of GraphicsPath.</remarks>
-        protected virtual GraphicsPath GetRoundedRect(Rectangle rect, float diameter) {
+        protected virtual GraphicsPath GetRoundedRect(Rectangle rect, float diameter)
+        {
             GraphicsPath path = new GraphicsPath();
 
-            if (diameter > 0) {
+            if (diameter > 0)
+            {
                 RectangleF arc = new RectangleF(rect.X, rect.Y, diameter, diameter);
                 path.AddArc(arc, 180, 90);
                 arc.X = rect.Right - diameter;
@@ -729,14 +825,16 @@ namespace BrightIdeasSoftware
                 arc.X = rect.Left;
                 path.AddArc(arc, 90, 90);
                 path.CloseFigure();
-            } else {
+            }
+            else
+            {
                 path.AddRectangle(rect);
             }
 
             return path;
         }
 
-        #endregion
+        #endregion Implementation
 
         private int workingTransparency;
     }

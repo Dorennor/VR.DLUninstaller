@@ -80,7 +80,7 @@ namespace UninstallTools.Junk.Confidence
 
         IEnumerator IEnumerable.GetEnumerator()
         {
-            return ((IEnumerable) _items).GetEnumerator();
+            return ((IEnumerable)_items).GetEnumerator();
         }
     }
 }

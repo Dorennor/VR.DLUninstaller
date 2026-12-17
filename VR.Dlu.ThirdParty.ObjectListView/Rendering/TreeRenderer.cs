@@ -2,32 +2,35 @@
  * TreeRenderer - Draw the major column in a TreeListView
  *
  * Author: Phillip Piper
- * Date: 27/06/2015 
+ * Date: 27/06/2015
  *
  * Change log:
  * 2016-07-17  JPP  - Added TreeRenderer.UseTriangles and IsShowGlyphs
  * 2015-06-27  JPP  - Split out from TreeListView.cs
- * 
+ *
  */
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using System.Windows.Forms.VisualStyles;
-using System.Drawing.Drawing2D;
-using System.ComponentModel;
 
-namespace BrightIdeasSoftware {
-
-    public partial class TreeListView {
+namespace BrightIdeasSoftware
+{
+    public partial class TreeListView
+    {
         /// <summary>
         /// This class handles drawing the tree structure of the primary column.
         /// </summary>
-        public class TreeRenderer : HighlightTextRenderer {
+        public class TreeRenderer : HighlightTextRenderer
+        {
             /// <summary>
             /// Create a TreeRenderer
             /// </summary>
-            public TreeRenderer() {
+            public TreeRenderer()
+            {
                 LinePen = new Pen(Color.Blue, 1.0f);
                 LinePen.DashStyle = DashStyle.Dot;
             }
@@ -44,6 +47,7 @@ namespace BrightIdeasSoftware {
                 get { return isShowGlyphs; }
                 set { isShowGlyphs = value; }
             }
+
             private bool isShowGlyphs = true;
 
             /// <summary>
@@ -55,6 +59,7 @@ namespace BrightIdeasSoftware {
                 get { return isShowLines; }
                 set { isShowLines = value; }
             }
+
             private bool isShowLines = true;
 
             /// <summary>
@@ -66,6 +71,7 @@ namespace BrightIdeasSoftware {
                 get { return linePen; }
                 set { linePen = value; }
             }
+
             private Pen linePen;
 
             /// <summary>
@@ -80,15 +86,18 @@ namespace BrightIdeasSoftware {
                 get { return useTriangles; }
                 set { useTriangles = value; }
             }
+
             private bool useTriangles = false;
 
-            #endregion
+            #endregion Configuration properties
 
             /// <summary>
             /// Return the branch that the renderer is currently drawing.
             /// </summary>
-            private Branch Branch {
-                get {
+            private Branch Branch
+            {
+                get
+                {
                     return TreeListView.TreeModel.GetBranch(RowObject);
                 }
             }
@@ -96,8 +105,10 @@ namespace BrightIdeasSoftware {
             /// <summary>
             /// Return the TreeListView for which the renderer is being used.
             /// </summary>
-            public TreeListView TreeListView {
-                get {
+            public TreeListView TreeListView
+            {
+                get
+                {
                     return (TreeListView)ListView;
                 }
             }
@@ -112,7 +123,8 @@ namespace BrightIdeasSoftware {
             /// </summary>
             /// <param name="g"></param>
             /// <param name="r"></param>
-            public override void Render(Graphics g, Rectangle r) {
+            public override void Render(Graphics g, Rectangle r)
+            {
                 DrawBackground(g, r);
 
                 Branch br = Branch;
@@ -124,12 +136,12 @@ namespace BrightIdeasSoftware {
                 expandGlyphRectangle.Width = PIXELS_PER_LEVEL;
                 expandGlyphRectangle.Height = PIXELS_PER_LEVEL;
                 expandGlyphRectangle.Y = AlignVertically(paddedRectangle, expandGlyphRectangle);
-                int expandGlyphRectangleMidVertical = expandGlyphRectangle.Y + (expandGlyphRectangle.Height/2);
+                int expandGlyphRectangleMidVertical = expandGlyphRectangle.Y + (expandGlyphRectangle.Height / 2);
 
                 if (IsShowLines)
                     DrawLines(g, r, LinePen, br, expandGlyphRectangleMidVertical);
 
-                if (br.CanExpand && IsShowGlyphs) 
+                if (br.CanExpand && IsShowGlyphs)
                     DrawExpansionGlyph(g, expandGlyphRectangle, br.IsExpanded);
 
                 int indent = br.Level * PIXELS_PER_LEVEL;
@@ -145,10 +157,14 @@ namespace BrightIdeasSoftware {
             /// <param name="g"></param>
             /// <param name="r"></param>
             /// <param name="isExpanded"></param>
-            protected virtual void DrawExpansionGlyph(Graphics g, Rectangle r, bool isExpanded) {
-                if (UseStyles) {
+            protected virtual void DrawExpansionGlyph(Graphics g, Rectangle r, bool isExpanded)
+            {
+                if (UseStyles)
+                {
                     DrawExpansionGlyphStyled(g, r, isExpanded);
-                } else {
+                }
+                else
+                {
                     DrawExpansionGlyphManual(g, r, isExpanded);
                 }
             }
@@ -156,8 +172,10 @@ namespace BrightIdeasSoftware {
             /// <summary>
             /// Gets whether or not we should render using styles
             /// </summary>
-            protected virtual bool UseStyles {
-                get {
+            protected virtual bool UseStyles
+            {
+                get
+                {
                     return !IsPrinting && Application.RenderWithVisualStyles;
                 }
             }
@@ -168,9 +186,12 @@ namespace BrightIdeasSoftware {
             /// <param name="g"></param>
             /// <param name="r"></param>
             /// <param name="isExpanded"></param>
-            protected virtual void DrawExpansionGlyphStyled(Graphics g, Rectangle r, bool isExpanded) {
-                if (UseTriangles && IsShowLines) {
-                    using (SolidBrush b = new SolidBrush(GetBackgroundColor())) {
+            protected virtual void DrawExpansionGlyphStyled(Graphics g, Rectangle r, bool isExpanded)
+            {
+                if (UseTriangles && IsShowLines)
+                {
+                    using (SolidBrush b = new SolidBrush(GetBackgroundColor()))
+                    {
                         Rectangle r2 = r;
                         r2.Inflate(-2, -2);
                         g.FillRectangle(b, r2);
@@ -181,7 +202,8 @@ namespace BrightIdeasSoftware {
                 renderer.DrawBackground(g, r);
             }
 
-            private VisualStyleElement DecideVisualElement(bool isExpanded) {
+            private VisualStyleElement DecideVisualElement(bool isExpanded)
+            {
                 string klass = UseTriangles ? "Explorer::TreeView" : "TREEVIEW";
                 int part = UseTriangles && IsExpansionHot ? 4 : 2;
                 int state = isExpanded ? 2 : 1;
@@ -191,7 +213,8 @@ namespace BrightIdeasSoftware {
             /// <summary>
             /// Is the mouse over a checkbox in this cell?
             /// </summary>
-            protected bool IsExpansionHot {
+            protected bool IsExpansionHot
+            {
                 get { return IsCellHot && ListView.HotCellHitLocation == HitTestLocation.ExpandButton; }
             }
 
@@ -201,7 +224,8 @@ namespace BrightIdeasSoftware {
             /// <param name="g"></param>
             /// <param name="r"></param>
             /// <param name="isExpanded"></param>
-            protected virtual void DrawExpansionGlyphManual(Graphics g, Rectangle r, bool isExpanded) {
+            protected virtual void DrawExpansionGlyphManual(Graphics g, Rectangle r, bool isExpanded)
+            {
                 int h = 8;
                 int w = 8;
                 int x = r.X + 4;
@@ -223,7 +247,8 @@ namespace BrightIdeasSoftware {
             /// <param name="p"></param>
             /// <param name="br"></param>
             /// <param name="glyphMidVertical"> </param>
-            protected virtual void DrawLines(Graphics g, Rectangle r, Pen p, Branch br, int glyphMidVertical) {
+            protected virtual void DrawLines(Graphics g, Rectangle r, Pen p, Branch br, int glyphMidVertical)
+            {
                 Rectangle r2 = r;
                 r2.Width = PIXELS_PER_LEVEL;
 
@@ -236,8 +261,10 @@ namespace BrightIdeasSoftware {
                 // Draw lines for ancestors
                 int midX;
                 IList<Branch> ancestors = br.Ancestors;
-                foreach (Branch ancestor in ancestors) {
-                    if (!ancestor.IsLastChild && !ancestor.IsOnlyBranch) {
+                foreach (Branch ancestor in ancestors)
+                {
+                    if (!ancestor.IsLastChild && !ancestor.IsOnlyBranch)
+                    {
                         midX = r2.Left + r2.Width / 2;
                         g.DrawLine(p, midX, top, midX, r2.Bottom);
                     }
@@ -251,10 +278,13 @@ namespace BrightIdeasSoftware {
                 g.DrawLine(p, midX, glyphMidVertical, r2.Right, glyphMidVertical);
 
                 // Vertical line second
-                if (br.IsFirstBranch) {
+                if (br.IsFirstBranch)
+                {
                     if (!br.IsLastChild && !br.IsOnlyBranch)
                         g.DrawLine(p, midX, glyphMidVertical, midX, r2.Bottom);
-                } else {
+                }
+                else
+                {
                     if (br.IsLastChild)
                         g.DrawLine(p, midX, top, midX, glyphMidVertical);
                     else
@@ -269,14 +299,17 @@ namespace BrightIdeasSoftware {
             /// <param name="hti"></param>
             /// <param name="x"></param>
             /// <param name="y"></param>
-            protected override void HandleHitTest(Graphics g, OlvListViewHitTestInfo hti, int x, int y) {
+            protected override void HandleHitTest(Graphics g, OlvListViewHitTestInfo hti, int x, int y)
+            {
                 Branch br = Branch;
 
                 Rectangle r = ApplyCellPadding(Bounds);
-                if (br.CanExpand) {
+                if (br.CanExpand)
+                {
                     r.Offset((br.Level - 1) * PIXELS_PER_LEVEL, 0);
                     r.Width = PIXELS_PER_LEVEL;
-                    if (r.Contains(x, y)) {
+                    if (r.Contains(x, y))
+                    {
                         hti.HitTestLocation = HitTestLocation.ExpandButton;
                         return;
                     }
@@ -288,9 +321,12 @@ namespace BrightIdeasSoftware {
                 r.Width -= indent;
 
                 // Ignore events in the indent zone
-                if (x < r.Left) {
+                if (x < r.Left)
+                {
                     hti.HitTestLocation = HitTestLocation.Nothing;
-                } else {
+                }
+                else
+                {
                     StandardHitTest(g, hti, r, x, y);
                 }
             }
@@ -304,7 +340,8 @@ namespace BrightIdeasSoftware {
             /// <param name="subItemIndex"></param>
             /// <param name="preferredSize"> </param>
             /// <returns></returns>
-            protected override Rectangle HandleGetEditRectangle(Graphics g, Rectangle cellBounds, OLVListItem item, int subItemIndex, Size preferredSize) {
+            protected override Rectangle HandleGetEditRectangle(Graphics g, Rectangle cellBounds, OLVListItem item, int subItemIndex, Size preferredSize)
+            {
                 return StandardGetEditRectangle(g, cellBounds, preferredSize);
             }
         }

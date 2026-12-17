@@ -4,11 +4,12 @@
 */
 
 using System.IO;
+
 using Klocman.Tools;
 
 namespace UninstallTools.Factory.InfoAdders
 {
-    public class BasicIconGetter :IMissingInfoAdder
+    public class BasicIconGetter : IMissingInfoAdder
     {
         public void AddMissingInformation(ApplicationUninstallerEntry entry)
         {
@@ -60,6 +61,7 @@ namespace UninstallTools.Factory.InfoAdders
             nameof(ApplicationUninstallerEntry.DisplayIcon),
             nameof(ApplicationUninstallerEntry.IconBitmap)
         };
+
         public InfoAdderPriority Priority { get; } = InfoAdderPriority.RunFirst;
     }
 }

@@ -8,10 +8,13 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+
 using Klocman.Extensions;
 using Klocman.Native;
 using Klocman.Tools;
+
 using Microsoft.Win32;
+
 using UninstallTools.Properties;
 
 namespace UninstallTools.Startup.Normal

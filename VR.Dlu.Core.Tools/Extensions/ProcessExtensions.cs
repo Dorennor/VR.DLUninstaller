@@ -36,7 +36,7 @@ namespace Klocman.Extensions
                         {
                             // Process exited by now
                         }
-            
+
                         if (resultProcess != null)
                             results.Add(resultProcess);
                     }
@@ -44,7 +44,7 @@ namespace Klocman.Extensions
             }
             catch (Exception e1)
             {
-               Console.WriteLine(@"Failed to GetChildProcesses using ManagementObjectSearcher: " + e1.Message);
+                Console.WriteLine(@"Failed to GetChildProcesses using ManagementObjectSearcher: " + e1.Message);
 
                 try
                 {

@@ -2,35 +2,38 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+
 using Klocman;
 using Klocman.Extensions;
+
 using Microsoft.Win32;
 
 namespace ScriptHelper
 {
     /*  Some scripts are based on https://github.com/W4RH4WK/Debloat-Windows-10/
-     * 
+     *
      * ## Thanks To
-     * 
+     *
      * - [10se1ucgo](https://github.com/10se1ucgo)
      * - [Plumebit](https://github.com/Plumebit)
      * - [aramboi](https://github.com/aramboi)
      * - [maci0](https://github.com/maci0)
      * - [narutards](https://github.com/narutards)
      * - [tumpio](https://github.com/tumpio)
-     * 
+     *
      * ## License
-     * 
+     *
      * "THE BEER-WARE LICENSE" (Revision 42):
-     * 
+     *
      * As long as you retain this notice you can do whatever you want with this
      * stuff. If we meet some day, and you think this stuff is worth it, you can
      * buy us a beer in return.
-     * 
+     *
      * This project is distributed in the hope that it will be useful, but WITHOUT
      * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
      * FITNESS FOR A PARTICULAR PURPOSE.
      */
+
     internal static class Tweaks
     {
         static Tweaks()
@@ -235,11 +238,11 @@ namespace ScriptHelper
                     OnUninstall = _ =>
                     {
                         //# This script will remove and disable OneDrive integration.
-                        // 
+                        //
                         // Write-Output "Kill OneDrive process"
                         // taskkill.exe /F /IM "OneDrive.exe"
                         // taskkill.exe /F /IM "explorer.exe"
-                        // 
+                        //
                         // Write-Output "Remove OneDrive"
                         // if (Test-Path "$env:systemroot\System32\OneDriveSetup.exe") {
                         //     & "$env:systemroot\System32\OneDriveSetup.exe" /uninstall
@@ -247,7 +250,7 @@ namespace ScriptHelper
                         // if (Test-Path "$env:systemroot\SysWOW64\OneDriveSetup.exe") {
                         //     & "$env:systemroot\SysWOW64\OneDriveSetup.exe" /uninstall
                         // }
-                        // 
+                        //
                         // Write-Output "Removing OneDrive leftovers"
                         // Remove-Item -Recurse -Force -ErrorAction SilentlyContinue "$env:localappdata\Microsoft\OneDrive"
                         // Remove-Item -Recurse -Force -ErrorAction SilentlyContinue "$env:programdata\Microsoft OneDrive"
@@ -256,11 +259,11 @@ namespace ScriptHelper
                         // If ((Get-ChildItem "$env:userprofile\OneDrive" -Recurse | Measure-Object).Count -eq 0) {
                         //     Remove-Item -Recurse -Force -ErrorAction SilentlyContinue "$env:userprofile\OneDrive"
                         // }
-                        // 
+                        //
                         // Write-Output "Disable OneDrive via Group Policies"
                         // force-mkdir "HKLM:\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\OneDrive"
                         // Set-ItemProperty "HKLM:\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\OneDrive" "DisableFileSyncNGSC" 1
-                        // 
+                        //
                         // Write-Output "Remove Onedrive from explorer sidebar"
                         // New-PSDrive -PSProvider "Registry" -Root "HKEY_CLASSES_ROOT" -Name "HKCR"
                         // mkdir -Force "HKCR:\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}"
@@ -268,25 +271,25 @@ namespace ScriptHelper
                         // mkdir -Force "HKCR:\Wow6432Node\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}"
                         // Set-ItemProperty "HKCR:\Wow6432Node\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}" "System.IsPinnedToNameSpaceTree" 0
                         // Remove-PSDrive "HKCR"
-                        // 
+                        //
                         // # Thank you Matthew Israelsson
                         // Write-Output "Removing run hook for new users"
                         // reg load "hku\Default" "C:\Users\Default\NTUSER.DAT"
                         // reg delete "HKEY_USERS\Default\SOFTWARE\Microsoft\Windows\CurrentVersion\Run" /v "OneDriveSetup" /f
                         // reg unload "hku\Default"
-                        // 
+                        //
                         // Write-Output "Removing startmenu entry"
                         // Remove-Item -Force -ErrorAction SilentlyContinue "$env:userprofile\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\OneDrive.lnk"
-                        // 
+                        //
                         // Write-Output "Removing scheduled task"
                         // Get-ScheduledTask -TaskPath '\' -TaskName 'OneDrive*' -ea SilentlyContinue | Unregister-ScheduledTask -Confirm:$false
-                        // 
+                        //
                         // Write-Output "Restarting explorer"
                         // Start-Process "explorer.exe"
-                        // 
+                        //
                         // Write-Output "Waiting for explorer to complete loading"
                         // Start-Sleep 10
-                        // 
+                        //
                         // Write-Output "Removing additional OneDrive leftovers"
                         // foreach ($item in (Get-ChildItem "$env:WinDir\WinSxS\*onedrive*")) {
                         //     Takeown-Folder $item.FullName

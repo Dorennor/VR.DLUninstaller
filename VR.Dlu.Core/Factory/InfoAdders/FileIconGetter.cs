@@ -21,6 +21,7 @@ namespace UninstallTools.Factory.InfoAdders
             nameof(ApplicationUninstallerEntry.DisplayIcon),
             nameof(ApplicationUninstallerEntry.IconBitmap)
         };
+
         public InfoAdderPriority Priority { get; } = InfoAdderPriority.RunLast;
 
         /// <summary>

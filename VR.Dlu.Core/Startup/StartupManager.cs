@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+
 using Klocman.Tools;
+
 using Microsoft.Win32.TaskScheduler;
+
 using UninstallTools.Properties;
 using UninstallTools.Startup.Browser;
 using UninstallTools.Startup.Normal;
@@ -53,7 +56,7 @@ namespace UninstallTools.Startup
 
                     if (startup.CommandFilePath == null)
                         return false;
-                    
+
                     var instLoc = uninstaller.InstallLocation;
                     if (uninstaller.IsInstallLocationValid() && startup.CommandFilePath.StartsWith(instLoc, StringComparison.OrdinalIgnoreCase))
                     {
@@ -61,7 +64,7 @@ namespace UninstallTools.Startup
                         var instLocations = uninstallers
                             .Where(e => e.IsInstallLocationValid())
                             .Select(e => e.InstallLocation)
-                            .Where(i=>startup.CommandFilePath.StartsWith(i, StringComparison.OrdinalIgnoreCase));
+                            .Where(i => startup.CommandFilePath.StartsWith(i, StringComparison.OrdinalIgnoreCase));
 
                         if (!instLocations.Any(i => i.Length > instLoc.Length))
                             return true;
@@ -74,7 +77,7 @@ namespace UninstallTools.Startup
                         var uninLocations = uninstallers
                             .Where(e => !string.IsNullOrEmpty(e.UninstallerLocation))
                             .Select(e => e.UninstallerLocation)
-                            .Where(i => startup.CommandFilePath.StartsWith(i, StringComparison.OrdinalIgnoreCase)); 
+                            .Where(i => startup.CommandFilePath.StartsWith(i, StringComparison.OrdinalIgnoreCase));
 
                         if (!uninLocations.Any(i => i.Length > uninLoc.Length))
                             return true;

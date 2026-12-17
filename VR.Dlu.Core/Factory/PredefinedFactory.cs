@@ -5,7 +5,9 @@
 
 using System.Collections.Generic;
 using System.IO;
+
 using Klocman.IO;
+
 using UninstallTools.Properties;
 
 namespace UninstallTools.Factory
@@ -23,6 +25,7 @@ namespace UninstallTools.Factory
         }
 
         public bool IsEnabled() => UninstallToolsGlobalConfig.ScanPreDefined;
+
         public string DisplayName => Localisation.Progress_AppStores_Templates;
     }
 }

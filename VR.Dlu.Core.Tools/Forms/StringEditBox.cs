@@ -5,6 +5,7 @@
 
 using System;
 using System.Windows.Forms;
+
 using Klocman.Tools;
 
 namespace Klocman.Forms

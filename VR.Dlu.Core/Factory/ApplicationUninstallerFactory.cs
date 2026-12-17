@@ -9,10 +9,12 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
+
 using Klocman.Extensions;
 using Klocman.Forms.Tools;
 using Klocman.IO;
 using Klocman.Tools;
+
 using UninstallTools.Factory.InfoAdders;
 using UninstallTools.Properties;
 using UninstallTools.Startup;

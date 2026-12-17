@@ -4,6 +4,7 @@
 */
 
 using System;
+
 using FlaUI.Core;
 
 namespace UninstallerAutomatizer.Extensions
@@ -18,7 +19,6 @@ namespace UninstallerAutomatizer.Extensions
             try
             {
                 app.WaitWhileBusy();
-
             }
             catch (InvalidOperationException)
             {

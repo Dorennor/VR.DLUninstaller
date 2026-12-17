@@ -10,9 +10,12 @@ using System.IO;
 using System.Linq;
 using System.ServiceProcess;
 using System.Threading;
+
 using Klocman;
 using Klocman.Tools;
+
 using Microsoft.Win32;
+
 using Newtonsoft.Json;
 
 namespace OculusHelper
@@ -186,9 +189,9 @@ namespace OculusHelper
                 // Library service can't be restarted by itself, have to do it through OVRService
                 var serviceController = new ServiceController(@"OVRService");
 
-                if(serviceController.Status.Equals(ServiceControllerStatus.Stopped)) return;
+                if (serviceController.Status.Equals(ServiceControllerStatus.Stopped)) return;
 
-                if (serviceController.Status.Equals(ServiceControllerStatus.Running) || 
+                if (serviceController.Status.Equals(ServiceControllerStatus.Running) ||
                     serviceController.Status.Equals(ServiceControllerStatus.StartPending))
                 {
                     Console.WriteLine("Stopping Oculus VR Services...");
@@ -229,7 +232,7 @@ namespace OculusHelper
 
             Console.WriteLine("Waiting for Oculus Client to close...");
 
-            while (processes.Any(x=>!x.HasExited))
+            while (processes.Any(x => !x.HasExited))
             {
                 Thread.Sleep(250);
             }

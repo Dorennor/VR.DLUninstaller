@@ -13,7 +13,7 @@
  *                    the cell being edited.
  * 2.5
  * 2011-03-03  JPP  - First version
- * 
+ *
  * Copyright (C) 2011-2014 Phillip Piper
  *
  * This program is free software: you can redistribute it and/or modify
@@ -36,38 +36,40 @@ using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 
-namespace BrightIdeasSoftware {
+namespace BrightIdeasSoftware
+{
     /// <summary>
     /// Indicates the behavior of a key when a cell "on the edge" is being edited.
     /// and the normal behavior of that key would exceed the edge. For example,
-    /// for a key that normally moves one column to the left, the "edge" would be 
+    /// for a key that normally moves one column to the left, the "edge" would be
     /// the left most column, since the normal action of the key cannot be taken
     /// (since there are no more columns to the left).
     /// </summary>
-    public enum CellEditAtEdgeBehaviour {
+    public enum CellEditAtEdgeBehaviour
+    {
         /// <summary>
         /// The key press will be ignored
         /// </summary>
         Ignore,
 
         /// <summary>
-        /// The key press will result in the cell editing wrapping to the 
+        /// The key press will result in the cell editing wrapping to the
         /// cell on the opposite edge.
         /// </summary>
         Wrap,
 
         /// <summary>
-        /// The key press will wrap, but the column will be changed to the 
+        /// The key press will wrap, but the column will be changed to the
         /// appropiate adjacent column. This only makes sense for keys where
         /// the normal action is ChangeRow.
         /// </summary>
         ChangeColumn,
 
         /// <summary>
-        /// The key press will wrap, but the row will be changed to the 
+        /// The key press will wrap, but the row will be changed to the
         /// appropiate adjacent row. This only makes sense for keys where
         /// the normal action is ChangeColumn.
-        /// </summary>        
+        /// </summary>
         ChangeRow,
 
         /// <summary>
@@ -80,7 +82,8 @@ namespace BrightIdeasSoftware {
     /// Indicates the normal behaviour of a key when used during a cell edit
     /// operation.
     /// </summary>
-    public enum CellEditCharacterBehaviour {
+    public enum CellEditCharacterBehaviour
+    {
         /// <summary>
         /// The key press will be ignored
         /// </summary>
@@ -174,8 +177,8 @@ namespace BrightIdeasSoftware {
     /// <summary>
     /// Instances of this class handle key presses during a cell edit operation.
     /// </summary>
-    public class CellEditKeyEngine {
-
+    public class CellEditKeyEngine
+    {
         #region Public interface
 
         /// <summary>
@@ -184,7 +187,8 @@ namespace BrightIdeasSoftware {
         /// <param name="key"></param>
         /// <param name="normalBehaviour"></param>
         /// <param name="atEdgeBehaviour"></param>
-        public virtual void SetKeyBehaviour(Keys key, CellEditCharacterBehaviour normalBehaviour, CellEditAtEdgeBehaviour atEdgeBehaviour) {
+        public virtual void SetKeyBehaviour(Keys key, CellEditCharacterBehaviour normalBehaviour, CellEditAtEdgeBehaviour atEdgeBehaviour)
+        {
             CellEditKeyMap[key] = normalBehaviour;
             CellEditKeyAtEdgeBehaviourMap[key] = atEdgeBehaviour;
         }
@@ -195,7 +199,8 @@ namespace BrightIdeasSoftware {
         /// <param name="olv"></param>
         /// <param name="keyData"></param>
         /// <returns>True if the key was completely handled.</returns>
-        public virtual bool HandleKey(ObjectListView olv, Keys keyData) {
+        public virtual bool HandleKey(ObjectListView olv, Keys keyData)
+        {
             if (olv == null) throw new ArgumentNullException("olv");
 
             CellEditCharacterBehaviour behaviour;
@@ -204,31 +209,37 @@ namespace BrightIdeasSoftware {
 
             ListView = olv;
 
-            switch (behaviour) {
-            case CellEditCharacterBehaviour.Ignore:
-                break;
-            case CellEditCharacterBehaviour.CancelEdit:
-                HandleCancelEdit();
-                break;
-            case CellEditCharacterBehaviour.EndEdit:
-                HandleEndEdit();
-                break;
-            case CellEditCharacterBehaviour.ChangeColumnLeft:
-            case CellEditCharacterBehaviour.ChangeColumnRight:
-                HandleColumnChange(keyData, behaviour);
-                break;
-            case CellEditCharacterBehaviour.ChangeRowDown:
-            case CellEditCharacterBehaviour.ChangeRowUp:
-                HandleRowChange(keyData, behaviour);
-                break;
-            default:
-                return HandleCustomVerb(keyData, behaviour);
+            switch (behaviour)
+            {
+                case CellEditCharacterBehaviour.Ignore:
+                    break;
+
+                case CellEditCharacterBehaviour.CancelEdit:
+                    HandleCancelEdit();
+                    break;
+
+                case CellEditCharacterBehaviour.EndEdit:
+                    HandleEndEdit();
+                    break;
+
+                case CellEditCharacterBehaviour.ChangeColumnLeft:
+                case CellEditCharacterBehaviour.ChangeColumnRight:
+                    HandleColumnChange(keyData, behaviour);
+                    break;
+
+                case CellEditCharacterBehaviour.ChangeRowDown:
+                case CellEditCharacterBehaviour.ChangeRowUp:
+                    HandleRowChange(keyData, behaviour);
+                    break;
+
+                default:
+                    return HandleCustomVerb(keyData, behaviour);
             }
 
             return true;
         }
-        
-        #endregion
+
+        #endregion Public interface
 
         #region Implementation properties
 
@@ -236,17 +247,21 @@ namespace BrightIdeasSoftware {
         /// Gets or sets the ObjectListView on which the current key is being handled.
         /// This cannot be null.
         /// </summary>
-        protected ObjectListView ListView {
+        protected ObjectListView ListView
+        {
             get { return listView; }
             set { listView = value; }
         }
+
         private ObjectListView listView;
 
         /// <summary>
         /// Gets the row of the cell that is currently being edited
         /// </summary>
-        protected OLVListItem ItemBeingEdited {
-            get {
+        protected OLVListItem ItemBeingEdited
+        {
+            get
+            {
                 return (ListView == null || ListView.CellEditEventArgs == null) ? null : ListView.CellEditEventArgs.ListViewItem;
             }
         }
@@ -254,8 +269,10 @@ namespace BrightIdeasSoftware {
         /// <summary>
         /// Gets the index of the column of the cell that is being edited
         /// </summary>
-        protected int SubItemIndexBeingEdited {
-            get {
+        protected int SubItemIndexBeingEdited
+        {
+            get
+            {
                 return (ListView == null || ListView.CellEditEventArgs == null) ? -1 : ListView.CellEditEventArgs.SubItemIndex;
             }
         }
@@ -263,42 +280,51 @@ namespace BrightIdeasSoftware {
         /// <summary>
         /// Gets or sets the map that remembers the normal behaviour of keys
         /// </summary>
-        protected IDictionary<Keys, CellEditCharacterBehaviour> CellEditKeyMap {
-            get {
+        protected IDictionary<Keys, CellEditCharacterBehaviour> CellEditKeyMap
+        {
+            get
+            {
                 if (cellEditKeyMap == null)
                     InitializeCellEditKeyMaps();
                 return cellEditKeyMap;
             }
-            set {
+            set
+            {
                 cellEditKeyMap = value;
             }
         }
+
         private IDictionary<Keys, CellEditCharacterBehaviour> cellEditKeyMap;
 
         /// <summary>
-        /// Gets or sets the map that remembers the desired behaviour of keys 
+        /// Gets or sets the map that remembers the desired behaviour of keys
         /// on edge cases.
         /// </summary>
-        protected IDictionary<Keys, CellEditAtEdgeBehaviour> CellEditKeyAtEdgeBehaviourMap {
-            get {
+        protected IDictionary<Keys, CellEditAtEdgeBehaviour> CellEditKeyAtEdgeBehaviourMap
+        {
+            get
+            {
                 if (cellEditKeyAtEdgeBehaviourMap == null)
                     InitializeCellEditKeyMaps();
                 return cellEditKeyAtEdgeBehaviourMap;
             }
-            set {
+            set
+            {
                 cellEditKeyAtEdgeBehaviourMap = value;
             }
         }
+
         private IDictionary<Keys, CellEditAtEdgeBehaviour> cellEditKeyAtEdgeBehaviourMap;
 
-        #endregion
+        #endregion Implementation properties
 
         #region Initialization
 
         /// <summary>
         /// Setup the default key mapping
         /// </summary>
-        protected virtual void InitializeCellEditKeyMaps() {
+        protected virtual void InitializeCellEditKeyMaps()
+        {
             cellEditKeyMap = new Dictionary<Keys, CellEditCharacterBehaviour>();
             cellEditKeyMap[Keys.Escape] = CellEditCharacterBehaviour.CancelEdit;
             cellEditKeyMap[Keys.Return] = CellEditCharacterBehaviour.EndEdit;
@@ -319,21 +345,23 @@ namespace BrightIdeasSoftware {
             cellEditKeyAtEdgeBehaviourMap[Keys.Down | Keys.Alt] = CellEditAtEdgeBehaviour.ChangeColumn;
         }
 
-        #endregion
+        #endregion Initialization
 
         #region Command handling
 
         /// <summary>
         /// Handle the end edit command
         /// </summary>
-        protected virtual void HandleEndEdit() {
+        protected virtual void HandleEndEdit()
+        {
             ListView.PossibleFinishCellEditing();
         }
 
         /// <summary>
         /// Handle the cancel edit command
         /// </summary>
-        protected virtual void HandleCancelEdit() {
+        protected virtual void HandleCancelEdit()
+        {
             ListView.CancelCellEdit();
         }
 
@@ -343,7 +371,8 @@ namespace BrightIdeasSoftware {
         /// <param name="keyData"></param>
         /// <param name="behaviour"></param>
         /// <returns></returns>
-        protected virtual bool HandleCustomVerb(Keys keyData, CellEditCharacterBehaviour behaviour) {
+        protected virtual bool HandleCustomVerb(Keys keyData, CellEditCharacterBehaviour behaviour)
+        {
             return false;
         }
 
@@ -352,7 +381,8 @@ namespace BrightIdeasSoftware {
         /// </summary>
         /// <param name="keyData"></param>
         /// <param name="behaviour"></param>
-        protected virtual void HandleRowChange(Keys keyData, CellEditCharacterBehaviour behaviour) {
+        protected virtual void HandleRowChange(Keys keyData, CellEditCharacterBehaviour behaviour)
+        {
             // If we couldn't finish editing the current cell, don't try to move it
             if (!ListView.PossibleFinishCellEditing())
                 return;
@@ -364,7 +394,8 @@ namespace BrightIdeasSoftware {
             // Try to find a row above (or below) the currently edited cell
             // If we find one, start editing it and we're done.
             OLVListItem adjacentOlvi = GetAdjacentItemOrNull(olvi, isGoingUp);
-            if (adjacentOlvi != null) {
+            if (adjacentOlvi != null)
+            {
                 StartCellEditIfDifferent(adjacentOlvi, subItemIndex);
                 return;
             }
@@ -373,30 +404,34 @@ namespace BrightIdeasSoftware {
             CellEditAtEdgeBehaviour atEdgeBehaviour;
             if (!CellEditKeyAtEdgeBehaviourMap.TryGetValue(keyData, out atEdgeBehaviour))
                 atEdgeBehaviour = CellEditAtEdgeBehaviour.Wrap;
-            switch (atEdgeBehaviour) {
-            case CellEditAtEdgeBehaviour.Ignore:
-                break;
-            case CellEditAtEdgeBehaviour.EndEdit:
-                ListView.PossibleFinishCellEditing();
-                break;
-            case CellEditAtEdgeBehaviour.Wrap:
-                adjacentOlvi = GetAdjacentItemOrNull(null, isGoingUp);
-                StartCellEditIfDifferent(adjacentOlvi, subItemIndex);
-                break;
-            case CellEditAtEdgeBehaviour.ChangeColumn:
-                // Figure out the next editable column
-                List<OLVColumn> editableColumnsInDisplayOrder = EditableColumnsInDisplayOrder;
-                int displayIndex = Math.Max(0, editableColumnsInDisplayOrder.IndexOf(ListView.GetColumn(subItemIndex)));
-                if (isGoingUp)
-                    displayIndex = (editableColumnsInDisplayOrder.Count + displayIndex - 1) % editableColumnsInDisplayOrder.Count;
-                else
-                    displayIndex = (displayIndex + 1) % editableColumnsInDisplayOrder.Count;
-                subItemIndex = editableColumnsInDisplayOrder[displayIndex].Index;
+            switch (atEdgeBehaviour)
+            {
+                case CellEditAtEdgeBehaviour.Ignore:
+                    break;
 
-                // Wrap to the next row and start the cell edit
-                adjacentOlvi = GetAdjacentItemOrNull(null, isGoingUp);
-                StartCellEditIfDifferent(adjacentOlvi, subItemIndex);
-                break;
+                case CellEditAtEdgeBehaviour.EndEdit:
+                    ListView.PossibleFinishCellEditing();
+                    break;
+
+                case CellEditAtEdgeBehaviour.Wrap:
+                    adjacentOlvi = GetAdjacentItemOrNull(null, isGoingUp);
+                    StartCellEditIfDifferent(adjacentOlvi, subItemIndex);
+                    break;
+
+                case CellEditAtEdgeBehaviour.ChangeColumn:
+                    // Figure out the next editable column
+                    List<OLVColumn> editableColumnsInDisplayOrder = EditableColumnsInDisplayOrder;
+                    int displayIndex = Math.Max(0, editableColumnsInDisplayOrder.IndexOf(ListView.GetColumn(subItemIndex)));
+                    if (isGoingUp)
+                        displayIndex = (editableColumnsInDisplayOrder.Count + displayIndex - 1) % editableColumnsInDisplayOrder.Count;
+                    else
+                        displayIndex = (displayIndex + 1) % editableColumnsInDisplayOrder.Count;
+                    subItemIndex = editableColumnsInDisplayOrder[displayIndex].Index;
+
+                    // Wrap to the next row and start the cell edit
+                    adjacentOlvi = GetAdjacentItemOrNull(null, isGoingUp);
+                    StartCellEditIfDifferent(adjacentOlvi, subItemIndex);
+                    break;
             }
         }
 
@@ -433,9 +468,11 @@ namespace BrightIdeasSoftware {
                 {
                     case CellEditAtEdgeBehaviour.Ignore:
                         return;
+
                     case CellEditAtEdgeBehaviour.EndEdit:
                         HandleEndEdit();
                         return;
+
                     case CellEditAtEdgeBehaviour.ChangeRow:
                     case CellEditAtEdgeBehaviour.Wrap:
                         if (atEdgeBehaviour == CellEditAtEdgeBehaviour.ChangeRow)
@@ -459,7 +496,7 @@ namespace BrightIdeasSoftware {
             StartCellEditIfDifferent(olvi, subItemIndex);
         }
 
-        #endregion
+        #endregion Command handling
 
         #region Utilities
 
@@ -468,7 +505,8 @@ namespace BrightIdeasSoftware {
         /// </summary>
         /// <param name="olvi">The row to edit</param>
         /// <param name="subItemIndex">The cell within that row to edit</param>
-        protected void StartCellEditIfDifferent(OLVListItem olvi, int subItemIndex) {
+        protected void StartCellEditIfDifferent(OLVListItem olvi, int subItemIndex)
+        {
             if (ItemBeingEdited == olvi && SubItemIndexBeingEdited == subItemIndex)
                 return;
 
@@ -483,7 +521,8 @@ namespace BrightIdeasSoftware {
         /// <param name="olvi">The row whose neighbour is sought</param>
         /// <param name="up">The direction of the adjacentness</param>
         /// <returns>An OLVListView adjacent to the given item, or null if there are no more enabled items in that direction.</returns>
-        protected OLVListItem GetAdjacentItemOrNull(OLVListItem olvi, bool up) {
+        protected OLVListItem GetAdjacentItemOrNull(OLVListItem olvi, bool up)
+        {
             OLVListItem item = up ? ListView.GetPreviousItem(olvi) : ListView.GetNextItem(olvi);
             while (item != null && !item.Enabled)
                 item = up ? ListView.GetPreviousItem(item) : ListView.GetNextItem(item);
@@ -496,15 +535,18 @@ namespace BrightIdeasSoftware {
         /// <param name="olvi">The row whose neighbour is sought</param>
         /// <param name="up">The direction of the adjacentness</param>
         /// <returns>An OLVListView adjacent to the given item, or null if there are no more items in that direction.</returns>
-        protected OLVListItem GetAdjacentItem(OLVListItem olvi, bool up) {
+        protected OLVListItem GetAdjacentItem(OLVListItem olvi, bool up)
+        {
             return GetAdjacentItemOrNull(olvi, up) ?? GetAdjacentItemOrNull(null, up);
         }
 
         /// <summary>
         /// Gets a collection of columns that are editable in the order they are shown to the user
         /// </summary>
-        protected List<OLVColumn> EditableColumnsInDisplayOrder {
-            get {
+        protected List<OLVColumn> EditableColumnsInDisplayOrder
+        {
+            get
+            {
                 List<OLVColumn> editableColumnsInDisplayOrder = new List<OLVColumn>();
                 foreach (OLVColumn x in ListView.ColumnsInDisplayOrder)
                     if (x.IsEditable)
@@ -513,6 +555,6 @@ namespace BrightIdeasSoftware {
             }
         }
 
-        #endregion
+        #endregion Utilities
     }
 }

@@ -7,7 +7,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+
 using Klocman.Extensions;
+
 using Microsoft.Win32;
 
 namespace SteamHelper

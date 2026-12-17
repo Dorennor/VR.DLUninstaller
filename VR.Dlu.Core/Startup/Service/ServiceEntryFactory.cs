@@ -10,6 +10,7 @@ using System.Linq;
 using System.Management;
 using System.Runtime.InteropServices;
 using System.Security;
+
 using Klocman.Native;
 using Klocman.Tools;
 
@@ -25,13 +26,13 @@ namespace UninstallTools.Startup.Service
         }
 
         /* ServiceType
-        Kernel Driver 
-        File System Driver 
-        Adapter 
-        Recognizer Driver 
-        Own Process 
-        Share Process 
-        Interactive Process 
+        Kernel Driver
+        File System Driver
+        Adapter
+        Recognizer Driver
+        Own Process
+        Share Process
+        Interactive Process
         */
 
         public static IEnumerable<ServiceEntry> GetServiceEntries()

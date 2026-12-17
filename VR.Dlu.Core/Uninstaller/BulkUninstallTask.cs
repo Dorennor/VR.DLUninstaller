@@ -11,6 +11,7 @@ using System.IO;
 using System.IO.Pipes;
 using System.Linq;
 using System.Threading;
+
 using Klocman.Extensions;
 using Klocman.Localising;
 
@@ -110,7 +111,7 @@ namespace UninstallTools.Uninstaller
                 {
                     if (!_workerThread.Join(TimeSpan.FromSeconds(10)) && !Finished)
                         return;
-                    
+
                     //if (Finished)
                     //{
                     //    if (!_workerThread.Join(TimeSpan.FromSeconds(10)))
@@ -137,7 +138,7 @@ namespace UninstallTools.Uninstaller
             if (targetList == null || configuration == null)
                 throw new ArgumentException("BulkUninstallTask is incomplete, this should not have happened.");
 
-            if (UninstallToolsGlobalConfig.UseQuietUninstallDaemon && configuration.PreferQuiet 
+            if (UninstallToolsGlobalConfig.UseQuietUninstallDaemon && configuration.PreferQuiet
                 && AllUninstallersList.Any(x => x.IsSilentPossible))
                 StartAutomationDaemon();
 
@@ -224,7 +225,7 @@ namespace UninstallTools.Uninstaller
             _quietUninstallDaemonProcess = null;
         }
 
-        Process _quietUninstallDaemonProcess;
+        private Process _quietUninstallDaemonProcess;
 
         private void StartAutomationDaemon()
         {

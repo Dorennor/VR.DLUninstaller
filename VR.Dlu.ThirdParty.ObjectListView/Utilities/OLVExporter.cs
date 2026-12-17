@@ -6,7 +6,7 @@
  *
  * Change log:
  * 2012-08-07  JPP  Initial code
- * 
+ *
  * Copyright (C) 2012 Phillip Piper
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,18 +31,19 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace BrightIdeasSoftware {
+namespace BrightIdeasSoftware
+{
     /// <summary>
     /// An OLVExporter converts a collection of rows from an ObjectListView
     /// into a variety of textual formats.
     /// </summary>
-    public class OLVExporter {
-
+    public class OLVExporter
+    {
         /// <summary>
         /// What format will be used for exporting
         /// </summary>
-        public enum ExportFormat {
-
+        public enum ExportFormat
+        {
             /// <summary>
             /// Tab separated values, according to http://www.iana.org/assignments/media-types/text/tab-separated-values
             /// </summary>
@@ -69,27 +70,28 @@ namespace BrightIdeasSoftware {
         /// <summary>
         /// Create an empty exporter
         /// </summary>
-        public OLVExporter() {}
+        public OLVExporter() { }
 
         /// <summary>
         /// Create an exporter that will export all the rows of the given ObjectListView
         /// </summary>
         /// <param name="olv"></param>
-        public OLVExporter(ObjectListView olv) : this(olv, olv.Objects) {}
+        public OLVExporter(ObjectListView olv) : this(olv, olv.Objects) { }
 
         /// <summary>
         /// Create an exporter that will export all the given rows from the given ObjectListView
         /// </summary>
         /// <param name="olv"></param>
         /// <param name="objectsToExport"></param>
-        public OLVExporter(ObjectListView olv, IEnumerable objectsToExport) {
+        public OLVExporter(ObjectListView olv, IEnumerable objectsToExport)
+        {
             if (objectsToExport == null) throw new ArgumentNullException("objectsToExport");
 
             ListView = olv ?? throw new ArgumentNullException("olv");
             ModelObjects = ObjectListView.EnumerableToArray(objectsToExport, true);
         }
 
-        #endregion
+        #endregion Life and death
 
         #region Properties
 
@@ -98,42 +100,50 @@ namespace BrightIdeasSoftware {
         /// representation. If this is false (the default), only visible columns will
         /// be included.
         /// </summary>
-        public bool IncludeHiddenColumns {
+        public bool IncludeHiddenColumns
+        {
             get { return includeHiddenColumns; }
             set { includeHiddenColumns = value; }
         }
+
         private bool includeHiddenColumns;
 
         /// <summary>
         /// Gets or sets whether column headers will also be included in the text
         /// and HTML representation. Default is true.
         /// </summary>
-        public bool IncludeColumnHeaders {
+        public bool IncludeColumnHeaders
+        {
             get { return includeColumnHeaders; }
             set { includeColumnHeaders = value; }
         }
+
         private bool includeColumnHeaders = true;
 
         /// <summary>
         /// Gets the ObjectListView that is being used as the source of the data
         /// to be exported
         /// </summary>
-        public ObjectListView ListView {
+        public ObjectListView ListView
+        {
             get { return objectListView; }
             set { objectListView = value; }
         }
+
         private ObjectListView objectListView;
 
         /// <summary>
         /// Gets the model objects that are to be placed in the data object
         /// </summary>
-        public IList ModelObjects {
+        public IList ModelObjects
+        {
             get { return modelObjects; }
             set { modelObjects = value; }
         }
+
         private IList modelObjects = new ArrayList();
 
-        #endregion
+        #endregion Properties
 
         #region Commands
 
@@ -144,7 +154,8 @@ namespace BrightIdeasSoftware {
         /// <param name="format"></param>
         /// <returns></returns>
         /// <remarks>This will perform only one conversion, even if called multiple times with different formats.</remarks>
-        public string ExportTo(ExportFormat format) {
+        public string ExportTo(ExportFormat format)
+        {
             if (results == null)
                 Convert();
 
@@ -152,10 +163,10 @@ namespace BrightIdeasSoftware {
         }
 
         /// <summary>
-        /// Convert 
+        /// Convert
         /// </summary>
-        public void Convert() {
-
+        public void Convert()
+        {
             IList<OLVColumn> columns = IncludeHiddenColumns ? ListView.AllColumns : ListView.ColumnsInDisplayOrder;
 
             StringBuilder sbText = new StringBuilder();
@@ -163,9 +174,10 @@ namespace BrightIdeasSoftware {
             StringBuilder sbHtml = new StringBuilder("<table>");
 
             // Include column headers
-            if (IncludeColumnHeaders) {
+            if (IncludeColumnHeaders)
+            {
                 List<string> strings = new List<string>();
-                foreach (OLVColumn col in columns) 
+                foreach (OLVColumn col in columns)
                     strings.Add(col.Text);
 
                 WriteOneRow(sbText, strings, "", "\t", "", null);
@@ -173,7 +185,8 @@ namespace BrightIdeasSoftware {
                 WriteOneRow(sbCsv, strings, "", ",", "", CsvEncode);
             }
 
-            foreach (object modelObject in ModelObjects) {
+            foreach (object modelObject in ModelObjects)
+            {
                 List<string> strings = new List<string>();
                 foreach (OLVColumn col in columns)
                     strings.Add(col.GetStringValue(modelObject));
@@ -192,10 +205,12 @@ namespace BrightIdeasSoftware {
 
         private delegate string StringToString(string str);
 
-        private void WriteOneRow(StringBuilder sb, IEnumerable<string> strings, string startRow, string betweenCells, string endRow, StringToString encoder) {
+        private void WriteOneRow(StringBuilder sb, IEnumerable<string> strings, string startRow, string betweenCells, string endRow, StringToString encoder)
+        {
             sb.Append(startRow);
             bool first = true;
-            foreach (string s in strings) {
+            foreach (string s in strings)
+            {
                 if (!first)
                     sb.Append(betweenCells);
                 sb.Append(encoder == null ? s : encoder(s));
@@ -204,9 +219,9 @@ namespace BrightIdeasSoftware {
             sb.AppendLine(endRow);
         }
 
-        private Dictionary<ExportFormat, string> results; 
+        private Dictionary<ExportFormat, string> results;
 
-        #endregion
+        #endregion Commands
 
         #region Encoding
 
@@ -217,7 +232,8 @@ namespace BrightIdeasSoftware {
         /// </summary>
         /// <param name="text"></param>
         /// <returns></returns>
-        private static string CsvEncode(string text) {
+        private static string CsvEncode(string text)
+        {
             if (text == null)
                 return null;
 
@@ -237,40 +253,50 @@ namespace BrightIdeasSoftware {
         /// <param name="text">The text string to encode. </param>
         /// <returns>The HTML-encoded text.</returns>
         /// <remarks>Taken from http://www.west-wind.com/weblog/posts/2009/Feb/05/Html-and-Uri-String-Encoding-without-SystemWeb</remarks>
-        private static string HtmlEncode(string text) {
+        private static string HtmlEncode(string text)
+        {
             if (text == null)
                 return null;
 
             StringBuilder sb = new StringBuilder(text.Length);
 
             int len = text.Length;
-            for (int i = 0; i < len; i++) {
-                switch (text[i]) {
+            for (int i = 0; i < len; i++)
+            {
+                switch (text[i])
+                {
                     case '<':
                         sb.Append("&lt;");
                         break;
+
                     case '>':
                         sb.Append("&gt;");
                         break;
+
                     case '"':
                         sb.Append("&quot;");
                         break;
+
                     case '&':
                         sb.Append("&amp;");
                         break;
+
                     default:
-                        if (text[i] > 159) {
+                        if (text[i] > 159)
+                        {
                             // decimal numeric entity
                             sb.Append("&#");
                             sb.Append(((int)text[i]).ToString(CultureInfo.InvariantCulture));
                             sb.Append(';');
-                        } else
+                        }
+                        else
                             sb.Append(text[i]);
                         break;
                 }
             }
             return sb.ToString();
         }
-        #endregion
+
+        #endregion Encoding
     }
 }

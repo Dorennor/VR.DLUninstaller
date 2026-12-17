@@ -11,11 +11,14 @@ using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Xml.Serialization;
+
 using Klocman.Extensions;
 using Klocman.IO;
 using Klocman.Localising;
 using Klocman.Tools;
+
 using Microsoft.Win32;
+
 using UninstallTools.Factory;
 using UninstallTools.Factory.InfoAdders;
 using UninstallTools.Lists;
@@ -228,7 +231,7 @@ namespace UninstallTools
         public string QuietUninstallString { get; set; }
 
         /// <summary>
-        /// Get a unique cache ID of this item. 
+        /// Get a unique cache ID of this item.
         /// Returns null if there isn't enough information to get a reasonably unique key.
         /// </summary>
         public string GetCacheId()
@@ -510,6 +513,7 @@ namespace UninstallTools
         }
 
         private static readonly char[] InvalidPathChars = Path.GetInvalidPathChars();
+
         private static string CleanupPath(string path, bool isFilename = false)
         {
             if (string.IsNullOrEmpty(path)) return null;

@@ -5,6 +5,7 @@
 
 using System;
 using System.Diagnostics;
+
 using Klocman.Forms.Tools;
 using Klocman.Tools;
 
@@ -24,7 +25,6 @@ namespace UninstallTools.Junk.Containers
 
         public override void Backup(string backupDirectory)
         {
-
         }
 
         public override void Delete()

@@ -6,8 +6,10 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+
 using Klocman.Extensions;
 using Klocman.Tools;
+
 using Microsoft.Win32;
 
 namespace UninstallTools.Junk.Containers
@@ -43,6 +45,7 @@ namespace UninstallTools.Junk.Containers
                     RegistryTools.ExportRegistryStringValues(Path.Combine(dir, fileName), FullRegKeyPath,
                                                              new KeyValuePair<string, string>(ValueName, targetValue));
                     break;
+
                 case RegistryValueKind.MultiString:
                 case RegistryValueKind.Binary:
                 case RegistryValueKind.DWord:
@@ -51,6 +54,7 @@ namespace UninstallTools.Junk.Containers
                 default:
                     Debug.Fail($"Unsupported type {valueKind} of value {ValueName}");
                     break;
+
                 case RegistryValueKind.None:
                     break;
             }

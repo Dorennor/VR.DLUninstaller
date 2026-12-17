@@ -6,7 +6,7 @@
  *
  * Change log:
  * 2011-03-04  JPP  - First version
- * 
+ *
  * Copyright (C) 2011-2014 Phillip Piper
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,22 +25,23 @@
  * If you wish to use this code in a closed source application, please contact phillip.piper@gmail.com.
  */
 
-using System.Windows.Forms;
-using System.Drawing;
 using System.ComponentModel;
+using System.Drawing;
+using System.Windows.Forms;
 
-namespace BrightIdeasSoftware {
-
+namespace BrightIdeasSoftware
+{
     /// <summary>
     /// Instances of this class put a CheckedListBox into a tool strip menu item.
     /// </summary>
-    public class ToolStripCheckedListBox : ToolStripControlHost {
-
+    public class ToolStripCheckedListBox : ToolStripControlHost
+    {
         /// <summary>
         /// Create a ToolStripCheckedListBox
         /// </summary>
         public ToolStripCheckedListBox()
-            : base(new CheckedListBox()) {
+            : base(new CheckedListBox())
+        {
             CheckedListBoxControl.MaximumSize = new Size(400, 700);
             CheckedListBoxControl.ThreeDCheckBoxes = true;
             CheckedListBoxControl.CheckOnClick = true;
@@ -50,8 +51,10 @@ namespace BrightIdeasSoftware {
         /// <summary>
         /// Gets the control embedded in the menu
         /// </summary>
-        public CheckedListBox CheckedListBoxControl {
-            get {
+        public CheckedListBox CheckedListBoxControl
+        {
+            get
+            {
                 return Control as CheckedListBox;
             }
         }
@@ -59,8 +62,10 @@ namespace BrightIdeasSoftware {
         /// <summary>
         /// Gets the items shown in the checkedlistbox
         /// </summary>
-        public CheckedListBox.ObjectCollection Items {
-            get {
+        public CheckedListBox.ObjectCollection Items
+        {
+            get
+            {
                 return CheckedListBoxControl.Items;
             }
         }
@@ -71,10 +76,12 @@ namespace BrightIdeasSoftware {
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public bool CheckedOnClick
         {
-            get {
+            get
+            {
                 return CheckedListBoxControl.CheckOnClick;
             }
-            set {
+            set
+            {
                 CheckedListBoxControl.CheckOnClick = value;
             }
         }
@@ -82,8 +89,10 @@ namespace BrightIdeasSoftware {
         /// <summary>
         /// Gets a collection of the checked items
         /// </summary>
-        public CheckedListBox.CheckedItemCollection CheckedItems {
-            get {
+        public CheckedListBox.CheckedItemCollection CheckedItems
+        {
+            get
+            {
                 return CheckedListBoxControl.CheckedItems;
             }
         }
@@ -93,7 +102,8 @@ namespace BrightIdeasSoftware {
         /// </summary>
         /// <param name="item"></param>
         /// <param name="isChecked"></param>
-        public void AddItem(object item, bool isChecked) {
+        public void AddItem(object item, bool isChecked)
+        {
             Items.Add(item);
             if (isChecked)
                 CheckedListBoxControl.SetItemChecked(Items.Count - 1, true);
@@ -104,7 +114,8 @@ namespace BrightIdeasSoftware {
         /// </summary>
         /// <param name="item"></param>
         /// <param name="state"></param>
-        public void AddItem(object item, CheckState state) {
+        public void AddItem(object item, CheckState state)
+        {
             Items.Add(item);
             CheckedListBoxControl.SetItemCheckState(Items.Count - 1, state);
         }
@@ -114,7 +125,8 @@ namespace BrightIdeasSoftware {
         /// </summary>
         /// <param name="i"></param>
         /// <returns></returns>
-        public CheckState GetItemCheckState(int i) {
+        public CheckState GetItemCheckState(int i)
+        {
             return CheckedListBoxControl.GetItemCheckState(i);
         }
 
@@ -123,7 +135,8 @@ namespace BrightIdeasSoftware {
         /// </summary>
         /// <param name="i"></param>
         /// <param name="checkState"></param>
-        public void SetItemState(int i, CheckState checkState) {
+        public void SetItemState(int i, CheckState checkState)
+        {
             if (i >= 0 && i < Items.Count)
                 CheckedListBoxControl.SetItemCheckState(i, checkState);
         }
@@ -131,7 +144,8 @@ namespace BrightIdeasSoftware {
         /// <summary>
         /// Check all the items in the control
         /// </summary>
-        public void CheckAll() {
+        public void CheckAll()
+        {
             for (int i = 0; i < Items.Count; i++)
                 CheckedListBoxControl.SetItemChecked(i, true);
         }
@@ -139,7 +153,8 @@ namespace BrightIdeasSoftware {
         /// <summary>
         /// Unchecked all the items in the control
         /// </summary>
-        public void UncheckAll() {
+        public void UncheckAll()
+        {
             for (int i = 0; i < Items.Count; i++)
                 CheckedListBoxControl.SetItemChecked(i, false);
         }
@@ -150,7 +165,8 @@ namespace BrightIdeasSoftware {
         /// Listen for events on the underlying control
         /// </summary>
         /// <param name="c"></param>
-        protected override void OnSubscribeControlEvents(Control c) {
+        protected override void OnSubscribeControlEvents(Control c)
+        {
             base.OnSubscribeControlEvents(c);
 
             CheckedListBox control = (CheckedListBox)c;
@@ -161,7 +177,8 @@ namespace BrightIdeasSoftware {
         /// Stop listening for events on the underlying control
         /// </summary>
         /// <param name="c"></param>
-        protected override void OnUnsubscribeControlEvents(Control c) {
+        protected override void OnUnsubscribeControlEvents(Control c)
+        {
             base.OnUnsubscribeControlEvents(c);
 
             CheckedListBox control = (CheckedListBox)c;
@@ -178,12 +195,14 @@ namespace BrightIdeasSoftware {
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void OnItemCheck(object sender, ItemCheckEventArgs e) {
-            if (ItemCheck != null) {
+        private void OnItemCheck(object sender, ItemCheckEventArgs e)
+        {
+            if (ItemCheck != null)
+            {
                 ItemCheck(this, e);
             }
         }
 
-        #endregion
+        #endregion Events
     }
 }

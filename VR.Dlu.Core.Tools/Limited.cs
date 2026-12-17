@@ -15,7 +15,7 @@ namespace Klocman
     public struct Limited<T> : IComparable, IFormattable, IConvertible, IComparable<T>, IEquatable<T>
         where T : struct, IComparable, IFormattable, IConvertible, IComparable<T>, IEquatable<T>
     {
-        T _value, _minimum, _maximum;
+        private T _value, _minimum, _maximum;
 
         /// <summary>
         /// Wrapped value, always equal to any of or in between Minimum and Maximum.
@@ -85,7 +85,7 @@ namespace Klocman
 
         /// <summary>
         /// Indicates whether an exception should be thrown or not when assigning an out-of-range value.
-        /// If set to false the value is trimmed quietly. False by default. 
+        /// If set to false the value is trimmed quietly. False by default.
         /// </summary>
         public bool ThrowOutOfRange { get; set; }
 

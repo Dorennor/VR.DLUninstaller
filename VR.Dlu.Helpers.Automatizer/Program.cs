@@ -6,7 +6,9 @@
 using System;
 using System.Diagnostics;
 using System.Windows.Forms;
+
 using Klocman;
+
 using Microsoft.Win32.Interop;
 
 namespace UninstallerAutomatizer

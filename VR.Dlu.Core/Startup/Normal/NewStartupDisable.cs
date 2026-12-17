@@ -7,8 +7,10 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+
 using Klocman.Extensions;
 using Klocman.Tools;
+
 using Microsoft.Win32;
 
 namespace UninstallTools.Startup.Normal
@@ -75,8 +77,8 @@ namespace UninstallTools.Startup.Normal
             {
                 using (var key = RegistryTools.CreateSubKeyRecursively(GetStartupApprovedKey(startupEntry)))
                 {
-                    return key.GetValue(startupEntry.EntryLongName) is byte[] bytes 
-                        && bytes.Length > 0 
+                    return key.GetValue(startupEntry.EntryLongName) is byte[] bytes
+                        && bytes.Length > 0
                         && !bytes[0].Equals(0x02);
                 }
             }
@@ -86,7 +88,7 @@ namespace UninstallTools.Startup.Normal
                 return false;
             }
         }
-        
+
         private static string GetStartupApprovedKey(StartupEntry startupEntry)
         {
             if (!startupEntry.IsRegKey)

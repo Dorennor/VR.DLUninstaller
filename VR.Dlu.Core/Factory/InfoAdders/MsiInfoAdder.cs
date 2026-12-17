@@ -6,6 +6,7 @@
 using System;
 using System.IO;
 using System.Linq;
+
 using Klocman.Extensions;
 using Klocman.IO;
 using Klocman.Native;
@@ -30,6 +31,7 @@ namespace UninstallTools.Factory.InfoAdders
 
         public bool RequiresAllValues { get; } = true;
         public bool AlwaysRun { get; } = false;
+
         public string[] CanProduceValueNames { get; } =  {
             nameof(ApplicationUninstallerEntry.RawDisplayName),
             nameof(ApplicationUninstallerEntry.DisplayVersion),
@@ -42,6 +44,7 @@ namespace UninstallTools.Factory.InfoAdders
             nameof(ApplicationUninstallerEntry.InstallDate),
             //nameof(ApplicationUninstallerEntry.SortedExecutables) // TODO: This works but is much too slow to run for every entry
         };
+
         public InfoAdderPriority Priority { get; } = InfoAdderPriority.RunFirst;
 
         /// <summary>
@@ -96,7 +99,6 @@ namespace UninstallTools.Factory.InfoAdders
                 }
             }
 
-
             if (string.IsNullOrWhiteSpace(entry.InstallLocation) || entry.SortedExecutables == null)
             {
                 var paths = MsiTools.GetInstalledComponentPaths(guid);
@@ -128,7 +130,7 @@ namespace UninstallTools.Factory.InfoAdders
                     if (entry.SortedExecutables != null) executablesToSort = executablesToSort.Concat(entry.SortedExecutables.Select(x => new FileInfo(x)));
 
                     if (addedInstallLocation) executablesToSort = executablesToSort.Concat(AppExecutablesSearcher.ScanDirectory(new DirectoryInfo(entry.InstallLocation)).ExecutableFiles);
-                    
+
                     entry.SortedExecutables = AppExecutablesSearcher.SortListExecutables(executablesToSort.DistinctBy(x => x.FullName, StringComparer.OrdinalIgnoreCase), entry.DisplayName)
                                                                     .Select(x => x.FullName).ToArray();
                 }

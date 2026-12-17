@@ -9,8 +9,10 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Threading.Tasks;
+
 using Klocman.Extensions;
 using Klocman.IO;
+
 using File = System.IO.File;
 
 namespace UninstallTools.Factory.InfoAdders

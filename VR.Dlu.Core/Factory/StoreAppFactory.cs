@@ -9,8 +9,10 @@ using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+
 using Klocman.Native;
 using Klocman.Tools;
+
 using UninstallTools.Properties;
 
 namespace UninstallTools.Factory
@@ -18,6 +20,7 @@ namespace UninstallTools.Factory
     public class StoreAppFactory : IIndependantUninstallerFactory
     {
         private static string HelperPath { get; } = Path.Combine(UninstallToolsGlobalConfig.AssemblyLocation, @"StoreAppHelper.exe");
+
         private static bool IsHelperAvailable() => File.Exists(HelperPath);
 
         public static string GetPowerShellRemoveCommand(string fullName)
@@ -98,6 +101,7 @@ namespace UninstallTools.Factory
         }
 
         public bool IsEnabled() => UninstallToolsGlobalConfig.ScanStoreApps;
+
         public string DisplayName => Localisation.Progress_AppStores_WinStore;
     }
 }

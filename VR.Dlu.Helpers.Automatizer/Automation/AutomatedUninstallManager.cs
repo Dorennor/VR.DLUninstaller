@@ -12,17 +12,22 @@ using System.Linq;
 using System.Resources;
 using System.Threading;
 using System.Windows.Forms;
+
 using FlaUI.Adapter.White;
 using FlaUI.Core.AutomationElements;
 using FlaUI.Core.Definitions;
 using FlaUI.Core.WindowsAPI;
 using FlaUI.UIA3;
+
 using Klocman.Extensions;
 using Klocman.Tools;
+
 using TestStack.White.UIItems;
 using TestStack.White.UIItems.Finders;
 using TestStack.White.WindowsAPI;
+
 using UninstallerAutomatizer.Properties;
+
 using Application = FlaUI.Core.Application;
 using Button = FlaUI.Core.AutomationElements.Button;
 
@@ -80,6 +85,7 @@ namespace UninstallerAutomatizer
         }
 
         public static event EventHandler HideAutomatizedWindowsChanged;
+
         public static bool HideAutomatizedWindows
         {
             get => _hideAutomatizedWindows;
@@ -102,7 +108,6 @@ namespace UninstallerAutomatizer
             Application app = null;
             try
             {
-
                 pr = ProcessTools.SeparateArgsFromCommand(uninstallerCommand).ToProcessStartInfo().Start();
                 if (pr == null)
                     throw new IOException(Localization.Message_Automation_ProcessFailedToStart);
@@ -121,7 +126,7 @@ namespace UninstallerAutomatizer
                 }
                 else
                 {
-                    // Get all processes with name in format [A-Z]u_ (standard NSIS naming scheme, e.g. "Au_.exe") 
+                    // Get all processes with name in format [A-Z]u_ (standard NSIS naming scheme, e.g. "Au_.exe")
                     // and select the last one to launch. (Most likely to be ours)
                     var uninstallProcess = Process.GetProcesses()
                         .Where(x => x.ProcessName.Length == 3 && x.ProcessName.EndsWith("u_", StringComparison.Ordinal))

@@ -9,6 +9,7 @@ using System.Linq;
 using System.Xml;
 using System.Xml.Schema;
 using System.Xml.Serialization;
+
 using Klocman.Properties;
 
 namespace Klocman.IO
@@ -96,7 +97,7 @@ namespace Klocman.IO
         {
             return _sizeInKb == other._sizeInKb;
         }
-        
+
         /// <summary>
         ///     Empty items return long.MaxValue. For use in sorting
         /// </summary>
@@ -198,12 +199,15 @@ namespace Klocman.IO
                 case SizeRange.Tb:
                     rangeName = longString ? Localisation.FileSize_TB_Long : Localisation.FileSize_TB_Short;
                     break;
+
                 case SizeRange.Gb:
                     rangeName = longString ? Localisation.FileSize_GB_Long : Localisation.FileSize_GB_Short;
                     break;
+
                 case SizeRange.Mb:
                     rangeName = longString ? Localisation.FileSize_MB_Long : Localisation.FileSize_MB_Short;
                     break;
+
                 case SizeRange.Kb:
                     rangeName = longString ? Localisation.FileSize_KB_Long : Localisation.FileSize_KB_Short;
                     break;
@@ -215,8 +219,10 @@ namespace Klocman.IO
             return rangeName;
         }
 
-
-        public XmlSchema GetSchema() { return null; }
+        public XmlSchema GetSchema()
+        {
+            return null;
+        }
 
         public void ReadXml(XmlReader reader)
         {
@@ -242,7 +248,7 @@ namespace Klocman.IO
             var size = _sizeInKb;
             if (size <= 0) return 0;
             var result = 1;
-            while(size >= 1024)
+            while (size >= 1024)
             {
                 size /= 1024;
                 result *= 1024;

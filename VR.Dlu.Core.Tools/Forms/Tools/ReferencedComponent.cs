@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace Klocman.Forms.Tools
 {
-    public abstract class ReferencedComponent : Component 
+    public abstract class ReferencedComponent : Component
     {
         private ContainerControl _containerControl;
 
@@ -53,7 +53,7 @@ namespace Klocman.Forms.Tools
                 if (value == null)
                     return;
 
-                var host = value.GetService(typeof (IDesignerHost)) as IDesignerHost;
+                var host = value.GetService(typeof(IDesignerHost)) as IDesignerHost;
                 if (host?.RootComponent is ContainerControl control)
                     ContainerControl = control;
             }

@@ -10,8 +10,10 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+
 using Klocman.Forms.Tools;
 using Klocman.Tools;
+
 using Timer = System.Timers.Timer;
 
 namespace Klocman.Forms
@@ -140,6 +142,7 @@ namespace Klocman.Forms
         }
 
         public event EventHandler AllProcessesClosed;
+
         public event EventHandler CancelClicked;
 
         private void buttonIgnore_Click(object sender, EventArgs e)

@@ -2,7 +2,7 @@
  * Comparers - Various Comparer classes used within ObjectListView
  *
  * Author: Phillip Piper
- * Date: 25/11/2008 17:15 
+ * Date: 25/11/2008 17:15
  *
  * Change log:
  * v2.8.1
@@ -61,6 +61,7 @@ namespace BrightIdeasSoftware
             get { return stringComparer; }
             set { stringComparer = value; }
         }
+
         private static StringCompareDelegate stringComparer;
 
         /// <summary>
@@ -121,12 +122,15 @@ namespace BrightIdeasSoftware
             // Handle nulls. Null values come last
             bool xIsNull = (x1 == null || x1 == DBNull.Value);
             bool yIsNull = (y1 == null || y1 == DBNull.Value);
-            if (xIsNull || yIsNull) {
+            if (xIsNull || yIsNull)
+            {
                 if (xIsNull && yIsNull)
                     result = 0;
                 else
                     result = (xIsNull ? -1 : 1);
-            } else {
+            }
+            else
+            {
                 result = CompareValues(x1, y1);
             }
 
@@ -168,7 +172,6 @@ namespace BrightIdeasSoftware
         private ColumnComparer secondComparer;
     }
 
-
     /// <summary>
     /// This comparer sort list view groups. OLVGroups have a "SortValue" property,
     /// which is used if present. Otherwise, the titles of the groups will be compared.
@@ -179,7 +182,8 @@ namespace BrightIdeasSoftware
         /// Create a group comparer
         /// </summary>
         /// <param name="order">The ordering for column values</param>
-        public OLVGroupComparer(SortOrder order) {
+        public OLVGroupComparer(SortOrder order)
+        {
             sortOrder = order;
         }
 
@@ -190,7 +194,8 @@ namespace BrightIdeasSoftware
         /// <param name="x">group1</param>
         /// <param name="y">group2</param>
         /// <returns>An ordering indication: -1, 0, 1</returns>
-        public int Compare(OLVGroup x, OLVGroup y) {
+        public int Compare(OLVGroup x, OLVGroup y)
+        {
             // If we can compare the sort values, do that.
             // Otherwise do a case insensitive compare on the group header.
             int result;
@@ -226,6 +231,7 @@ namespace BrightIdeasSoftware
             get { return stringComparer; }
             set { stringComparer = value; }
         }
+
         private static StringCompareDelegate stringComparer;
 
         /// <summary>
@@ -272,12 +278,15 @@ namespace BrightIdeasSoftware
             // Handle nulls. Null values come last
             bool xIsNull = (x1 == null || x1 == DBNull.Value);
             bool yIsNull = (y1 == null || y1 == DBNull.Value);
-            if (xIsNull || yIsNull) {
+            if (xIsNull || yIsNull)
+            {
                 if (xIsNull && yIsNull)
                     result = 0;
                 else
                     result = (xIsNull ? -1 : 1);
-            } else {
+            }
+            else
+            {
                 result = CompareValues(x1, y1);
             }
 
@@ -317,10 +326,5 @@ namespace BrightIdeasSoftware
         private OLVColumn column;
         private SortOrder sortOrder;
         private ModelObjectComparer secondComparer;
-
-        #region IComparer<object> Members
-
-        #endregion
     }
-
 }

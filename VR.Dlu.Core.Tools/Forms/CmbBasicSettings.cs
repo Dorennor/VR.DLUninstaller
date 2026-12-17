@@ -70,15 +70,19 @@ namespace Klocman.Forms
         }
 
         public bool AlwaysOnTop { get; set; }
+
         //public Image IconSet { get; private set; }
         public Icon IconSet { get; }
+
         public string LargeHeading { get; }
         public string LeftButton { get; }
         public string MiddleButton { get; }
         public string RightButton { get; }
         public string SmallExplanation { get; }
+
         //public Form Parent { get; set; }
         public FormStartPosition StartPosition { get; set; }
+
         public string Title { get; }
         public Icon WindowIcon { get; set; }
     }

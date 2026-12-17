@@ -10,8 +10,11 @@ namespace UninstallTools.Startup.Normal
     internal interface IStartupDisable
     {
         void Disable(StartupEntry startupEntry);
+
         void Enable(StartupEntry startupEntry);
+
         bool StillExists(StartupEntry startupEntry);
+
         IEnumerable<StartupEntry> AddDisableInfo(IList<StartupEntry> existingEntries);
 
         /// <summary>

@@ -19,7 +19,7 @@ namespace Klocman.Controls
     public sealed partial class PathSelectBox : UserControl
     {
         private readonly Regex _r;
-        
+
         public PathSelectBox()
         {
             InitializeComponent();
@@ -27,9 +27,9 @@ namespace Klocman.Controls
             var regexSearch = new string(Path.GetInvalidPathChars());
             _r = new Regex($"[{Regex.Escape(regexSearch)}]");
         }
-        
+
         public event EventHandler FileNameChanged;
-        
+
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public string FileName
         {

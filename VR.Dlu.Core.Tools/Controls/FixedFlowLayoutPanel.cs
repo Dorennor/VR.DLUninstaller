@@ -27,7 +27,7 @@ namespace Klocman.Controls
         protected override void OnLayout(LayoutEventArgs levent)
         {
             base.OnLayout(levent);
-            
+
             if (AutoSize && Dock != DockStyle.None)
             {
                 var newHeight = Controls.Cast<Control>().Sum(c => c.Height) + Padding.Top + Padding.Bottom;

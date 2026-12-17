@@ -1,10 +1,12 @@
-﻿using Klocman.Tools;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
+
+using Klocman.Tools;
+
 using UninstallTools.Properties;
 
 namespace UninstallTools.Factory
@@ -62,7 +64,7 @@ namespace UninstallTools.Factory
                 Trace.WriteLine("Failed to parse Chocolatey version: " + versionString);
                 return results;
             }
-            
+
             if (string.IsNullOrEmpty(result)) return results;
 
             var re = new System.Text.RegularExpressions.Regex(@"\n\w.+\r\n Title:");
@@ -177,6 +179,7 @@ namespace UninstallTools.Factory
         }
 
         public bool IsEnabled() => UninstallToolsGlobalConfig.ScanChocolatey;
+
         public string DisplayName => Localisation.Progress_AppStores_Chocolatey;
 
         private static string StartProcessAndReadOutput(string filename, string args)

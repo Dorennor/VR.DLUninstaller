@@ -5,7 +5,9 @@
 
 using System.Collections.Generic;
 using System.Xml.Linq;
+
 using Klocman.Tools;
+
 using Microsoft.Win32.TaskScheduler;
 
 namespace UninstallTools.Startup.Task

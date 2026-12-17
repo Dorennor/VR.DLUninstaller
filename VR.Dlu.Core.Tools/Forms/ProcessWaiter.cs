@@ -29,7 +29,7 @@ namespace Klocman.Forms
             DialogResult = DialogResult.OK;
             Close();
         }
-        
+
         /// <summary>
         ///     Returns flase if user cancels the operation.
         /// </summary>
@@ -42,11 +42,11 @@ namespace Klocman.Forms
             using (var pw = new ProcessWaiter())
             {
                 pw.Icon = owner.Icon;
-                pw.processWaiterControl1.Initialize(processIDs,processChildren);
+                pw.processWaiterControl1.Initialize(processIDs, processChildren);
                 return pw.ShowDialog(owner) == DialogResult.OK;
             }
         }
-        
+
         private void ProcessWaiter_Shown(object sender, EventArgs e)
         {
             processWaiterControl1.StartUpdating();

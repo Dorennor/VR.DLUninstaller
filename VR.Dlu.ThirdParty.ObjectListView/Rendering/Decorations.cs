@@ -66,30 +66,36 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the row that is to be decorated
         /// </summary>
-        public OLVListItem ListItem {
+        public OLVListItem ListItem
+        {
             get { return listItem; }
             set { listItem = value; }
         }
+
         private OLVListItem listItem;
 
         /// <summary>
         /// Gets or sets the subitem that is to be decorated
         /// </summary>
-        public OLVListSubItem SubItem {
+        public OLVListSubItem SubItem
+        {
             get { return subItem; }
             set { subItem = value; }
         }
+
         private OLVListSubItem subItem;
 
-        #endregion
+        #endregion IDecoration Members
 
         #region Public properties
 
         /// <summary>
         /// Gets the bounds of the decorations row
         /// </summary>
-        public Rectangle RowBounds {
-            get {
+        public Rectangle RowBounds
+        {
+            get
+            {
                 if (ListItem == null)
                     return Rectangle.Empty;
                 else
@@ -100,8 +106,10 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Get the bounds of the decorations cell
         /// </summary>
-        public Rectangle CellBounds {
-            get {
+        public Rectangle CellBounds
+        {
+            get
+            {
                 if (ListItem == null || SubItem == null)
                     return Rectangle.Empty;
                 else
@@ -109,7 +117,7 @@ namespace BrightIdeasSoftware
             }
         }
 
-        #endregion
+        #endregion Public properties
 
         #region IOverlay Members
 
@@ -119,10 +127,11 @@ namespace BrightIdeasSoftware
         /// <param name="olv"></param>
         /// <param name="g"></param>
         /// <param name="r"></param>
-        public virtual void Draw(ObjectListView olv, Graphics g, Rectangle r) {
+        public virtual void Draw(ObjectListView olv, Graphics g, Rectangle r)
+        {
         }
 
-        #endregion
+        #endregion IOverlay Members
     }
 
     /// <summary>
@@ -138,7 +147,8 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Create a TintedColumnDecoration
         /// </summary>
-        public TintedColumnDecoration() {
+        public TintedColumnDecoration()
+        {
             Tint = Color.FromArgb(15, Color.Blue);
         }
 
@@ -147,33 +157,39 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="column"></param>
         public TintedColumnDecoration(OLVColumn column)
-            : this() {
+            : this()
+        {
             ColumnToTint = column;
         }
 
-        #endregion
+        #endregion Constructors
 
         #region Properties
 
         /// <summary>
         /// Gets or sets the column that will be tinted
         /// </summary>
-        public OLVColumn ColumnToTint {
+        public OLVColumn ColumnToTint
+        {
             get { return columnToTint; }
             set { columnToTint = value; }
         }
+
         private OLVColumn columnToTint;
 
         /// <summary>
         /// Gets or sets the color that will be 'tinted' over the selected column
         /// </summary>
-        public Color Tint {
+        public Color Tint
+        {
             get { return tint; }
-            set {
+            set
+            {
                 if (tint == value)
                     return;
 
-                if (tintBrush != null) {
+                if (tintBrush != null)
+                {
                     tintBrush.Dispose();
                     tintBrush = null;
                 }
@@ -182,10 +198,11 @@ namespace BrightIdeasSoftware
                 tintBrush = new SolidBrush(tint);
             }
         }
+
         private Color tint;
         private SolidBrush tintBrush;
 
-        #endregion
+        #endregion Properties
 
         #region IOverlay Members
 
@@ -201,8 +218,8 @@ namespace BrightIdeasSoftware
         /// <param name="olv"></param>
         /// <param name="g"></param>
         /// <param name="r"></param>
-        public override void Draw(ObjectListView olv, Graphics g, Rectangle r) {
-
+        public override void Draw(ObjectListView olv, Graphics g, Rectangle r)
+        {
             if (olv.View != View.Details)
                 return;
 
@@ -221,7 +238,8 @@ namespace BrightIdeasSoftware
 
             // Find the bottom of the last item. The tinting should extend only to there.
             OLVListItem lastItem = olv.GetLastItemInDisplayOrder();
-            if (lastItem != null) {
+            if (lastItem != null)
+            {
                 Rectangle lastItemBounds = lastItem.Bounds;
                 if (!lastItemBounds.IsEmpty && lastItemBounds.Bottom < columnBounds.Bottom)
                     columnBounds.Height = lastItemBounds.Bottom - columnBounds.Top;
@@ -229,7 +247,7 @@ namespace BrightIdeasSoftware
             g.FillRectangle(tintBrush, columnBounds);
         }
 
-        #endregion
+        #endregion IOverlay Members
     }
 
     /// <summary>
@@ -244,14 +262,16 @@ namespace BrightIdeasSoftware
         /// Create a BorderDecoration
         /// </summary>
         public BorderDecoration()
-            : this(new Pen(Color.FromArgb(64, Color.Blue), 1)) {
+            : this(new Pen(Color.FromArgb(64, Color.Blue), 1))
+        {
         }
 
         /// <summary>
         /// Create a BorderDecoration
         /// </summary>
         /// <param name="borderPen">The pen used to draw the border</param>
-        public BorderDecoration(Pen borderPen) {
+        public BorderDecoration(Pen borderPen)
+        {
             BorderPen = borderPen;
         }
 
@@ -260,100 +280,116 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="borderPen">The pen used to draw the border</param>
         /// <param name="fill">The brush used to fill the rectangle</param>
-        public BorderDecoration(Pen borderPen, Brush fill) {
+        public BorderDecoration(Pen borderPen, Brush fill)
+        {
             BorderPen = borderPen;
             FillBrush = fill;
         }
 
-        #endregion
+        #endregion Constructors
 
         #region Properties
 
         /// <summary>
         /// Gets or sets the pen that will be used to draw the border
         /// </summary>
-        public Pen BorderPen {
+        public Pen BorderPen
+        {
             get { return borderPen; }
             set { borderPen = value; }
         }
+
         private Pen borderPen;
 
         /// <summary>
         /// Gets or sets the padding that will be added to the bounds of the item
         /// before drawing the border and fill.
         /// </summary>
-        public Size BoundsPadding {
+        public Size BoundsPadding
+        {
             get { return boundsPadding; }
             set { boundsPadding = value; }
         }
+
         private Size boundsPadding = new(-1, 2);
 
         /// <summary>
         /// How rounded should the corners of the border be? 0 means no rounding.
         /// </summary>
         /// <remarks>If this value is too large, the edges of the border will appear odd.</remarks>
-        public float CornerRounding {
+        public float CornerRounding
+        {
             get { return cornerRounding; }
             set { cornerRounding = value; }
         }
+
         private float cornerRounding = 16.0f;
 
         /// <summary>
         /// Gets or sets the brush that will be used to fill the border
         /// </summary>
         /// <remarks>This value is ignored when using gradient brush</remarks>
-        public Brush FillBrush {
+        public Brush FillBrush
+        {
             get { return fillBrush; }
             set { fillBrush = value; }
         }
+
         private Brush fillBrush = new SolidBrush(Color.FromArgb(64, Color.Blue));
 
         /// <summary>
         /// Gets or sets the color that will be used as the start of a gradient fill.
         /// </summary>
         /// <remarks>This and FillGradientTo must be given value to show a gradient</remarks>
-        public Color? FillGradientFrom {
+        public Color? FillGradientFrom
+        {
             get { return fillGradientFrom; }
             set { fillGradientFrom = value; }
         }
+
         private Color? fillGradientFrom;
 
         /// <summary>
         /// Gets or sets the color that will be used as the end of a gradient fill.
         /// </summary>
         /// <remarks>This and FillGradientFrom must be given value to show a gradient</remarks>
-        public Color? FillGradientTo {
+        public Color? FillGradientTo
+        {
             get { return fillGradientTo; }
             set { fillGradientTo = value; }
         }
+
         private Color? fillGradientTo;
 
         /// <summary>
         /// Gets or sets the fill mode that will be used for the gradient.
         /// </summary>
-        public LinearGradientMode FillGradientMode {
+        public LinearGradientMode FillGradientMode
+        {
             get { return fillGradientMode; }
             set { fillGradientMode = value; }
         }
+
         private LinearGradientMode fillGradientMode = LinearGradientMode.Vertical;
 
-        #endregion
+        #endregion Properties
 
         #region IOverlay Members
 
         /// <summary>
-        /// Draw a filled border 
+        /// Draw a filled border
         /// </summary>
         /// <param name="olv"></param>
         /// <param name="g"></param>
         /// <param name="r"></param>
-        public override void Draw(ObjectListView olv, Graphics g, Rectangle r) {
+        public override void Draw(ObjectListView olv, Graphics g, Rectangle r)
+        {
             Rectangle bounds = CalculateBounds();
             if (!bounds.IsEmpty)
                 DrawFilledBorder(g, bounds);
         }
-        
-        #endregion
+
+        #endregion IOverlay Members
 
         #region Subclass responsibility
 
@@ -361,11 +397,12 @@ namespace BrightIdeasSoftware
         /// Subclasses should override this to say where the border should be drawn
         /// </summary>
         /// <returns></returns>
-        protected virtual Rectangle CalculateBounds() {
+        protected virtual Rectangle CalculateBounds()
+        {
             return Rectangle.Empty;
         }
 
-        #endregion
+        #endregion Subclass responsibility
 
         #region Implementation utlities
 
@@ -374,10 +411,12 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="g"></param>
         /// <param name="bounds"></param>
-        protected void DrawFilledBorder(Graphics g, Rectangle bounds) {
+        protected void DrawFilledBorder(Graphics g, Rectangle bounds)
+        {
             bounds.Inflate(BoundsPadding);
             GraphicsPath path = GetRoundedRect(bounds, CornerRounding);
-            if (FillGradientFrom != null && FillGradientTo != null) {
+            if (FillGradientFrom != null && FillGradientTo != null)
+            {
                 if (FillBrush != null)
                     FillBrush.Dispose();
                 FillBrush = new LinearGradientBrush(bounds, FillGradientFrom.Value, FillGradientTo.Value, FillGradientMode);
@@ -394,12 +433,16 @@ namespace BrightIdeasSoftware
         /// <param name="rect"></param>
         /// <param name="diameter">If this is 0 or less, the rectangle will not be rounded.</param>
         /// <returns></returns>
-        protected GraphicsPath GetRoundedRect(RectangleF rect, float diameter) {
+        protected GraphicsPath GetRoundedRect(RectangleF rect, float diameter)
+        {
             GraphicsPath path = new GraphicsPath();
 
-            if (diameter <= 0.0f) {
+            if (diameter <= 0.0f)
+            {
                 path.AddRectangle(rect);
-            } else {
+            }
+            else
+            {
                 RectangleF arc = new RectangleF(rect.X, rect.Y, diameter, diameter);
                 path.AddArc(arc, 180, 90);
                 arc.X = rect.Right - diameter;
@@ -414,7 +457,7 @@ namespace BrightIdeasSoftware
             return path;
         }
 
-        #endregion
+        #endregion Implementation utlities
     }
 
     /// <summary>
@@ -425,41 +468,50 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the index of the left most column to be used for the border
         /// </summary>
-        public int LeftColumn {
+        public int LeftColumn
+        {
             get { return leftColumn; }
             set { leftColumn = value; }
         }
+
         private int leftColumn = -1;
 
         /// <summary>
         /// Gets or sets the index of the right most column to be used for the border
         /// </summary>
-        public int RightColumn {
+        public int RightColumn
+        {
             get { return rightColumn; }
             set { rightColumn = value; }
         }
+
         private int rightColumn = -1;
 
         /// <summary>
         /// Calculate the boundaries of the border
         /// </summary>
         /// <returns></returns>
-        protected override Rectangle CalculateBounds() {
+        protected override Rectangle CalculateBounds()
+        {
             Rectangle bounds = RowBounds;
             if (ListItem == null)
                 return bounds;
 
-            if (LeftColumn >= 0) {
+            if (LeftColumn >= 0)
+            {
                 Rectangle leftCellBounds = ListItem.GetSubItemBounds(LeftColumn);
-                if (!leftCellBounds.IsEmpty) {
+                if (!leftCellBounds.IsEmpty)
+                {
                     bounds.Width = bounds.Right - leftCellBounds.Left;
                     bounds.X = leftCellBounds.Left;
                 }
             }
 
-            if (RightColumn >= 0) {
+            if (RightColumn >= 0)
+            {
                 Rectangle rightCellBounds = ListItem.GetSubItemBounds(RightColumn);
-                if (!rightCellBounds.IsEmpty) {
+                if (!rightCellBounds.IsEmpty)
+                {
                     bounds.Width = rightCellBounds.Right - bounds.Left;
                 }
             }
@@ -477,7 +529,8 @@ namespace BrightIdeasSoftware
         /// Calculate the boundaries of the border
         /// </summary>
         /// <returns></returns>
-        protected override Rectangle CalculateBounds() {
+        protected override Rectangle CalculateBounds()
+        {
             return CellBounds;
         }
     }
@@ -493,12 +546,12 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Create a EditingCellBorderDecoration
         /// </summary>
-        public EditingCellBorderDecoration() {
+        public EditingCellBorderDecoration()
+        {
             FillBrush = null;
             BorderPen = new Pen(Color.DarkBlue, 2);
             CornerRounding = 8;
             BoundsPadding = new Size(10, 8);
-
         }
 
         /// <summary>
@@ -510,7 +563,9 @@ namespace BrightIdeasSoftware
             UseLightbox = useLightBox;
         }
 
-        #endregion 
+        #endregion Life and death
+
+
 
         #region Configuration properties
 
@@ -520,21 +575,25 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <remarks>If this is true, FillBrush is used to overpaint
         /// the control.</remarks>
-        public bool UseLightbox {
+        public bool UseLightbox
+        {
             get { return useLightbox; }
-            set {
+            set
+            {
                 if (useLightbox == value)
                     return;
                 useLightbox = value;
-                if (useLightbox) {
+                if (useLightbox)
+                {
                     if (FillBrush == null)
                         FillBrush = new SolidBrush(Color.FromArgb(64, Color.Black));
                 }
             }
         }
+
         private bool useLightbox;
 
-        #endregion
+        #endregion Configuration properties
 
         #region Implementation
 
@@ -544,8 +603,9 @@ namespace BrightIdeasSoftware
         /// <param name="olv"></param>
         /// <param name="g"></param>
         /// <param name="r"></param>
-        public override void Draw(ObjectListView olv, Graphics g, Rectangle r) {
-            if (!olv.IsCellEditing) 
+        public override void Draw(ObjectListView olv, Graphics g, Rectangle r)
+        {
+            if (!olv.IsCellEditing)
                 return;
 
             Rectangle bounds = olv.CellEditor.Bounds;
@@ -554,16 +614,21 @@ namespace BrightIdeasSoftware
 
             bounds.Inflate(BoundsPadding);
             GraphicsPath path = GetRoundedRect(bounds, CornerRounding);
-            if (FillBrush != null) {
-                if (UseLightbox) {
-                    using (Region newClip = new Region(r)) {
+            if (FillBrush != null)
+            {
+                if (UseLightbox)
+                {
+                    using (Region newClip = new Region(r))
+                    {
                         newClip.Exclude(path);
                         Region originalClip = g.Clip;
                         g.Clip = newClip;
                         g.FillRectangle(FillBrush, r);
                         g.Clip = originalClip;
                     }
-                } else {
+                }
+                else
+                {
                     g.FillPath(FillBrush, path);
                 }
             }
@@ -571,7 +636,7 @@ namespace BrightIdeasSoftware
                 g.DrawPath(BorderPen, path);
         }
 
-        #endregion
+        #endregion Implementation
     }
 
     /// <summary>
@@ -585,31 +650,35 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Create a LightBoxDecoration
         /// </summary>
-        public LightBoxDecoration() {
+        public LightBoxDecoration()
+        {
             BoundsPadding = new Size(-1, 4);
             CornerRounding = 8.0f;
             FillBrush = new SolidBrush(Color.FromArgb(72, Color.Black));
         }
 
         /// <summary>
-        /// Draw a tint over everything in the ObjectListView except the 
+        /// Draw a tint over everything in the ObjectListView except the
         /// row under the mouse.
         /// </summary>
         /// <param name="olv"></param>
         /// <param name="g"></param>
         /// <param name="r"></param>
-        public override void Draw(ObjectListView olv, Graphics g, Rectangle r) {
+        public override void Draw(ObjectListView olv, Graphics g, Rectangle r)
+        {
             if (!r.Contains(olv.PointToClient(Cursor.Position)))
                 return;
 
             Rectangle bounds = RowBounds;
-            if (bounds.IsEmpty) {
+            if (bounds.IsEmpty)
+            {
                 if (olv.View == View.Tile)
                     g.FillRectangle(FillBrush, r);
                 return;
             }
 
-            using (Region newClip = new Region(r)) {
+            using (Region newClip = new Region(r))
+            {
                 bounds.Inflate(BoundsPadding);
                 newClip.Exclude(GetRoundedRect(bounds, CornerRounding));
                 Region originalClip = g.Clip;
@@ -630,7 +699,8 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Create an image decoration
         /// </summary>
-        public ImageDecoration() {
+        public ImageDecoration()
+        {
             Alignment = ContentAlignment.MiddleRight;
         }
 
@@ -639,7 +709,8 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="image"></param>
         public ImageDecoration(Image image)
-            : this() {
+            : this()
+        {
             Image = image;
         }
 
@@ -649,7 +720,8 @@ namespace BrightIdeasSoftware
         /// <param name="image"></param>
         /// <param name="transparency"></param>
         public ImageDecoration(Image image, int transparency)
-            : this() {
+            : this()
+        {
             Image = image;
             Transparency = transparency;
         }
@@ -660,7 +732,8 @@ namespace BrightIdeasSoftware
         /// <param name="image"></param>
         /// <param name="alignment"></param>
         public ImageDecoration(Image image, ContentAlignment alignment)
-            : this() {
+            : this()
+        {
             Image = image;
             Alignment = alignment;
         }
@@ -672,35 +745,40 @@ namespace BrightIdeasSoftware
         /// <param name="transparency"></param>
         /// <param name="alignment"></param>
         public ImageDecoration(Image image, int transparency, ContentAlignment alignment)
-            : this() {
+            : this()
+        {
             Image = image;
             Transparency = transparency;
             Alignment = alignment;
         }
 
-        #endregion
+        #endregion Constructors
 
         #region IDecoration Members
 
         /// <summary>
         /// Gets or sets the item being decorated
         /// </summary>
-        public OLVListItem ListItem {
+        public OLVListItem ListItem
+        {
             get { return listItem; }
             set { listItem = value; }
         }
+
         private OLVListItem listItem;
 
         /// <summary>
         /// Gets or sets the sub item being decorated
         /// </summary>
-        public OLVListSubItem SubItem {
+        public OLVListSubItem SubItem
+        {
             get { return subItem; }
             set { subItem = value; }
         }
+
         private OLVListSubItem subItem;
 
-        #endregion
+        #endregion IDecoration Members
 
         #region Commands
 
@@ -710,11 +788,12 @@ namespace BrightIdeasSoftware
         /// <param name="olv">The ObjectListView being decorated</param>
         /// <param name="g">The Graphics used for drawing</param>
         /// <param name="r">The bounds of the rendering</param>
-        public virtual void Draw(ObjectListView olv, Graphics g, Rectangle r) {
+        public virtual void Draw(ObjectListView olv, Graphics g, Rectangle r)
+        {
             DrawImage(g, CalculateItemBounds(ListItem, SubItem));
         }
 
-        #endregion
+        #endregion Commands
     }
 
     /// <summary>
@@ -727,7 +806,8 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Create a TextDecoration
         /// </summary>
-        public TextDecoration() {
+        public TextDecoration()
+        {
             Alignment = ContentAlignment.MiddleRight;
         }
 
@@ -736,17 +816,19 @@ namespace BrightIdeasSoftware
         /// </summary>
         /// <param name="text"></param>
         public TextDecoration(string text)
-            : this() {
+            : this()
+        {
             Text = text;
         }
-        
+
         /// <summary>
         /// Create a TextDecoration
         /// </summary>
         /// <param name="text"></param>
         /// <param name="transparency"></param>
         public TextDecoration(string text, int transparency)
-            : this() {
+            : this()
+        {
             Text = text;
             Transparency = transparency;
         }
@@ -757,7 +839,8 @@ namespace BrightIdeasSoftware
         /// <param name="text"></param>
         /// <param name="alignment"></param>
         public TextDecoration(string text, ContentAlignment alignment)
-            : this() {
+            : this()
+        {
             Text = text;
             Alignment = alignment;
         }
@@ -769,36 +852,40 @@ namespace BrightIdeasSoftware
         /// <param name="transparency"></param>
         /// <param name="alignment"></param>
         public TextDecoration(string text, int transparency, ContentAlignment alignment)
-            : this() {
+            : this()
+        {
             Text = text;
             Transparency = transparency;
             Alignment = alignment;
         }
 
-        #endregion
+        #endregion Constructors
 
         #region IDecoration Members
 
         /// <summary>
         /// Gets or sets the item being decorated
         /// </summary>
-        public OLVListItem ListItem {
+        public OLVListItem ListItem
+        {
             get { return listItem; }
             set { listItem = value; }
         }
+
         private OLVListItem listItem;
 
         /// <summary>
         /// Gets or sets the sub item being decorated
         /// </summary>
-        public OLVListSubItem SubItem {
+        public OLVListSubItem SubItem
+        {
             get { return subItem; }
             set { subItem = value; }
         }
+
         private OLVListSubItem subItem;
 
-
-        #endregion
+        #endregion IDecoration Members
 
         #region Commands
 
@@ -808,10 +895,11 @@ namespace BrightIdeasSoftware
         /// <param name="olv">The ObjectListView being decorated</param>
         /// <param name="g">The Graphics used for drawing</param>
         /// <param name="r">The bounds of the rendering</param>
-        public virtual void Draw(ObjectListView olv, Graphics g, Rectangle r) {
+        public virtual void Draw(ObjectListView olv, Graphics g, Rectangle r)
+        {
             DrawText(g, CalculateItemBounds(ListItem, SubItem));
         }
 
-        #endregion
+        #endregion Commands
     }
 }

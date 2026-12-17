@@ -34,7 +34,7 @@ namespace UninstallerAutomatizer
         {
             unchecked
             {
-                return ((Message?.GetHashCode() ?? 0)*397) ^ (int) UpdateKind;
+                return ((Message?.GetHashCode() ?? 0) * 397) ^ (int)UpdateKind;
             }
         }
     }

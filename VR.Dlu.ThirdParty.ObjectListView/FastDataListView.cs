@@ -29,10 +29,10 @@
 
 using System;
 using System.Collections;
-using System.Data;
 using System.ComponentModel;
-using System.Windows.Forms;
+using System.Data;
 using System.Drawing.Design;
+using System.Windows.Forms;
 
 namespace BrightIdeasSoftware
 {
@@ -51,7 +51,8 @@ namespace BrightIdeasSoftware
     {
         protected override void Dispose(bool disposing)
         {
-            if (adapter != null) {
+            if (adapter != null)
+            {
                 adapter.Dispose();
                 adapter = null;
             }
@@ -63,7 +64,7 @@ namespace BrightIdeasSoftware
 
         /// <summary>
         /// Gets or sets whether or not columns will be automatically generated to show the
-        /// columns when the DataSource is set. 
+        /// columns when the DataSource is set.
         /// </summary>
         /// <remarks>This must be set before the DataSource is set. It has no effect afterwards.</remarks>
         [Category("Data"),
@@ -118,7 +119,7 @@ namespace BrightIdeasSoftware
             set { Adapter.DataMember = value; }
         }
 
-        #endregion
+        #endregion Public Properties
 
         #region Implementation properties
 
@@ -126,19 +127,22 @@ namespace BrightIdeasSoftware
         /// Gets or sets the DataSourceAdaptor that does the bulk of the work needed
         /// for data binding.
         /// </summary>
-        protected DataSourceAdapter Adapter {
-            get {
+        protected DataSourceAdapter Adapter
+        {
+            get
+            {
                 if (adapter == null)
                     adapter = CreateDataSourceAdapter();
                 return adapter;
             }
             set { adapter = value; }
         }
+
         private DataSourceAdapter adapter;
 
-        #endregion
+        #endregion Implementation properties
 
-        #region Implementation 
+        #region Implementation
 
         /// <summary>
         /// Create the DataSourceAdapter that this control will use.
@@ -146,16 +150,16 @@ namespace BrightIdeasSoftware
         /// <returns>A DataSourceAdapter configured for this list</returns>
         /// <remarks>Subclasses should override this to create their
         /// own specialized adapters</remarks>
-        protected virtual DataSourceAdapter CreateDataSourceAdapter() {
+        protected virtual DataSourceAdapter CreateDataSourceAdapter()
+        {
             return new DataSourceAdapter(this);
         }
 
         /// <summary>
-        /// Change the Unfreeze behaviour 
+        /// Change the Unfreeze behaviour
         /// </summary>
         protected override void DoUnfreeze()
         {
-
             // Copied from base method, but we don't need to BuildList() since we know that our
             // data adaptor is going to do that immediately after this method exits.
             EndUpdate();
@@ -163,6 +167,6 @@ namespace BrightIdeasSoftware
             // this.BuildList();
         }
 
-        #endregion
+        #endregion Implementation
     }
 }

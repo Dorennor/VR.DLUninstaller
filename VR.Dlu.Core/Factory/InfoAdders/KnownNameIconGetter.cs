@@ -45,12 +45,12 @@ namespace UninstallTools.Factory.InfoAdders
             try
             {
                 // Look for icons with known names in InstallLocation and UninstallerLocation
-                var query = from targetDir in new[] {entry.InstallLocation, entry.UninstallerLocation}
-                    where !string.IsNullOrEmpty(targetDir) && Directory.Exists(targetDir)
-                    from iconName in IconNames
-                    let combinedIconPath = Path.Combine(targetDir, iconName)
-                    where File.Exists(combinedIconPath)
-                    select combinedIconPath;
+                var query = from targetDir in new[] { entry.InstallLocation, entry.UninstallerLocation }
+                            where !string.IsNullOrEmpty(targetDir) && Directory.Exists(targetDir)
+                            from iconName in IconNames
+                            let combinedIconPath = Path.Combine(targetDir, iconName)
+                            where File.Exists(combinedIconPath)
+                            select combinedIconPath;
 
                 foreach (var iconPath in query)
                 {

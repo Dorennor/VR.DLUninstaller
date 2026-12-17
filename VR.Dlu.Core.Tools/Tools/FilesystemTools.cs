@@ -7,6 +7,7 @@ using System;
 using System.IO;
 using System.Management;
 using System.Runtime.InteropServices;
+
 using Klocman.Extensions;
 
 namespace Klocman.Tools
@@ -45,14 +46,18 @@ namespace Klocman.Tools
                     {
                         case 0x8664:
                             return MachineType.X64;
+
                         case 0x14c:
                             return MachineType.X86;
+
                         case 0x200:
                             return MachineType.Ia64;
+
                         case 0xaa64:
                         case 0xA641:
                         case 0xA64E:
                             return MachineType.ARM64;
+
                         default:
                             return MachineType.Unknown;
                     }
@@ -113,6 +118,7 @@ namespace Klocman.Tools
         }
 
         public static void CompressDirectory(string dirFullName) => CompressDirectory(dirFullName, ManagementOptions.InfiniteTimeout);
+
         public static void CompressDirectory(string dirFullName, TimeSpan timeout)
         {
             var objPath = "Win32_Directory.Name=" + "\"" + dirFullName.Replace(@"\", @"\\") + "\"";

@@ -20,7 +20,7 @@ namespace UninstallTools.Factory.InfoAdders
 
         public bool RequiresAllValues { get; } = true;
         public bool AlwaysRun { get; } = true;
-        public string[] CanProduceValueNames { get; } = {};
+        public string[] CanProduceValueNames { get; } = { };
         public InfoAdderPriority Priority { get; } = InfoAdderPriority.RunDeadLast;
     }
 }

@@ -15,7 +15,7 @@ using System.Windows.Forms;
 namespace BrightIdeasSoftware
 {
     /// <summary>
-    /// This form is an example of how an application could allows the user to select which columns 
+    /// This form is an example of how an application could allows the user to select which columns
     /// an ObjectListView will display, as well as select which order the columns are displayed in.
     /// </summary>
     /// <remarks>
@@ -26,9 +26,9 @@ namespace BrightIdeasSoftware
     /// </remarks>
     public partial class ColumnSelectionForm : Form
     {
-    	/// <summary>
-    	/// Make a new ColumnSelectionForm
-    	/// </summary>
+        /// <summary>
+        /// Make a new ColumnSelectionForm
+        /// </summary>
         public ColumnSelectionForm()
         {
             InitializeComponent();
@@ -55,7 +55,7 @@ namespace BrightIdeasSoftware
                 return;
 
             InitializeForm(olv, view);
-            if (ShowDialog() == DialogResult.OK) 
+            if (ShowDialog() == DialogResult.OK)
                 Apply(olv, view);
         }
 
@@ -68,7 +68,8 @@ namespace BrightIdeasSoftware
         {
             AllColumns = olv.AllColumns;
             RearrangableColumns = new List<OLVColumn>(AllColumns);
-            foreach (OLVColumn col in RearrangableColumns) {
+            foreach (OLVColumn col in RearrangableColumns)
+            {
                 if (view == View.Details)
                     MapColumnToVisible[col] = col.IsVisible;
                 else
@@ -76,14 +77,16 @@ namespace BrightIdeasSoftware
             }
             RearrangableColumns.Sort(new SortByDisplayOrder(this));
 
-            objectListView1.BooleanCheckStateGetter = delegate(Object rowObject) {
+            objectListView1.BooleanCheckStateGetter = delegate (Object rowObject)
+            {
                 return MapColumnToVisible[(OLVColumn)rowObject];
             };
 
-            objectListView1.BooleanCheckStatePutter = delegate(Object rowObject, bool newValue) {
+            objectListView1.BooleanCheckStatePutter = delegate (Object rowObject, bool newValue)
+            {
                 // Some columns should always be shown, so ignore attempts to hide them
                 OLVColumn column = (OLVColumn)rowObject;
-                if (!column.CanBeHidden) 
+                if (!column.CanBeHidden)
                     return true;
 
                 MapColumnToVisible[column] = newValue;
@@ -94,6 +97,7 @@ namespace BrightIdeasSoftware
             objectListView1.SetObjects(RearrangableColumns);
             EnableControls();
         }
+
         private List<OLVColumn> AllColumns = null;
         private List<OLVColumn> RearrangableColumns = new();
         private Dictionary<OLVColumn, bool> MapColumnToVisible = new();
@@ -108,28 +112,35 @@ namespace BrightIdeasSoftware
             olv.Freeze();
 
             // Update the column definitions to reflect whether they have been hidden
-            if (view == View.Details) {
+            if (view == View.Details)
+            {
                 foreach (OLVColumn col in olv.AllColumns)
                     col.IsVisible = MapColumnToVisible[col];
-            } else {
+            }
+            else
+            {
                 foreach (OLVColumn col in olv.AllColumns)
                     col.IsTileViewColumn = MapColumnToVisible[col];
             }
 
             // Collect the columns are still visible
             List<OLVColumn> visibleColumns = RearrangableColumns.FindAll(
-                delegate(OLVColumn x) { return MapColumnToVisible[x]; });
+                delegate (OLVColumn x) { return MapColumnToVisible[x]; });
 
             // Detail view and Tile view have to be handled in different ways.
-            if (view == View.Details) {
+            if (view == View.Details)
+            {
                 // Of the still visible columns, change DisplayIndex to reflect their position in the rearranged list
                 olv.ChangeToFilteredColumns(view);
-                foreach (OLVColumn col in visibleColumns) {
+                foreach (OLVColumn col in visibleColumns)
+                {
                     col.DisplayIndex = visibleColumns.IndexOf((OLVColumn)col);
                     col.LastDisplayIndex = col.DisplayIndex;
                 }
-            } else {
-                // In Tile view, DisplayOrder does nothing. So to change the display order, we have to change the 
+            }
+            else
+            {
+                // In Tile view, DisplayOrder does nothing. So to change the display order, we have to change the
                 // order of the columns in the Columns property.
                 // Remember, the primary column is special and has to remain first!
                 OLVColumn primaryColumn = AllColumns[0];
@@ -151,7 +162,7 @@ namespace BrightIdeasSoftware
             int selectedIndex = objectListView1.SelectedIndices[0];
             OLVColumn col = RearrangableColumns[selectedIndex];
             RearrangableColumns.RemoveAt(selectedIndex);
-            RearrangableColumns.Insert(selectedIndex-1, col);
+            RearrangableColumns.Insert(selectedIndex - 1, col);
 
             objectListView1.BuildList();
 
@@ -197,7 +208,7 @@ namespace BrightIdeasSoftware
             EnableControls();
         }
 
-        #endregion
+        #endregion Event handlers
 
         #region Control enabling
 
@@ -206,12 +217,15 @@ namespace BrightIdeasSoftware
         /// </summary>
         protected void EnableControls()
         {
-            if (objectListView1.SelectedIndices.Count == 0) {
+            if (objectListView1.SelectedIndices.Count == 0)
+            {
                 buttonMoveUp.Enabled = false;
                 buttonMoveDown.Enabled = false;
                 buttonShow.Enabled = false;
                 buttonHide.Enabled = false;
-            } else {
+            }
+            else
+            {
                 // Can't move the first row up or the last row down
                 buttonMoveUp.Enabled = (objectListView1.SelectedIndices[0] != 0);
                 buttonMoveDown.Enabled = (objectListView1.SelectedIndices[0] < (objectListView1.GetItemCount() - 1));
@@ -223,7 +237,8 @@ namespace BrightIdeasSoftware
                 buttonHide.Enabled = MapColumnToVisible[selectedColumn] && selectedColumn.CanBeHidden;
             }
         }
-        #endregion
+
+        #endregion Control enabling
 
         /// <summary>
         /// A Comparer that will sort a list of columns so that visible ones come before hidden ones,
@@ -235,6 +250,7 @@ namespace BrightIdeasSoftware
             {
                 Form = form;
             }
+
             private ColumnSelectionForm Form;
 
             #region IComparer<OLVColumn> Members
@@ -253,7 +269,7 @@ namespace BrightIdeasSoftware
                     return x.DisplayIndex - y.DisplayIndex;
             }
 
-            #endregion
+            #endregion IComparer<OLVColumn> Members
         }
     }
 }

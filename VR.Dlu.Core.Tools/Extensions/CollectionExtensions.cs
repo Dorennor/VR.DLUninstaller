@@ -12,7 +12,7 @@ namespace Klocman.Extensions
     public static class CollectionExtensions
     {
         private static readonly Random R = new();
-        
+
         /// <summary>
         /// Wrap this object in an enumerable that returns this object once and finishes.
         /// </summary>
@@ -60,7 +60,7 @@ namespace Klocman.Extensions
         }
 
         /// <summary>
-        /// Returns a read-only wrapper of this dictionary. 
+        /// Returns a read-only wrapper of this dictionary.
         /// Attempts to modify this collection will throw InvalidOperationException.
         /// </summary>
         public static IDictionary<TKey, TValue> AsReadOnly<TKey, TValue>(this IDictionary<TKey, TValue> obj)
@@ -160,8 +160,10 @@ namespace Klocman.Extensions
             {
                 case 0:
                     return default(T);
+
                 case 1:
                     return list[0];
+
                 default:
                     return list[R.Next(0, list.Count)];
             }
@@ -212,10 +214,10 @@ namespace Klocman.Extensions
         {
             return data.Any(x => x.Equals(value, options));
         }
-        
+
         /// <summary>
-        /// Rotate the collection to the left so that the item at startIndex becomes index 0. 
-        /// Elements rotated to the left wrap around, so the number of elements stays the same. 
+        /// Rotate the collection to the left so that the item at startIndex becomes index 0.
+        /// Elements rotated to the left wrap around, so the number of elements stays the same.
         /// </summary>
         public static IEnumerable<T> Rotate<T>(this ICollection<T> targets, int startIndex)
         {

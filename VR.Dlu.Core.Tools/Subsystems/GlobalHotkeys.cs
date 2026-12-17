@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows.Forms;
+
 using Klocman.Forms.Tools;
 
 namespace Klocman.Subsystems
@@ -156,13 +157,13 @@ namespace Klocman.Subsystems
         public HotkeyInfo[] GetHotkeyList()
         {
             var query = from hotkey in _registeredHotkeys
-                group hotkey by hotkey.EventHandler
+                        group hotkey by hotkey.EventHandler
                 into groupedHotkeys
-                select new HotkeyInfo
-                {
-                    Master = (groupedHotkeys.FirstOrDefault(x => x.Master != null) ?? groupedHotkeys.First()).Master,
-                    Hotkeys = groupedHotkeys.Select(x => x.ToString()).OrderBy(x => x).ToArray()
-                };
+                        select new HotkeyInfo
+                        {
+                            Master = (groupedHotkeys.FirstOrDefault(x => x.Master != null) ?? groupedHotkeys.First()).Master,
+                            Hotkeys = groupedHotkeys.Select(x => x.ToString()).OrderBy(x => x).ToArray()
+                        };
 
             return query.OrderBy(x => x.Name).ToArray();
         }

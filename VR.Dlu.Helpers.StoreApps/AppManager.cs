@@ -11,11 +11,13 @@ using System.Runtime.InteropServices;
 using System.Security.Principal;
 using System.Text;
 using System.Threading;
+using System.Xml;
+
+using Klocman;
+
 using Windows.ApplicationModel;
 using Windows.Foundation;
 using Windows.Management.Deployment;
-using Klocman;
-using System.Xml;
 
 namespace StoreAppHelper
 {

@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
+
 using UniversalUninstaller.Properties;
 
 namespace UniversalUninstaller
@@ -72,7 +73,7 @@ namespace UniversalUninstaller
             {
                 try
                 {
-                    DeleteItems(new[] {dir});
+                    DeleteItems(new[] { dir });
                 }
                 catch (Exception exception)
                 {
@@ -122,7 +123,7 @@ namespace UniversalUninstaller
         }
 
         /// <summary>
-        /// FileSystemInfo.Delete is non-blocking, so we have to wait until it finished 
+        /// FileSystemInfo.Delete is non-blocking, so we have to wait until it finished
         /// before deleting the owning directory to prevent dir not empty exceptions.
         /// </summary>
         private static void WaitForDirEmpty(DirectoryInfo baseDir)

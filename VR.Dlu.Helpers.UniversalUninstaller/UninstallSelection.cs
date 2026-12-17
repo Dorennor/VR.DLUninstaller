@@ -3,8 +3,10 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+
 using Klocman.Forms;
 using Klocman.Tools;
+
 using UniversalUninstaller.Properties;
 
 namespace UniversalUninstaller

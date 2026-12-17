@@ -14,8 +14,10 @@ using System.Security.Principal;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
+
 using Klocman.Extensions;
 using Klocman.Native;
+
 using Microsoft.Win32;
 
 namespace Klocman.Tools
@@ -537,18 +539,22 @@ namespace Klocman.Tools
                 /// The size of the structure in bytes.
                 /// </summary>
                 public uint cbSize;
+
                 /// <summary>
                 /// A Handle to the Window to be Flashed. The window can be either opened or minimized.
                 /// </summary>
                 public IntPtr hwnd;
+
                 /// <summary>
                 /// The Flash Status.
                 /// </summary>
                 public uint dwFlags;
+
                 /// <summary>
                 /// The number of times to Flash the window.
                 /// </summary>
                 public uint uCount;
+
                 /// <summary>
                 /// The rate at which the Window is to be flashed, in milliseconds. If Zero, the function uses the default cursor blink rate.
                 /// </summary>
@@ -588,6 +594,7 @@ namespace Klocman.Tools
 
             internal const uint STGM_READ = 0;
             internal const int MAX_PATH = 260;
+
             //public const int CSIDL_COMMON_STARTMENU = 0x16; // All Users\Start Menu
             [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
             internal static extern bool SHGetSpecialFolderPath(IntPtr hwndOwner, [Out] StringBuilder lpszPath,
@@ -626,8 +633,10 @@ namespace Klocman.Tools
                 public readonly uint nFileSizeLow;
                 public readonly uint dwReserved0;
                 public readonly uint dwReserved1;
+
                 [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 260)]
                 public readonly string cFileName;
+
                 [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 14)]
                 public readonly string cAlternateFileName;
             }
@@ -770,7 +779,7 @@ namespace Klocman.Tools
                 void GetCurFile([In, MarshalAs(UnmanagedType.LPWStr)] string ppszFileName);
             }
 
-            // CLSID_ShellLink from ShlGuid.h 
+            // CLSID_ShellLink from ShlGuid.h
             [
                 ComImport,
                 Guid("00021401-0000-0000-C000-000000000046")

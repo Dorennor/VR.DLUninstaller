@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+
 using Klocman.Collections;
 using Klocman.Extensions;
 
@@ -25,8 +26,10 @@ namespace Klocman.Subsystems
         }
 
         private readonly List<string> _directoryHistory = new();
+
         //private readonly List<string> _fileHistory = new List<string>();
         private readonly ObservedList<string> _matchedDirectories = new();
+
         private readonly Random _r = new();
 
         /// <summary>
@@ -42,12 +45,12 @@ namespace Klocman.Subsystems
         /// <summary>
         ///     Filters applied to file extensions
         /// </summary>
-        public string[] ExtensionFilters { get; set; } = {};
+        public string[] ExtensionFilters { get; set; } = { };
 
         /// <summary>
         ///     Filters applied to filenames (exclude if hit)
         /// </summary>
-        public string[] FilenameExcludeFilters { get; set; } = {};
+        public string[] FilenameExcludeFilters { get; set; } = { };
 
         /// <summary>
         ///     If false, file extensions will be stripped when filtering by FilenameFilters.
@@ -57,12 +60,12 @@ namespace Klocman.Subsystems
         /// <summary>
         ///     Filters applied to filenames (include if hit)
         /// </summary>
-        public string[] FilenameFilters { get; set; } = {};
+        public string[] FilenameFilters { get; set; } = { };
 
         /// <summary>
         ///     Filtered files in current directory
         /// </summary>
-        public string[] FilesInCurrentDir { get; private set; } = {};
+        public string[] FilesInCurrentDir { get; private set; } = { };
 
         /// <summary>
         ///     Directories that contain filtered files
@@ -123,34 +126,34 @@ namespace Klocman.Subsystems
             switch (direction)
             {
                 case GotoType.Random:
-                {
-                    string randomDir;
-
-                    if (PreventDuplicates)
                     {
-                        while (true)
+                        string randomDir;
+
+                        if (PreventDuplicates)
                         {
-                            if (_directoryHistory.Count == _matchedDirectories.Count)
+                            while (true)
                             {
-                                _directoryHistory.RemoveRange(0, (int) Math.Ceiling(_directoryHistory.Count/2.0));
-                            }
+                                if (_directoryHistory.Count == _matchedDirectories.Count)
+                                {
+                                    _directoryHistory.RemoveRange(0, (int)Math.Ceiling(_directoryHistory.Count / 2.0));
+                                }
 
-                            randomDir = _matchedDirectories[_r.Next(_matchedDirectories.Count)];
+                                randomDir = _matchedDirectories[_r.Next(_matchedDirectories.Count)];
 
-                            if (!_directoryHistory.Contains(randomDir))
-                            {
-                                _directoryHistory.Add(randomDir);
-                                break;
+                                if (!_directoryHistory.Contains(randomDir))
+                                {
+                                    _directoryHistory.Add(randomDir);
+                                    break;
+                                }
                             }
                         }
-                    }
-                    else
-                    {
-                        randomDir = _matchedDirectories[_r.Next(_matchedDirectories.Count)];
-                    }
+                        else
+                        {
+                            randomDir = _matchedDirectories[_r.Next(_matchedDirectories.Count)];
+                        }
 
-                    SetCurrentFolder(randomDir);
-                }
+                        SetCurrentFolder(randomDir);
+                    }
                     break;
 
                 case GotoType.Next:
@@ -173,7 +176,7 @@ namespace Klocman.Subsystems
             {
                 FilesInCurrentDir = Directory.Exists(newPath)
                     ? Directory.GetFiles(newPath).Where(CheckFilenameWithFilters).ToArray()
-                    : new string[] {};
+                    : new string[] { };
                 CurrentDirectory = newPath;
                 return true;
             }
@@ -238,9 +241,9 @@ namespace Klocman.Subsystems
             var rangeSize = kUpperBound - kLowerBound + 1;
 
             if (kX < kLowerBound)
-                kX += rangeSize*((kLowerBound - kX)/rangeSize + 1);
+                kX += rangeSize * ((kLowerBound - kX) / rangeSize + 1);
 
-            return kLowerBound + (kX - kLowerBound)%rangeSize;
+            return kLowerBound + (kX - kLowerBound) % rangeSize;
         }
 
         private bool CheckFilenameWithFilters(string filePath)

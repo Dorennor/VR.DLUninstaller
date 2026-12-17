@@ -14,6 +14,7 @@ using System.Linq;
 using System.Management;
 using System.Reflection;
 using System.Runtime.InteropServices;
+
 using Klocman.Extensions;
 using Klocman.Properties;
 

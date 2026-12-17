@@ -8,9 +8,11 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+
 using Klocman.Extensions;
 using Klocman.IO;
 using Klocman.Tools;
+
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;
@@ -44,7 +46,7 @@ namespace UninstallTools.Junk.Finders.Registry
                 var currentUserInstallerDataPath = Path.Combine(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Installer\UserData",
                     currentUserId);
 
-                InstallerSubkeyPaths = InstallerSubkeyPaths.Concat(new []
+                InstallerSubkeyPaths = InstallerSubkeyPaths.Concat(new[]
                 {
                     Path.Combine(currentUserInstallerDataPath, "Products"),
                     Path.Combine(currentUserInstallerDataPath, "Patches"),

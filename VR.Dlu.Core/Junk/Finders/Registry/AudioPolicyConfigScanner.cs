@@ -7,8 +7,10 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+
 using Klocman.Extensions;
 using Klocman.Tools;
+
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;
@@ -29,7 +31,7 @@ namespace UninstallTools.Junk.Finders.Registry
 
             if (string.IsNullOrEmpty(target.InstallLocation))
                 return returnList;
-            
+
             string pathRoot;
 
             try
