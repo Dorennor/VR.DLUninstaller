@@ -112,13 +112,20 @@ Each phase: its own commits (BCU-file moves separate from our code, as before), 
 the scan snapshot (phase 0) unchanged unless the change is meant to change it, a version bump when it ships.
 
 - [ ] **0. Safety net.**
-  - Scan snapshot test: `MPP-console list /F=json` before / after a change, compared by a small tool or test (normalised:
-    sizes and dates may move, names/sources/uninstall strings must not). Run on the user's PC (671 apps).
-  - Unit tests for the pure BCU logic we keep: Lists (FilterCondition, UninstallList), Junk confidence generators, Sift4,
-    PathTools / StringTools, uninstall-string parsing (ProcessStartCommand), ApplicationEntrySerializer.
-  - Seams of the testing section, layer 2 (IProcessRunner first: UninstallManager, AppActions, UninstallHooks, helpers),
-    golden command tests per installer type.
-  - CI: a build + test workflow; then the end-to-end workflow (layer 5) with our test installers.
+  - [x] Scan snapshot: `tools\ScanSnapshot.ps1 take <name>` / `compare <a> <b>` (MPP-console list --format=json,
+    size and install date ignored; snapshots in git-ignored `.local\`). Baseline 2026-12-18: 671 apps, two scans equal.
+  - [x] Characterization tests (Tests\Core): command splitting, uninstaller kind detection (Inno / NSIS fixtures),
+    quiet commands (Inno, MSI, Edge, copier), leftover name matching + confidence, Sift4, the exact uninstaller process
+    per entry (`UninstallManager.CreateUninstallStartInfo`, BCU change). BCU internals visible to the tests.
+  - [ ] More pure logic: Lists (FilterCondition, UninstallList), PathTools / StringTools, ApplicationEntrySerializer,
+    TestForSimilarNames, UninstallUsingMsi / modify commands.
+  - [ ] Helpers testable without real uninstalls: Steam first (fake library: `libraryfolders.vdf`, `appmanifest_*.acf`,
+    workshop / downloading folders; Steam process kill and registry lookup behind seams), then Windows Update (WUA
+    behind an interface), Store, Oculus, Script. This pulls phase 4's "logic library + thin exe" forward per helper.
+  - [ ] Seams of the testing section, layer 2 (IProcessRunner: AppActions, UninstallHooks, BulkUninstallTask, helpers).
+  - [ ] CI: a build + test workflow; then the end-to-end workflow (layer 5) with our test installers.
+  - Found while testing (fix in phase 3, behaviour pinned until then): a loud NSIS uninstall copies the uninstaller to
+    %TEMP% even in a simulated (dry) run; the copy is never deleted.
 - [ ] **1. Quick wins (no moves).**
   - Delete unused Core.Tools code (WinForms controls, dialogs, extensions nobody calls; verified by build).
   - System.Management → 10.x; FlaUI.Adapter.White out; Newtonsoft.Json → System.Text.Json.
