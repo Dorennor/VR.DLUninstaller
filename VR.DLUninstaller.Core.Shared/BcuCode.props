@@ -1,6 +1,6 @@
 <Project>
   <!--
-    Settings for the projects that hold original Bulk Crap Uninstaller code (VR.Dlu.Core, .Core.Tools, .Helpers.*,
+    Settings for the projects that hold original Bulk Crap Uninstaller code (VR.DLUninstaller.Core, .Core.Tools, .Helpers.*,
     .ThirdParty.ObjectListView). Imported at the end of each of their project files, after the shared
     Directory.Build.props. That code keeps its own namespaces and style so it stays comparable with upstream BCU
     (Documentation/BCU_Origin.md); our conventions and analyzers apply to the files we change, not to the rest.
@@ -40,5 +40,5 @@
   </PropertyGroup>
 
   <!--  HelperTools (logging, Win32 results, console output) and the shared assembly attributes, compiled into each project.  -->
-  <Import Project="VR.Dlu.Core.Shared.projitems" Label="Shared" />
+  <Import Project="VR.DLUninstaller.Core.Shared.projitems" Label="Shared" />
 </Project>

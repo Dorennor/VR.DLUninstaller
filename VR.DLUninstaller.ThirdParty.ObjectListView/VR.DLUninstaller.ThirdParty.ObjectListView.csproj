@@ -30,5 +30,5 @@
     </EmbeddedResource>
   </ItemGroup>
 
-	<Import Project="..\VR.Dlu.Core.Shared\BcuCode.props" />
+	<Import Project="..\VR.DLUninstaller.Core.Shared\BcuCode.props" />
 </Project>

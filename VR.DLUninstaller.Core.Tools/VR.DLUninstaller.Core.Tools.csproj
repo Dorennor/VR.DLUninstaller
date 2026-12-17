@@ -3,7 +3,7 @@
 	<PropertyGroup>
 		<OutputType>Library</OutputType>
 		<RootNamespace>Klocman</RootNamespace>
-		<AssemblyName>VR.Dlu.Core.Tools</AssemblyName>
+		<AssemblyName>VR.DLUninstaller.Core.Tools</AssemblyName>
 
 		<AssemblyTitle>Common utility methods</AssemblyTitle>
 	</PropertyGroup>
@@ -40,5 +40,5 @@
 	  </EmbeddedResource>
 	</ItemGroup>
 
-	<Import Project="..\VR.Dlu.Core.Shared\BcuCode.props" />
+	<Import Project="..\VR.DLUninstaller.Core.Shared\BcuCode.props" />
 </Project>

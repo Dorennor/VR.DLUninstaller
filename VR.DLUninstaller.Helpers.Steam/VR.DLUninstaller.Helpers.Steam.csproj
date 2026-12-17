@@ -12,8 +12,8 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\VR.Dlu.Core.Tools\VR.Dlu.Core.Tools.csproj" />
+		<ProjectReference Include="..\VR.DLUninstaller.Core.Tools\VR.DLUninstaller.Core.Tools.csproj" />
 	</ItemGroup>
 
-	<Import Project="..\VR.Dlu.Core.Shared\BcuCode.props" />
+	<Import Project="..\VR.DLUninstaller.Core.Shared\BcuCode.props" />
 </Project>
