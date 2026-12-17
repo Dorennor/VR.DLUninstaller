@@ -1,6 +1,8 @@
-﻿/*
+/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): only the command line now; listing and removing live
+    in the VR.MassPackagePurger.Helpers.StoreApps library (same commands, output and return codes).
 */
 
 using System;
@@ -9,6 +11,8 @@ using System.IO;
 using Klocman;
 
 using Microsoft.Win32.Interop;
+
+using VR.MassPackagePurger.Helpers.StoreApps;
 
 namespace StoreAppHelper
 {
@@ -26,8 +30,8 @@ namespace StoreAppHelper
             {
                 try
                 {
-                    var result = AppManager.QueryApps();
-                    foreach (var app in result)
+                    var reader = new StoreAppReader(new PackageCatalog(), new ShellResourceStrings());
+                    foreach (var app in reader.ReadApps(LogWriter.WriteExceptionToLog))
                         Console.WriteLine(HelperTools.ObjectToConsoleOutput(app));
                     return (int)ResultWin32.ERROR_SUCCESS;
                 }
@@ -47,7 +51,7 @@ namespace StoreAppHelper
             {
                 try
                 {
-                    AppManager.UninstallApp(args[1]);
+                    new StoreAppUninstaller(new PackageCatalog(), Console.Out).Uninstall(args[1]);
                     return (int)ResultWin32.ERROR_SUCCESS;
                 }
                 catch (IOException ex)

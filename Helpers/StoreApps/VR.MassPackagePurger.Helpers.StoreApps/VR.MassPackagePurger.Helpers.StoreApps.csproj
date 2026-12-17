@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Store apps helper logic (from BCU's StoreAppHelper, Documentation/BCU_Origin.md): lists the current user's packaged
+    apps (names from their manifests and resources) and removes one. Windows' PackageManager is behind IPackageCatalog
+    and resource strings behind IResourceStrings, so tests run on fake packages and never remove a real app.
+    StoreAppHelper.exe (the .Host project next to this one) is only its command line.
+  -->
+  <PropertyGroup>
+    <!--  LibraryImport (source-generated P/Invoke) needs it.  -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Integration.Tests" />
+  </ItemGroup>
+
+</Project>

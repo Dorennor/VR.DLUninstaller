@@ -18,7 +18,7 @@ The BCU projects we use are ordinary projects of `VR.MassPackagePurger.slnx` (so
 | `VR.MassPackagePurger.Helpers.Oculus` | `OculusHelper` | `OculusHelper.exe` | Oculus apps. |
 | `VR.MassPackagePurger.Helpers.Script` | `ScriptHelper` | `ScriptHelper.exe` | Script-defined entries. |
 | `Helpers/Steam/VR.MassPackagePurger.Helpers.Steam` + `.Host` | `SteamHelper` | `VR.MassPackagePurger.Helpers.Steam.dll` + `SteamHelper.exe` | Steam games. Logic in the library (our conventions, testable through `ISteamEnvironment`), the exe is only its command line. |
-| `VR.MassPackagePurger.Helpers.StoreApps` | `StoreAppHelper` | `StoreAppHelper.exe` | Microsoft Store apps. |
+| `Helpers/StoreApps/VR.MassPackagePurger.Helpers.StoreApps` + `.Host` | `StoreAppHelper` | `VR.MassPackagePurger.Helpers.StoreApps.dll` + `StoreAppHelper.exe` | Microsoft Store apps. Logic in the library (our conventions, testable through `IPackageCatalog` / `IResourceStrings`), the exe is only its command line. |
 | `Helpers/WindowsUpdate/VR.MassPackagePurger.Helpers.WindowsUpdate` + `.Host` | `WinUpdateHelper` | `VR.MassPackagePurger.Helpers.WindowsUpdate.dll` + `WinUpdateHelper.exe` | Windows updates. Logic in the library (our conventions, testable through `IWindowsUpdateAgent`), the exe is only its command line. |
 | `VR.MassPackagePurger.Helpers.Automatizer` | `UninstallerAutomatizer` | `UninstallerAutomatizer.exe` | Clicks through uninstaller windows. |
 | `VR.MassPackagePurger.Helpers.UniversalUninstaller` | `UniversalUninstaller` | `UniversalUninstaller.exe` | Removes apps that have no uninstaller (folder-only entries). |
@@ -54,6 +54,7 @@ BCU's WinForms program (`BulkCrapUninstaller`), `BCU-console` (ours is `VR.MassP
 | `UninstallTools/Factory/InfoAdders/InfoAdderManager.cs` | Time spent in each info adder traced. |
 | `UninstallTools/Factory/InfoAdders/UninstallerTypeAdder.cs` | NSIS marker found with a byte search. |
 | `SteamHelper/*` | Split into the `VR.MassPackagePurger.Helpers.Steam` library (`SteamInstallation` without singleton, `SteamApps` reader, `SteamUninstaller`, `SteamCommandLine` parser, `SteamCommandSplitter`; registry, Steam processes and the shell behind `ISteamEnvironment`) and a thin `Program.cs`; same commands, output and return codes. |
+| `StoreAppHelper/*` | Split into the `VR.MassPackagePurger.Helpers.StoreApps` library (`StoreAppReader`, `StoreAppUninstaller`, `PackageCatalog` adapter behind `IPackageCatalog`, `ShellResourceStrings` behind `IResourceStrings` with a source-generated P/Invoke) and a thin `Program.cs`; same commands, output and return codes. |
 | `UninstallTools/Uninstaller/UninstallManager.cs` | Start info of `RunUninstaller` built by `CreateUninstallStartInfo` (testable); same behaviour. |
 | `UninstallTools/Junk/Confidence/ConfidenceCollection.cs` | `Add(ConfidenceRecord)` made public. |
 | `HelperTools` shared project | Also carries `GlobalAssemblyInfo.cs`; `BcuCode.props` replaces BCU's `Directory.Build.props`; internals visible to our integration test project. |
