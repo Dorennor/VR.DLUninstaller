@@ -5,7 +5,7 @@ using Klocman.Tools;
 using UninstallTools;
 using UninstallTools.Junk.Confidence;
 
-namespace VR.MassPackagePurger.Tests.Core
+namespace VR.MassPackagePurger.Integration.Tests.Core
 {
     /// <summary>
     /// How BCU decides that a folder or key name belongs to an app (the base of every leftover's confidence). A wrong

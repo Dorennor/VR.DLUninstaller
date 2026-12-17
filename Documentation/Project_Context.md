@@ -77,7 +77,7 @@ instance you started.
 
 ```
 dotnet build VR.MassPackagePurger.slnx -p:EnforceCodeStyleInBuild=true
-dotnet test VR.MassPackagePurger.Tests
+dotnet test VR.MassPackagePurger.slnx
 ```
 
 - BCU code: `VR.MassPackagePurger.Core` (UninstallTools), `.Core.Tools` (KlocTools), `.Core.Shared` (HelperTools shared
@@ -88,7 +88,11 @@ dotnet test VR.MassPackagePurger.Tests
   WPF-UI symbols) → `UI` (WinExe "Mass Package Purger", self-contained win-x64, NOT single-file: the core finds its helper
   exes next to itself). The UI project references the BCU helper exe projects so they are built and copied next to it,
   plus `VR.MassPackagePurger.Cli` (MPP-console.exe). Models reference VR.MassPackagePurger.Core (InstalledApp wraps BCU's entry).
-- `VR.MassPackagePurger.Tests` — NUnit; references Services, ViewModels and Cli.
+- `Tests/VR.MassPackagePurger.Tests` — NUnit unit tests of our code; references Services, ViewModels and Cli.
+- `Tests/VR.MassPackagePurger.Integration.Tests` — NUnit tests pinning existing behaviour (BCU core, helper libraries) with
+  temp-folder fixtures and fakes; no real uninstalls (user 2026-12-18: keep them in this separate project).
+- `Helpers/<name>/` — a helper split into a library (our conventions, testable) + a `.Host` exe (BCU file name); Steam
+  first (Legacy_Plan.md).
 - Root Directory.Build.props holds TFM/version for all projects; BcuCode.props adds the BCU-code settings.
 - Release manifest = requireAdministrator.
 

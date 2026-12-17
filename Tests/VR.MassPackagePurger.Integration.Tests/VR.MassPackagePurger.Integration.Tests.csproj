@@ -1,5 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <!--
+    Tests that pin existing behaviour (Documentation/Legacy_Plan.md, phase 0): the BCU code and the helpers, with
+    fixtures on disk (temp folders) and fakes instead of real uninstalls. Our own unit tests are in
+    VR.MassPackagePurger.Tests.
+  -->
   <PropertyGroup>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
@@ -9,7 +14,6 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="10.0.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
     <PackageReference Include="NUnit" Version="5.0.0" />
     <PackageReference Include="NUnit.Analyzers" Version="4.15.0">
@@ -20,9 +24,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\VR.MassPackagePurger.Services\VR.MassPackagePurger.Services.csproj" />
-    <ProjectReference Include="..\VR.MassPackagePurger.ViewModels\VR.MassPackagePurger.ViewModels.csproj" />
-    <ProjectReference Include="..\VR.MassPackagePurger.Cli\VR.MassPackagePurger.Cli.csproj" />
+    <ProjectReference Include="..\..\VR.MassPackagePurger.Core\VR.MassPackagePurger.Core.csproj" />
+    <ProjectReference Include="..\..\Helpers\Steam\VR.MassPackagePurger.Helpers.Steam\VR.MassPackagePurger.Helpers.Steam.csproj" />
   </ItemGroup>
 
   <ItemGroup>

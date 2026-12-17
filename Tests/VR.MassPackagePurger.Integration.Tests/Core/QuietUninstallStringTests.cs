@@ -3,7 +3,7 @@ using System;
 using UninstallTools;
 using UninstallTools.Factory.InfoAdders;
 
-namespace VR.MassPackagePurger.Tests.Core
+namespace VR.MassPackagePurger.Integration.Tests.Core
 {
     /// <summary>
     /// The quiet (and generated) uninstall commands BCU builds per installer type: the golden "this exact command would

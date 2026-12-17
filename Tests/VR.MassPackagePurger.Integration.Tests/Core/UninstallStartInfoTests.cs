@@ -5,7 +5,7 @@ using System.IO;
 using UninstallTools;
 using UninstallTools.Uninstaller;
 
-namespace VR.MassPackagePurger.Tests.Core
+namespace VR.MassPackagePurger.Integration.Tests.Core
 {
     /// <summary>
     /// The exact process BCU's RunUninstaller would start for an entry (UninstallManager.CreateUninstallStartInfo):

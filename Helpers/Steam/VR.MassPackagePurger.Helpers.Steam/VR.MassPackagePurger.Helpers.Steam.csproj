@@ -6,7 +6,7 @@
     so tests run it on a fake library. SteamHelper.exe (the .Host project next to this one) is only its command line.
   -->
   <ItemGroup>
-    <InternalsVisibleTo Include="VR.MassPackagePurger.Tests" />
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Integration.Tests" />
   </ItemGroup>
 
 </Project>

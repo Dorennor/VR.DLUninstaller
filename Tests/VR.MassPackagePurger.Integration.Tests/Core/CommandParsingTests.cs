@@ -2,7 +2,7 @@ using System;
 
 using Klocman.Tools;
 
-namespace VR.MassPackagePurger.Tests.Core
+namespace VR.MassPackagePurger.Integration.Tests.Core
 {
     /// <summary>
     /// Characterization tests of BCU's command splitting (ProcessTools.SeparateArgsFromCommand): every uninstall,

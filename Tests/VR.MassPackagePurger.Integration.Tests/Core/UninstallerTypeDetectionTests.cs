@@ -5,7 +5,7 @@ using System.Text;
 using UninstallTools;
 using UninstallTools.Factory.InfoAdders;
 
-namespace VR.MassPackagePurger.Tests.Core
+namespace VR.MassPackagePurger.Integration.Tests.Core
 {
     /// <summary>
     /// How BCU decides the uninstaller kind (UninstallerTypeAdder.GetUninstallerType). Inno Setup and NSIS are detected

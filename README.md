@@ -27,19 +27,21 @@ Without BCU none of this would exist — all credit for the core goes to its aut
 | `VR.MassPackagePurger.ViewModels` | View models, presentation models, UI service interfaces and the UI strings (`Resources/Strings*.resx`). |
 | `VR.MassPackagePurger.UI` | WPF app `MassPackagePurger.exe`: windows, controls, WPF services, help pages, icon. |
 | `VR.MassPackagePurger.Cli` | `MPP-console.exe`. |
-| `VR.MassPackagePurger.Tests` | NUnit tests. |
+| `Tests/VR.MassPackagePurger.Tests` | NUnit unit tests of our code. |
+| `Tests/VR.MassPackagePurger.Integration.Tests` | NUnit tests that pin existing behaviour (BCU code, helpers) with fixtures and fakes, no real uninstalls. |
 | `VR.MassPackagePurger.Core`, `.Core.Tools`, `.Core.Shared` | The original BCU core (UninstallTools, KlocTools, HelperTools): finds apps, uninstalls, searches leftovers. |
-| `VR.MassPackagePurger.Helpers.*` | The original BCU helper exes: Steam, Store apps, Windows Update, Oculus, Script, Automatizer, UniversalUninstaller. |
+| `VR.MassPackagePurger.Helpers.*`, `Helpers/` | The original BCU helper exes (moving into `Helpers/<name>/`: a library + a thin exe, Steam done): Steam, Store apps, Windows Update, Oculus, Script, Automatizer, UniversalUninstaller. |
 | `VR.MassPackagePurger.ThirdParty.ObjectListView` | List control bundled by BCU, used by the UniversalUninstaller helper. |
 | `Licenses/` | BCU licence and NOTICE. |
 | `Documentation/` | Project context, BCU feature checklist, origin of the BCU code ([BCU_Origin.md](Documentation/BCU_Origin.md)), plan, analysis. |
 | `tools/IconGen` | Renders the app icon. |
+| `tools/ScanSnapshot.ps1` | Read-only scan snapshot before / after a refactoring step. |
 
 ## Build
 
 ```
 dotnet build VR.MassPackagePurger.slnx
-dotnet test VR.MassPackagePurger.Tests
+dotnet test VR.MassPackagePurger.slnx
 ```
 
 .NET 10 SDK on Windows; nothing else (the BCU core builds with plain `dotnet build`). The app asks for administrator
