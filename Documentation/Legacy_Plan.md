@@ -85,6 +85,11 @@ when it moves (phase 3/4); record what was chosen here.
 - **Data as immutable records** where it fits (scan results, uninstall plans), mutable view models only in the UI layer.
 - **MVVM** stays (CommunityToolkit.Mvvm); its messenger for loosely coupled UI events; views restyle-friendly (see
   Project_Context: UI restyling by a friend).
+- **Especially when rewriting / integrating BCU code and adopting external libraries** (user): every external library
+  (CsWin32, DTF, FlaUI, TaskScheduler, WMI, ...) sits behind our own port, used only by its adapter, so it can be
+  swapped or faked and its types don't leak into the app. BCU code that stays is wrapped the same way (an
+  anti-corruption layer: our contracts and records outside, BCU types only inside the adapter) until it is rewritten.
+  Each moved piece gets its port, adapter, fake and tests in the same step.
 - Skipped on purpose: MediatR / full CQRS, event sourcing, microservice-style splits: overkill for a desktop app.
 
 ## Library choices
