@@ -43,6 +43,7 @@ namespace VR.Dlu.ViewModels
         /// Set in the leftovers-only modes (manual uninstall, Program Files cleanup): the wizard starts with this search.
         /// </summary>
         private Func<IProgress<CatalogProgress>, Task<LeftoverSearchResult>>? leftoversOnlySearch;
+
         private string titleOverride = string.Empty;
 
         [ObservableProperty]

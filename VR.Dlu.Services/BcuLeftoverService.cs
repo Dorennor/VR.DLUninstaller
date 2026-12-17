@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.Text;
 
-using UninstallTools;
 using UninstallTools.Junk;
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;

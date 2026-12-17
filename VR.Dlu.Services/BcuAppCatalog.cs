@@ -246,10 +246,13 @@ namespace VR.Dlu.Services
             {
                 case MachineType.X64:
                     return "x64";
+
                 case MachineType.X86:
                     return "x86";
+
                 case MachineType.ARM64:
                     return "ARM64";
+
                 default:
                     return string.Empty;
             }

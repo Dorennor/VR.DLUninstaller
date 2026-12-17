@@ -2,7 +2,6 @@ using System.Windows;
 
 using VR.Dlu.UI.Helpers;
 using VR.Dlu.ViewModels;
-using VR.Dlu.ViewModels.Helpers;
 
 namespace VR.Dlu.UI.Views
 {

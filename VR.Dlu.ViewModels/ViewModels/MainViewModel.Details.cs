@@ -61,13 +61,16 @@ namespace VR.Dlu.ViewModels
                     this.DetailsApp = app;
                     this.IsDetailsOverlayOpen = true;
                     break;
+
                 case DetailsView.Docked:
                     this.SelectedApp = app;
                     this.ShowDetailsPane = true;
                     break;
+
                 case DetailsView.Off:
                     this.propertiesDialogService.Show([app]);
                     break;
+
                 default:
                     throw new System.ComponentModel.InvalidEnumArgumentException(nameof(this.DetailsViewMode), (int)this.DetailsViewMode, typeof(DetailsView));
             }

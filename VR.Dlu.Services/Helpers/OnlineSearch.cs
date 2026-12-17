@@ -23,18 +23,25 @@ namespace VR.Dlu.Services.Helpers
             {
                 case SearchSite.Google:
                     return "https://www.google.com/search?q=" + plus;
+
                 case SearchSite.AlternativeTo:
                     return "https://alternativeto.net/browse/search/?q=" + plus;
+
                 case SearchSite.Slant:
                     return "https://www.slant.co/search?query=" + escaped;
+
                 case SearchSite.FossHub:
                     return "https://www.fosshub.com/search/" + escaped;
+
                 case SearchSite.SourceForge:
                     return "https://sourceforge.net/directory/?q=" + escaped;
+
                 case SearchSite.GitHub:
                     return "https://github.com/search?q=" + plus;
+
                 case SearchSite.FileHippo:
                     return "https://filehippo.com/search?q=" + plus;
+
                 default:
                     throw new ArgumentOutOfRangeException(nameof(site), site, null);
             }

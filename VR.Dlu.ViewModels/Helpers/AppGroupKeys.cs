@@ -1,8 +1,6 @@
 using System.Globalization;
 using System.IO;
 
-using VR.Dlu.ViewModels;
-
 namespace VR.Dlu.ViewModels.Helpers
 {
     /// <summary>

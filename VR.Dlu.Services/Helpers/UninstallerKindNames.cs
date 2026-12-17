@@ -13,22 +13,31 @@ namespace VR.Dlu.Services.Helpers
             {
                 case UninstallerType.Unknown:
                     return string.Empty;
+
                 case UninstallerType.Msiexec:
                     return "MSI";
+
                 case UninstallerType.InnoSetup:
                     return "Inno Setup";
+
                 case UninstallerType.Nsis:
                     return "NSIS";
+
                 case UninstallerType.SdbInst:
                     return "SdbInst";
+
                 case UninstallerType.WindowsFeature:
                     return "Windows feature";
+
                 case UninstallerType.WindowsUpdate:
                     return "Windows update";
+
                 case UninstallerType.StoreApp:
                     return "Store app";
+
                 case UninstallerType.SimpleDelete:
                     return "Folder delete";
+
                 default:
                     return kind.ToString();
             }

@@ -147,20 +147,40 @@
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_Theme}" />
-                                <ListBox Margin="0,8,0,0" DisplayMemberPath="Label" ItemsSource="{Binding ThemeOptions}" SelectedValue="{Binding Theme}" SelectedValuePath="Value" Style="{StaticResource ChipList}" />
+                                <ListBox
+                                    Margin="0,8,0,0"
+                                    DisplayMemberPath="Label"
+                                    ItemsSource="{Binding ThemeOptions}"
+                                    SelectedValue="{Binding Theme}"
+                                    SelectedValuePath="Value"
+                                    Style="{StaticResource ChipList}" />
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_Accent}" />
-                                <ListBox Margin="0,8,0,0" DisplayMemberPath="Label" ItemsSource="{Binding AccentOptions}" SelectedValue="{Binding Accent}" SelectedValuePath="Value" Style="{StaticResource ChipList}" />
+                                <ListBox
+                                    Margin="0,8,0,0"
+                                    DisplayMemberPath="Label"
+                                    ItemsSource="{Binding AccentOptions}"
+                                    SelectedValue="{Binding Accent}"
+                                    SelectedValuePath="Value"
+                                    Style="{StaticResource ChipList}" />
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_Language}" />
-                                <TextBlock Margin="0,0,0,8" Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_Language_Desc}" />
-                                <ListBox DisplayMemberPath="Label" ItemsSource="{Binding LanguageOptions}" SelectedValue="{Binding Language}" SelectedValuePath="Value" Style="{StaticResource ChipList}" />
+                                <TextBlock
+                                    Margin="0,0,0,8"
+                                    Style="{StaticResource SettingDesc}"
+                                    Text="{helpers:Tr Set_Language_Desc}" />
+                                <ListBox
+                                    DisplayMemberPath="Label"
+                                    ItemsSource="{Binding LanguageOptions}"
+                                    SelectedValue="{Binding Language}"
+                                    SelectedValuePath="Value"
+                                    Style="{StaticResource ChipList}" />
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -173,15 +193,31 @@
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_DetailsView}" />
-                                <TextBlock Margin="0,0,0,8" Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_DetailsView_Desc}" />
-                                <ListBox DisplayMemberPath="Label" ItemsSource="{Binding DetailsViewOptions}" SelectedValue="{Binding Interface.DetailsView}" SelectedValuePath="Value" Style="{StaticResource ChipList}" />
+                                <TextBlock
+                                    Margin="0,0,0,8"
+                                    Style="{StaticResource SettingDesc}"
+                                    Text="{helpers:Tr Set_DetailsView_Desc}" />
+                                <ListBox
+                                    DisplayMemberPath="Label"
+                                    ItemsSource="{Binding DetailsViewOptions}"
+                                    SelectedValue="{Binding Interface.DetailsView}"
+                                    SelectedValuePath="Value"
+                                    Style="{StaticResource ChipList}" />
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_DoubleClick}" />
-                                <TextBlock Margin="0,0,0,8" Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_DoubleClick_Desc}" />
-                                <ListBox DisplayMemberPath="Label" ItemsSource="{Binding DoubleClickOptions}" SelectedValue="{Binding Interface.DoubleClick}" SelectedValuePath="Value" Style="{StaticResource ChipList}" />
+                                <TextBlock
+                                    Margin="0,0,0,8"
+                                    Style="{StaticResource SettingDesc}"
+                                    Text="{helpers:Tr Set_DoubleClick_Desc}" />
+                                <ListBox
+                                    DisplayMemberPath="Label"
+                                    ItemsSource="{Binding DoubleClickOptions}"
+                                    SelectedValue="{Binding Interface.DoubleClick}"
+                                    SelectedValuePath="Value"
+                                    Style="{StaticResource ChipList}" />
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource SettingCard}">
@@ -209,7 +245,10 @@
                         <TextBlock Style="{StaticResource SettingGroup}" Text="{helpers:Tr Set_GroupFilters}" />
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>
-                                <TextBlock Margin="0,0,0,8" Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_GroupFilters_Desc}" />
+                                <TextBlock
+                                    Margin="0,0,0,8"
+                                    Style="{StaticResource SettingDesc}"
+                                    Text="{helpers:Tr Set_GroupFilters_Desc}" />
                                 <ItemsControl ItemsSource="{Binding FilterToggles}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
@@ -353,12 +392,20 @@
                                                     ToolTip="{helpers:Tr Remove}">
                                                     <ui:SymbolIcon FontSize="14" Symbol="Dismiss24" />
                                                 </Button>
-                                                <TextBlock VerticalAlignment="Center" Text="{Binding}" TextTrimming="CharacterEllipsis" ToolTip="{Binding}" />
+                                                <TextBlock
+                                                    VerticalAlignment="Center"
+                                                    Text="{Binding}"
+                                                    TextTrimming="CharacterEllipsis"
+                                                    ToolTip="{Binding}" />
                                             </DockPanel>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
-                                <Button Margin="0,6,0,0" HorizontalAlignment="Left" Command="{Binding AddProgramFolderCommand}" Style="{StaticResource FlatButton}">
+                                <Button
+                                    Margin="0,6,0,0"
+                                    HorizontalAlignment="Left"
+                                    Command="{Binding AddProgramFolderCommand}"
+                                    Style="{StaticResource FlatButton}">
                                     <StackPanel Orientation="Horizontal">
                                         <ui:SymbolIcon Margin="0,0,8,0" Symbol="FolderAdd24" />
                                         <TextBlock Text="{helpers:Tr Set_AddProgramFolder}" />
@@ -484,8 +531,16 @@
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_RestorePoint}" />
-                                <TextBlock Margin="0,0,0,8" Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_RestorePoint_Desc}" />
-                                <ListBox DisplayMemberPath="Label" ItemsSource="{Binding RestorePointOptions}" SelectedValue="{Binding Uninstall.CreateRestorePoint}" SelectedValuePath="Value" Style="{StaticResource ChipList}" />
+                                <TextBlock
+                                    Margin="0,0,0,8"
+                                    Style="{StaticResource SettingDesc}"
+                                    Text="{helpers:Tr Set_RestorePoint_Desc}" />
+                                <ListBox
+                                    DisplayMemberPath="Label"
+                                    ItemsSource="{Binding RestorePointOptions}"
+                                    SelectedValue="{Binding Uninstall.CreateRestorePoint}"
+                                    SelectedValuePath="Value"
+                                    Style="{StaticResource ChipList}" />
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource SettingCard}">
@@ -534,15 +589,31 @@
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_SearchAfter}" />
-                                <TextBlock Margin="0,0,0,8" Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_SearchAfter_Desc}" />
-                                <ListBox DisplayMemberPath="Label" ItemsSource="{Binding AskOptions}" SelectedValue="{Binding Leftovers.SearchAfter}" SelectedValuePath="Value" Style="{StaticResource ChipList}" />
+                                <TextBlock
+                                    Margin="0,0,0,8"
+                                    Style="{StaticResource SettingDesc}"
+                                    Text="{helpers:Tr Set_SearchAfter_Desc}" />
+                                <ListBox
+                                    DisplayMemberPath="Label"
+                                    ItemsSource="{Binding AskOptions}"
+                                    SelectedValue="{Binding Leftovers.SearchAfter}"
+                                    SelectedValuePath="Value"
+                                    Style="{StaticResource ChipList}" />
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_Preselect}" />
-                                <TextBlock Margin="0,0,0,8" Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_Preselect_Desc}" />
-                                <ListBox DisplayMemberPath="Label" ItemsSource="{Binding ConfidenceOptions}" SelectedValue="{Binding Leftovers.PreselectFrom}" SelectedValuePath="Value" Style="{StaticResource ChipList}" />
+                                <TextBlock
+                                    Margin="0,0,0,8"
+                                    Style="{StaticResource SettingDesc}"
+                                    Text="{helpers:Tr Set_Preselect_Desc}" />
+                                <ListBox
+                                    DisplayMemberPath="Label"
+                                    ItemsSource="{Binding ConfidenceOptions}"
+                                    SelectedValue="{Binding Leftovers.PreselectFrom}"
+                                    SelectedValuePath="Value"
+                                    Style="{StaticResource ChipList}" />
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource SettingCard}">
@@ -558,14 +629,25 @@
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_BackupRegistry}" />
-                                <TextBlock Margin="0,0,0,8" Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_BackupRegistry_Desc}" />
-                                <ListBox DisplayMemberPath="Label" ItemsSource="{Binding AskOptions}" SelectedValue="{Binding Leftovers.RegistryBackup}" SelectedValuePath="Value" Style="{StaticResource ChipList}" />
+                                <TextBlock
+                                    Margin="0,0,0,8"
+                                    Style="{StaticResource SettingDesc}"
+                                    Text="{helpers:Tr Set_BackupRegistry_Desc}" />
+                                <ListBox
+                                    DisplayMemberPath="Label"
+                                    ItemsSource="{Binding AskOptions}"
+                                    SelectedValue="{Binding Leftovers.RegistryBackup}"
+                                    SelectedValuePath="Value"
+                                    Style="{StaticResource ChipList}" />
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_BackupFolder}" />
-                                <TextBlock Margin="0,0,0,8" Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_BackupFolder_Desc}" />
+                                <TextBlock
+                                    Margin="0,0,0,8"
+                                    Style="{StaticResource SettingDesc}"
+                                    Text="{helpers:Tr Set_BackupFolder_Desc}" />
                                 <DockPanel>
                                     <Button
                                         Margin="8,0,0,0"
@@ -583,7 +665,10 @@
             <TabItem Header="{helpers:Tr Set_TabProtection}">
                 <ScrollViewer Padding="0,0,12,0" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="4,0,0,16">
-                        <TextBlock Margin="2,8,0,4" Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_Protection_Intro}" />
+                        <TextBlock
+                            Margin="2,8,0,4"
+                            Style="{StaticResource SettingDesc}"
+                            Text="{helpers:Tr Set_Protection_Intro}" />
                         <TextBlock Style="{StaticResource SettingGroup}" Text="{helpers:Tr Set_GroupBuiltIn}" />
                         <Border Style="{StaticResource SettingCard}">
                             <ItemsControl ItemsSource="{Binding BuiltInProtected}">
@@ -593,7 +678,10 @@
                                             <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding IsEnabled}" />
                                             <StackPanel Margin="0,0,16,0">
                                                 <TextBlock Style="{StaticResource SettingTitle}" Text="{Binding Reason}" />
-                                                <TextBlock Style="{StaticResource SettingDesc}" Text="{Binding Path}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock
+                                                    Style="{StaticResource SettingDesc}"
+                                                    Text="{Binding Path}"
+                                                    TextTrimming="CharacterEllipsis" />
                                             </StackPanel>
                                         </DockPanel>
                                     </DataTemplate>
@@ -616,12 +704,20 @@
                                                     ToolTip="{helpers:Tr Remove}">
                                                     <ui:SymbolIcon FontSize="14" Symbol="Dismiss24" />
                                                 </Button>
-                                                <TextBlock VerticalAlignment="Center" Text="{Binding}" TextTrimming="CharacterEllipsis" ToolTip="{Binding}" />
+                                                <TextBlock
+                                                    VerticalAlignment="Center"
+                                                    Text="{Binding}"
+                                                    TextTrimming="CharacterEllipsis"
+                                                    ToolTip="{Binding}" />
                                             </DockPanel>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
-                                <Button Margin="0,6,0,0" HorizontalAlignment="Left" Command="{Binding AddProtectedFolderCommand}" Style="{StaticResource FlatButton}">
+                                <Button
+                                    Margin="0,6,0,0"
+                                    HorizontalAlignment="Left"
+                                    Command="{Binding AddProtectedFolderCommand}"
+                                    Style="{StaticResource FlatButton}">
                                     <StackPanel Orientation="Horizontal">
                                         <ui:SymbolIcon Margin="0,0,8,0" Symbol="FolderAdd24" />
                                         <TextBlock Text="{helpers:Tr Set_AddProtectedFolder}" />
@@ -647,7 +743,10 @@
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_BeforeCommands}" />
-                                <TextBlock Margin="0,0,0,8" Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_BeforeCommands_Desc}" />
+                                <TextBlock
+                                    Margin="0,0,0,8"
+                                    Style="{StaticResource SettingDesc}"
+                                    Text="{helpers:Tr Set_BeforeCommands_Desc}" />
                                 <ui:TextBox
                                     MinHeight="90"
                                     AcceptsReturn="True"
@@ -661,7 +760,10 @@
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_AfterCommands}" />
-                                <TextBlock Margin="0,0,0,8" Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_AfterCommands_Desc}" />
+                                <TextBlock
+                                    Margin="0,0,0,8"
+                                    Style="{StaticResource SettingDesc}"
+                                    Text="{helpers:Tr Set_AfterCommands_Desc}" />
                                 <ui:TextBox
                                     MinHeight="90"
                                     AcceptsReturn="True"

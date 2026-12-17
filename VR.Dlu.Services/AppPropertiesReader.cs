@@ -32,12 +32,16 @@ namespace VR.Dlu.Services
                 {
                     case PropertyPage.Overview:
                         return PropertyPageResult.Of(FromProperties(app.Entry));
+
                     case PropertyPage.Uninstaller:
                         return ReadUninstaller(app);
+
                     case PropertyPage.Registry:
                         return ReadRegistry(app);
+
                     case PropertyPage.Certificate:
                         return ReadCertificate(app);
+
                     default:
                         throw new ArgumentOutOfRangeException(nameof(page), page, null);
                 }
@@ -85,26 +89,37 @@ namespace VR.Dlu.Services
             {
                 case null:
                     return string.Empty;
+
                 case Guid guid when guid == Guid.Empty:
                     return string.Empty;
+
                 case DateTime time when time == default || time == DateTime.MinValue:
                     return string.Empty;
+
                 case Version version when version.Major == 0 && version.Minor == 0 && version.Build <= 0 && version.Revision <= 0:
                     return string.Empty;
+
                 case bool flag:
                     return flag.ToYesNo();
+
                 case Enum enumValue:
                     return enumValue.GetLocalisedName();
+
                 case string text:
                     return text;
+
                 case byte[] bytes:
                     return Convert.ToHexString(bytes);
+
                 case System.Drawing.Icon:
                     return string.Empty;
+
                 case IEnumerable items:
                     return string.Join(" | ", items.Cast<object>().Select(item => item?.ToString()).Where(item => !string.IsNullOrEmpty(item)));
+
                 case IFormattable formattable:
                     return formattable.ToString(null, CultureInfo.CurrentCulture);
+
                 default:
                     return value.ToString() ?? string.Empty;
             }
@@ -174,6 +189,5 @@ namespace VR.Dlu.Services
 
             return PropertyPageResult.Of(rows);
         }
-
     }
 }

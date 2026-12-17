@@ -41,7 +41,10 @@
         <DataTemplate x:Key="ToggleRow">
             <DockPanel Margin="0,4">
                 <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding IsOn}" />
-                <TextBlock VerticalAlignment="Center" Text="{Binding Title}" TextWrapping="Wrap" />
+                <TextBlock
+                    VerticalAlignment="Center"
+                    Text="{Binding Title}"
+                    TextWrapping="Wrap" />
             </DockPanel>
         </DataTemplate>
     </ui:FluentWindow.Resources>
@@ -64,8 +67,8 @@
                         Margin="0,0,8,0"
                         Command="{Binding BackCommand}"
                         Content="{helpers:Tr Setup_Back}"
-                        Visibility="{Binding IsFirstPage, Converter={StaticResource InverseBoolToVisibility}}"
-                        Style="{StaticResource FlatButton}" />
+                        Style="{StaticResource FlatButton}"
+                        Visibility="{Binding IsFirstPage, Converter={StaticResource InverseBoolToVisibility}}" />
                     <Button Command="{Binding NextCommand}" Style="{StaticResource AccentButton}">
                         <Grid>
                             <TextBlock Text="{helpers:Tr Setup_Next}" Visibility="{Binding IsLastPage, Converter={StaticResource InverseBoolToVisibility}}" />
@@ -146,7 +149,10 @@
                         <StackPanel>
                             <DockPanel>
                                 <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding IgnoreProtection}" />
-                                <TextBlock VerticalAlignment="Center" Text="{helpers:Tr Setup_IgnoreProtection}" TextWrapping="Wrap" />
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Text="{helpers:Tr Setup_IgnoreProtection}"
+                                    TextWrapping="Wrap" />
                             </DockPanel>
                             <TextBlock
                                 Margin="0,4,0,0"

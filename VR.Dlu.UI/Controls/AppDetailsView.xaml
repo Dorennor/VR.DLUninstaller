@@ -44,7 +44,10 @@
             <Setter Property="Margin" Value="4,0,0,0" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
-        <Style x:Key="Mono" TargetType="TextBox" BasedOn="{StaticResource DetailValue}">
+        <Style
+            x:Key="Mono"
+            BasedOn="{StaticResource DetailValue}"
+            TargetType="TextBox">
             <Setter Property="FontFamily" Value="Cascadia Mono, Consolas" />
             <Setter Property="FontSize" Value="11.5" />
             <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
@@ -177,7 +180,10 @@
                         ToolTip="{helpers:Tr Details_Copy}">
                         <ui:SymbolIcon FontSize="14" Symbol="Copy24" />
                     </Button>
-                    <TextBlock Style="{StaticResource TileLabel}" Text="{helpers:Tr Col_ProductCode}" DockPanel.Dock="Top" />
+                    <TextBlock
+                        DockPanel.Dock="Top"
+                        Style="{StaticResource TileLabel}"
+                        Text="{helpers:Tr Col_ProductCode}" />
                     <TextBox Style="{StaticResource Mono}" Text="{Binding ProductCode, Mode=OneWay}" />
                 </DockPanel>
                 <Expander Margin="0,8,0,0" Header="{helpers:Tr Details_Commands}">
@@ -191,7 +197,10 @@
                                 ToolTip="{helpers:Tr Details_Copy}">
                                 <ui:SymbolIcon FontSize="14" Symbol="Copy24" />
                             </Button>
-                            <TextBlock Style="{StaticResource TileLabel}" Text="{helpers:Tr Col_UninstallCommand}" DockPanel.Dock="Top" />
+                            <TextBlock
+                                DockPanel.Dock="Top"
+                                Style="{StaticResource TileLabel}"
+                                Text="{helpers:Tr Col_UninstallCommand}" />
                             <TextBox Style="{StaticResource Mono}" Text="{Binding UninstallString, Mode=OneWay}" />
                         </DockPanel>
                         <DockPanel Margin="0,8,0,0" Visibility="{Binding HasQuietUninstall, Converter={StaticResource BoolToVisibility}}">
@@ -203,7 +212,10 @@
                                 ToolTip="{helpers:Tr Details_Copy}">
                                 <ui:SymbolIcon FontSize="14" Symbol="Copy24" />
                             </Button>
-                            <TextBlock Style="{StaticResource TileLabel}" Text="{helpers:Tr Col_QuietUninstallCommand}" DockPanel.Dock="Top" />
+                            <TextBlock
+                                DockPanel.Dock="Top"
+                                Style="{StaticResource TileLabel}"
+                                Text="{helpers:Tr Col_QuietUninstallCommand}" />
                             <TextBox Style="{StaticResource Mono}" Text="{Binding QuietUninstallString, Mode=OneWay}" />
                         </DockPanel>
                     </StackPanel>
@@ -234,7 +246,10 @@
                                 ToolTip="{helpers:Tr Details_Open}">
                                 <ui:SymbolIcon FontSize="14" Symbol="Open24" />
                             </Button>
-                            <TextBlock Style="{StaticResource TileLabel}" Text="{Binding Label}" DockPanel.Dock="Top" />
+                            <TextBlock
+                                DockPanel.Dock="Top"
+                                Style="{StaticResource TileLabel}"
+                                Text="{Binding Label}" />
                             <TextBlock
                                 FontSize="12.5"
                                 Text="{Binding Path}"
@@ -282,7 +297,10 @@
                                     Text="{Binding StateText}" />
                                 <StackPanel>
                                     <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
-                                    <TextBlock Style="{StaticResource TileLabel}" Text="{Binding Location}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock
+                                        Style="{StaticResource TileLabel}"
+                                        Text="{Binding Location}"
+                                        TextTrimming="CharacterEllipsis" />
                                 </StackPanel>
                             </DockPanel>
                             <DataTemplate.Triggers>

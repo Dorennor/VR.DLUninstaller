@@ -5,7 +5,6 @@ using VR.Dlu.Models.Enums;
 using VR.Dlu.UI.Helpers;
 using VR.Dlu.UI.Views;
 using VR.Dlu.ViewModels;
-using VR.Dlu.ViewModels.Helpers;
 using VR.Dlu.ViewModels.Interfaces;
 
 namespace VR.Dlu.UI.Services

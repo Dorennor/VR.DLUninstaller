@@ -8,6 +8,7 @@ namespace VR.Dlu.ViewModels.Models
         /// Programs that use the files about to be removed are still running.
         /// </summary>
         RunningApps,
+
         Preparing,
         Uninstalling,
         Finishing,

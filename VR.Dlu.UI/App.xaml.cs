@@ -1,11 +1,9 @@
-using System.Globalization;
 using System.Windows;
 using System.Windows.Threading;
 
 using Microsoft.Extensions.DependencyInjection;
 
 using VR.Dlu.Interfaces;
-using VR.Dlu.Models.Enums;
 using VR.Dlu.Models.Settings;
 using VR.Dlu.Models.Storage;
 using VR.Dlu.Services;

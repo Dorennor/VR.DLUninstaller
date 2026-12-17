@@ -2,7 +2,6 @@ using System.Windows;
 using System.Windows.Controls;
 
 using VR.Dlu.Models.Enums;
-using VR.Dlu.UI.Helpers;
 using VR.Dlu.ViewModels.Helpers;
 
 namespace VR.Dlu.UI.Views

@@ -13,10 +13,10 @@
     MinWidth="640"
     MinHeight="420"
     d:DataContext="{d:DesignInstance Type=vm:UninstallViewModel}"
+    Background="{DynamicResource AppBackgroundBrush}"
     ExtendsContentIntoTitleBar="True"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     ShowInTaskbar="False"
-    Background="{DynamicResource AppBackgroundBrush}"
     WindowBackdropType="None"
     WindowCornerPreference="Round"
     WindowStartupLocation="CenterOwner"
@@ -320,7 +320,10 @@
 
                     <!--  BCU "you might also want to uninstall": related apps, added on request.  -->
                     <StackPanel Margin="0,14,0,0" Visibility="{Binding HasRelated, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock FontSize="15" FontWeight="SemiBold" Text="{helpers:Tr Wizard_RelatedTitle}" />
+                        <TextBlock
+                            FontSize="15"
+                            FontWeight="SemiBold"
+                            Text="{helpers:Tr Wizard_RelatedTitle}" />
                         <TextBlock
                             Margin="0,2,0,8"
                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"
@@ -475,41 +478,37 @@
                 Text="{helpers:Tr Wizard_UninstallingText}"
                 TextWrapping="Wrap" />
             <DockPanel Margin="0,14,0,0" DockPanel.Dock="Bottom">
-            <StackPanel
-                DockPanel.Dock="Right"
-                Orientation="Horizontal">
-                <Button
-                    Margin="0,0,8,0"
-                    Command="{Binding SkipCurrentCommand}"
-                    Style="{StaticResource FlatButton}">
-                    <StackPanel Orientation="Horizontal">
-                        <ui:SymbolIcon Margin="0,0,8,0" Symbol="Next24" />
-                        <TextBlock Text="{helpers:Tr SkipCurrent}" />
-                    </StackPanel>
-                </Button>
-                <Button
-                    Command="{Binding StopAfterCurrentCommand}"
-                    Style="{StaticResource FlatButton}">
-                    <StackPanel Orientation="Horizontal">
-                        <ui:SymbolIcon Margin="0,0,8,0" Symbol="Stop24" />
-                        <TextBlock Text="{helpers:Tr StopAfterCurrent}" />
-                    </StackPanel>
-                </Button>
-            </StackPanel>
-            <!--  BCU "Put PC to sleep when done"; row tools are in the right-click menu.  -->
-            <StackPanel VerticalAlignment="Center">
-                <CheckBox
-                    HorizontalAlignment="Left"
-                    Content="{helpers:Tr Wizard_SleepWhenDone}"
-                    IsChecked="{Binding SleepWhenDone}"
-                    Style="{StaticResource FilterRow}"
-                    ToolTip="{helpers:Tr Wizard_SleepWhenDone_Tip}" />
-                <TextBlock
-                    Margin="0,2,0,0"
-                    FontSize="12"
-                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                    Text="{helpers:Tr Wizard_RowMenuHint}" />
-            </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button
+                        Margin="0,0,8,0"
+                        Command="{Binding SkipCurrentCommand}"
+                        Style="{StaticResource FlatButton}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Margin="0,0,8,0" Symbol="Next24" />
+                            <TextBlock Text="{helpers:Tr SkipCurrent}" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding StopAfterCurrentCommand}" Style="{StaticResource FlatButton}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Margin="0,0,8,0" Symbol="Stop24" />
+                            <TextBlock Text="{helpers:Tr StopAfterCurrent}" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <!--  BCU "Put PC to sleep when done"; row tools are in the right-click menu.  -->
+                <StackPanel VerticalAlignment="Center">
+                    <CheckBox
+                        HorizontalAlignment="Left"
+                        Content="{helpers:Tr Wizard_SleepWhenDone}"
+                        IsChecked="{Binding SleepWhenDone}"
+                        Style="{StaticResource FilterRow}"
+                        ToolTip="{helpers:Tr Wizard_SleepWhenDone_Tip}" />
+                    <TextBlock
+                        Margin="0,2,0,0"
+                        FontSize="12"
+                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                        Text="{helpers:Tr Wizard_RowMenuHint}" />
+                </StackPanel>
             </DockPanel>
             <ScrollViewer Padding="0,0,14,0" VerticalScrollBarVisibility="Auto">
                 <ItemsControl ItemTemplate="{StaticResource AppRowTemplate}" ItemsSource="{Binding Rows}">
@@ -629,14 +628,14 @@
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <Button
                         Margin="0,0,4,0"
-                        Style="{StaticResource FlatButton}"
                         Command="{Binding CheckAllLeftoversCommand}"
+                        Style="{StaticResource FlatButton}"
                         ToolTip="{helpers:Tr CheckAllShown}">
                         <ui:SymbolIcon Symbol="CheckboxChecked24" />
                     </Button>
                     <Button
-                        Style="{StaticResource FlatButton}"
                         Command="{Binding UncheckAllLeftoversCommand}"
+                        Style="{StaticResource FlatButton}"
                         ToolTip="{helpers:Tr UncheckAll}">
                         <ui:SymbolIcon Symbol="CheckboxUnchecked24" />
                     </Button>
@@ -659,11 +658,9 @@
                     <Button
                         Margin="0,0,8,0"
                         Command="{Binding SkipLeftoversCommand}"
-                        Style="{StaticResource FlatButton}"
-                        Content="{helpers:Tr KeepAll}" />
-                    <Button
-                        Command="{Binding RemoveLeftoversCommand}"
-                        Style="{StaticResource AccentButton}">
+                        Content="{helpers:Tr KeepAll}"
+                        Style="{StaticResource FlatButton}" />
+                    <Button Command="{Binding RemoveLeftoversCommand}" Style="{StaticResource AccentButton}">
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon Margin="0,0,8,0" Symbol="Delete24" />
                             <TextBlock Text="{Binding CheckedLeftoverCount, Converter={StaticResource Format}, ConverterParameter=RemoveItems}" />
@@ -808,8 +805,8 @@
                 <Button
                     Margin="0,0,8,0"
                     Command="{Binding OpenBackupFolderCommand}"
-                    Visibility="{Binding BackupDirectory, Converter={StaticResource EmptyToCollapsed}}"
-                    Style="{StaticResource FlatButton}">
+                    Style="{StaticResource FlatButton}"
+                    Visibility="{Binding BackupDirectory, Converter={StaticResource EmptyToCollapsed}}">
                     <StackPanel Orientation="Horizontal">
                         <ui:SymbolIcon Margin="0,0,8,0" Symbol="FolderOpen24" />
                         <TextBlock Text="{helpers:Tr OpenBackupFolder}" />
@@ -817,9 +814,9 @@
                 </Button>
                 <Button
                     Command="{Binding CloseCommand}"
+                    Content="{helpers:Tr Close}"
                     IsCancel="True"
-                    Style="{StaticResource AccentButton}"
-                    Content="{helpers:Tr Close}" />
+                    Style="{StaticResource AccentButton}" />
             </StackPanel>
             <ScrollViewer Padding="0,0,14,0" VerticalScrollBarVisibility="Auto">
                 <ItemsControl ItemsSource="{Binding SummaryDetails}">

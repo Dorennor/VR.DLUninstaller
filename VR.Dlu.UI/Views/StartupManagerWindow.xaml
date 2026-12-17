@@ -274,20 +274,20 @@
                             </DataGridTemplateColumn>
                             <DataGridTextColumn
                                 Width="170"
+                                helpers:ColumnFilter.IsEnabled="True"
                                 Binding="{Binding Publisher}"
                                 ElementStyle="{StaticResource CellTextSecondary}"
-                                Header="{helpers:Tr Col_Publisher}"
-                                helpers:ColumnFilter.IsEnabled="True" />
+                                Header="{helpers:Tr Col_Publisher}" />
                             <DataGridTextColumn
                                 Width="130"
+                                helpers:ColumnFilter.IsEnabled="True"
                                 Binding="{Binding KindText}"
                                 ElementStyle="{StaticResource CellTextSecondary}"
-                                Header="{helpers:Tr Startup_Kind}"
-                                helpers:ColumnFilter.IsEnabled="True" />
+                                Header="{helpers:Tr Startup_Kind}" />
                             <DataGridTemplateColumn
                                 Width="190"
-                                Header="{helpers:Tr Startup_Location}"
                                 helpers:ColumnFilter.IsEnabled="True"
+                                Header="{helpers:Tr Startup_Location}"
                                 SortMemberPath="Location">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type vm:StartupItemViewModel}">

@@ -99,6 +99,7 @@ namespace VR.Dlu.UI
                 case "Run":
                     this.viewModel.RunExecutableCommand.Execute(path);
                     break;
+
                 case "Ownership":
                     this.viewModel.TakeOwnershipCommand.Execute(path);
                     break;

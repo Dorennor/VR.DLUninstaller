@@ -16,7 +16,7 @@ namespace VR.Dlu.Models
 
         public ApplicationUninstallerEntry Entry { get; }
 
-        public required string Name { get; init; }
+        public string Name { get; init; }
 
         public string Publisher { get; init; } = string.Empty;
 

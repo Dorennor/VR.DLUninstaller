@@ -9,6 +9,7 @@ namespace VR.Dlu.Models.Enums
         /// Run / RunOnce registry values and Startup folder links.
         /// </summary>
         Startup,
+
         ScheduledTask,
         BrowserHelper,
         Service,

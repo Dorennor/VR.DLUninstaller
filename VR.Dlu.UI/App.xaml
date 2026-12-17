@@ -670,8 +670,14 @@
                                     Visibility="Collapsed">
                                     <Button.Template>
                                         <ControlTemplate TargetType="Button">
-                                            <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" CornerRadius="4">
-                                                <ui:SymbolIcon FontSize="13" Foreground="{TemplateBinding Foreground}" Symbol="Filter24" />
+                                            <Border
+                                                Padding="{TemplateBinding Padding}"
+                                                Background="{TemplateBinding Background}"
+                                                CornerRadius="4">
+                                                <ui:SymbolIcon
+                                                    FontSize="13"
+                                                    Foreground="{TemplateBinding Foreground}"
+                                                    Symbol="Filter24" />
                                             </Border>
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">

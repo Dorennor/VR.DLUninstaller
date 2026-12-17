@@ -126,10 +126,13 @@ namespace VR.Dlu.ViewModels
             {
                 case PropertyPageProblem.None:
                     return string.Empty;
+
                 case PropertyPageProblem.Failed:
                     return Loc.Format("Prop_Failed", result.Detail);
+
                 case PropertyPageProblem.UninstallerMissing:
                     return Loc.Format("Prop_UninstallerMissing", result.Detail);
+
                 default:
                     return Loc.Get("Prop_" + result.Problem);
             }

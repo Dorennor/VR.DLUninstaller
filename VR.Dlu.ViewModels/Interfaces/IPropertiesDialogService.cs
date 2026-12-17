@@ -1,5 +1,3 @@
-using VR.Dlu.ViewModels;
-
 namespace VR.Dlu.ViewModels.Interfaces
 {
     public interface IPropertiesDialogService

@@ -14,6 +14,7 @@ namespace VR.Dlu.Models.Enums
         /// Every text property, commands and registry key included.
         /// </summary>
         Everything,
+
         Name,
         Publisher,
         Version,

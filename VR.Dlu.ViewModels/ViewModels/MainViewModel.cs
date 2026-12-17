@@ -44,6 +44,7 @@ namespace VR.Dlu.ViewModels
 
         // Selected when the user drags the slider or picks dates; not shown as a chip.
         private readonly ChoiceOption<SizeFilter> customSizeOption = new(SizeFilter.Custom, Loc.Get("Custom"));
+
         private readonly ChoiceOption<DateFilter> customDateOption = new(DateFilter.Custom, Loc.Get("Custom"));
 
         [ObservableProperty]

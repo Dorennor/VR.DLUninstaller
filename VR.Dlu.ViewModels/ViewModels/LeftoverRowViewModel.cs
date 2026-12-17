@@ -2,11 +2,11 @@ using System.Windows.Media;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 
-using Wpf.Ui.Controls;
-
 using VR.Dlu.Models;
 using VR.Dlu.Models.Enums;
 using VR.Dlu.ViewModels.Helpers;
+
+using Wpf.Ui.Controls;
 
 namespace VR.Dlu.ViewModels
 {

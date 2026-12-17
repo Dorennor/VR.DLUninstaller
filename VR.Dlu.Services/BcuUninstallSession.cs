@@ -2,7 +2,6 @@ using UninstallTools.Uninstaller;
 
 using VR.Dlu.Interfaces;
 using VR.Dlu.Models;
-using VR.Dlu.Models.Enums;
 using VR.Dlu.Services.Helpers;
 
 namespace VR.Dlu.Services

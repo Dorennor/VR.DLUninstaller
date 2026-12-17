@@ -1,11 +1,11 @@
 using System.Windows;
 using System.Windows.Media;
 
-using Wpf.Ui.Appearance;
-using Wpf.Ui.Controls;
-
 using VR.Dlu.Models.Enums;
 using VR.Dlu.ViewModels.Interfaces;
+
+using Wpf.Ui.Appearance;
+using Wpf.Ui.Controls;
 
 namespace VR.Dlu.UI.Services
 {

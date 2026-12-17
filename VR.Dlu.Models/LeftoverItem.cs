@@ -16,14 +16,14 @@ namespace VR.Dlu.Models
 
         public IJunkResult Junk { get; }
 
-        public required string AppName { get; init; }
+        public string AppName { get; init; }
 
         /// <summary>
         /// Path of the folder, file or registry key (or a description for startup entries and commands).
         /// </summary>
-        public required string Location { get; init; }
+        public string Location { get; init; }
 
-        public required string Category { get; init; }
+        public string Category { get; init; }
 
         public LeftoverKind Kind { get; init; }
 
@@ -34,7 +34,7 @@ namespace VR.Dlu.Models
         /// <summary>
         /// Why the search thinks this belongs to the app (one reason per line, with its score).
         /// </summary>
-        public required string Reasons { get; init; }
+        public string Reasons { get; init; }
 
         /// <summary>
         /// BCU's full text of the item (path, confidence, reasons), for copying and the export.

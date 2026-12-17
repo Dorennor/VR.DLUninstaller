@@ -13,7 +13,6 @@ using CommunityToolkit.Mvvm.Input;
 
 using VR.Dlu.UI.Helpers;
 using VR.Dlu.ViewModels;
-using VR.Dlu.ViewModels.Helpers;
 using VR.Dlu.ViewModels.Interfaces;
 
 namespace VR.Dlu.UI

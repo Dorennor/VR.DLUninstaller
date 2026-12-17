@@ -6,7 +6,6 @@ using VR.Dlu.Models.Settings;
 using VR.Dlu.UI.Helpers;
 using VR.Dlu.UI.Views;
 using VR.Dlu.ViewModels;
-using VR.Dlu.ViewModels.Helpers;
 using VR.Dlu.ViewModels.Interfaces;
 using VR.Dlu.ViewModels.Models;
 

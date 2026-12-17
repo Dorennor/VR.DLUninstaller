@@ -35,12 +35,15 @@ namespace VR.Dlu.Services
                 case MsiAction.Configure:
                     arguments = "/I" + app.ProductCode;
                     break;
+
                 case MsiAction.Uninstall:
                     arguments = "/X" + app.ProductCode;
                     break;
+
                 case MsiAction.QuietUninstall:
                     arguments = "/X" + app.ProductCode + " /qb";
                     break;
+
                 default:
                     throw new ArgumentOutOfRangeException(nameof(action), action, null);
             }

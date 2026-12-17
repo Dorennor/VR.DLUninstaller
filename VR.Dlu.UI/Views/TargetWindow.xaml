@@ -53,8 +53,8 @@
                 Background="{DynamicResource SurfaceBrush}"
                 BorderBrush="{DynamicResource SurfaceBorderBrush}"
                 BorderThickness="1"
-                Cursor="Cross"
                 CornerRadius="8"
+                Cursor="Cross"
                 MouseLeftButtonDown="OnCrosshairDown"
                 MouseLeftButtonUp="OnCrosshairUp"
                 MouseMove="OnCrosshairMove">
