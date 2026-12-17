@@ -1,4 +1,4 @@
-// The Dorennor's Leftovers Uninstaller icon (picked 2026-12-17 from concepts A-I, see git history of tools/IconGen):
+// The Mass Package Purger icon (picked 2026-12-17 from concepts A-I, see git history of tools/IconGen):
 // a dark rounded plate with a blue rim; apps tumble into an open bin (the orange one with a minus is being removed);
 // sparkles and orange crumbs (the leftovers) around it. All drawing is on a 256 x 256 canvas, scaled to the frame size.
 using System.Windows;

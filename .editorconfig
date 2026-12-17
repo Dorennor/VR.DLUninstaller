@@ -76,8 +76,8 @@ csharp_style_prefer_primary_constructors = false:none
 dotnet_diagnostic.IDE0290.severity = none
 
 # Original Bulk Crap Uninstaller code (Documentation/BCU_Origin.md): kept in its own style for now, so the rules above
-# are off there (the build also runs no analyzers for it, see VR.DLUninstaller.Core.Shared/BcuCode.props).
-[{VR.DLUninstaller.Core,VR.DLUninstaller.Core.Tools,VR.DLUninstaller.Core.Shared,VR.DLUninstaller.Helpers.*,VR.DLUninstaller.ThirdParty.*}/**.cs]
+# are off there (the build also runs no analyzers for it, see VR.MassPackagePurger.Core.Shared/BcuCode.props).
+[{VR.MassPackagePurger.Core,VR.MassPackagePurger.Core.Tools,VR.MassPackagePurger.Core.Shared,VR.MassPackagePurger.Helpers.*,VR.MassPackagePurger.ThirdParty.*}/**.cs]
 dotnet_analyzer_diagnostic.severity = none
 dotnet_style_qualification_for_field = false:none
 dotnet_style_qualification_for_property = false:none

@@ -1,0 +1,44 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="LICENSE" />
+    <File Path="NOTICE" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Solution Items/Documentation/">
+    <File Path="Documentation/Project_Context.md" />
+    <File Path="Documentation/BCU_Features.md" />
+    <File Path="Documentation/BCU_Origin.md" />
+    <File Path="Documentation/Plan.md" />
+    <File Path="Documentation/Analysis.md" />
+  </Folder>
+  <Folder Name="/Solution Items/Licenses/">
+    <File Path="Licenses/BCU-Licence.txt" />
+    <File Path="Licenses/BCU-NOTICE.txt" />
+  </Folder>
+  <Folder Name="/Core (from BCU)/">
+    <Project Path="VR.MassPackagePurger.Core/VR.MassPackagePurger.Core.csproj" />
+    <Project Path="VR.MassPackagePurger.Core.Tools/VR.MassPackagePurger.Core.Tools.csproj" />
+    <Project Path="VR.MassPackagePurger.Core.Shared/VR.MassPackagePurger.Core.Shared.shproj" />
+  </Folder>
+  <Folder Name="/Core (from BCU)/Helpers/">
+    <Project Path="VR.MassPackagePurger.Helpers.Automatizer/VR.MassPackagePurger.Helpers.Automatizer.csproj" />
+    <Project Path="VR.MassPackagePurger.Helpers.Oculus/VR.MassPackagePurger.Helpers.Oculus.csproj" />
+    <Project Path="VR.MassPackagePurger.Helpers.Script/VR.MassPackagePurger.Helpers.Script.csproj" />
+    <Project Path="VR.MassPackagePurger.Helpers.Steam/VR.MassPackagePurger.Helpers.Steam.csproj" />
+    <Project Path="VR.MassPackagePurger.Helpers.StoreApps/VR.MassPackagePurger.Helpers.StoreApps.csproj" />
+    <Project Path="VR.MassPackagePurger.Helpers.UniversalUninstaller/VR.MassPackagePurger.Helpers.UniversalUninstaller.csproj" />
+    <Project Path="VR.MassPackagePurger.Helpers.WindowsUpdate/VR.MassPackagePurger.Helpers.WindowsUpdate.csproj" />
+  </Folder>
+  <Folder Name="/Core (from BCU)/ThirdParty/">
+    <Project Path="VR.MassPackagePurger.ThirdParty.ObjectListView/VR.MassPackagePurger.ThirdParty.ObjectListView.csproj" />
+  </Folder>
+  <Project Path="VR.MassPackagePurger.Models/VR.MassPackagePurger.Models.csproj" />
+  <Project Path="VR.MassPackagePurger.Interfaces/VR.MassPackagePurger.Interfaces.csproj" />
+  <Project Path="VR.MassPackagePurger.Services/VR.MassPackagePurger.Services.csproj" />
+  <Project Path="VR.MassPackagePurger.ViewModels/VR.MassPackagePurger.ViewModels.csproj" />
+  <Project Path="VR.MassPackagePurger.UI/VR.MassPackagePurger.UI.csproj" />
+  <Project Path="VR.MassPackagePurger.Cli/VR.MassPackagePurger.Cli.csproj" />
+  <Project Path="VR.MassPackagePurger.Tests/VR.MassPackagePurger.Tests.csproj" />
+</Solution>

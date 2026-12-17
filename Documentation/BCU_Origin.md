@@ -1,6 +1,6 @@
 # Code from the original Bulk Crap Uninstaller
 
-Dorennor's Leftovers Uninstaller is built on [Bulk Crap Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller) (BCU) by
+Mass Package Purger is built on [Bulk Crap Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller) (BCU) by
 Marcin Szeniak. Licence: Apache License 2.0 — [Licenses/BCU-Licence.txt](../Licenses/BCU-Licence.txt) and
 [Licenses/BCU-NOTICE.txt](../Licenses/BCU-NOTICE.txt), both shipped next to the program.
 
@@ -8,23 +8,23 @@ Base: upstream commit `30da609384c98ba6e35c6530129541ea4ff3970a` (v6.3).
 
 ## Where it lives in our solution
 
-The BCU projects we use are ordinary projects of `VR.DLUninstaller.slnx` (solution folder "Core (from BCU)"):
+The BCU projects we use are ordinary projects of `VR.MassPackagePurger.slnx` (solution folder "Core (from BCU)"):
 
 | Our project | Original | Output | Role |
 | --- | --- | --- | --- |
-| `VR.DLUninstaller.Core` | `UninstallTools` | `VR.DLUninstaller.Core.dll` | Finds installed apps, runs uninstallers, searches leftovers, startup entries, uninstall lists. |
-| `VR.DLUninstaller.Core.Tools` | `KlocTools` | `VR.DLUninstaller.Core.Tools.dll` | BCU's general helpers (registry, MSI, files, processes). |
-| `VR.DLUninstaller.Core.Shared` | `HelperTools` (+ `GlobalAssemblyInfo.cs`, `app.manifest`) | compiled into each project | Logging, Win32 results, console output; `BcuCode.props` = shared settings of these projects. |
-| `VR.DLUninstaller.Helpers.Oculus` | `OculusHelper` | `OculusHelper.exe` | Oculus apps. |
-| `VR.DLUninstaller.Helpers.Script` | `ScriptHelper` | `ScriptHelper.exe` | Script-defined entries. |
-| `VR.DLUninstaller.Helpers.Steam` | `SteamHelper` | `SteamHelper.exe` | Steam games. |
-| `VR.DLUninstaller.Helpers.StoreApps` | `StoreAppHelper` | `StoreAppHelper.exe` | Microsoft Store apps. |
-| `VR.DLUninstaller.Helpers.WindowsUpdate` | `WinUpdateHelper` | `WinUpdateHelper.exe` | Windows updates. |
-| `VR.DLUninstaller.Helpers.Automatizer` | `UninstallerAutomatizer` | `UninstallerAutomatizer.exe` | Clicks through uninstaller windows. |
-| `VR.DLUninstaller.Helpers.UniversalUninstaller` | `UniversalUninstaller` | `UniversalUninstaller.exe` | Removes apps that have no uninstaller (folder-only entries). |
-| `VR.DLUninstaller.ThirdParty.ObjectListView` | `ObjectListView` | `ObjectListView.dll` | WinForms list control by Phillip Piper (GPL-3.0-or-later, see its headers), bundled by BCU; used only by `UniversalUninstaller.exe`. |
-| `VR.DLUninstaller.Core/es.exe` | `es.exe` | `es.exe` | Everything command line 1.1.0.30 (voidtools, MIT): fast folder sizes when the Everything service runs. |
-| `VR.DLUninstaller.UI/Resources/MicrosoftProgram_Install_and_Uninstall.meta.diagcab` | `BulkCrapUninstaller/Resources/...` | `Resources\...` | Microsoft "Program Install and Uninstall" troubleshooter (Tools menu), as in BCU. |
+| `VR.MassPackagePurger.Core` | `UninstallTools` | `VR.MassPackagePurger.Core.dll` | Finds installed apps, runs uninstallers, searches leftovers, startup entries, uninstall lists. |
+| `VR.MassPackagePurger.Core.Tools` | `KlocTools` | `VR.MassPackagePurger.Core.Tools.dll` | BCU's general helpers (registry, MSI, files, processes). |
+| `VR.MassPackagePurger.Core.Shared` | `HelperTools` (+ `GlobalAssemblyInfo.cs`, `app.manifest`) | compiled into each project | Logging, Win32 results, console output; `BcuCode.props` = shared settings of these projects. |
+| `VR.MassPackagePurger.Helpers.Oculus` | `OculusHelper` | `OculusHelper.exe` | Oculus apps. |
+| `VR.MassPackagePurger.Helpers.Script` | `ScriptHelper` | `ScriptHelper.exe` | Script-defined entries. |
+| `VR.MassPackagePurger.Helpers.Steam` | `SteamHelper` | `SteamHelper.exe` | Steam games. |
+| `VR.MassPackagePurger.Helpers.StoreApps` | `StoreAppHelper` | `StoreAppHelper.exe` | Microsoft Store apps. |
+| `VR.MassPackagePurger.Helpers.WindowsUpdate` | `WinUpdateHelper` | `WinUpdateHelper.exe` | Windows updates. |
+| `VR.MassPackagePurger.Helpers.Automatizer` | `UninstallerAutomatizer` | `UninstallerAutomatizer.exe` | Clicks through uninstaller windows. |
+| `VR.MassPackagePurger.Helpers.UniversalUninstaller` | `UniversalUninstaller` | `UniversalUninstaller.exe` | Removes apps that have no uninstaller (folder-only entries). |
+| `VR.MassPackagePurger.ThirdParty.ObjectListView` | `ObjectListView` | `ObjectListView.dll` | WinForms list control by Phillip Piper (GPL-3.0-or-later, see its headers), bundled by BCU; used only by `UniversalUninstaller.exe`. |
+| `VR.MassPackagePurger.Core/es.exe` | `es.exe` | `es.exe` | Everything command line 1.1.0.30 (voidtools, MIT): fast folder sizes when the Everything service runs. |
+| `VR.MassPackagePurger.UI/Resources/MicrosoftProgram_Install_and_Uninstall.meta.diagcab` | `BulkCrapUninstaller/Resources/...` | `Resources\...` | Microsoft "Program Install and Uninstall" troubleshooter (Tools menu), as in BCU. |
 
 The helper exes keep their original file names: the core starts them by name from its own folder, which is the app's
 output folder. Inside, the code keeps BCU's namespaces (`UninstallTools`, `Klocman`, ...) and style, so it can still
@@ -33,9 +33,9 @@ be compared with upstream; our conventions and analyzers are off for it (`.edito
 Plan (user, 2026-12-17): cover this code with tests as far as possible, then refresh it step by step (our conventions,
 namespaces, nullable) until it is ours like the rest of the solution.
 
-## Left out (not used by Dorennor's Leftovers Uninstaller)
+## Left out (not used by Mass Package Purger)
 
-BCU's WinForms program (`BulkCrapUninstaller`), `BCU-console` (ours is `VR.DLUninstaller.Cli`), `BCU-launcher`, tests,
+BCU's WinForms program (`BulkCrapUninstaller`), `BCU-console` (ours is `VR.MassPackagePurger.Cli`), `BCU-launcher`, tests,
 `NBug_custom`, `NetSettingBinder`, `PortableSettingsProvider`, `SimpleTreeMap` (+ test app), the WinForms editors in
 `UninstallTools/Controls` and `UninstallTools/Dialogs`, the installer, docs and build scripts. They are all in the upstream repository.
 
@@ -44,7 +44,7 @@ BCU's WinForms program (`BulkCrapUninstaller`), `BCU-console` (ours is `VR.DLUni
 | File | Change |
 | --- | --- |
 | All project files | Moved and renamed into our solution; shared settings from `BcuCode.props` (.NET 10, self-contained win-x64 helpers). |
-| `VR.DLUninstaller.Core.csproj` | No COM reference, no ObjectListView / WinForms editors, no explicit Microsoft.VisualBasic package; ships `es.exe`. |
+| `VR.MassPackagePurger.Core.csproj` | No COM reference, no ObjectListView / WinForms editors, no explicit Microsoft.VisualBasic package; ships `es.exe`. |
 | `UninstallTools/Factory/InfoAdders/FastSizeGenerator.cs` | `Scripting.FileSystemObject` late-bound instead of a COM reference. |
 | `UniversalUninstaller/TargetList.cs` (+ csproj) | The same for its folder sizes. |
 | `WinUpdateHelper/UpdateManager.cs` (+ csproj) | Windows Update Agent API late-bound instead of the WUApiLib COM reference; same calls. |

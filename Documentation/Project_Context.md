@@ -1,19 +1,23 @@
-# Dorennor's Leftovers Uninstaller — project context
+# Mass Package Purger — project context
 
 Own rework of Bulk Crap Uninstaller (БЦУ = BCU) on .NET 10 WPF + WPF-UI, built on BCU's own core.
-Name (final, user 2026-12-17): **Dorennor's Leftovers Uninstaller** — the full name everywhere the full name was used
-before (title, About, Help, README); the abbreviation DLU only where BCUR was
-(console `DLU-console.exe`); projects `VR.DLUninstaller.*` (user's choice, was VR.Dlu.*). Exe `DLUninstaller.exe` like BCU's `BCUninstaller.exe`
-(user 2026-12-17: shortcuts on the desktop / in Start must read "DLUninstaller" — a future installer names them so);
-file description = the full name. Licence of our code: Apache-2.0 like BCU (root LICENSE). Earlier names: "VR Bulk Uninstaller", then "BCU Reforged". GitHub repo `Dorennor/VR.DLUninstaller`, public since
-2026-12-17 (was `VR.BulkUninstaller`); local folder `D:\Documents\My Projects\VR.DLUninstaller`. Icon (user pick 2026-12-17, concept "I"): dark rounded plate with a blue rim, apps falling into an open bin, sparkles and orange leftover crumbs; drawn by tools/IconGen/IconArt.cs (concepts A-I in its git history). User decisions 2026-12-17: personal test rework for now,
+Name (user 2026-12-18, thought up with a friend): **Mass Package Purger** — the full name everywhere (title, About,
+Help, README, NOTICE, restore point, BCU file notices); Dorennor only as the author (Authors, copyright, About). The
+abbreviation MPP only where BCUR was (console `MPP-console.exe`); projects, solution and folders `VR.MassPackagePurger.*`.
+Exe `MassPackagePurger.exe` (shortcuts on the desktop / in Start must read "MassPackagePurger" — a future installer
+names them so); file description = the full name. Earlier names: "VR Bulk Uninstaller", "BCU Reforged", "Dorennor's
+Leftovers Uninstaller" (DLU: `VR.DLUninstaller.*`, `DLUninstaller.exe`, `DLU-console.exe`; until 2026-12-18).
+Versions (user 2026-12-18): bump properly from now on — 0.2.0 = this rename + the UI speed work; minor for features or
+renames, patch for fixes.
+Licence of our code: Apache-2.0 like BCU (root LICENSE). GitHub repo `Dorennor/VR.MassPackagePurger`, public since
+2026-12-17 (was `VR.BulkUninstaller`, then `VR.DLUninstaller`); local folder `D:\Documents\My Projects\VR.MassPackagePurger`. Icon (user pick 2026-12-17, concept "I"): dark rounded plate with a blue rim, apps falling into an open bin, sparkles and orange leftover crumbs; drawn by tools/IconGen/IconArt.cs (concepts A-I in its git history). User decisions 2026-12-17: personal test rework for now,
 always credit the original (About, Help → Credits, NOTICE, README, headers of changed BCU files); later maybe a proper
 fork of BCU + upstream PRs in a separate repo (following the author's docs/standards/icons there).
 
 ## Current status and next steps (resume here)
 
-2026-12-17 restructure: solution `VR.DLUninstaller.slnx`, projects split like Universal Backup Tool (see README "Solution
-layout"); the needed BCU projects are ordinary solution projects `VR.DLUninstaller.Core*` / `.Helpers.*` /
+2026-12-17 restructure: solution `VR.MassPackagePurger.slnx`, projects split like Universal Backup Tool (see README "Solution
+layout"); the needed BCU projects are ordinary solution projects `VR.MassPackagePurger.Core*` / `.Helpers.*` /
 `.ThirdParty.ObjectListView` (BCU code inside unchanged in namespaces and style; see Documentation/BCU_Origin.md) and
 build with plain `dotnet build` (COM references replaced by late binding); everything else of BCU's source was removed. Scan after the restructure: same 671 apps incl. Steam, Store,
 Windows updates. Build + analyzers clean, 165 tests pass.
@@ -28,6 +32,8 @@ actions now <= 70 ms (advanced filtering ~60 ms: WPF-UI ComboBoxes of the list e
 Legacy plan (user, 2026-12-17): write a plan to gradually remove the BCU legacy code: per project, tests first, then
 replace its old libraries (TaskScheduler, FlaUI.Adapter.White, Newtonsoft.Json, ObjectListView, WinForms parts, ...) with
 modern ones or our own code, until no legacy remains.
+- Later (user 2026-12-18): all the languages BCU has, not only English + Ukrainian (take BCU's translations of the
+  same texts where they exist; our own new strings need translating).
 - Then: deep practical testing (real uninstalls with our own Inno test app), our own features/improvements (first the
   ones already noted: Plan.md stage 3 scanners, Steam module, ...), then more.
 - Lost on 2026-12-17 by the restructure (my mistake): the user's dev Settings.json/Default.bcul/Logs that lived in the
@@ -54,7 +60,7 @@ data, parallel merge scoring and the NSIS byte search; Windows updates load sepa
 
 Small known issues: "Оновлення Windows" is cut in the filter pane (Ukrainian); size units stay MB/GB in Ukrainian.
 
-Working notes: strings live in VR.DLUninstaller.ViewModels/Resources/Strings(.uk).resx (XAML `{helpers:Tr Key}`, code
+Working notes: strings live in VR.MassPackagePurger.ViewModels/Resources/Strings(.uk).resx (XAML `{helpers:Tr Key}`, code
 `Loc.Get/Format`); column layout keys = attached `helpers:ColumnLayout.Key`. Screenshots for checks: copy the output
 folder to a temp folder with `{"SetupDone": true}` Settings.json, run it there, CopyFromScreen. Close only the app
 instance you started.
@@ -62,19 +68,19 @@ instance you started.
 ## Build & layout
 
 ```
-dotnet build VR.DLUninstaller.slnx -p:EnforceCodeStyleInBuild=true
-dotnet test VR.DLUninstaller.Tests
+dotnet build VR.MassPackagePurger.slnx -p:EnforceCodeStyleInBuild=true
+dotnet test VR.MassPackagePurger.Tests
 ```
 
-- BCU code: `VR.DLUninstaller.Core` (UninstallTools), `.Core.Tools` (KlocTools), `.Core.Shared` (HelperTools shared
+- BCU code: `VR.MassPackagePurger.Core` (UninstallTools), `.Core.Tools` (KlocTools), `.Core.Shared` (HelperTools shared
   project + `BcuCode.props`: their settings, imported last in each of their csproj; analyzers off), `.Helpers.*` (exes
   keep BCU file names: the core starts them by name), `.ThirdParty.ObjectListView`; base upstream 30da6093 (v6.3).
   `.editorconfig` has a section turning our rules off for them. See Documentation/BCU_Origin.md.
-- `VR.DLUninstaller.Models` → `Interfaces` → `Services` → `ViewModels` (WPF library: ICollectionView grouping, brushes,
-  WPF-UI symbols) → `UI` (WinExe "Dorennor's Leftovers Uninstaller", self-contained win-x64, NOT single-file: the core finds its helper
+- `VR.MassPackagePurger.Models` → `Interfaces` → `Services` → `ViewModels` (WPF library: ICollectionView grouping, brushes,
+  WPF-UI symbols) → `UI` (WinExe "Mass Package Purger", self-contained win-x64, NOT single-file: the core finds its helper
   exes next to itself). The UI project references the BCU helper exe projects so they are built and copied next to it,
-  plus `VR.DLUninstaller.Cli` (DLU-console.exe). Models reference VR.DLUninstaller.Core (InstalledApp wraps BCU's entry).
-- `VR.DLUninstaller.Tests` — NUnit; references Services, ViewModels and Cli.
+  plus `VR.MassPackagePurger.Cli` (MPP-console.exe). Models reference VR.MassPackagePurger.Core (InstalledApp wraps BCU's entry).
+- `VR.MassPackagePurger.Tests` — NUnit; references Services, ViewModels and Cli.
 - Root Directory.Build.props holds TFM/version for all projects; BcuCode.props adds the BCU-code settings.
 - Release manifest = requireAdministrator.
 

@@ -1,4 +1,4 @@
-Dorennor's Leftovers Uninstaller
+Mass Package Purger
 A personal, unofficial rework of Bulk Crap Uninstaller: a new WPF interface on its core.
 Copyright 2026 Dorennor. Licensed under the Apache License, Version 2.0 (LICENSE), the same licence as BCU.
 
@@ -9,7 +9,7 @@ This product includes Bulk Crap Uninstaller
   its NOTICE is kept in Licenses/BCU-NOTICE.txt. Both are shipped next to the program as BCU-Licence.txt and BCU-NOTICE.txt.
 Files of the BCU source changed here carry a notice in their header; the list is in Documentation/BCU_Origin.md.
 
-This is NOT an official release of Bulk Crap Uninstaller. Please do not report problems with Dorennor's Leftovers Uninstaller to the
+This is NOT an official release of Bulk Crap Uninstaller. Please do not report problems with Mass Package Purger to the
 Bulk Crap Uninstaller project.
 
 Other components:
@@ -20,4 +20,4 @@ Other components:
   Microsoft troubleshooters (Resources\*.diagcab: "Program Install and Uninstall", shipped by BCU, and
   "Show or hide updates", wushowhide) - (c) Microsoft Corporation, signed by Microsoft, unmodified
   ObjectListView - GPL-3.0-or-later, (c) 2006-2015 Phillip Piper; bundled by BCU and used only by its separate
-    UniversalUninstaller.exe helper (VR.DLUninstaller.ThirdParty.ObjectListView, licence text in its source headers)
+    UniversalUninstaller.exe helper (VR.MassPackagePurger.ThirdParty.ObjectListView, licence text in its source headers)

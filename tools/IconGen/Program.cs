@@ -1,4 +1,4 @@
-// Renders the Dorennor's Leftovers Uninstaller icon (IconArt.cs) with WPF: a multi-size .ico (PNG frames) and a 64 px
+// Renders the Mass Package Purger icon (IconArt.cs) with WPF: a multi-size .ico (PNG frames) and a 64 px
 // PNG for the in-window title bar (an .ico source there shows its smallest frame), drawn as the small variant.
 // Usage: dotnet run -- <AppIcon.ico> <AppIcon.png> [sheet.png]   (the sheet shows every size on dark and light)
 using System.IO;
