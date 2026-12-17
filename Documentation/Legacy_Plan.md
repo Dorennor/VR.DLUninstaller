@@ -173,6 +173,10 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
     list, nested match stopped a removal halfway, a library listed twice (volume id + drive letter). Known risk kept and
     pinned by a test: removal deletes every library entry whose name *contains* the canonical name (another app
     "name-extra" too); narrow it once the real library layout is checked.
+  - [x] Script (tweaks) helper (2026-12-18): `Helpers/Script` library + `.Host` exe, registry behind `ITweakRegistry`;
+    `list` output byte-identical; 37 tests (every tweak on an in-memory registry, ids equal to BCU's formula, command
+    line, the real adapter only under an own HKCU test key). Fixed: value tweaks opened their keys read-only and never
+    worked in BCU. HKLM tweaks (This PC folders, store policies) still need admin rights, as before.
   - Found while testing (fix in phase 3, behaviour pinned until then): a loud NSIS uninstall copies the uninstaller to
     %TEMP% even in a simulated (dry) run; the copy is never deleted.
 - [ ] **1. Quick wins (no moves).**
