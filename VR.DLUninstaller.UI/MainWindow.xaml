@@ -1656,12 +1656,18 @@
                                     </Setter>
                                 </Style>
                             </DataGrid.CellStyle>
-                            <!--  BCU "Show items in groups": a header line with the group name and count.  -->
+                            <!--
+                                BCU "Show items in groups": a header line with the group name and count. It stays at the
+                                left edge while the list scrolls sideways (moved back by the scroll offset), as in BCU.
+                            -->
                             <DataGrid.GroupStyle>
                                 <GroupStyle>
                                     <GroupStyle.HeaderTemplate>
                                         <DataTemplate>
                                             <StackPanel Margin="12,12,0,4" Orientation="Horizontal">
+                                                <StackPanel.RenderTransform>
+                                                    <TranslateTransform X="{Binding HorizontalOffset, RelativeSource={RelativeSource AncestorType=ScrollViewer}}" />
+                                                </StackPanel.RenderTransform>
                                                 <TextBlock
                                                     FontWeight="SemiBold"
                                                     Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
