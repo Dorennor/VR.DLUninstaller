@@ -53,6 +53,7 @@ BCU's WinForms program (`BulkCrapUninstaller`), `BCU-console` (ours is `VR.MassP
 | `UninstallTools/Factory/ApplicationUninstallerFactory.cs` | Duplicate candidates scored in parallel; timing trace. |
 | `UninstallTools/Factory/InfoAdders/InfoAdderManager.cs` | Time spent in each info adder traced. |
 | `UninstallTools/Factory/InfoAdders/UninstallerTypeAdder.cs` | NSIS marker found with a byte search. |
+| `UninstallTools/Uninstaller/UninstallManager.cs` | Start info of `RunUninstaller` built by `CreateUninstallStartInfo` (testable); same behaviour. |
 | `UninstallTools/Junk/Confidence/ConfidenceCollection.cs` | `Add(ConfidenceRecord)` made public. |
 | `HelperTools` shared project | Also carries `GlobalAssemblyInfo.cs`; `BcuCode.props` replaces BCU's `Directory.Build.props`; internals visible to our test project. |
 

@@ -1,6 +1,8 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): the uninstaller's start info is built by
+    CreateUninstallStartInfo, so tests can check the exact command without starting anything.
 */
 
 using System;
@@ -74,48 +76,7 @@ namespace UninstallTools.Uninstaller
             if (entry == null) throw new ArgumentNullException(nameof(entry));
             try
             {
-                ProcessStartInfo startInfo = null;
-                string fallBack = null;
-
-                if (silentIfAvailable && entry.QuietUninstallPossible)
-                {
-                    // Use supplied quiet uninstaller if any
-                    try
-                    {
-                        startInfo = ProcessTools.SeparateArgsFromCommand(entry.QuietUninstallString).ToProcessStartInfo();
-                        Debug.Assert(!startInfo.FileName.Contains(' ') || File.Exists(startInfo.FileName));
-                        if (QuietUninstallerIsCLI(entry))
-                        {
-                            // Safe to minimize quiet command windows
-                            startInfo.WindowStyle = ProcessWindowStyle.Minimized;
-                        }
-                    }
-                    catch (FormatException)
-                    {
-                        fallBack = entry.QuietUninstallString;
-                    }
-                }
-                else if (entry.UninstallPossible)
-                {
-                    // Fall back to the non-quiet uninstaller
-                    try
-                    {
-                        startInfo = ProcessTools.SeparateArgsFromCommand(entry.UninstallString).ToProcessStartInfo();
-                        Debug.Assert(!startInfo.FileName.Contains(' ') || File.Exists(startInfo.FileName));
-
-                        if (entry.UninstallerKind == UninstallerType.Nsis && !safeMode)
-                            UpdateNsisStartInfo(startInfo, entry.DisplayName);
-                    }
-                    catch (FormatException)
-                    {
-                        fallBack = entry.UninstallString;
-                    }
-                }
-                else
-                {
-                    // Cant do shit, capt'n
-                    throw new NoWayToUninstallException();
-                }
+                var startInfo = CreateUninstallStartInfo(entry, silentIfAvailable, safeMode);
 
                 if (simulate)
                 {
@@ -125,17 +86,7 @@ namespace UninstallTools.Uninstaller
                     return null;
                 }
 
-                if (fallBack != null)
-                    return Process.Start(new ProcessStartInfo(fallBack) { UseShellExecute = true });
-
-                if (startInfo != null)
-                {
-                    startInfo.UseShellExecute = true;
-                    return Process.Start(startInfo);
-                }
-
-                // Cant do shit, capt'n
-                throw new NoWayToUninstallException();
+                return Process.Start(startInfo);
             }
             catch (IOException)
             {
@@ -149,6 +100,69 @@ namespace UninstallTools.Uninstaller
             {
                 throw new FormatException(ex.Message, ex);
             }
+        }
+
+        /// <summary>
+        ///     The process RunUninstaller starts for the entry: quiet if asked and available, else loud. Throws
+        ///     NoWayToUninstallException when there is no uninstall command. NSIS (loud, not safe mode): may copy the
+        ///     uninstaller to the temp folder (UpdateNsisStartInfo), also before a simulated run.
+        /// </summary>
+        internal static ProcessStartInfo CreateUninstallStartInfo(ApplicationUninstallerEntry entry, bool silentIfAvailable, bool safeMode)
+        {
+            ProcessStartInfo startInfo = null;
+            string fallBack = null;
+
+            if (silentIfAvailable && entry.QuietUninstallPossible)
+            {
+                // Use supplied quiet uninstaller if any
+                try
+                {
+                    startInfo = ProcessTools.SeparateArgsFromCommand(entry.QuietUninstallString).ToProcessStartInfo();
+                    Debug.Assert(!startInfo.FileName.Contains(' ') || File.Exists(startInfo.FileName));
+                    if (QuietUninstallerIsCLI(entry))
+                    {
+                        // Safe to minimize quiet command windows
+                        startInfo.WindowStyle = ProcessWindowStyle.Minimized;
+                    }
+                }
+                catch (FormatException)
+                {
+                    fallBack = entry.QuietUninstallString;
+                }
+            }
+            else if (entry.UninstallPossible)
+            {
+                // Fall back to the non-quiet uninstaller
+                try
+                {
+                    startInfo = ProcessTools.SeparateArgsFromCommand(entry.UninstallString).ToProcessStartInfo();
+                    Debug.Assert(!startInfo.FileName.Contains(' ') || File.Exists(startInfo.FileName));
+
+                    if (entry.UninstallerKind == UninstallerType.Nsis && !safeMode)
+                        UpdateNsisStartInfo(startInfo, entry.DisplayName);
+                }
+                catch (FormatException)
+                {
+                    fallBack = entry.UninstallString;
+                }
+            }
+            else
+            {
+                // Cant do shit, capt'n
+                throw new NoWayToUninstallException();
+            }
+
+            if (fallBack != null)
+                return new ProcessStartInfo(fallBack) { UseShellExecute = true };
+
+            if (startInfo != null)
+            {
+                startInfo.UseShellExecute = true;
+                return startInfo;
+            }
+
+            // Cant do shit, capt'n
+            throw new NoWayToUninstallException();
         }
 
         public static bool QuietUninstallerIsCLI(this ApplicationUninstallerEntry entry)
