@@ -19,13 +19,13 @@ build with plain `dotnet build` (COM references replaced by late binding); every
 Windows updates. Build + analyzers clean, 165 tests pass.
 Next for the BCU code (user, 2026-12-17): cover it with tests as far as possible, then refresh it step by step into our
 conventions until it is ours like the rest.
-UI smoothness (user, 2026-12-17): some clicks and filters stutter, e.g. the "Advanced filtering..." button in the
-filter pane and some filters; profile and fix them while refreshing the BCU code (likely work on the UI thread).
+UI smoothness (user, 2026-12-17; first pass 2026-12-18): the big stalls came from groups (on by default since 2026-12-18):
+WPF-UI's DataGrid template turns CanContentScroll off while grouping, which killed virtualization (a row for every
+app, 0.4-1.4 s per filter/sort/groups toggle). Fixed by setting ScrollViewer.CanContentScroll on AppGrid: now 20-70 ms.
+Measure with UIA + WM_NULL polling (scratchpad Measure-Ui.ps1 method). Still to look at: "Advanced filtering..." ~70 ms.
 Legacy plan (user, 2026-12-17): write a plan to gradually remove the BCU legacy code: per project, tests first, then
 replace its old libraries (TaskScheduler, FlaUI.Adapter.White, Newtonsoft.Json, ObjectListView, WinForms parts, ...) with
 modern ones or our own code, until no legacy remains.
-- WAITING FOR THE USER: they run their formatter and check everything; only then push and make the repo public
-  (rename the GitHub repo to VR.DLUninstaller at the same time).
 - Then: deep practical testing (real uninstalls with our own Inno test app), our own features/improvements (first the
   ones already noted: Plan.md stage 3 scanners, Steam module, ...), then more.
 - Lost on 2026-12-17 by the restructure (my mistake): the user's dev Settings.json/Default.bcul/Logs that lived in the

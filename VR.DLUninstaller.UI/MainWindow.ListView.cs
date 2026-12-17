@@ -55,17 +55,33 @@ namespace VR.DLUninstaller.UI
         }
 
         /// <summary>
-        /// Groups follow the sort column, so this runs again after every sort change.
+        /// Groups follow the sort column, so this runs again after every sort change. Each change of the group
+        /// descriptions rebuilds the grid, so: nothing when the grouping stays the same (a new sort direction reorders the
+        /// groups by itself), and clear + add as one rebuild.
         /// </summary>
         private void ApplyGrouping()
         {
             var view = this.viewModel.AppsView;
-            view.GroupDescriptions.Clear();
+            string? path = null;
 
-            if (!this.viewModel.ShowGroups || view.SortDescriptions.Count == 0)
+            if (this.viewModel.ShowGroups && view.SortDescriptions.Count > 0)
+                path = view.SortDescriptions[0].PropertyName;
+
+            var current = view.GroupDescriptions.OfType<AppGroupDescription>().FirstOrDefault();
+
+            if (path is null && view.GroupDescriptions.Count == 0)
                 return;
 
-            view.GroupDescriptions.Add(new AppGroupDescription(view.SortDescriptions[0].PropertyName));
+            if (path is not null && view.GroupDescriptions.Count == 1 && current?.SortPath == path)
+                return;
+
+            using (view.DeferRefresh())
+            {
+                view.GroupDescriptions.Clear();
+
+                if (path is not null)
+                    view.GroupDescriptions.Add(new AppGroupDescription(path));
+            }
         }
     }
 }

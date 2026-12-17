@@ -2,7 +2,6 @@ using System.ComponentModel;
 using System.Globalization;
 
 using VR.DLUninstaller.ViewModels;
-
 using VR.DLUninstaller.ViewModels.Helpers;
 
 namespace VR.DLUninstaller.UI.Helpers
@@ -12,19 +11,22 @@ namespace VR.DLUninstaller.UI.Helpers
     /// </summary>
     public class AppGroupDescription : GroupDescription
     {
-        private readonly string sortPath;
-
         public AppGroupDescription(string sortPath)
         {
-            this.sortPath = sortPath;
+            this.SortPath = sortPath;
         }
+
+        /// <summary>
+        /// The sort column this groups by.
+        /// </summary>
+        public string SortPath { get; }
 
         public override object GroupNameFromItem(object item, int level, CultureInfo culture)
         {
             if (item is not AppItemViewModel app)
                 return string.Empty;
 
-            return AppGroupKeys.Get(app, this.sortPath);
+            return AppGroupKeys.Get(app, this.SortPath);
         }
     }
 }

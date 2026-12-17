@@ -780,6 +780,7 @@
                             <DockPanel Margin="0,8,0,0">
                                 <Button
                                     Padding="6,4"
+                                    AutomationProperties.Name="{helpers:Tr List_Close}"
                                     Command="{Binding CloseListCommand}"
                                     DockPanel.Dock="Right"
                                     Style="{StaticResource FlatButton}"
@@ -1556,6 +1557,10 @@
 
                 <Border Padding="0,0,0,4" Style="{StaticResource PaneCard}">
                     <Grid>
+                        <!--
+                            CanContentScroll is set here on purpose: WPF-UI's DataGrid template turns it off while the grid
+                            groups, which turns virtualization off too (a row for every app; 0.4-1.4 s per filter or sort).
+                        -->
                         <DataGrid
                             x:Name="AppGrid"
                             AutoGenerateColumns="False"
@@ -1574,6 +1579,7 @@
                             SelectedItem="{Binding SelectedApp}"
                             SelectionMode="Extended"
                             SelectionUnit="FullRow"
+                            ScrollViewer.CanContentScroll="True"
                             VirtualizingPanel.IsVirtualizing="True"
                             VirtualizingPanel.IsVirtualizingWhenGrouping="True"
                             VirtualizingPanel.ScrollUnit="Pixel"
@@ -1713,8 +1719,10 @@
                                 </Style>
                             </DataGrid.RowStyle>
                             <DataGrid.Columns>
+                                <!--  MinWidth: the grid squashes even fixed columns while its first layout has no room.  -->
                                 <DataGridTemplateColumn
                                     Width="44"
+                                    MinWidth="44"
                                     CanUserReorder="False"
                                     CanUserResize="False">
                                     <DataGridTemplateColumn.CellTemplate>

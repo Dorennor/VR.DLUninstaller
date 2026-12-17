@@ -22,9 +22,9 @@ namespace VR.DLUninstaller.Models.Settings
         public bool UseCheckboxes { get; set; } = true;
 
         /// <summary>
-        /// BCU "Show items in groups": groups by the sort column (first letter for names).
+        /// BCU "Show items in groups": groups by the sort column (first letter for names). On by default (user, 2026-12-18).
         /// </summary>
-        public bool ShowGroups { get; set; }
+        public bool ShowGroups { get; set; } = true;
 
         /// <summary>
         /// BCU "Highlight certified uninstallers": verified / unverified signatures in their own colors.

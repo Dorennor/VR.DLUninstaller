@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -25,6 +26,17 @@ namespace VR.DLUninstaller.UI.Helpers
         ];
 
         private static readonly HashSet<string> AlwaysVisible = ["Name"];
+
+        /// <summary>
+        /// The width each column is meant to have (saved, else XAML): what a squashed column gets back.
+        /// </summary>
+        private static readonly ConditionalWeakTable<DataGridColumn, object> DefaultWidths = [];
+
+        /// <summary>
+        /// Narrower than any width a visible column is meant to have: such a column was squashed by the grid (it can lay
+        /// out once at almost no width while the window opens and then not give the width back).
+        /// </summary>
+        private const double SquashedWidth = 40;
 
         public static string? GetKey(DependencyObject column)
         {
@@ -58,6 +70,8 @@ namespace VR.DLUninstaller.UI.Helpers
                         column.Width = new DataGridLength(settings.Width.Value);
                 }
 
+                DefaultWidths.AddOrUpdate(column, column.Width);
+
                 column.Visibility = ToVisibility(isVisible);
             }
 
@@ -87,12 +101,34 @@ namespace VR.DLUninstaller.UI.Helpers
                 {
                     Key = key,
                     IsVisible = column.Visibility == Visibility.Visible,
-                    Width = column.ActualWidth,
+                    Width = CapturedWidth(column),
                     DisplayIndex = column.DisplayIndex,
                 });
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Gives squashed visible columns their intended width back once the grid has room (see <see cref="SquashedWidth"/>).
+        /// </summary>
+        public static void RestoreSquashed(DataGrid grid)
+        {
+            if (grid.ActualWidth < 400)
+                return;
+
+            foreach (var column in grid.Columns)
+            {
+                if (GetKey(column) is null || column.Visibility != Visibility.Visible || column.ActualWidth >= SquashedWidth)
+                    continue;
+
+                if (!DefaultWidths.TryGetValue(column, out var boxed) || boxed is not DataGridLength width)
+                    continue;
+
+                // The same value again would be no change: go through Auto so the grid measures the column anew.
+                column.Width = DataGridLength.Auto;
+                column.Width = width;
+            }
         }
 
         public static ContextMenu CreateChooserMenu(DataGrid grid)
@@ -121,6 +157,17 @@ namespace VR.DLUninstaller.UI.Helpers
             }
 
             return menu;
+        }
+
+        /// <summary>
+        /// A squashed width is not saved: the column gets its XAML width next time.
+        /// </summary>
+        private static double? CapturedWidth(DataGridColumn column)
+        {
+            if (column.ActualWidth < SquashedWidth)
+                return null;
+
+            return column.ActualWidth;
         }
 
         private static (int Group, int Index) GetOrderKey(DataGridColumn column, int xamlIndex, Dictionary<string, ColumnSettings> byKey)

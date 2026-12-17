@@ -53,6 +53,7 @@ namespace VR.DLUninstaller.UI
             this.StateChanged += this.OnStateChanged;
             this.Closing += this.OnClosing;
             this.AppGrid.Sorting += this.OnGridSorting;
+            this.AppGrid.SizeChanged += this.OnAppGridSizeChanged;
             this.viewModel.PropertyChanged += this.OnViewModelPropertyChanged;
             this.viewModel.RestartRequested += this.OnRestartRequested;
             this.viewModel.ExitRequested += (_, _) => this.Close();
@@ -66,6 +67,11 @@ namespace VR.DLUninstaller.UI
             this.ApplyTheme();
             this.viewModel.LoadStartupList(Environment.GetCommandLineArgs().Skip(1));
             await this.viewModel.ReloadCommand.ExecuteAsync(null);
+        }
+
+        private void OnAppGridSizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            ColumnLayout.RestoreSquashed(this.AppGrid);
         }
 
         private void OnStateChanged(object? sender, EventArgs e)
@@ -94,6 +100,10 @@ namespace VR.DLUninstaller.UI
         {
             switch (e.PropertyName)
             {
+                case nameof(MainViewModel.ShownCount):
+                    // Rows arrived (first scan, filters): check the columns once the grid has laid them out.
+                    this.Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, () => ColumnLayout.RestoreSquashed(this.AppGrid));
+                    break;
                 case nameof(MainViewModel.SelectedTheme):
                 case nameof(MainViewModel.SelectedAccent):
                     this.ApplyTheme();
