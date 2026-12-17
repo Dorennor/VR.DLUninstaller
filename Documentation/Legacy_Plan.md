@@ -119,7 +119,11 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
     per entry (`UninstallManager.CreateUninstallStartInfo`, BCU change). BCU internals visible to the tests.
   - [ ] More pure logic: Lists (FilterCondition, UninstallList), PathTools / StringTools, ApplicationEntrySerializer,
     TestForSimilarNames, UninstallUsingMsi / modify commands.
-  - [ ] Helpers testable without real uninstalls: Steam first (fake library: `libraryfolders.vdf`, `appmanifest_*.acf`,
+  - [x] Steam helper (2026-12-18): split into `Helpers/Steam` library + `.Host` exe; 37 tests on a fake library and a fake
+    environment (command line, splitting, libraries, manifests, quiet delete of exactly the app, loud hand-over + cancel).
+    Test projects: our unit tests in `Tests/VR.MassPackagePurger.Tests`, behaviour-pinning ones in
+    `Tests/VR.MassPackagePurger.Integration.Tests` (user's wish).
+  - [ ] Helpers testable without real uninstalls: Steam done (fake library: `libraryfolders.vdf`, `appmanifest_*.acf`,
     workshop / downloading folders; Steam process kill and registry lookup behind seams), then Windows Update (WUA
     behind an interface), Store, Oculus, Script. This pulls phase 4's "logic library + thin exe" forward per helper.
   - [ ] Seams of the testing section, layer 2 (IProcessRunner: AppActions, UninstallHooks, BulkUninstallTask, helpers).
