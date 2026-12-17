@@ -29,9 +29,8 @@ app, 0.4-1.4 s per filter/sort/groups toggle). Fixed by setting ScrollViewer.Can
 Second pass: column virtualization (20 of 27 columns are hidden, their cells were built anyway); star columns no longer
 squash all columns when many are shown (ColumnLayout.Fit: fixed stand-in widths + sideways scroll). Release build, all
 actions now <= 70 ms (advanced filtering ~60 ms: WPF-UI ComboBoxes of the list editor). Measure with UIA + WM_NULL polling.
-Legacy plan (user, 2026-12-17): write a plan to gradually remove the BCU legacy code: per project, tests first, then
-replace its old libraries (TaskScheduler, FlaUI.Adapter.White, Newtonsoft.Json, ObjectListView, WinForms parts, ...) with
-modern ones or our own code, until no legacy remains.
+Legacy plan: Documentation/Legacy_Plan.md (2026-12-18: per piece a library, or keep + integrate, or rewrite; thematic
+projects; phases 0-7). The current focus.
 - Later (user 2026-12-18), probably after the legacy rework: (a) redesign the About window: a proper layout with
   controls (not a message box), and the licences of every library we use or will use (kept in step with NuGet
   references); (b) installers + GitHub releases, and in-app updates like BCU has (look at how BCU does it, or our own):
