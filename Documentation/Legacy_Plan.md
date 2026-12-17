@@ -164,6 +164,9 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
     `IWindowsUpdateAgent`; `list` output byte-identical to before; 22 tests on a fake agent. Fixed on the way: the busy
     wait threw after 20 polls although the installer was free; an unknown HRESULT crashed the helper; the update id
     went into the WUA search string unchecked (now must be a GUID).
+  - [x] Store apps helper (2026-12-18): `Helpers/StoreApps` library + `.Host` exe, PackageManager behind
+    `IPackageCatalog`, resources.pri behind `IResourceStrings`; `/query` output byte-identical; 21 tests on fake packages
+    with manifest / logo fixtures. Kept BCU rule: a package whose manifest has no Logo or Properties is skipped.
   - Found while testing (fix in phase 3, behaviour pinned until then): a loud NSIS uninstall copies the uninstaller to
     %TEMP% even in a simulated (dry) run; the copy is never deleted.
 - [ ] **1. Quick wins (no moves).**
