@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><title>Mass Package Purger — Дизайн-бриф / технічне завдання на новий UI</title><style>
+@page { size: A4; margin: 18mm 18mm 18mm 18mm; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11pt; line-height: 1.45; color: #1b1e24; max-width: 180mm; margin: 0 auto; }
+.title { page-break-after: always; padding-top: 70mm; }
+.title h1 { font-size: 32pt; margin: 0; page-break-before: avoid; border: none; } .title .sub { font-size: 16pt; color: #3B82F6; margin: 6mm 0 12mm; }
+.title p { margin: 1.5mm 0; color: #444; } .title img { width: 28mm; margin-bottom: 8mm; }
+.toc { page-break-after: always; } .toc a { color: #1b1e24; text-decoration: none; } .toc .l2 { margin-left: 8mm; color: #444; }
+.toc p { margin: 1mm 0; }
+h1 { font-size: 20pt; color: #0F1115; border-bottom: 2px solid #3B82F6; padding-bottom: 2mm; page-break-before: always; margin-top: 0; }
+h2 { font-size: 14pt; color: #1d2a44; margin-top: 7mm; page-break-after: avoid; }
+figure { margin: 4mm 0 6mm; page-break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 200mm; border: 1px solid #ccd; }
+figcaption { font-size: 9.5pt; color: #444; margin-top: 1.5mm; text-align: left; }
+table { border-collapse: collapse; width: 100%; margin: 3mm 0 5mm; font-size: 9.5pt; page-break-inside: auto; }
+th, td { border: 1px solid #c9ced8; padding: 1.5mm 2mm; vertical-align: top; text-align: left; }
+th { background: #E8EEF9; } tr { page-break-inside: avoid; }
+code { font-family: Consolas, monospace; font-size: 9.5pt; background: #f0f2f5; padding: 0 1mm; }
+ul, ol { padding-left: 7mm; } li { margin: 1mm 0; }
+.shots { columns: 2; font-size: 9pt; font-family: Consolas, monospace; }
+</style></head><body>
+<div class="title"><img src="screens/icon/AppIcon.png" alt=""><h1>Mass Package Purger</h1><div class="sub">Дизайн-бриф / технічне завдання на новий UI</div>
+<p>Для: UX/UI-дизайнера (макети у Figma)</p>
+<p>Версія застосунку: 0.2.0 (грудень 2026)</p>
+<p>Реалізація дизайну: WPF + WPF-UI, після погодження макетів</p>
+<p>Мова документа: українська; мова інтерфейсу: англійська та українська</p>
+</div><div class="toc"><h2 style="margin-top:0">Зміст</h2>
+<p class="l1"><a href="#s1">1. Що це за програма і хто нею користується</a></p>
+<p class="l2"><a href="#s1_1">1.1. Навіщо переробка</a></p>
+<p class="l2"><a href="#s1_2">1.2. Хто користувач</a></p>
+<p class="l2"><a href="#s1_3">1.3. Головні сценарії</a></p>
+<p class="l1"><a href="#s2">2. Екрани і вікна в поточній версії</a></p>
+<p class="l2"><a href="#s2_1">2.1. Головне вікно — загальний вигляд</a></p>
+<p class="l2"><a href="#s2_2">2.2. Ліва панель фільтрів</a></p>
+<p class="l2"><a href="#s2_3">2.3. Список програм: стани</a></p>
+<p class="l2"><a href="#s2_4">2.4. Пошук, колонки, фільтри колонок</a></p>
+<p class="l2"><a href="#s2_5">2.5. Деталі програми</a></p>
+<p class="l2"><a href="#s2_6">2.6. Меню</a></p>
+<p class="l2"><a href="#s2_7">2.7. Розширена фільтрація (списки видалення .bcul)</a></p>
+<p class="l2"><a href="#s2_8">2.8. Майстер видалення</a></p>
+<p class="l2"><a href="#s2_9">2.9. Вікно Properties</a></p>
+<p class="l2"><a href="#s2_10">2.10. Налаштування (Ctrl+P)</a></p>
+<p class="l2"><a href="#s2_11">2.11. Менеджер автозапуску</a></p>
+<p class="l2"><a href="#s2_12">2.12. Малі вікна і діалоги</a></p>
+<p class="l2"><a href="#s2_13">2.13. Майстер першого запуску</a></p>
+<p class="l2"><a href="#s2_14">2.14. Українська локалізація</a></p>
+<p class="l2"><a href="#s2_15">2.15. Гарячі клавіші</a></p>
+<p class="l1"><a href="#s3">3. Ті самі екрани в оригінальному BCU 6.3</a></p>
+<p class="l2"><a href="#s3_1">3.1. Головне вікно</a></p>
+<p class="l2"><a href="#s3_2">3.2. Меню і контекстне меню</a></p>
+<p class="l2"><a href="#s3_3">3.3. Properties</a></p>
+<p class="l2"><a href="#s3_4">3.4. Налаштування</a></p>
+<p class="l2"><a href="#s3_5">3.5. Розширена фільтрація</a></p>
+<p class="l2"><a href="#s3_6">3.6. Процес видалення</a></p>
+<p class="l2"><a href="#s3_7">3.7. Менеджер автозапуску</a></p>
+<p class="l1"><a href="#s4">4. Сценарії крок за кроком</a></p>
+<p class="l2"><a href="#s4_1">4.1. Масове видалення (звичайне або тихе)</a></p>
+<p class="l2"><a href="#s4_2">4.2. Ручне видалення (зламаний деінсталятор)</a></p>
+<p class="l2"><a href="#s4_3">4.3. Пошук покинутих папок</a></p>
+<p class="l2"><a href="#s4_4">4.4. Видалення «за вікном»</a></p>
+<p class="l2"><a href="#s4_5">4.5. Деталі і властивості</a></p>
+<p class="l2"><a href="#s4_6">4.6. Списки видалення (.bcul)</a></p>
+<p class="l2"><a href="#s4_7">4.7. Експорт</a></p>
+<p class="l1"><a href="#s5">5. Дані, які показує UI</a></p>
+<p class="l2"><a href="#s5_1">5.1. Обсяги</a></p>
+<p class="l2"><a href="#s5_2">5.2. Колонки списку</a></p>
+<p class="l2"><a href="#s5_3">5.3. Інші дані</a></p>
+<p class="l1"><a href="#s6">6. Обмеження для дизайнера</a></p>
+<p class="l2"><a href="#s6_1">6.1. Поточна палітра (для довідки)</a></p>
+<p class="l1"><a href="#s7">7. Відомі проблеми UI та побажання</a></p>
+<p class="l2"><a href="#s7_1">7.1. Помічено під час зйомки</a></p>
+<p class="l2"><a href="#s7_2">7.2. З документації проєкту</a></p>
+<p class="l2"><a href="#s7_3">7.3. Заплановано (потрібні макети)</a></p>
+<p class="l1"><a href="#s8">8. Що чекаємо від дизайнера</a></p>
+<p class="l1"><a href="#s9">9. Додаток: перелік скрінів</a></p>
+</div>
+<h1 id="s1">1. Що це за програма і хто нею користується</h1>
+<p><strong>Mass Package Purger</strong> (далі MPP) — настільна програма для Windows 10/11, яка знаходить усі встановлені програми і видаляє їх пачками: десятки програм за один захід, тихо (без вікон інсталяторів) де це можливо, а потім знаходить і прибирає «залишки» — файли, папки та записи реєстру, які інсталятори забули.</p>
+<p>MPP — це переробка відкритої програми <strong>Bulk Crap Uninstaller</strong> (BCU, автор Marcin Szeniak, ліцензія Apache-2.0). Ядро BCU (пошук програм, запуск деінсталяторів, пошук залишків) взято як є. Нове — весь інтерфейс: замість старого WinForms зроблено WPF з бібліотекою WPF-UI (Fluent-стиль Windows 11), світлою і темною темою, українською мовою.</p>
+<h2 id="s1_1">1.1. Навіщо переробка</h2>
+<ul><li>UI оригінального BCU застарілий (WinForms 2010-х) і незручний: дрібний шрифт, сірі системні контроли, ліва панель-«простирадло» з фільтрами, без тем.</li><li>Він ще й глючний: чекбокси в списку інколи не перемикаються («No uninstallers selected»), вікно завжди відкривається не так, як його закрили, дати встановлення бувають у майбутньому.</li><li>Хочемо сучасний, читабельний, «лінивий» інтерфейс: мінімум кліків до результату, усе важливе видно одразу.</li></ul>
+<h2 id="s1_2">1.2. Хто користувач</h2>
+<ul><li>Основний користувач — сам автор (досвідчений користувач ПК, геймер, моддер). Близько <strong>670 записів</strong> у списку на його ПК: звичайні програми, ігри Steam, Store-застосунки, MSI-пакети, оновлення Windows, «покинуті» папки.</li><li>Має проблеми із зором: контраст і розмір тексту критично важливі.</li><li>Не любить зайвих кліків і діалогів: хоче, щоб типові задачі робилися за 1–3 дії.</li><li>У перспективі — будь-хто, хто ставить і видаляє багато програм (геймери, тестувальники, адміністратори).</li></ul>
+<h2 id="s1_3">1.3. Головні сценарії</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup><tr><th>Сценарій</th><th>Що робить користувач</th></tr>
+<tr><td>Скан</td><td>Програма при старті сама сканує систему (~5 с), оновлення Windows доїжджають пізніше у фоні. F5 — пересканувати.</td></tr>
+<tr><td>Пошук</td><td>Пише в рядок пошуку (Ctrl+F) назву, видавця або шлях; список фільтрується миттєво.</td></tr>
+<tr><td>Фільтри</td><td>Джерела (Installer, MSI, Steam, Store, …), розмір, дата встановлення, «показати також» (системні компоненти, оновлення, захищені), швидкі фільтри, фільтр за значеннями колонки, розширена фільтрація (списки .bcul).</td></tr>
+<tr><td>Вибір багатьох</td><td>Ставить галочки (або виділяє рядки), «Вибрати всі показані», «Інвертувати». Внизу з’являється панель дій з кількістю і розміром.</td></tr>
+<tr><td>Масове видалення</td><td>Uninstall (Del) — звичайне, з вікнами деінсталяторів; Uninstall quietly (Shift+Del) — тихе. Відкривається майстер: підтвердження → (закрити програми, що заважають) → прогрес → пошук залишків → огляд залишків → підсумок.</td></tr>
+<tr><td>Залишки</td><td>Після видалення — список знайдених файлів/папок/ключів реєстру з упевненістю (Very sure / Sure / Unsure / Unlikely). Певні вже позначені; файли йдуть у Кошик, реєстр експортується в .reg.</td></tr>
+<tr><td>Деталі</td><td>Клік/подвійний клік по програмі — бічна панель деталей; Alt+Enter — вікно Properties з усіма даними.</td></tr>
+<tr><td>Експорт</td><td>Дані вибраних програм у XML/CSV/JSON, .bat-скрипт видалення, PowerShell-скрипт для Store-застосунків, списки .bcul.</td></tr>
+<tr><td>Інструменти</td><td>Менеджер автозапуску, пошук покинутих папок, видалення «за вікном/ярликом/файлом», з папки, точка відновлення, системні утиліти.</td></tr>
+<tr><td>Налаштування</td><td>Ctrl+P — вікно налаштувань (7 вкладок); при першому запуску — короткий майстер (мова, тема, акцент, що показувати, вигляд списку).</td></tr>
+<tr><td>Про програму</td><td>Help → About: зараз простий message box з текстом і ліцензіями.</td></tr>
+</table>
+<h1 id="s2">2. Екрани і вікна в поточній версії</h1>
+<p>Нижче — усі екрани як вони виглядають зараз (версія 0.2.0, темна тема, вікно 1440×900, акцент — системний синій). Скріни зроблено на реальному ПК користувача. Це <strong>не еталон дизайну</strong>, а опис того, що є і що має залишитися функціонально. Колірна палітра зараз своя «графітова» (суцільні поверхні з тонкими рамками), не Mica.</p>
+<h2 id="s2_1">2.1. Головне вікно — загальний вигляд</h2>
+<figure><img src="screens/01_main_dark.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 1.</strong> Головне вікно, темна тема, стан за замовчуванням (247 з 671 програм показано). <span style="color:#888">(screens/01_main_dark.png)</span></figcaption></figure>
+<figure><img src="screens/01_main_light.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 2.</strong> Те саме вікно у світлій темі. <span style="color:#888">(screens/01_main_light.png)</span></figcaption></figure>
+<p>Структура згори вниз:</p>
+<ol><li><strong>Заголовок вікна</strong> (кастомний title bar WPF-UI): іконка (світла/темна залежно від теми), назва з версією, кнопки вікна. Якщо відкрито список .bcul — у назві «[Unsaved list]» або ім’я файлу.</li><li><strong>Рядок меню</strong>: File, View, Quick filters, Selection, Basic operations, Advanced operations, Tools, Help (як у BCU). Basic/Advanced operations неактивні, поки нічого не вибрано.</li><li><strong>Шапка зі статистикою</strong> (зліва): «247 / 671 apps shown», «1,74 TB disk space», «0 · 0 B selected» (акцентним кольором). Поруч — індикатор фонової роботи («Loading Windows updates…», «Checking signatures…»). За шапкою — м’яке акцентне світіння.</li><li><strong>Тулбар</strong> (справа): Rescan (F5), Target uninstall, Uninstall, Uninstall quietly, Modify, Properties, | Settings, About. Зараз при ширині 1440 px показано лише іконки з підказками.</li><li><strong>Ліва панель фільтрів</strong> (230–260 px, змінна ширина, сплітер): див. наступний розділ.</li><li><strong>Рядок пошуку над списком</strong>: поле з підказкою «Search by name, publisher or folder», бейдж «Ctrl F», кнопка опцій пошуку, далі кнопки «Check every app shown», «Uncheck all», «Invert checks», «Choose columns».</li><li><strong>Список програм</strong> (DataGrid): чекбокс, іконка, колонки; групування; сортування кліком по заголовку; у кожного заголовка — кнопка фільтра за значеннями.</li><li><strong>Treemap</strong> під списком (вмикається у View): прямокутники пропорційні розміру програм; висота змінюється перетягуванням верхнього краю.</li><li><strong>Панель деталей</strong> (виїжджає справа поверх списку або закріплена; див. нижче).</li><li><strong>Плаваюча панель дій</strong> внизу списку, коли щось позначено.</li></ol>
+<h2 id="s2_2">2.2. Ліва панель фільтрів</h2>
+<figure><img src="screens/02_main_filter_pane_bottom.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 3.</strong> Нижня частина панелі фільтрів (прокручено): Also show, List view, Highlight, Advanced filtering. <span style="color:#888">(screens/02_main_filter_pane_bottom.png)</span></figcaption></figure>
+<table><colgroup><col style="width:18%"><col style="width:37%"><col style="width:45%"></colgroup><tr><th>Блок</th><th>Елементи</th><th>Що робить</th></tr>
+<tr><td>SOURCES</td><td>Чекбокси джерел з кольоровою крапкою і лічильником: Installer 88, MSI 395, Steam 39, Store 93, Windows update 15, Orphaned folder 32, Other 9. Кнопки в заголовку: All, None, Invert, Reset.</td><td>Показати/сховати програми з джерела. Ctrl/Shift+клік вибирає кілька джерел, клік по чекбоксу тоді діє на всі вибрані.</td></tr>
+<tr><td>SIZE</td><td>Чипи: Any size, Over 100 MB, Over 1 GB, Over 10 GB, Unknown size. Поля From / To з одиницями (MB/GB) і подвійний повзунок.</td><td>Фільтр за розміром; у поле можна ввести «150 MB», «1,5 GB»; повзунок іде за полями.</td></tr>
+<tr><td>INSTALLED</td><td>Чипи: Any time, Last 7 days, Last 30 days, Last year, Older than a year, Unknown date. Поля дат From / To з календарем.</td><td>Фільтр за датою встановлення.</td></tr>
+<tr><td>ALSO SHOW</td><td>System components, Updates (з індикатором завантаження), Protected apps, Tweaks, Missing uninstaller; Hide Microsoft apps.</td><td>Показ прихованих за замовчуванням категорій. Ті самі перемикачі є в Settings → Interface.</td></tr>
+<tr><td>LIST VIEW</td><td>Check boxes, Groups.</td><td>Вибір чекбоксами або виділенням рядків; групування за колонкою сортування.</td></tr>
+<tr><td>HIGHLIGHT</td><td>Signed uninstallers (зелена/синя крапки), Missing uninstallers (сіра), Special uninstallers (помаранчева/фіолетова), Color-blind colors.</td><td>Підсвічування імен у списку кольором (легенда BCU). Кольори для дальтоніків — палітра Okabe–Ito.</td></tr>
+<tr><td>Кнопка</td><td>Advanced filtering…</td><td>Перетворює поточні фільтри на редактор списку .bcul (див. «Розширена фільтрація»).</td></tr>
+</table>
+<h2 id="s2_3">2.3. Список програм: стани</h2>
+<figure><img src="screens/04_main_checked_action_bar.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 4.</strong> Позначено 3 програми: рядки з акцентною смугою зліва і тонованим фоном; у шапці «3 · 60,48 GB selected»; знизу — плаваюча панель дій. <span style="color:#888">(screens/04_main_checked_action_bar.png)</span></figcaption></figure>
+<p>Плаваюча панель дій: «3 selected · 60,48 GB», перемикач <strong>Quiet when possible</strong>, кнопки <strong>Clear</strong> і <strong>Uninstall</strong> (акцентна). Зараз вона перекриває treemap.</p>
+<figure><img src="screens/08_main_no_groups_highlights.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 5.</strong> Групування вимкнено, підсвічування імен увімкнено: зелений — підписаний і перевірений деінсталятор, синій — підписаний без перевірки, помаранчевий — незареєстрована програма (лише на диску), фіолетовий — Store/Steam/компоненти/оновлення, сірий — деінсталятор відсутній. <span style="color:#888">(screens/08_main_no_groups_highlights.png)</span></figcaption></figure>
+<figure><img src="screens/05_main_search_results.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 6.</strong> Пошук «steam»: список фільтрується під час набору, у полі з’являється кнопка очищення (Esc). <span style="color:#888">(screens/05_main_search_results.png)</span></figcaption></figure>
+<figure><img src="screens/06_main_search_no_results.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 7.</strong> Порожній результат: лише порожня таблиця, без повідомлення і без підказки, як скинути фільтри (потрібен дизайн порожнього стану). <span style="color:#888">(screens/06_main_search_no_results.png)</span></figcaption></figure>
+<figure><img src="screens/07_main_quickfilter_chip.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 8.</strong> Швидкий фільтр «Only web browsers»: біля пошуку з’являється чип з хрестиком. <span style="color:#888">(screens/07_main_quickfilter_chip.png)</span></figcaption></figure>
+<figure><img src="screens/05b_main_loading.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 9.</strong> Сканування (F5): кільце прогресу і текстові повідомлення ядра по центру списку; у шапці — фонове завантаження оновлень Windows. <span style="color:#888">(screens/05b_main_loading.png)</span></figcaption></figure>
+<figure><img src="screens/05c_main_loading_background_work.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 10.</strong> Сканування, інший етап. Treemap під час скану показує старі дані. <span style="color:#888">(screens/05c_main_loading_background_work.png)</span></figcaption></figure>
+<p>Стан <strong>помилки</strong> окремого екрана не має: помилки показуються діалогом «Something went wrong» / «Mass Package Purger — error» (той самий шаблон, що й PromptWindow нижче). Стан <strong>«багато елементів»</strong> — звичайний (671 запис, список віртуалізований). Стан <strong>згрупований</strong> — за замовчуванням увімкнений: заголовки груп за першою літерою/видавцем/розміром тощо (групує за колонкою сортування) з лічильником.</p>
+<h2 id="s2_4">2.4. Пошук, колонки, фільтри колонок</h2>
+<figure><img src="screens/20_search_options_popup.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 11.</strong> Опції пошуку: Match (Contains, Any of the words, Equals, Starts with, Ends with, Regular expression), Search in (Name/publisher/folder, All properties, Install folder, Uninstall commands, Registry key), Invert results, Reset. <span style="color:#888">(screens/20_search_options_popup.png)</span></figcaption></figure>
+<figure><img src="screens/21_column_chooser_popup.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 12.</strong> Вибір колонок: 26 колонок даних з чекбоксами (Name не вимикається). Те саме меню — правим кліком по заголовку. <span style="color:#888">(screens/21_column_chooser_popup.png)</span></figcaption></figure>
+<figure><img src="screens/22_column_filter_popup.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 13.</strong> Фільтр за значеннями колонки (кнопка-воронка в заголовку): пошук значень, All / None / Show all, список значень з лічильниками. <span style="color:#888">(screens/22_column_filter_popup.png)</span></figcaption></figure>
+<h2 id="s2_5">2.5. Деталі програми</h2>
+<figure><img src="screens/03_details_slideover.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 14.</strong> Панель деталей у режимі Slide-over (за замовчуванням): виїжджає поверх правої частини списку, закривається Esc або кліком поза нею. <span style="color:#888">(screens/03_details_slideover.png)</span></figcaption></figure>
+<figure><img src="screens/03b_details_docked.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 15.</strong> Режим Docked: панель стоїть поруч зі списком і йде за виділеним рядком. Видно проблеми: нижні кнопки обрізані, текст підпису обрізаний. <span style="color:#888">(screens/03b_details_docked.png)</span></figcaption></figure>
+<p>Вміст панелі: іконка, назва, видавець; пігулки (джерело, версія, розрядність); картки «Size» і «Installed»; секції <strong>UNINSTALL</strong> (ким видаляється, чи може тихо, розгортання «Commands»), <strong>LOCATIONS</strong> (папка встановлення, ключ реєстру — кнопки «Відкрити» і «Копіювати»), <strong>AUTOSTART</strong> (якщо є: записи з вимкненням), <strong>SIGNATURE</strong>, «My note» з «Edit note»; можливі попередження (деінсталятор відсутній, захищена, покинута папка, системний компонент, оновлення, твік). Внизу кнопки <strong>Uninstall</strong>, <strong>Properties</strong>, <strong>Search Google</strong>. Третій режим — Off: деталі лише у вікні Properties.</p>
+<figure><img src="screens/03_details_slideover_light.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 16.</strong> Панель деталей у світлій темі. <span style="color:#888">(screens/03_details_slideover_light.png)</span></figcaption></figure>
+<h2 id="s2_6">2.6. Меню</h2>
+<figure><img src="screens/10_menu_file.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 17.</strong> File: Reload apps (F5); Open uninstall list… (Ctrl+O), Save list (Ctrl+S), Save list as…, Advanced filtering (list from current filters), Close list; Export data of selected apps…, Export to a batch uninstall script…, Create PowerShell remove script for Store apps…; Exit (Alt+F4). <span style="color:#888">(screens/10_menu_file.png)</span></figcaption></figure>
+<figure><img src="screens/11_menu_view.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 18.</strong> View: Filters (панель), Show treemap, App details (Slide-over / Docked / Off), Search (Ctrl+F), Auto-resize columns. <span style="color:#888">(screens/11_menu_view.png)</span></figcaption></figure>
+<figure><img src="screens/12_menu_quickfilters.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 19.</strong> Quick filters: Default filters, Only basic applications, Only system components, Everything; Only started automatically, Only web browsers; View only ▸ Tweaks, Unregistered, Updates, Missing uninstaller, Windows features, Store apps. <span style="color:#888">(screens/12_menu_quickfilters.png)</span></figcaption></figure>
+<figure><img src="screens/13_menu_selection.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 20.</strong> Selection: Check every app shown, Uncheck all (Ctrl+Shift+A), Invert checks (Ctrl+I). <span style="color:#888">(screens/13_menu_selection.png)</span></figcaption></figure>
+<figure><img src="screens/14_menu_basic_ops.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 21.</strong> Basic operations: Uninstall (Del), Uninstall quietly (Shift+Del), Modify; Copy to clipboard ▸, Open in Explorer ▸, Open web page, Search online ▸ (Google, AlternativeTo, Slant, FossHub, SourceForge, GitHub, FileHippo), Run ▸; Show details, Properties (Alt+Enter), My note… <span style="color:#888">(screens/14_menu_basic_ops.png)</span></figcaption></figure>
+<figure><img src="screens/15_menu_advanced_ops.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 22.</strong> Advanced operations: Uninstall manually (Ctrl+Shift+Del), Uninstall using MsiExec ▸ (/I, /X, /X /qb), Rename…, Disable autostart; Delete registry entry…, Back up registry entry… (Ctrl+B), Open in Regedit (Ctrl+R); Take ownership ▸. <span style="color:#888">(screens/15_menu_advanced_ops.png)</span></figcaption></figure>
+<figure><img src="screens/16_menu_tools.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 23.</strong> Tools: Startup manager; Find orphaned folders…, Uninstall by window, shortcut or file…, Uninstall from directory…; Create a restore point, Open System Recovery; Disk Cleanup, Microsoft troubleshooters, Install .NET Framework 3.5, Programs and Features; Settings (Ctrl+P). <span style="color:#888">(screens/16_menu_tools.png)</span></figcaption></figure>
+<figure><img src="screens/17_menu_help.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 24.</strong> Help: Open help (F1, HTML-довідка у браузері), Setup wizard…, Open logs folder, Reset all settings, Uninstall Mass Package Purger; About. <span style="color:#888">(screens/17_menu_help.png)</span></figcaption></figure>
+<figure><img src="screens/18_context_menu.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 25.</strong> Контекстне меню рядка = Basic + Advanced operations (+ Include/Exclude in list, коли відкрито список .bcul). <span style="color:#888">(screens/18_context_menu.png)</span></figcaption></figure>
+<figure><img src="screens/19_context_copy_submenu.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 26.</strong> Підменю Copy to clipboard: Full information (Ctrl+C), Program name, Product code (GUID), Full registry path, Uninstall command, Advanced… (копіювання за шаблоном). <span style="color:#888">(screens/19_context_copy_submenu.png)</span></figcaption></figure>
+<h2 id="s2_7">2.7. Розширена фільтрація (списки видалення .bcul)</h2>
+<figure><img src="screens/09_main_advanced_filtering_list.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 27.</strong> Редактор списку замінює панель фільтрів: заголовок UNINSTALL LIST, ім’я файлу/«Unsaved list», кнопки Open/Save/Save as/More, пояснення, картки фільтрів (Include/Exclude, умови: властивість, порівняння, значення, Invert; + Condition), + Add filter. <span style="color:#888">(screens/09_main_advanced_filtering_list.png)</span></figcaption></figure>
+<p>Логіка: програма показується, якщо її бере хоча б один Include-фільтр і не бере жоден Exclude; фільтр спрацьовує, коли виконано всі його умови. Файли сумісні з BCU. Проблема: панель шириною 230 px дуже тісна для такого редактора, значення умов виглядають «сирими» (наприклад «Is unregistered / Equals / !»).</p>
+<h2 id="s2_8">2.8. Майстер видалення</h2>
+<p>Одне вікно (900×640) з кроками. Відкривається кнопкою Uninstall / Uninstall quietly / Del / Shift+Del. Скріни зроблено в режимі <strong>Simulation</strong> (нічого не видаляється), тому вгорі видно відповідне повідомлення.</p>
+<figure><img src="screens/30_wizard_confirm.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 28.</strong> Крок 1 «Ready to uninstall»: список програм (ручка для перетягування, чекбокс, іконка, назва, джерело і розмір, перемикач Quiet для кожної), знизу «3 to remove · 60,48 GB», перемикачі Quiet when possible, Several at once (і Restore point, якщо налаштовано Ask), кнопки Cancel / Uninstall. <span style="color:#888">(screens/30_wizard_confirm.png)</span></figcaption></figure>
+<figure><img src="screens/31_wizard_confirm_order_menu.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 29.</strong> Порядок видалення: перетягування за ручку або правий клік → Move to top / up / down / bottom. <span style="color:#888">(screens/31_wizard_confirm_order_menu.png)</span></figcaption></figure>
+<figure><img src="screens/30_wizard_confirm_light.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 30.</strong> Крок 1 у світлій темі. <span style="color:#888">(screens/30_wizard_confirm_light.png)</span></figcaption></figure>
+<p>Інші кроки (не зняті на скріни, бо для цього треба реально запустити видалення; див. аналоги BCU нижче та опис):</p>
+<table><colgroup><col style="width:25%"><col style="width:75%"></colgroup><tr><th>Крок</th><th>Вміст</th></tr>
+<tr><td>1 — додаткові блоки</td><td>Попередження «Protected apps are skipped»; «Not everything can run quietly» зі списком програм без тихого режиму і кнопкою «Leave them out»; блок «You might also want to remove» — пов’язані програми з кнопкою Add.</td></tr>
+<tr><td>1b — Close running programs</td><td>Список процесів, що тримають файли: кнопка Close на кожному, End all, Continue anyway, Back; текст «Waiting for the programs to close…»; майстер іде далі сам, коли їх закрито.</td></tr>
+<tr><td>2 — Uninstalling…</td><td>Список програм з номером (#), статусом-пігулкою (Waiting, Uninstalling…, Done, Failed, Skipped, Protected, Already gone, Paused) і режимом (quiet / with its window). Кнопки Skip current, Stop after current; чекбокс «Put the PC to sleep when done» (30-секундний відлік з «Don’t sleep»). Правий клік по рядку: Skip, Terminate (з підтвердженням), Run uninstaller again, Uninstall manually, Open install folder, Properties. Тексти статусу: створення точки відновлення, запуск команд користувача.</td></tr>
+<tr><td>3 — пошук залишків</td><td>Кільце прогресу «Looking for leftovers…». Перед ним може бути питання «Look for leftovers?» (якщо в налаштуваннях Ask).</td></tr>
+<tr><td>4 — Leftovers found</td><td>Список, згрупований за програмою: чекбокс, іконка типу (файл/папка/реєстр/ярлик…), шлях, під ним «категорія · причини», праворуч пігулка упевненості (Very sure / Sure / Unsure / Unlikely) кольором. Кнопки All / None / Export, перемикач Show unlikely matches, підказка «Double-click an item to open it», кнопки Keep all / «Remove N items». Правий клік: Open location, Copy, Export.</td></tr>
+<tr><td>5 — Removing leftovers…</td><td>Прогрес; може бути питання «Export registry entries first?».</td></tr>
+<tr><td>6 — підсумок</td><td>«N of M uninstalled», скільки залишків видалено (файли в Кошику, реєстр експортовано), що не вдалося; кнопки Open backup folder, Close.</td></tr>
+</table>
+<p>Той самий майстер використовується для «Uninstall manually» (Manual uninstall: лише пошук і видалення залишків), «Find orphaned folders» і «Clean up Program Files».</p>
+<h2 id="s2_9">2.9. Вікно Properties</h2>
+<figure><img src="screens/40_properties_1_overview.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 31.</strong> Properties → Overview: таблиця «Name / Value» з усіма властивостями запису; знизу Copy tab, Save to file…, Close. <span style="color:#888">(screens/40_properties_1_overview.png)</span></figcaption></figure>
+<figure><img src="screens/40_properties_2_uninstaller_file.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 32.</strong> Вкладка Uninstaller file: властивості файлу деінсталятора. <span style="color:#888">(screens/40_properties_2_uninstaller_file.png)</span></figcaption></figure>
+<figure><img src="screens/40_properties_3_registry.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 33.</strong> Вкладка Registry: значення з ключа реєстру. <span style="color:#888">(screens/40_properties_3_registry.png)</span></figcaption></figure>
+<figure><img src="screens/40_properties_4_certificate_empty.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 34.</strong> Вкладка Certificate у порожньому стані («No signature found…»). <span style="color:#888">(screens/40_properties_4_certificate_empty.png)</span></figcaption></figure>
+<figure><img src="screens/40_properties_5_autostart.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 35.</strong> Вкладка Autostart. <span style="color:#888">(screens/40_properties_5_autostart.png)</span></figcaption></figure>
+<figure><img src="screens/40_properties_1_overview_light.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 36.</strong> Properties у світлій темі. <span style="color:#888">(screens/40_properties_1_overview_light.png)</span></figcaption></figure>
+<h2 id="s2_10">2.10. Налаштування (Ctrl+P)</h2>
+<p>Вікно 880×680 (на скрінах розтягнуто по висоті), навігація зліва, справа — групи карток «заголовок + опис + перемикач/чипи». Знизу Reset to defaults, Cancel, Save. Мова застосовується після перезапуску.</p>
+<figure><img src="screens/50_settings_1_appearance.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 37.</strong> Appearance: Theme (Like Windows / Dark / Light), Accent colour (Teal, Violet, Coral, Blue, Amber, Windows accent), Language (English / Українська). <span style="color:#888">(screens/50_settings_1_appearance.png)</span></figcaption></figure>
+<figure><img src="screens/50_settings_1_appearance_light.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 38.</strong> Appearance після вибору Light — тема переглядається одразу. <span style="color:#888">(screens/50_settings_1_appearance_light.png)</span></figcaption></figure>
+<figure><img src="screens/50_settings_2_interface.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 39.</strong> Interface: App details (Slide-over / Docked / Off), Double-click on an app (Show details, Open properties, Check / uncheck, Uninstall, Open install folder, Do nothing), Load default list at start; List view (6 перемикачів); What the list shows (9 перемикачів, ті самі, що в панелі фільтрів). <span style="color:#888">(screens/50_settings_2_interface.png)</span></figcaption></figure>
+<figure><img src="screens/50_settings_3_scanning.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 40.</strong> Scanning: WHERE TO LOOK FOR APPS — джерела (реєстр, Store, Steam, Windows features, updates, Chocolatey, Scoop, Oculus, вбудовані твіки, папки без деінсталятора). <span style="color:#888">(screens/50_settings_3_scanning.png)</span></figcaption></figure>
+<figure><img src="screens/50_settings_3_scanning_b.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 41.</strong> Scanning, низ: PROGRAM FOLDERS — автопошук папок, знімні диски, «Add program folder». <span style="color:#888">(screens/50_settings_3_scanning_b.png)</span></figcaption></figure>
+<figure><img src="screens/50_settings_4_uninstalling.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 42.</strong> Uninstalling: QUIET MODE (7 перемикачів), SEVERAL AT ONCE (паралельно, максимум — NumberBox, один з вікном за раз, розумний порядок). <span style="color:#888">(screens/50_settings_4_uninstalling.png)</span></figcaption></figure>
+<figure><img src="screens/50_settings_4_uninstalling_b.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 43.</strong> Uninstalling, низ: SAFETY — точка відновлення (Ask / Always / Never), не давати ПК заснути, блокувати вимкнення, дозволити захищені, симуляція. <span style="color:#888">(screens/50_settings_4_uninstalling_b.png)</span></figcaption></figure>
+<figure><img src="screens/50_settings_5_leftovers.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 44.</strong> Leftovers: шукати залишки після видалення (Always / Ask / Never), з якої упевненості позначати автоматично, показувати малоймовірні, експорт реєстру перед видаленням, папка резервних копій. <span style="color:#888">(screens/50_settings_5_leftovers.png)</span></figcaption></figure>
+<figure><img src="screens/50_settings_6_protected_folders.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 45.</strong> Protected folders: вбудовані захищені папки (Vortex, Mod Organizer 2, Ludusavi, сама програма, системні папки Windows) з перемикачами; шляхи користувача на скріні замасковано. <span style="color:#888">(screens/50_settings_6_protected_folders.png)</span></figcaption></figure>
+<figure><img src="screens/50_settings_6_protected_folders_b.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 46.</strong> Protected folders, низ: YOUR FOLDERS — «Add protected folder». Довгий список без пошуку і групування. <span style="color:#888">(screens/50_settings_6_protected_folders_b.png)</span></figcaption></figure>
+<figure><img src="screens/50_settings_7_commands.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 47.</strong> Commands: виконувати свої команди до першого і після останнього деінсталятора (багаторядкові поля). <span style="color:#888">(screens/50_settings_7_commands.png)</span></figcaption></figure>
+<h2 id="s2_11">2.11. Менеджер автозапуску</h2>
+<figure><img src="screens/60_startup_manager.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 48.</strong> Startup manager: чипи типу (All, Startup, Scheduled task, Service, Browser helper), пошук; таблиця On (перемикач), Name з іконкою, Publisher, Type, Location, Command (моноширинний); знизу Rescan, Export…, лічильник «70 entries, 47 enabled», Close. Вимкнені записи — приглушені. <span style="color:#888">(screens/60_startup_manager.png)</span></figcaption></figure>
+<figure><img src="screens/61_startup_manager_context_menu.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 49.</strong> Правий клік: Open file location, Open where it is defined, Run command, Copy details (Ctrl+C), Create backup…, Move to registry, Run for all users, Enabled, Delete (Del). <span style="color:#888">(screens/61_startup_manager_context_menu.png)</span></figcaption></figure>
+<h2 id="s2_12">2.12. Малі вікна і діалоги</h2>
+<figure><img src="screens/70_orphaned_folders_scope.png" style="width:87.2%" alt=""><figcaption><strong>Рис. 50.</strong> Find orphaned folders: вибір місць пошуку (Program Files, ProgramData, AppData Roaming/Local/LocalLow, Game saves, Steam libraries) з поясненнями; Search / Cancel. Результат відкривається в майстрі на кроці огляду залишків. <span style="color:#888">(screens/70_orphaned_folders_scope.png)</span></figcaption></figure>
+<figure><img src="screens/71_target_uninstall.png" style="width:81.0%" alt=""><figcaption><strong>Рис. 51.</strong> Uninstall by window, shortcut or file: «приціл», який перетягують на вікно програми; Pick a file or shortcut…, Pick a folder…, зона drop. <span style="color:#888">(screens/71_target_uninstall.png)</span></figcaption></figure>
+<figure><img src="screens/72_advanced_copy.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 52.</strong> Advanced copy: шаблон з {Property}, вставка властивості зі списку, Unescape, попередній перегляд, Copy / Cancel. <span style="color:#888">(screens/72_advanced_copy.png)</span></figcaption></figure>
+<figure><img src="screens/86_prompt_my_note.png" style="width:74.8%" alt=""><figcaption><strong>Рис. 53.</strong> Типове вікно-запит (PromptWindow): заголовок, текст, поле вводу, OK / Cancel. Так само виглядають Rename, підтвердження видалення ключа реєстру, Search online, помилки. <span style="color:#888">(screens/86_prompt_my_note.png)</span></figcaption></figure>
+<figure><img src="screens/85_about.png" style="width:74.8%" alt=""><figcaption><strong>Рис. 54.</strong> About: зараз — стандартний message box з текстом про форк BCU і ліцензіями. Має стати нормальним вікном (див. розділ 7). <span style="color:#888">(screens/85_about.png)</span></figcaption></figure>
+<p>Не зняті окремо: системні діалоги вибору файлу/папки (Open/Save list, Export, Uninstall from directory), HTML-довідка (F1, відкривається в браузері).</p>
+<h2 id="s2_13">2.13. Майстер першого запуску</h2>
+<figure><img src="screens/80_setup_wizard_step1.png" style="width:96.6%" alt=""><figcaption><strong>Рис. 55.</strong> Setup, крок 1/3: мова, тема, акцент (зміни видно одразу). <span style="color:#888">(screens/80_setup_wizard_step1.png)</span></figcaption></figure>
+<figure><img src="screens/80_setup_wizard_step2.png" style="width:96.6%" alt=""><figcaption><strong>Рис. 56.</strong> Крок 2/3: що показує список (приховані категорії) + дозвіл на видалення захищених. <span style="color:#888">(screens/80_setup_wizard_step2.png)</span></figcaption></figure>
+<figure><img src="screens/80_setup_wizard_step3.png" style="width:96.6%" alt=""><figcaption><strong>Рис. 57.</strong> Крок 3/3: вигляд списку; Finish запускає скан. Skip залишає налаштування за замовчуванням. <span style="color:#888">(screens/80_setup_wizard_step3.png)</span></figcaption></figure>
+<h2 id="s2_14">2.14. Українська локалізація</h2>
+<figure><img src="screens/01_main_dark_uk.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 58.</strong> Головне вікно українською: тексти довші (меню, підписи, «без обмежень» у полі розміру вже обрізано), одиниці MB/GB не перекладені. <span style="color:#888">(screens/01_main_dark_uk.png)</span></figcaption></figure>
+<h2 id="s2_15">2.15. Гарячі клавіші</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup><tr><th>Клавіші</th><th>Дія</th></tr>
+<tr><td>Ctrl+F, F3</td><td>Фокус у пошук</td></tr>
+<tr><td>Esc</td><td>Очистити пошук / закрити панель деталей</td></tr>
+<tr><td>F5</td><td>Пересканувати</td></tr>
+<tr><td>F1</td><td>Довідка</td></tr>
+<tr><td>Del</td><td>Видалити позначені (або виділену)</td></tr>
+<tr><td>Shift+Del</td><td>Видалити тихо</td></tr>
+<tr><td>Ctrl+Shift+Del</td><td>Видалити вручну (лише залишки)</td></tr>
+<tr><td>Alt+Enter</td><td>Properties</td></tr>
+<tr><td>Ctrl+C</td><td>Копіювати повну інформацію</td></tr>
+<tr><td>Ctrl+B</td><td>Резервна копія ключа реєстру</td></tr>
+<tr><td>Ctrl+R</td><td>Відкрити в Regedit</td></tr>
+<tr><td>Ctrl+Shift+A</td><td>Зняти всі позначки</td></tr>
+<tr><td>Ctrl+I</td><td>Інвертувати позначки</td></tr>
+<tr><td>Ctrl+P</td><td>Налаштування</td></tr>
+<tr><td>Ctrl+O / Ctrl+S</td><td>Відкрити / зберегти список .bcul</td></tr>
+<tr><td>Alt+F4</td><td>Вихід</td></tr>
+</table>
+<h1 id="s3">3. Ті самі екрани в оригінальному BCU 6.3</h1>
+<p>Скріни зі встановленого BCU 6.3 на тому ж ПК, плюс офіційні зображення з сайту bcuninstaller.com і з посібника BCU (BCU_manual.html, що йде з програмою; репозиторій github.com/Klocman/Bulk-Crap-Uninstaller). Видалення в BCU не запускалося, тому вікна прогресу і залишків — з офіційних матеріалів.</p>
+<h2 id="s3_1">3.1. Головне вікно</h2>
+<figure><img src="screens/bcu/01_bcu_main.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 59.</strong> BCU 6.3: ліва панель (Search з методом порівняння і цільовою властивістю, Filtering, List view settings), тулбар з текстом, список з групами, treemap, статус-бар. <span style="color:#888">(screens/bcu/01_bcu_main.png)</span></figcaption></figure>
+<figure><img src="screens/bcu/web_main_window.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 60.</strong> Офіційний скрін головного вікна. Джерело: https://www.bcuninstaller.com/assets/1.png <span style="color:#888">(screens/bcu/web_main_window.png)</span></figcaption></figure>
+<table><colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup><tr><th>Що</th><th>BCU</th><th>MPP зараз</th></tr>
+<tr><td>Пошук</td><td>У лівій панелі, з комбобоксами методу і властивості</td><td>Над списком, як у браузері; метод і область — у спливаючому меню</td></tr>
+<tr><td>Фільтри</td><td>Набір чекбоксів</td><td>Джерела з лічильниками, розмір і дата (чипи + діапазони), швидкі фільтри з чипом, фільтри колонок</td></tr>
+<tr><td>Статистика</td><td>Статус-бар унизу</td><td>Великі цифри в шапці (показано / місце / вибрано)</td></tr>
+<tr><td>Деталі</td><td>Лише вікно Properties</td><td>Бічна панель (виїжджає або закріплена) + Properties</td></tr>
+<tr><td>Вибір</td><td>Чекбокси (з багом, коли галочки не ставляться)</td><td>Чекбокси на view-model, акцентна смуга, плаваюча панель дій</td></tr>
+<tr><td>Теми</td><td>Світла (системна)</td><td>Темна / світла / як у Windows + 6 акцентів</td></tr>
+<tr><td>Прибрано</td><td>Rate…, статистика, перевірка оновлень, кеші, перемикачі тулбару/легенди</td><td>Свідомо: кеші показують застарілі дані; рейтинги — мертвий сервіс</td></tr>
+</table>
+<h2 id="s3_2">3.2. Меню і контекстне меню</h2>
+<figure><img src="screens/bcu/03_bcu_menu_basic_ops.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 61.</strong> BCU: Basic operations. <span style="color:#888">(screens/bcu/03_bcu_menu_basic_ops.png)</span></figcaption></figure>
+<figure><img src="screens/bcu/02_bcu_context_menu.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 62.</strong> BCU: контекстне меню рядка. MPP зберіг ті самі пункти й гарячі клавіші, прибрав Rate…, додав Show details і My note. <span style="color:#888">(screens/bcu/02_bcu_context_menu.png)</span></figcaption></figure>
+<figure><img src="screens/bcu/04_bcu_menu_view.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 63.</strong> BCU: меню View. <span style="color:#888">(screens/bcu/04_bcu_menu_view.png)</span></figcaption></figure>
+<h2 id="s3_3">3.3. Properties</h2>
+<figure><img src="screens/bcu/05_bcu_properties.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 64.</strong> BCU: вікно властивостей з вкладками. MPP: ті самі вкладки, таблиця на всю ширину, Copy tab / Save to file. <span style="color:#888">(screens/bcu/05_bcu_properties.png)</span></figcaption></figure>
+<h2 id="s3_4">3.4. Налаштування</h2>
+<p>BCU: маленьке вікно з 7 вкладками (General, Interface, Uninstallation, Detection, External tools, Folders, Miscellaneous), лише чекбокси. MPP: Appearance, Interface, Scanning, Uninstalling, Leftovers, Protected folders, Commands; кожна опція має опис. Перенесено все корисне, нове — теми, захищені папки (наприклад, Vortex), вибір режиму деталей.</p>
+<figure><img src="screens/bcu/06_bcu_settings_1_General.png" style="width:72.0%" alt=""><figcaption><strong>Рис. 65.</strong> BCU Settings → General. <span style="color:#888">(screens/bcu/06_bcu_settings_1_General.png)</span></figcaption></figure>
+<figure><img src="screens/bcu/06_bcu_settings_3_Uninstallation.png" style="width:72.0%" alt=""><figcaption><strong>Рис. 66.</strong> BCU Settings → Uninstallation. <span style="color:#888">(screens/bcu/06_bcu_settings_3_Uninstallation.png)</span></figcaption></figure>
+<figure><img src="screens/bcu/06_bcu_settings_4_Detection.png" style="width:72.0%" alt=""><figcaption><strong>Рис. 67.</strong> BCU Settings → Detection. <span style="color:#888">(screens/bcu/06_bcu_settings_4_Detection.png)</span></figcaption></figure>
+<h2 id="s3_5">3.5. Розширена фільтрація</h2>
+<figure><img src="screens/bcu/web_advanced_filtering.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 68.</strong> BCU: вікно розширеної фільтрації. Джерело: https://www.bcuninstaller.com/assets/3.png <span style="color:#888">(screens/bcu/web_advanced_filtering.png)</span></figcaption></figure>
+<p>У BCU це окреме вікно-редактор; у MPP — редактор у лівій панелі (тісно, див. проблеми).</p>
+<h2 id="s3_6">3.6. Процес видалення</h2>
+<figure><img src="screens/bcu/manual_process_kill.png" style="width:69.2%" alt=""><figcaption><strong>Рис. 69.</strong> BCU: вікно «закрийте програми, що заважають» (з посібника BCU). У MPP — крок 1b майстра. <span style="color:#888">(screens/bcu/manual_process_kill.png)</span></figcaption></figure>
+<figure><img src="screens/bcu/manual_uninstall_progress.png" style="width:73.5%" alt=""><figcaption><strong>Рис. 70.</strong> BCU: окреме вікно прогресу Uninstall progress з групами Uninstalling / Waiting / Completed (з посібника BCU). У MPP — крок 2 того самого майстра. <span style="color:#888">(screens/bcu/manual_uninstall_progress.png)</span></figcaption></figure>
+<figure><img src="screens/bcu/web_leftover_removal.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 71.</strong> BCU: вікно видалення залишків з рівнем упевненості. Джерело: https://www.bcuninstaller.com/assets/4.png. У MPP — крок 4 майстра, з пігулками упевненості і причинами. <span style="color:#888">(screens/bcu/web_leftover_removal.png)</span></figcaption></figure>
+<figure><img src="screens/bcu/manual_leftover_removal.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 72.</strong> BCU: вікно залишків (з посібника BCU). <span style="color:#888">(screens/bcu/manual_leftover_removal.png)</span></figcaption></figure>
+<p>Різниця потоку: BCU відкриває кілька окремих вікон (майстер підтвердження з кількома сторінками → вікно прогресу → вікно залишків). MPP веде все в одному вікні-майстрі, підтвердження — один екран з перемикачами замість кількох сторінок.</p>
+<h2 id="s3_7">3.7. Менеджер автозапуску</h2>
+<figure><img src="screens/bcu/web_startup_manager.png" style="width:100.0%" alt=""><figcaption><strong>Рис. 73.</strong> BCU: Startup manager. Джерело: https://www.bcuninstaller.com/assets/2.png. MPP: ті самі функції, перемикач On у рядку, чипи типів, пошук. <span style="color:#888">(screens/bcu/web_startup_manager.png)</span></figcaption></figure>
+<h1 id="s4">4. Сценарії крок за кроком</h1>
+<h2 id="s4_1">4.1. Масове видалення (звичайне або тихе)</h2>
+<ol><li>Головне вікно: пошук / фільтри → позначити програми чекбоксами (або виділити рядки, якщо чекбокси вимкнено).</li><li>Плаваюча панель дій: перемикач Quiet when possible → Uninstall (або Del / Shift+Del, або тулбар).</li><li>Майстер, крок 1: перевірити список, змінити порядок, вимкнути окремі, Quiet для кожної; за потреби «Leave them out» для тих, що не вміють тихо; Add пов’язані програми. Uninstall.</li><li>Крок 1b (якщо треба): закрити програми, які тримають файли.</li><li>Крок 2: стежити за прогресом; Skip / Terminate / Run again для завислих; опціонально «Put the PC to sleep when done».</li><li>Крок 3–4: пошук і огляд залишків; певні вже позначені; Remove N items або Keep all.</li><li>Крок 6: підсумок, Open backup folder, Close. Список у головному вікні оновлюється.</li></ol>
+<p>Екрани: головне вікно (01, 04), майстер (30, 31), далі кроки з таблиці вище; аналоги BCU — manual_process_kill, manual_uninstall_progress, web_leftover_removal.</p>
+<h2 id="s4_2">4.2. Ручне видалення (зламаний деінсталятор)</h2>
+<ol><li>Вибрати програму → Advanced operations → Uninstall manually (Ctrl+Shift+Del).</li><li>Майстер одразу шукає залишки (Manual uninstall: …).</li><li>Огляд залишків → Remove → підсумок.</li></ol>
+<h2 id="s4_3">4.3. Пошук покинутих папок</h2>
+<ol><li>Tools → Find orphaned folders…</li><li>Вибрати місця (70_orphaned_folders_scope) → Search.</li><li>Огляд у майстрі (крок 4), порожні папки позначені, решта — на розсуд користувача; збереження ігор ніколи не позначаються автоматично.</li></ol>
+<h2 id="s4_4">4.4. Видалення «за вікном»</h2>
+<ol><li>Тулбар Target uninstall або Tools → Uninstall by window, shortcut or file…</li><li>Перетягнути приціл на вікно програми, або вибрати файл/ярлик/папку, або кинути їх у вікно.</li><li>Знайдені програми йдуть у майстер видалення.</li></ol>
+<h2 id="s4_5">4.5. Деталі і властивості</h2>
+<ol><li>Клік по рядку → подвійний клік (за замовчуванням Show details) → бічна панель.</li><li>Звідти: відкрити папку/реєстр, скопіювати шлях, нотатка, Uninstall, Properties.</li><li>Alt+Enter → вікно Properties з вкладками.</li></ol>
+<h2 id="s4_6">4.6. Списки видалення (.bcul)</h2>
+<ol><li>File → Advanced filtering (з поточних фільтрів) або Open uninstall list (Ctrl+O).</li><li>Редагувати фільтри в лівій панелі; правий клік по програмах → Include / Exclude in list.</li><li>Save / Save as / Save as default list; Close list → назад до звичайних фільтрів.</li></ol>
+<h2 id="s4_7">4.7. Експорт</h2>
+<ol><li>Позначити програми → File → Export data… (XML/CSV/JSON), або batch-скрипт, або PowerShell для Store.</li><li>Системний діалог збереження.</li></ol>
+<h1 id="s5">5. Дані, які показує UI</h1>
+<h2 id="s5_1">5.1. Обсяги</h2>
+<ul><li>На ПК користувача: <strong>671 запис</strong>, за замовчуванням показано ~247 (системні компоненти, оновлення, захищені, твіки приховані).</li><li>Джерела: Installer 88, MSI 395, Steam 39, Store 93, Windows update 15, Orphaned folder 32, Other 9.</li><li>Сумарний розмір показаного: ~1,7 TB; окремі ігри — до 200+ GB, дрібні записи — кілька KB.</li><li>Список має <strong>27 колонок</strong> (чекбокс/іконка + 26 колонок даних); за замовчуванням видно 6 колонок даних, <strong>20 приховано</strong>. Користувач може вмикати будь-які, змінювати ширину і порядок; усе запам’ятовується.</li><li>Довгі значення: GUID-назви, шляхи реєстру (100+ символів), команди деінсталяції з аргументами, версії типу 100.19.18806.0.</li></ul>
+<h2 id="s5_2">5.2. Колонки списку</h2>
+<table><colgroup><col style="width:26%"><col style="width:12%"><col style="width:62%"></colgroup><tr><th>Колонка</th><th>За замовч.</th><th>Значення</th></tr>
+<tr><td>(чекбокс + іконка)</td><td>так</td><td>Позначка для масових дій; іконка програми або плитка з першою літерою в кольорі джерела.</td></tr>
+<tr><td>Name</td><td>так</td><td>Назва програми (DisplayName). Може бути GUID. Колір — підсвічування (легенда).</td></tr>
+<tr><td>Publisher</td><td>так</td><td>Видавець.</td></tr>
+<tr><td>Version</td><td>так</td><td>Версія.</td></tr>
+<tr><td>Installed</td><td>так</td><td>Дата й час встановлення; якщо інсталятор дав неможливу дату — береться з дат файлів (позначка в підказці).</td></tr>
+<tr><td>Size</td><td>так</td><td>Розмір на диску + смужка відносного розміру (квадратний корінь).</td></tr>
+<tr><td>Source</td><td>так</td><td>Джерело з кольоровою крапкою: Installer, MSI, Store, Steam, Windows feature, Windows update, Orphaned folder, Other.</td></tr>
+<tr><td>Install folder</td><td>—</td><td>Папка встановлення.</td></tr>
+<tr><td>Uninstall command</td><td>—</td><td>Команда звичайного видалення.</td></tr>
+<tr><td>Registry key</td><td>—</td><td>Повний шлях ключа реєстру.</td></tr>
+<tr><td>Quiet uninstall command</td><td>—</td><td>Команда тихого видалення (своя або згенерована ядром).</td></tr>
+<tr><td>Installer</td><td>—</td><td>Тип деінсталятора (MSI, NSIS, Inno Setup, Steam, Store…).</td></tr>
+<tr><td>Bits</td><td>—</td><td>32 / 64-біт.</td></tr>
+<tr><td>Autostart</td><td>—</td><td>Чи має записи автозапуску («2 of 3» тощо).</td></tr>
+<tr><td>Certificate</td><td>—</td><td>Підпис: «✓ Видавець» або «(not verified)».</td></tr>
+<tr><td>Uninstaller</td><td>—</td><td>Стан файлу деінсталятора: OK / Missing.</td></tr>
+<tr><td>System component</td><td>—</td><td>Прихований Windows системний компонент.</td></tr>
+<tr><td>Protected</td><td>—</td><td>Позначено як невидаляльне (NoRemove).</td></tr>
+<tr><td>Product code</td><td>—</td><td>GUID MSI-продукту.</td></tr>
+<tr><td>Website</td><td>—</td><td>Сайт програми.</td></tr>
+<tr><td>Install source</td><td>—</td><td>Звідки встановлено.</td></tr>
+<tr><td>Uninstaller folder</td><td>—</td><td>Папка деінсталятора.</td></tr>
+<tr><td>Modify command</td><td>—</td><td>Команда «змінити/відновити».</td></tr>
+<tr><td>Comment</td><td>—</td><td>Коментар з реєстру.</td></tr>
+<tr><td>Display icon</td><td>—</td><td>Шлях до іконки.</td></tr>
+<tr><td>Install date source</td><td>—</td><td>Звідки дата: Installer / File times.</td></tr>
+<tr><td>My note</td><td>—</td><td>Власна нотатка користувача.</td></tr>
+</table>
+<h2 id="s5_3">5.3. Інші дані</h2>
+<ul><li>Залишки: шлях, тип (файл, папка, ключ/значення реєстру, ярлик, автозапуск, завдання, правило брандмауера…), категорія, причини, упевненість (4 рівні з кольорами), група = програма.</li><li>Автозапуск: ~70 записів (стан, назва, видавець, тип, розташування, команда).</li><li>Стани видалення: Waiting, Uninstalling…, Done, Failed, Skipped, Protected, Already gone, Paused.</li><li>Групи: за літерою назви, видавцем, версією, датою (місяць), розміром (Under 10 MB … 10 GB and more), джерелом тощо — за колонкою сортування.</li></ul>
+<h1 id="s6">6. Обмеження для дизайнера</h1>
+<table><colgroup><col style="width:24%"><col style="width:76%"></colgroup><tr><th>Тема</th><th>Вимога</th></tr>
+<tr><td>Платформа</td><td>WPF (.NET 10) + WPF-UI (lepo.co): Fluent / Windows 11 вигляд, кастомний title bar (FluentWindow). Іконки — Fluent System Icons (SymbolIcon у WPF-UI); нові іконки — SVG. Можна пропонувати Mica/Acrylic або лишити суцільну палітру — вирішимо разом (зараз суцільна «графітова», бо Mica погано читається поверх шпалер).</td></tr>
+<tr><td>Теми</td><td>Обов’язково світла і темна (+ «як у Windows»). Акцентний колір змінний: 5 власних пресетів + системний акцент; дизайн має працювати з будь-яким акцентом.</td></tr>
+<tr><td>Читабельність</td><td>Користувач має проблеми із зором: контраст тексту не нижче WCAG AA (4.5:1 для основного, 3:1 для великого/неактивного), основний текст не менше 13–14 px, без блідо-сірого на білому, чіткі стани фокусу. Кольорові позначки не мають бути єдиним носієм змісту (є режим для дальтоніків).</td></tr>
+<tr><td>«Лінивий» UX</td><td>Мінімум кліків і діалогів; типові дії за 1–3 кліки; підтвердження лише там, де щось видаляється; розумні значення за замовчуванням.</td></tr>
+<tr><td>Токени</td><td>Усе має лягати на стилі/брашів у ResourceDictionary: кольори, розміри, відступи, радіуси, типографіка, тіні. У Figma потрібна сторінка палітри/токенів (light + dark) з назвами, які ми перенесемо 1:1 у XAML. Жодних «одноразових» кольорів.</td></tr>
+<tr><td>Список</td><td>DataGrid з ~700 рядків, 27 колонок, групування; має лишатися віртуалізованим: рядки однакової висоти (зараз ~42 px), без складних вкладених елементів у кожній клітинці, без анімацій на кожен рядок. Горизонтальна прокрутка лишається (широка смуга 18 px зі стрілками — бо тілт-колесо миші не доходить до вікна з правами адміністратора).</td></tr>
+<tr><td>Розміри вікна</td><td>Головне вікно змінює розмір; мінімум зараз 900×560 (можна запропонувати інший розумний мінімум). Типові робочі розміри: 1280×820 … на весь екран 1920×1080. Панелі (фільтри, деталі) мають ширину зі сплітером і можуть ховатися. Діалоги — фіксованого розміру, але з прокруткою.</td></tr>
+<tr><td>Локалізація</td><td>Зараз англійська й українська, далі — усі мови BCU (~20: німецька, французька, польська, арабська справа-наліво тощо). Закладати +30–40 % довжини тексту, перенесення рядків, без тексту в картинках.</td></tr>
+<tr><td>Іконка</td><td>Вже є (див. нижче): темна плашка з синьою рамкою, програми падають у відкритий кошик, іскри й помаранчеві крихти; є світлий і темний варіант (SVG у tools/IconGen/Svg, малий варіант для ≤ 64 px).</td></tr>
+<tr><td>Права</td><td>Програма завжди запускається з правами адміністратора (UAC при старті).</td></tr>
+<tr><td>Паритет з BCU</td><td>Усі функції BCU мають лишитися доступними (меню, гарячі клавіші, контекстні меню). Компонування можна змінювати.</td></tr>
+</table>
+<figure><img src="screens/icon/AppIcon.png" style="width:10.0%" alt=""><figcaption><strong>Рис. 74.</strong> Поточна іконка (темний варіант). Також є screens/icon/AppIcon.Light.png і SVG-джерела. <span style="color:#888">(screens/icon/AppIcon.png)</span></figcaption></figure>
+<h2 id="s6_1">6.1. Поточна палітра (для довідки)</h2>
+<table><colgroup><col style="width:30%"><col style="width:18%"><col style="width:18%"><col style="width:34%"></colgroup><tr><th>Токен</th><th>Dark</th><th>Light</th><th>Де</th></tr>
+<tr><td>AppBackgroundBrush</td><td>#0F1115</td><td>#F3F4F7</td><td>Фон вікна</td></tr>
+<tr><td>SurfaceBrush</td><td>#16191F</td><td>#FFFFFF</td><td>Картки, панелі</td></tr>
+<tr><td>SurfaceRaisedBrush</td><td>#1D2129</td><td>#F6F7F9</td><td>Підняті поверхні</td></tr>
+<tr><td>SurfaceBorderBrush</td><td>#262B35</td><td>#E2E5EB</td><td>Тонкі рамки, роздільники</td></tr>
+<tr><td>RowHoverBrush</td><td>#1D2129</td><td>#F1F3F6</td><td>Наведення на рядок</td></tr>
+<tr><td>RowSelectedBrush</td><td>#242A34</td><td>#E7EAF0</td><td>Виділений рядок</td></tr>
+<tr><td>CheckedRowBrush</td><td>акцент 13 %</td><td>акцент 13 %</td><td>Позначений рядок</td></tr>
+<tr><td>DangerBrush / SuccessBrush</td><td>#F25F5C / #3BB273</td><td>те саме</td><td>Помилки / успіх</td></tr>
+<tr><td>Highlight*Brush</td><td>зелений, синій, фіолетовий, помаранчевий, сірий</td><td>темніші варіанти</td><td>Підсвічування імен; окремий набір Okabe–Ito</td></tr>
+<tr><td>Акценти</td><td>Teal #14B8A6, Violet #8B5CF6, Coral #F26D5B, Blue #3B82F6, Amber #F59E0B, системний</td><td></td><td>Акцентний колір</td></tr>
+</table>
+<p>Стилі в App.xaml: PaneCard, PaneHeader, StatValue / StatLabel / StatDivider, FlatButton, FlatToggle, AccentButton, FilterRow, RowCheck, ChipList / ChipRadio, ThumbOnlySlider, SearchFrame, FlatColumnHeader, CellText / CellTextSecondary, DetailLabel / DetailValue, Pill, скролбари. Нові компоненти у Figma бажано називати так само або дати таблицю відповідності.</p>
+<h1 id="s7">7. Відомі проблеми UI та побажання</h1>
+<h2 id="s7_1">7.1. Помічено під час зйомки</h2>
+<table><colgroup><col style="width:6%"><col style="width:70%"><col style="width:24%"></colgroup><tr><th>#</th><th>Проблема</th><th>Скрін</th></tr>
+<tr><td>1</td><td>Меню Basic operations у рядку меню відкривається порожнім після використання контекстного меню рядка (ті самі пункти спільні для обох меню).</td><td>90_bug_basic_ops_menu_empty</td></tr>
+<tr><td>2</td><td>Після перемикання деталей Docked → Slide-over колонки лишаються стиснутими (обрізані назви, порожнє місце праворуч), доки не натиснути Auto-resize columns.</td><td>91_bug_columns_squashed_after_docked</td></tr>
+<tr><td>3</td><td>Закріплена панель деталей: нижні кнопки обрізані, текст підпису обрізаний; немає прокрутки до кнопок.</td><td>03b_details_docked</td></tr>
+<tr><td>4</td><td>Порожній результат пошуку/фільтрів — порожня таблиця без повідомлення і без кнопки «скинути фільтри».</td><td>06_main_search_no_results</td></tr>
+<tr><td>5</td><td>Плаваюча панель дій перекриває treemap.</td><td>04_main_checked_action_bar</td></tr>
+<tr><td>6</td><td>Тулбар лише з іконками — неочевидно без підказок; дублює меню.</td><td>01_main_dark</td></tr>
+<tr><td>7</td><td>Панель фільтрів довга, потребує прокрутки; видно дві смуги прокрутки; редактор списку .bcul у 230 px дуже тісний, значення умов «сирі».</td><td>02, 09</td></tr>
+<tr><td>8</td><td>Світла тема: другорядний текст (видавець, версія, дата) і підписи статистики занадто бліді; treemap пастельний — важко читати.</td><td>01_main_light</td></tr>
+<tr><td>9</td><td>Українська: «без обмежень» обрізано в полі розміру, «Оновлення Windows» обрізано в панелі, MB/GB не перекладені.</td><td>01_main_dark_uk</td></tr>
+<tr><td>10</td><td>Під час скану treemap показує старі дані; повідомлення прогресу — сирі тексти ядра.</td><td>05b, 05c</td></tr>
+<tr><td>11</td><td>Ті самі дії в трьох місцях (меню, тулбар, контекстне меню, плюс панель деталей) — перевантаження; варто продумати ієрархію, зберігши всі функції й гарячі клавіші.</td><td>10–19</td></tr>
+<tr><td>12</td><td>Налаштування: довгі сторінки перемикачів, дрібний опис; список захищених папок без пошуку/групування.</td><td>50_*</td></tr>
+<tr><td>13</td><td>About — системний message box.</td><td>85_about</td></tr>
+</table>
+<h2 id="s7_2">7.2. З документації проєкту</h2>
+<ul><li>Користувач хоче «багатший» вигляд, ніж «косплей Windows 11»: власні акценти, картки статистики, кольорові бейджі джерел, смужки розміру, панель дій, легкі анімації — без трюків.</li><li>Ліва панель фільтрів у BCU була незручна — хочеться більше фільтрів, але зручніше.</li><li>Перший запуск має пропонувати мову, акцент і тему (зроблено майстром; можна покращити).</li><li>Вікно має відкриватися так, як його закрили (розмір, розгорнутість, монітор) — вже працює, дизайн не повинен це ламати.</li><li>Майбутні функції, під які варто закласти місце: категорії залишків (Програма / Налаштування / Збереження ігор / Кеш / Реєстр / Ярлики / Автозапуск / Завдання), «ніколи не пропонувати це», історія видалень з відновленням, фільтр «не використовувалось N днів», пресети фільтрів.</li></ul>
+<h2 id="s7_3">7.3. Заплановано (потрібні макети)</h2>
+<ul><li><strong>Вікно About</strong>: нормальна верстка з контролами (не message box): іконка, назва, версія, автор, подяка BCU з посиланням, і <strong>ліцензії всіх бібліотек</strong>, що використовуються (BCU — Apache-2.0, WPF-UI — MIT, CommunityToolkit.Mvvm — MIT, Microsoft.Extensions.DependencyInjection — MIT, ObjectListView — GPL-3.0, es.exe — MIT, Microsoft troubleshooters) — список, що росте разом із залежностями.</li><li><strong>Сповіщення про оновлення</strong>: програма бачить новий реліз на GitHub і пропонує оновитися на місці зі збереженням налаштувань (ненав’язливий банер/чип + діалог з changelog і прогресом).</li><li><strong>Інсталятори</strong> і релізи на GitHub — пізніше (вигляд інсталятора — опційно).</li><li>Усі мови BCU (див. обмеження).</li></ul>
+<h1 id="s8">8. Що чекаємо від дизайнера</h1>
+<ol><li><strong>Figma-фрейми для кожного екрана і стану</strong> з розділу 2: головне вікно (за замовчуванням, позначено багато, порожній результат, сканування/прогрес, згрупований і без груп, швидкий фільтр, редактор списку), панель деталей (обидва режими), меню й контекстні меню, спливаючі вікна (опції пошуку, колонки, фільтр колонки), майстер видалення — <strong>усі кроки</strong> (1, 1b, 2, 3, 4, 5, 6, включно з таймером сну і помилками), Properties, Settings (усі вкладки), Startup manager, малі вікна (Orphaned, Target, Advanced copy, Prompt), майстер першого запуску, About (новий), сповіщення про оновлення.</li><li><strong>Світла і темна тема</strong> для ключових екранів (як мінімум головне вікно, деталі, майстер, налаштування); решта — хоча б в одній темі, якщо токени однозначні.</li><li><strong>Сторінка компонентів і токенів</strong>: кольори (light/dark, стани hover/pressed/disabled/focus), типографіка, відступи, радіуси, тіні, кнопки, чипи, перемикачі, чекбокси, поля, пігулки статусів/упевненості, рядок списку, заголовок колонки, картки, меню, скролбари.</li><li><strong>Специфікації</strong>: сітка і відступи (кратні 4), розміри шрифтів і висота рядків, мінімальні розміри вікон і поведінка при зміні розміру (що ховається/згортається першим).</li><li><strong>Іконки у SVG</strong> (усі нові або змінені), бажано 16/20/24 px.</li><li>Короткі нотатки до неочевидних взаємодій (перетягування, сплітери, анімації).</li></ol>
+<p>Питання й уточнення — до автора напряму. Після погодження макетів Claude перенесе їх у XAML (ResourceDictionary + стилі), потім звіримо скріни з Figma.</p>
+<h1 id="s9">9. Додаток: перелік скрінів</h1>
+<p>Усі файли лежать у папці screens/ поруч із цим документом (screens/bcu/ — оригінальний BCU, screens/icon/ — іконка).</p>
+<div class="shots">screens/01_main_dark.png<br>screens/01_main_dark_uk.png<br>screens/01_main_light.png<br>screens/02_main_filter_pane_bottom.png<br>screens/03_details_slideover.png<br>screens/03_details_slideover_light.png<br>screens/03b_details_docked.png<br>screens/04_main_checked_action_bar.png<br>screens/04_main_checked_action_bar_light.png<br>screens/05_main_search_results.png<br>screens/05b_main_loading.png<br>screens/05c_main_loading_background_work.png<br>screens/06_main_search_no_results.png<br>screens/07_main_quickfilter_chip.png<br>screens/08_main_no_groups_highlights.png<br>screens/09_main_advanced_filtering_list.png<br>screens/10_menu_file.png<br>screens/11_menu_view.png<br>screens/12_menu_quickfilters.png<br>screens/13_menu_selection.png<br>screens/14_menu_basic_ops.png<br>screens/15_menu_advanced_ops.png<br>screens/16_menu_tools.png<br>screens/17_menu_help.png<br>screens/18_context_menu.png<br>screens/18_context_menu_light.png<br>screens/19_context_copy_submenu.png<br>screens/20_search_options_popup.png<br>screens/21_column_chooser_popup.png<br>screens/22_column_filter_popup.png<br>screens/30_wizard_confirm.png<br>screens/30_wizard_confirm_light.png<br>screens/31_wizard_confirm_order_menu.png<br>screens/40_properties_1_overview.png<br>screens/40_properties_1_overview_light.png<br>screens/40_properties_2_uninstaller_file.png<br>screens/40_properties_3_registry.png<br>screens/40_properties_4_certificate_empty.png<br>screens/40_properties_5_autostart.png<br>screens/50_settings_1_appearance.png<br>screens/50_settings_1_appearance_light.png<br>screens/50_settings_2_interface.png<br>screens/50_settings_2_interface_b.png<br>screens/50_settings_3_scanning.png<br>screens/50_settings_3_scanning_b.png<br>screens/50_settings_4_uninstalling.png<br>screens/50_settings_4_uninstalling_b.png<br>screens/50_settings_5_leftovers.png<br>screens/50_settings_6_protected_folders.png<br>screens/50_settings_6_protected_folders_b.png<br>screens/50_settings_7_commands.png<br>screens/60_startup_manager.png<br>screens/61_startup_manager_context_menu.png<br>screens/70_orphaned_folders_scope.png<br>screens/71_target_uninstall.png<br>screens/72_advanced_copy.png<br>screens/80_setup_wizard_step1.png<br>screens/80_setup_wizard_step2.png<br>screens/80_setup_wizard_step3.png<br>screens/85_about.png<br>screens/86_prompt_my_note.png<br>screens/90_bug_basic_ops_menu_empty.png<br>screens/91_bug_columns_squashed_after_docked.png<br>screens/bcu/01_bcu_main.png<br>screens/bcu/02_bcu_context_menu.png<br>screens/bcu/03_bcu_menu_basic_ops.png<br>screens/bcu/04_bcu_menu_view.png<br>screens/bcu/05_bcu_properties.png<br>screens/bcu/06_bcu_settings_1_General.png<br>screens/bcu/06_bcu_settings_2_Interface.png<br>screens/bcu/06_bcu_settings_3_Uninstallation.png<br>screens/bcu/06_bcu_settings_4_Detection.png<br>screens/bcu/06_bcu_settings_5_Externaltools.png<br>screens/bcu/06_bcu_settings_6_Folders.png<br>screens/bcu/06_bcu_settings_7_Miscellaneous.png<br>screens/bcu/manual_advanced_filtering.png<br>screens/bcu/manual_leftover_removal.png<br>screens/bcu/manual_main_window.png<br>screens/bcu/manual_process_kill.png<br>screens/bcu/manual_uninstall_progress.png<br>screens/bcu/web_advanced_filtering.png<br>screens/bcu/web_leftover_removal.png<br>screens/bcu/web_main_window.png<br>screens/bcu/web_startup_manager.png<br>screens/icon/AppIcon.Dark.png<br>screens/icon/AppIcon.Light.png<br>screens/icon/AppIcon.png</div>
+</body></html>
