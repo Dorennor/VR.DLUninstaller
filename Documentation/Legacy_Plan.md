@@ -160,6 +160,10 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
     behind an interface), Store, Oculus, Script. This pulls phase 4's "logic library + thin exe" forward per helper.
   - [ ] Seams of the testing section, layer 2 (IProcessRunner: AppActions, UninstallHooks, BulkUninstallTask, helpers).
   - [ ] CI: a build + test workflow; then the end-to-end workflow (layer 5) with our test installers.
+  - [x] Windows Update helper (2026-12-18): `Helpers/WindowsUpdate` library + `.Host` exe, WUA behind
+    `IWindowsUpdateAgent`; `list` output byte-identical to before; 22 tests on a fake agent. Fixed on the way: the busy
+    wait threw after 20 polls although the installer was free; an unknown HRESULT crashed the helper; the update id
+    went into the WUA search string unchecked (now must be a GUID).
   - Found while testing (fix in phase 3, behaviour pinned until then): a loud NSIS uninstall copies the uninstaller to
     %TEMP% even in a simulated (dry) run; the copy is never deleted.
 - [ ] **1. Quick wins (no moves).**
