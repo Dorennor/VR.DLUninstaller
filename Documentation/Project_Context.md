@@ -16,14 +16,15 @@ fork of BCU + upstream PRs in a separate repo (following the author's docs/stand
 
 ## Current status and next steps (resume here)
 
-**Paused 2026-12-18 (out of tokens) — resume here.** Legacy plan phase 0: all five simple helpers split into
-`Helpers/<Name>/` library + thin `.Host` exe with tests (Steam, Windows Update, Store apps, Oculus, Script), all pushed
-(last code commit a8b8a50). Tests: 189 integration + 165 unit, build + analyzers clean, scan snapshot 671 = baseline.
-Next, in order (Documentation/Legacy_Plan.md phase 0): pure-logic tests of the core (Lists FilterCondition /
-UninstallList, PathTools / StringTools, ApplicationEntrySerializer, TestForSimilarNames, UninstallUsingMsi / modify
-commands); then IProcessRunner seams (AppActions, UninstallHooks, BulkUninstallTask); then CI build/test workflow (ask
-the user before enabling CI). Automatizer and UniversalUninstaller wait for phase 4. Known: Script tweaks now really
-change settings (BCU opened keys read-only); Oculus removal still matches names by "contains" (pinned risk).
+**Resume here (2026-12-18).** Legacy plan phase 0: all five simple helpers split into `Helpers/<Name>/` library +
+thin `.Host` exe with tests (Steam, Windows Update, Store apps, Oculus, Script); pure-logic tests of the core done
+(filters / uninstall lists, path and string tools, export, similar names, MSI / modify). Tests: 295 integration + 165
+unit, build + analyzers clean, scan snapshot 671 = baseline. Next (Legacy_Plan.md phase 0): IProcessRunner seams
+(AppActions, UninstallHooks, BulkUninstallTask; BCU code, separate commits); then CI build/test workflow (ask the user
+before enabling CI). Automatizer and UniversalUninstaller wait for phase 4. Known: Script tweaks now really change
+settings (BCU opened keys read-only); Oculus removal still matches names by "contains" (pinned risk). A design brief for
+the UI designer friend is being written to Documentation/DesignBrief/ (agent, 2026-12-18).
+
 
 2026-12-17 restructure: solution `VR.MassPackagePurger.slnx`, projects split like Universal Backup Tool (see README "Solution
 layout"); the needed BCU projects are ordinary solution projects `VR.MassPackagePurger.Core*` / `.Helpers.*` /

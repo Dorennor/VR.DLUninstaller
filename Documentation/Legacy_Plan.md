@@ -149,8 +149,9 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
   - [x] Characterization tests (Tests\Core): command splitting, uninstaller kind detection (Inno / NSIS fixtures),
     quiet commands (Inno, MSI, Edge, copier), leftover name matching + confidence, Sift4, the exact uninstaller process
     per entry (`UninstallManager.CreateUninstallStartInfo`, BCU change). BCU internals visible to the tests.
-  - [ ] More pure logic: Lists (FilterCondition, UninstallList), PathTools / StringTools, ApplicationEntrySerializer,
-    TestForSimilarNames, UninstallUsingMsi / modify commands.
+  - [x] More pure logic (2026-12-18, 69 tests): Lists (FilterCondition, Filter, UninstallList incl. list files and DTD
+    refusal), PathTools / StringTools (inside-folder checks, path equality, version stripping), ApplicationEntrySerializer
+    (XML sanitizing, JSON fields), TestForSimilarNames, MSI / modify commands incl. simulate.
   - [x] Steam helper (2026-12-18): split into `Helpers/Steam` library + `.Host` exe; 37 tests on a fake library and a fake
     environment (command line, splitting, libraries, manifests, quiet delete of exactly the app, loud hand-over + cancel).
     Test projects: our unit tests in `Tests/VR.MassPackagePurger.Tests`, behaviour-pinning ones in
