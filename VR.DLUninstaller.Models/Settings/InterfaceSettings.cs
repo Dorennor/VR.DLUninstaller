@@ -58,6 +58,10 @@ namespace VR.DLUninstaller.Models.Settings
         /// </summary>
         public bool ShowTreemap { get; set; }
 
-        public double TreemapHeight { get; set; } = 180;
+        /// <summary>
+        /// Treemap height in device-independent pixels (it scales with the display). 140 since 0.2.0 (was 180; user: a fifth
+        /// smaller); a height the user dragged is kept.
+        /// </summary>
+        public double TreemapHeight { get; set; } = 140;
     }
 }
