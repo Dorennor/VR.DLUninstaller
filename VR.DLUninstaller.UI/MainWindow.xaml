@@ -1571,6 +1571,7 @@
                             CanUserReorderColumns="True"
                             CanUserResizeRows="False"
                             ColumnHeaderStyle="{StaticResource FlatColumnHeader}"
+                            EnableColumnVirtualization="True"
                             EnableRowVirtualization="True"
                             GridLinesVisibility="None"
                             HeadersVisibility="Column"

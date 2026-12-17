@@ -38,6 +38,21 @@ namespace VR.DLUninstaller.UI.Helpers
         /// </summary>
         private const double SquashedWidth = 40;
 
+        /// <summary>
+        /// Width of one star unit when star columns can't fill (Name is 2*: 320 px).
+        /// </summary>
+        private const double StarUnitWidth = 160;
+
+        /// <summary>
+        /// Room kept for the vertical scroll bar when checking whether all columns fit.
+        /// </summary>
+        private const double ScrollBarAllowance = 24;
+
+        /// <summary>
+        /// The fixed width a star column got from <see cref="Fit"/> because the columns did not fit.
+        /// </summary>
+        private static readonly ConditionalWeakTable<DataGridColumn, object> StandIns = [];
+
         public static string? GetKey(DependencyObject column)
         {
             return (string?)column.GetValue(KeyProperty);
@@ -110,24 +125,66 @@ namespace VR.DLUninstaller.UI.Helpers
         }
 
         /// <summary>
-        /// Gives squashed visible columns their intended width back once the grid has room (see <see cref="SquashedWidth"/>).
+        /// Keeps every visible column at its intended width. While the grid has a star column it fits all columns into
+        /// its width, squashing even fixed ones to a few pixels when they don't fit (many columns shown, or the first
+        /// layout while the window opens) instead of scrolling. So star columns stay star only while everything fits;
+        /// otherwise they get a fixed stand-in width and the grid scrolls sideways. Widths the user set are kept.
         /// </summary>
-        public static void RestoreSquashed(DataGrid grid)
+        public static void Fit(DataGrid grid)
         {
             if (grid.ActualWidth < 400)
                 return;
 
-            foreach (var column in grid.Columns)
-            {
-                if (GetKey(column) is null || column.Visibility != Visibility.Visible || column.ActualWidth >= SquashedWidth)
-                    continue;
+            var visible = grid.Columns.Where(column => column.Visibility == Visibility.Visible).ToList();
+            var needed = 0.0;
 
-                if (!DefaultWidths.TryGetValue(column, out var boxed) || boxed is not DataGridLength width)
+            foreach (var column in visible)
+            {
+                var intended = GetIntendedWidth(column);
+
+                if (intended.IsStar)
+                    needed += StandInWidth(intended);
+                else if (intended.IsAbsolute)
+                    needed += intended.Value;
+                else
+                    needed += column.ActualWidth;
+            }
+
+            var fits = needed <= grid.ActualWidth - ScrollBarAllowance;
+
+            foreach (var column in visible)
+            {
+                // A fresh length: the column's own one carries the squashed display width along.
+                var intended = GetIntendedWidth(column);
+                var target = new DataGridLength(intended.Value, intended.UnitType);
+
+                if (target.IsStar && !fits)
+                {
+                    target = new DataGridLength(StandInWidth(target));
+                    StandIns.AddOrUpdate(column, target.Value);
+                }
+                else
+                {
+                    StandIns.Remove(column);
+                }
+
+                if (column.Width.UnitType != target.UnitType || column.Width.Value != target.Value)
+                {
+                    column.Width = target;
+                    continue;
+                }
+
+                var squashed = column.ActualWidth < SquashedWidth;
+
+                if (target.IsAbsolute && column.ActualWidth < target.Value - 1)
+                    squashed = true;
+
+                if (!squashed)
                     continue;
 
                 // The same value again would be no change: go through Auto so the grid measures the column anew.
                 column.Width = DataGridLength.Auto;
-                column.Width = width;
+                column.Width = target;
             }
         }
 
@@ -152,7 +209,11 @@ namespace VR.DLUninstaller.UI.Helpers
                 };
 
                 var target = column;
-                item.Click += (_, _) => target.Visibility = ToVisibility(item.IsChecked);
+                item.Click += (_, _) =>
+                {
+                    target.Visibility = ToVisibility(item.IsChecked);
+                    Fit(grid);
+                };
                 menu.Items.Add(item);
             }
 
@@ -160,11 +221,50 @@ namespace VR.DLUninstaller.UI.Helpers
         }
 
         /// <summary>
-        /// A squashed width is not saved: the column gets its XAML width next time.
+        /// The width a column should have now: what it has, unless that is a stand-in for its star width (see
+        /// <see cref="Fit"/>) or the grid squashed it. A width the user dragged replaces the star width for good.
+        /// </summary>
+        private static DataGridLength GetIntendedWidth(DataGridColumn column)
+        {
+            DefaultWidths.TryGetValue(column, out var boxed);
+            var original = column.Width;
+
+            if (boxed is DataGridLength saved)
+                original = saved;
+
+            if (original.IsStar && StandIns.TryGetValue(column, out var standIn) && column.Width.IsAbsolute && column.Width.Value != (double)standIn)
+            {
+                // Resized by the user while it had the stand-in width.
+                StandIns.Remove(column);
+                DefaultWidths.AddOrUpdate(column, column.Width);
+
+                return column.Width;
+            }
+
+            if (original.IsStar)
+                return original;
+
+            // Fixed or auto-sized ("Auto-resize all columns"): as it is.
+            return column.Width;
+        }
+
+        private static double StandInWidth(DataGridLength star)
+        {
+            return StarUnitWidth * star.Value;
+        }
+
+        private static bool IsStandIn(DataGridColumn column)
+        {
+            return StandIns.TryGetValue(column, out var standIn) && column.Width.IsAbsolute && column.Width.Value == (double)standIn;
+        }
+
+        /// <summary>
+        /// A squashed width is not saved, nor a star width or its stand-in (see <see cref="Fit"/>): the column gets its
+        /// XAML width next time.
         /// </summary>
         private static double? CapturedWidth(DataGridColumn column)
         {
-            if (column.ActualWidth < SquashedWidth)
+            if (column.ActualWidth < SquashedWidth || column.Width.IsStar || IsStandIn(column))
                 return null;
 
             return column.ActualWidth;

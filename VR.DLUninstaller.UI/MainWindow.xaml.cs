@@ -71,7 +71,7 @@ namespace VR.DLUninstaller.UI
 
         private void OnAppGridSizeChanged(object sender, SizeChangedEventArgs e)
         {
-            ColumnLayout.RestoreSquashed(this.AppGrid);
+            ColumnLayout.Fit(this.AppGrid);
         }
 
         private void OnStateChanged(object? sender, EventArgs e)
@@ -102,7 +102,7 @@ namespace VR.DLUninstaller.UI
             {
                 case nameof(MainViewModel.ShownCount):
                     // Rows arrived (first scan, filters): check the columns once the grid has laid them out.
-                    this.Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, () => ColumnLayout.RestoreSquashed(this.AppGrid));
+                    this.Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, () => ColumnLayout.Fit(this.AppGrid));
                     break;
                 case nameof(MainViewModel.SelectedTheme):
                 case nameof(MainViewModel.SelectedAccent):

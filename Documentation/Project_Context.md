@@ -22,7 +22,9 @@ conventions until it is ours like the rest.
 UI smoothness (user, 2026-12-17; first pass 2026-12-18): the big stalls came from groups (on by default since 2026-12-18):
 WPF-UI's DataGrid template turns CanContentScroll off while grouping, which killed virtualization (a row for every
 app, 0.4-1.4 s per filter/sort/groups toggle). Fixed by setting ScrollViewer.CanContentScroll on AppGrid: now 20-70 ms.
-Measure with UIA + WM_NULL polling (scratchpad Measure-Ui.ps1 method). Still to look at: "Advanced filtering..." ~70 ms.
+Second pass: column virtualization (20 of 27 columns are hidden, their cells were built anyway); star columns no longer
+squash all columns when many are shown (ColumnLayout.Fit: fixed stand-in widths + sideways scroll). Release build, all
+actions now <= 70 ms (advanced filtering ~60 ms: WPF-UI ComboBoxes of the list editor). Measure with UIA + WM_NULL polling.
 Legacy plan (user, 2026-12-17): write a plan to gradually remove the BCU legacy code: per project, tests first, then
 replace its old libraries (TaskScheduler, FlaUI.Adapter.White, Newtonsoft.Json, ObjectListView, WinForms parts, ...) with
 modern ones or our own code, until no legacy remains.
