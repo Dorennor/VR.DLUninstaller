@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<!--  Modified in 2026 by Dorennor for Mass Package Purger (a fork): moved and renamed into the Mass Package Purger solution (Helpers\Oculus, the thin OculusHelper.exe host over the VR.MassPackagePurger.Helpers.Oculus library), shared settings from BcuCode.props; Newtonsoft.Json dropped (the library reads JSON with System.Text.Json).  -->
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<RootNamespace>OculusHelper</RootNamespace>
+		<AssemblyName>OculusHelper</AssemblyName>
+
+		<AssemblyTitle>Utility for discovering and uninstalling games and apps installed through Oculus Store</AssemblyTitle>
+
+		<StartupObject>OculusHelper.Program</StartupObject>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\VR.MassPackagePurger.Helpers.Oculus\VR.MassPackagePurger.Helpers.Oculus.csproj" />
+	</ItemGroup>
+
+	<Import Project="..\..\..\VR.MassPackagePurger.Core.Shared\BcuCode.props" />
+</Project>

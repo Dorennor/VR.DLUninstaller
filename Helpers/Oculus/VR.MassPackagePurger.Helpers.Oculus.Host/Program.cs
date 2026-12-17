@@ -1,6 +1,8 @@
-﻿/*
+/*
     Copyright (c) 2018 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): only the command line now; listing and removing live
+    in the VR.MassPackagePurger.Helpers.Oculus library (same commands, output and return codes).
 */
 
 using System;
@@ -9,6 +11,8 @@ using System.IO;
 using Klocman;
 
 using Microsoft.Win32.Interop;
+
+using VR.MassPackagePurger.Helpers.Oculus;
 
 namespace OculusHelper
 {
@@ -21,11 +25,12 @@ namespace OculusHelper
 
             HelperTools.SetupEncoding();
 
+            var manager = new OculusManager(new OculusEnvironment(Console.Out), Console.Out);
+
             if (args.Length == 1 && string.Equals(args[0], @"/query", StringComparison.OrdinalIgnoreCase))
                 try
                 {
-                    var result = OculusManager.QueryOculusApps();
-                    foreach (var app in result)
+                    foreach (var app in manager.QueryApps(LogWriter.WriteExceptionToLog))
                         Console.WriteLine(HelperTools.ObjectToConsoleOutput(app));
                     return (int)ResultWin32.ERROR_SUCCESS;
                 }
@@ -43,7 +48,7 @@ namespace OculusHelper
             if (args.Length == 2 && string.Equals(args[0], @"/uninstall", StringComparison.OrdinalIgnoreCase))
                 try
                 {
-                    OculusManager.RemoveApp(args[1]);
+                    manager.RemoveApp(args[1], LogWriter.WriteExceptionToLog);
                     return (int)ResultWin32.ERROR_SUCCESS;
                 }
                 catch (IOException ex)
@@ -52,6 +57,7 @@ namespace OculusHelper
                 }
                 catch (Exception ex)
                 {
+                    // As in BCU: an unknown app is logged and reported as done.
                     LogWriter.WriteExceptionToLog(ex);
                     return (int)ResultWin32.ERROR_SUCCESS;
                 }

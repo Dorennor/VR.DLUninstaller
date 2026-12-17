@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Oculus helper logic (from BCU's OculusHelper, Documentation/BCU_Origin.md): finds the Oculus libraries, reads the
+    app manifests, removes an app. Registry, WMI volumes, the Oculus client and service are behind IOculusEnvironment, so
+    tests run on a fake library. OculusHelper.exe (the .Host project next to this one) is only its command line.
+    Manifests are read with System.Text.Json (BCU used Newtonsoft.Json).
+  -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Integration.Tests" />
+  </ItemGroup>
+
+  <!--  Same versions as the BCU core for now; all move to 10.x together (Legacy_Plan.md phase 1).  -->
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="[8.*,9)" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="[8.*,9)" />
+  </ItemGroup>
+
+</Project>
