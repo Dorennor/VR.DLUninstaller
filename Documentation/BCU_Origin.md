@@ -19,7 +19,7 @@ The BCU projects we use are ordinary projects of `VR.MassPackagePurger.slnx` (so
 | `VR.MassPackagePurger.Helpers.Script` | `ScriptHelper` | `ScriptHelper.exe` | Script-defined entries. |
 | `Helpers/Steam/VR.MassPackagePurger.Helpers.Steam` + `.Host` | `SteamHelper` | `VR.MassPackagePurger.Helpers.Steam.dll` + `SteamHelper.exe` | Steam games. Logic in the library (our conventions, testable through `ISteamEnvironment`), the exe is only its command line. |
 | `VR.MassPackagePurger.Helpers.StoreApps` | `StoreAppHelper` | `StoreAppHelper.exe` | Microsoft Store apps. |
-| `VR.MassPackagePurger.Helpers.WindowsUpdate` | `WinUpdateHelper` | `WinUpdateHelper.exe` | Windows updates. |
+| `Helpers/WindowsUpdate/VR.MassPackagePurger.Helpers.WindowsUpdate` + `.Host` | `WinUpdateHelper` | `VR.MassPackagePurger.Helpers.WindowsUpdate.dll` + `WinUpdateHelper.exe` | Windows updates. Logic in the library (our conventions, testable through `IWindowsUpdateAgent`), the exe is only its command line. |
 | `VR.MassPackagePurger.Helpers.Automatizer` | `UninstallerAutomatizer` | `UninstallerAutomatizer.exe` | Clicks through uninstaller windows. |
 | `VR.MassPackagePurger.Helpers.UniversalUninstaller` | `UniversalUninstaller` | `UniversalUninstaller.exe` | Removes apps that have no uninstaller (folder-only entries). |
 | `VR.MassPackagePurger.ThirdParty.ObjectListView` | `ObjectListView` | `ObjectListView.dll` | WinForms list control by Phillip Piper (GPL-3.0-or-later, see its headers), bundled by BCU; used only by `UniversalUninstaller.exe`. |
@@ -47,7 +47,7 @@ BCU's WinForms program (`BulkCrapUninstaller`), `BCU-console` (ours is `VR.MassP
 | `VR.MassPackagePurger.Core.csproj` | No COM reference, no ObjectListView / WinForms editors, no explicit Microsoft.VisualBasic package; ships `es.exe`. |
 | `UninstallTools/Factory/InfoAdders/FastSizeGenerator.cs` | `Scripting.FileSystemObject` late-bound instead of a COM reference. |
 | `UniversalUninstaller/TargetList.cs` (+ csproj) | The same for its folder sizes. |
-| `WinUpdateHelper/UpdateManager.cs` (+ csproj) | Windows Update Agent API late-bound instead of the WUApiLib COM reference; same calls. |
+| `WinUpdateHelper/*` | Windows Update Agent API late-bound instead of the WUApiLib COM reference; then split into the `VR.MassPackagePurger.Helpers.WindowsUpdate` library (`WindowsUpdateManager`, `WindowsUpdateAgent` COM adapter behind `IWindowsUpdateAgent`, `WindowsUpdateCommandLine`, `WindowsUpdateErrors`) and a thin `Program.cs`. Same commands and output; the update id must be a GUID, the busy wait times out only while still busy, an unknown HRESULT is described instead of crashing. |
 | `KlocTools/IO/MsiTools.cs` | MSI component lookup built from the Installer registry data (faster scan). |
 | `KlocTools/Tools/RegistryTools.cs` | A unique temp file for each registry export (no clash with a running BCU). |
 | `UninstallTools/Factory/ApplicationUninstallerFactory.cs` | Duplicate candidates scored in parallel; timing trace. |

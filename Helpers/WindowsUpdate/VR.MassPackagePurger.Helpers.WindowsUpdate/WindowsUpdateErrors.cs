@@ -1,11 +1,14 @@
 /*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): BCU's WinUpdateHelper Hresult moved into the Windows
+    Update helper library as WindowsUpdateErrors; an unknown code is described instead of throwing (that used to crash
+    the helper while it reported another error).
 */
 
-using System;
+using System.Globalization;
 
-namespace WinUpdateHelper
+namespace VR.MassPackagePurger.Helpers.WindowsUpdate
 {
     /* Parse ms help pages:
      * const string path = @"d:\hres";
@@ -17,9 +20,15 @@ namespace WinUpdateHelper
      * File.WriteAllLines(path + "_out", result);
      */
 
-    internal static class Hresult
+    /// <summary>
+    /// Names and descriptions of the Windows Update Agent's HRESULT codes, for error messages.
+    /// </summary>
+    public static class WindowsUpdateErrors
     {
-        public static string ConvertHresultToDetails(int errorCode)
+        /// <summary>
+        /// "NAME - description" of <paramref name="errorCode"/>, or "Unknown HRESULT code: 0x..." for codes not in the table.
+        /// </summary>
+        public static string Describe(int errorCode)
         {
             switch ((uint)errorCode)
             {
@@ -282,7 +291,7 @@ namespace WinUpdateHelper
                 case 0x8024F004: return "WU_E_SERVER_BUSY - The server rejected an event because the server was too busy.";
                 case 0x8024FFFF: return "WU_E_REPORTER_UNEXPECTED - There was a reporter error not covered by another error code.";
                 default:
-                    throw new ArgumentException("Unknown HRESULT code: 0x" + ((uint)errorCode).ToString("X8"));
+                    return "Unknown HRESULT code: 0x" + ((uint)errorCode).ToString("X8", CultureInfo.InvariantCulture) + ".";
             }
         }
     }

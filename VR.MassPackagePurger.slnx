@@ -4,6 +4,10 @@
     <Project Path="Helpers/Steam/VR.MassPackagePurger.Helpers.Steam/VR.MassPackagePurger.Helpers.Steam.csproj" />
     <Project Path="Helpers/Steam/VR.MassPackagePurger.Helpers.Steam.Host/VR.MassPackagePurger.Helpers.Steam.Host.csproj" />
   </Folder>
+  <Folder Name="/Helpers/WindowsUpdate/">
+    <Project Path="Helpers/WindowsUpdate/VR.MassPackagePurger.Helpers.WindowsUpdate/VR.MassPackagePurger.Helpers.WindowsUpdate.csproj" />
+    <Project Path="Helpers/WindowsUpdate/VR.MassPackagePurger.Helpers.WindowsUpdate.Host/VR.MassPackagePurger.Helpers.WindowsUpdate.Host.csproj" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
     <File Path="Directory.Build.props" />
@@ -34,7 +38,6 @@
     <Project Path="VR.MassPackagePurger.Helpers.Script/VR.MassPackagePurger.Helpers.Script.csproj" />
     <Project Path="VR.MassPackagePurger.Helpers.StoreApps/VR.MassPackagePurger.Helpers.StoreApps.csproj" />
     <Project Path="VR.MassPackagePurger.Helpers.UniversalUninstaller/VR.MassPackagePurger.Helpers.UniversalUninstaller.csproj" />
-    <Project Path="VR.MassPackagePurger.Helpers.WindowsUpdate/VR.MassPackagePurger.Helpers.WindowsUpdate.csproj" />
   </Folder>
   <Folder Name="/Core (from BCU)/ThirdParty/">
     <Project Path="VR.MassPackagePurger.ThirdParty.ObjectListView/VR.MassPackagePurger.ThirdParty.ObjectListView.csproj" />

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Windows Update helper logic (from BCU's WinUpdateHelper, Documentation/BCU_Origin.md): lists installed updates and
+    uninstalls one. The Windows Update Agent (COM) is behind IWindowsUpdateAgent, so tests run on a fake and never
+    remove a real update. WinUpdateHelper.exe (the .Host project next to this one) is only its command line.
+  -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Integration.Tests" />
+  </ItemGroup>
+
+</Project>
