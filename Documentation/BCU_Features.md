@@ -262,7 +262,7 @@ Advanced operations:
 
 ## 11. Command line (BCU-console)
 - [x] `list [/F=json|xml]`, `export <file> [/F=json|xml]`, `uninstall <list.bcul> [/Q] [/U] [/V] [/N dry run]
-      [/J=<level> junk cleanup]`, return codes 0 / 1 / 1223. ours: DLU-console.exe (VR.Dlu.Cli) next to the main exe,
+      [/J=<level> junk cleanup]`, return codes 0 / 1 / 1223. ours: DLU-console.exe (VR.DLUninstaller.Cli) next to the main exe,
       on our core and Settings.json (never written); first Ctrl+C = stop after current; uninstall without /N needs an elevated prompt;
       junk respects protected folders + the registry backup setting.|xml]`, `export <file> [/F=json|xml]`, `uninstall <list.bcul> [/Q] [/U] [/V] [/N dry run]
       [/J=<level> junk cleanup]`, return codes 0 / 1 / 1223. ours: same verbs in a console mode of our exe or a

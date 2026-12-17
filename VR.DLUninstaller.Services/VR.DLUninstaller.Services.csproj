@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--  Everything that works with the BCU core: scanning, uninstalling, leftovers, startup entries, settings storage.  -->
+  <PropertyGroup>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!--  LibraryImport (source-generated P/Invoke) needs it.  -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.DLUninstaller.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VR.DLUninstaller.Interfaces\VR.DLUninstaller.Interfaces.csproj" />
+    <ProjectReference Include="..\VR.DLUninstaller.Models\VR.DLUninstaller.Models.csproj" />
+    <ProjectReference Include="..\VR.DLUninstaller.Core\VR.DLUninstaller.Core.csproj" />
+    <ProjectReference Include="..\VR.DLUninstaller.Core.Tools\VR.DLUninstaller.Core.Tools.csproj" />
+  </ItemGroup>
+
+</Project>

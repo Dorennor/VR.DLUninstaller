@@ -21,16 +21,16 @@ Without BCU none of this would exist — all credit for the core goes to its aut
 
 | Project | Contents |
 | --- | --- |
-| `VR.Dlu.Models` | Data shapes: installed apps, leftovers, settings, uninstall lists, search. |
-| `VR.Dlu.Interfaces` | Service interfaces. |
-| `VR.Dlu.Services` | Services on the BCU core (catalogue, uninstall runner, leftovers, startup, settings store) and their helpers. |
-| `VR.Dlu.ViewModels` | View models, presentation models, UI service interfaces and the UI strings (`Resources/Strings*.resx`). |
-| `VR.Dlu.UI` | WPF app `DLUninstaller.exe`: windows, controls, WPF services, help pages, icon. |
-| `VR.Dlu.Cli` | `DLU-console.exe`. |
-| `VR.Dlu.Tests` | NUnit tests. |
-| `VR.Dlu.Core`, `.Core.Tools`, `.Core.Shared` | The original BCU core (UninstallTools, KlocTools, HelperTools): finds apps, uninstalls, searches leftovers. |
-| `VR.Dlu.Helpers.*` | The original BCU helper exes: Steam, Store apps, Windows Update, Oculus, Script, Automatizer, UniversalUninstaller. |
-| `VR.Dlu.ThirdParty.ObjectListView` | List control bundled by BCU, used by the UniversalUninstaller helper. |
+| `VR.DLUninstaller.Models` | Data shapes: installed apps, leftovers, settings, uninstall lists, search. |
+| `VR.DLUninstaller.Interfaces` | Service interfaces. |
+| `VR.DLUninstaller.Services` | Services on the BCU core (catalogue, uninstall runner, leftovers, startup, settings store) and their helpers. |
+| `VR.DLUninstaller.ViewModels` | View models, presentation models, UI service interfaces and the UI strings (`Resources/Strings*.resx`). |
+| `VR.DLUninstaller.UI` | WPF app `DLUninstaller.exe`: windows, controls, WPF services, help pages, icon. |
+| `VR.DLUninstaller.Cli` | `DLU-console.exe`. |
+| `VR.DLUninstaller.Tests` | NUnit tests. |
+| `VR.DLUninstaller.Core`, `.Core.Tools`, `.Core.Shared` | The original BCU core (UninstallTools, KlocTools, HelperTools): finds apps, uninstalls, searches leftovers. |
+| `VR.DLUninstaller.Helpers.*` | The original BCU helper exes: Steam, Store apps, Windows Update, Oculus, Script, Automatizer, UniversalUninstaller. |
+| `VR.DLUninstaller.ThirdParty.ObjectListView` | List control bundled by BCU, used by the UniversalUninstaller helper. |
 | `Licenses/` | BCU licence and NOTICE. |
 | `Documentation/` | Project context, BCU feature checklist, origin of the BCU code ([BCU_Origin.md](Documentation/BCU_Origin.md)), plan, analysis. |
 | `tools/IconGen` | Renders the app icon. |
@@ -38,17 +38,17 @@ Without BCU none of this would exist — all credit for the core goes to its aut
 ## Build
 
 ```
-dotnet build VR.Dlu.slnx
-dotnet test VR.Dlu.Tests
+dotnet build VR.DLUninstaller.slnx
+dotnet test VR.DLUninstaller.Tests
 ```
 
 .NET 10 SDK on Windows; nothing else (the BCU core builds with plain `dotnet build`). The app asks for administrator
-rights at start, like BCU. Output: `VR.Dlu.UI\bin\<configuration>\net10.0-windows10.0.18362.0\win-x64\`.
+rights at start, like BCU. Output: `VR.DLUninstaller.UI\bin\<configuration>\net10.0-windows10.0.18362.0\win-x64\`.
 
 ## Credits and licences
 
 - **Dorennor's Leftovers Uninstaller** (our code) — Apache License 2.0, the same licence as BCU: [LICENSE](LICENSE).
-- **Bulk Crap Uninstaller** (`VR.Dlu.Core*`, `VR.Dlu.Helpers.*`) — Apache License 2.0, © Marcin Szeniak.
+- **Bulk Crap Uninstaller** (`VR.DLUninstaller.Core*`, `VR.DLUninstaller.Helpers.*`) — Apache License 2.0, © Marcin Szeniak.
   Licence and NOTICE: `Licenses/`, shipped as `BCU-Licence.txt` / `BCU-NOTICE.txt`. Changed files are listed in
   [Documentation/BCU_Origin.md](Documentation/BCU_Origin.md) and marked in their headers.
 - **ObjectListView** (bundled by BCU, used only by its `UniversalUninstaller.exe` helper) — GPL-3.0-or-later, © Phillip Piper.

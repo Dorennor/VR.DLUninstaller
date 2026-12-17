@@ -20,4 +20,4 @@ Other components:
   Microsoft troubleshooters (Resources\*.diagcab: "Program Install and Uninstall", shipped by BCU, and
   "Show or hide updates", wushowhide) - (c) Microsoft Corporation, signed by Microsoft, unmodified
   ObjectListView - GPL-3.0-or-later, (c) 2006-2015 Phillip Piper; bundled by BCU and used only by its separate
-    UniversalUninstaller.exe helper (VR.Dlu.ThirdParty.ObjectListView, licence text in its source headers)
+    UniversalUninstaller.exe helper (VR.DLUninstaller.ThirdParty.ObjectListView, licence text in its source headers)
