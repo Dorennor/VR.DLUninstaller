@@ -1,0 +1,104 @@
+# Legacy plan: from the BCU code to our own
+
+Status: plan agreed with the user 2026-12-18; work starts with phase 0. Update the checkboxes as phases land.
+
+## Rules (user, 2026-12-18)
+
+For every piece of BCU code, in this order of preference:
+
+1. **A good public library / NuGet package** does the job and saves real time → use it. We don't hold on to our own
+   code for its own sake.
+2. **The BCU code is fine** → keep it, but integrate it for real: move it into our thematic projects, our namespaces,
+   our conventions (Documentation/csharp rules in memory), tests. No more "Core (from BCU)" corner.
+3. **Neither** → rewrite it ourselves.
+
+Projects are split **by theme first**, then by layer inside the theme (e.g. `Helpers/Steam/` holds the Steam helper's
+contracts, logic and exe). Our current projects (Models / Interfaces / Services split by layer only) get the same check.
+
+Licensing: BCU code stays Apache-2.0. A moved or changed BCU file keeps its header and the "Modified in 2026 by
+Dorennor for Mass Package Purger (a fork): ..." line, and stays listed in BCU_Origin.md until it is rewritten from
+scratch (then it is ours; note it in BCU_Origin.md).
+
+## Where we stand (measured 2026-12-18)
+
+| Project | C# lines | What it is | Who uses it |
+| --- | --- | --- | --- |
+| Core (UninstallTools) | 15.0k | scan (Factory + 25 InfoAdders), uninstall (UninstallManager, BulkUninstallTask), leftovers (Junk), startup manager, uninstall lists | our Models + Services only |
+| Core.Tools (KlocTools) | 15.8k | ~35 helper types we use (PathTools, ProcessTools, RegistryTools, MsiWrapper, WmiQueries, StringTools, Sift4, SysRestore, ...) + ~100 WinForms controls / dialogs / extensions; most WinForms parts are unused | Core, Services, helpers |
+| Core.Shared | 15.4k | `ResultWin32.cs` alone is 15.0k lines (Win32 error codes); LogWriter, HelperTools | everything BCU |
+| ThirdParty.ObjectListView | 48.5k | WinForms list control (GPL-3.0-or-later) | only the UniversalUninstaller helper's WinForms window |
+| Helpers.* (7 exes) | 4.7k | Steam, StoreApps, WindowsUpdate, Oculus, Script: list/uninstall per platform; Automatizer: automates uninstaller dialogs (FlaUI, WinForms window); UniversalUninstaller: removes a folder-only app (WinForms + ObjectListView) | started by Core by exe name; their command lines end up in UninstallString |
+
+Good news: only our Models and Services touch BCU types (`UninstallTools.*`, `Klocman.*`), ViewModels / UI / Cli don't.
+That boundary lets us replace the inside step by step without touching the UI.
+
+Old libraries: `System.Management` pinned to 8.x, `Newtonsoft.Json` (Oculus helper only), `FlaUI.Adapter.White`
+(Automatizer), WinForms inside the core (MessageBox calls in FactoryTools, JunkManager, RunProcessJunk,
+StartupEntryFactory, TaskEntry, ApplicationUninstallerFactory; Klocman.Forms.Tools), hand-written P/Invoke (Klocman.Native,
+MsiWrapper, ShellLink) and the giant error table. `TaskScheduler` (dahall) is current and the standard choice: it stays.
+
+## Target layout
+
+Solution folders = disk folders. Names are `VR.MassPackagePurger.<Theme>[.<Part>]`.
+
+```
+Common/      Common          — paths, processes, strings, registry, Sift4 ... (the used Core.Tools parts, cleaned)
+             Native          — Win32 / MSI / shell interop: CsWin32-generated P/Invoke + small wrappers
+Apps/        Apps            — the installed-app model (ApplicationUninstallerEntry → ours), scan orchestration
+             Apps.Sources    — where apps come from: registry, MSI, Store, Steam, Scoop, Chocolatey, folders, ...
+             Apps.Details    — the InfoAdders (size, certificate, icons, uninstaller type, ...)
+Uninstall/   Uninstall       — uninstall manager, bulk task, quiet/loud, restore point hooks
+Leftovers/   Leftovers       — junk finders (registry, drive, misc), confidence, removal
+Startup/     Startup         — startup entries (run keys, folders, tasks, services, browser helpers)
+Lists/       Lists           — uninstall lists (.bcul), filters / conditions
+Helpers/     Steam/          — Helpers.Steam (logic, used in-process for the scan) + Helpers.Steam.Host (SteamHelper.exe, thin)
+             StoreApps/ WindowsUpdate/ Oculus/ Script/ Automatizer/ UniversalUninstaller/   — same pattern
+App/         ViewModels, UI, Cli, Settings (+ Interfaces / Models / Services if they stay, see phase 7)
+Tests/       one test project per theme (or one project with theme folders, decided in phase 0)
+```
+
+Helpers: the scan should call their logic in-process (no process start per scan, faster, testable). A thin exe stays
+only where Windows needs a command line (UninstallString points to it, or the work must run in its own process).
+
+## Library choices
+
+| Need | Now | Choice | Why |
+| --- | --- | --- | --- |
+| Win32 P/Invoke, error codes | Klocman.Native, ResultWin32 (15k lines) | **Microsoft.Windows.CsWin32** (source generator) | generates exactly the APIs we list; `Win32Exception` / `HRESULT` for errors; drops ~15k lines |
+| MSI database / product info | MsiWrapper (hand P/Invoke) | **WixToolset.Dtf.WindowsInstaller** (or CsWin32 Msi* if we need only a few calls) | mature, typed MSI API |
+| UI automation of uninstallers | FlaUI.Adapter.White + FlaUI.UIA3 | **FlaUI.UIA3** only | the White adapter is a stopgap for old code |
+| JSON | Newtonsoft.Json (Oculus) | **System.Text.Json** | in the box, already used by us |
+| WMI | System.Management 8.x | **System.Management 10.x** (or CsWin32/WMI-less APIs where possible) | current |
+| Scheduled tasks | TaskScheduler 2.12 | keep | maintained, standard |
+| Logging | LogWriter (own) | **Microsoft.Extensions.Logging** + a small file sink (or Serilog) | DI-friendly, one log for app + core |
+| Folder-only uninstaller window | WinForms + ObjectListView (48k lines, GPL) | our WPF window (or fold into the main app's flow) | drops ObjectListView and its GPL notice |
+| Settings / app data | next to the exe | `%AppData%\MassPackagePurger` (with the updater work) | survives updates |
+| RedSharp.General (user find) | — | not now | 0.x, one maintainer; nothing for registry/files/processes; its unmanaged/shared-memory parts don't fit our needs. DisposableBaseSlim / WeakRefCollection could help later — revisit if a real need shows up |
+
+## Phases
+
+Each phase: its own commits (BCU-file moves separate from our code, as before), build + analyzers clean, tests green,
+the scan snapshot (phase 0) unchanged unless the change is meant to change it, a version bump when it ships.
+
+- [ ] **0. Safety net.**
+  - Scan snapshot test: `MPP-console list /F=json` before / after a change, compared by a small tool or test (normalised:
+    sizes and dates may move, names/sources/uninstall strings must not). Run on the user's PC (671 apps).
+  - Unit tests for the pure BCU logic we keep: Lists (FilterCondition, UninstallList), Junk confidence generators, Sift4,
+    PathTools / StringTools, uninstall-string parsing (ProcessStartCommand), ApplicationEntrySerializer.
+- [ ] **1. Quick wins (no moves).**
+  - Delete unused Core.Tools code (WinForms controls, dialogs, extensions nobody calls; verified by build).
+  - System.Management → 10.x; FlaUI.Adapter.White out; Newtonsoft.Json → System.Text.Json.
+- [ ] **2. Native layer.** New `Common/Native` with CsWin32; move Klocman.Native, MsiWrapper (or DTF), ShellLink callers
+  to it; ResultWin32 → Win32Exception / HRESULT. Delete ResultWin32.
+- [ ] **3. Themes out of Core, one at a time** (small first): Lists → Startup → Leftovers → Apps (Sources, Details) →
+  Uninstall. Each: move into its theme project, our namespaces + conventions, replace WinForms calls with interfaces
+  (dialogs come from our UI), tests, BCU_Origin.md updated. `Common` takes the used Core.Tools / Core.Shared parts.
+- [ ] **4. Helpers.** Per helper: logic library used in-process + thin host exe where needed; UniversalUninstaller window
+  in WPF; Automatizer window gone or WPF. Then delete ThirdParty.ObjectListView.
+- [ ] **5. No WinForms left.** `UseWindowsForms` off in every project; BcuCode.props and Core.Shared removed.
+- [ ] **6. Logging.** Microsoft.Extensions.Logging everywhere; LogWriter removed.
+- [ ] **7. Our own projects by theme.** Check Models / Interfaces / Services (and ViewModels folders): move each theme's
+  models / interfaces / services next to the theme projects above (e.g. leftover scanners into `Leftovers`), keep
+  ViewModels / UI as one project each with theme folders. Decide per theme; small themes stay folders, not projects.
+
+After this: About window redesign, installers + releases + in-app updates, all BCU languages (see Project_Context).
