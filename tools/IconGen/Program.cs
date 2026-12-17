@@ -1,15 +1,29 @@
-// Renders the Mass Package Purger icon (IconArt.cs) with WPF: a multi-size .ico (PNG frames) and a 64 px
-// PNG for the in-window title bar (an .ico source there shows its smallest frame), drawn as the small variant.
-// Usage: dotnet run -- <AppIcon.ico> <AppIcon.png> [sheet.png]   (the sheet shows every size on dark and light)
+// Renders the Mass Package Purger icon with WPF: a multi-size .ico (PNG frames) and a 64 px PNG for the in-window
+// title bar (an .ico source there shows its smallest frame).
+// Usage:
+//   dotnet run -- <AppIcon.ico> <AppIcon.png> [sheet.png]             the drawn icon (IconArt.cs; small variant <= 32 px)
+//   dotnet run -- svg <icon.svg> <AppIcon.ico> <AppIcon.png> [sheet.png]   an SVG source (SvgArt.cs, sources in Svg\)
+// The sheet shows every size on dark and light.
 using System.IO;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Xml.Linq;
+
+Action<DrawingContext, int> paint = (dc, px) => IconArt.Paint(dc, px, px <= 32);
+var outputs = args;
+
+if (args[0] == "svg")
+{
+    var svg = XDocument.Load(args[1]);
+    paint = (dc, px) => SvgArt.Paint(dc, svg, px);
+    outputs = args[2..];
+}
 
 int[] sizes = [16, 20, 24, 32, 40, 48, 64, 128, 256];
-var frames = sizes.Select(size => (Size: size, Png: Render(size, size <= 32))).ToList();
+var frames = sizes.Select(size => (Size: size, Png: Render(paint, size))).ToList();
 
-using (var ico = new BinaryWriter(File.Create(args[0])))
+using (var ico = new BinaryWriter(File.Create(outputs[0])))
 {
     ico.Write((short)0);
     ico.Write((short)1);
@@ -34,24 +48,24 @@ using (var ico = new BinaryWriter(File.Create(args[0])))
         ico.Write(png);
 }
 
-File.WriteAllBytes(args[1], Render(64, true));
+File.WriteAllBytes(outputs[1], Render(paint, 64));
 
-if (args.Length > 2)
-    File.WriteAllBytes(args[2], Sheet(sizes));
+if (outputs.Length > 2)
+    File.WriteAllBytes(outputs[2], Sheet(paint, sizes));
 
 Console.WriteLine("ok");
 
-static byte[] Render(int px, bool isSmall)
+static byte[] Render(Action<DrawingContext, int> paint, int px)
 {
     var visual = new DrawingVisual();
 
     using (var dc = visual.RenderOpen())
-        IconArt.Paint(dc, px, isSmall);
+        paint(dc, px);
 
     return Encode(visual, px, px);
 }
 
-static byte[] Sheet(int[] sizes)
+static byte[] Sheet(Action<DrawingContext, int> paint, int[] sizes)
 {
     var width = sizes.Sum() + (16 * (sizes.Length + 1));
     var height = (256 + 32) * 2;
@@ -68,7 +82,7 @@ static byte[] Sheet(int[] sizes)
 
             foreach (var size in sizes)
             {
-                var image = BitmapFrame.Create(new MemoryStream(Render(size, size <= 32)));
+                var image = BitmapFrame.Create(new MemoryStream(Render(paint, size)));
                 dc.DrawImage(image, new Rect(x, (row * (height / 2)) + 16 + (256 - size), size, size));
                 x += size + 16;
             }

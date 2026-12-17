@@ -24,6 +24,11 @@
   <ItemGroup>
     <Resource Include="Assets\AppIcon.ico" />
     <Resource Include="Assets\AppIcon.png" />
+    <!--  Title bar and taskbar icon by theme (Helpers/ThemedAppIcon; sources in tools/IconGen/Svg).  -->
+    <Resource Include="Assets\AppIcon.Light.ico" />
+    <Resource Include="Assets\AppIcon.Light.png" />
+    <Resource Include="Assets\AppIcon.Dark.ico" />
+    <Resource Include="Assets\AppIcon.Dark.png" />
   </ItemGroup>
 
   <!--  Uninstalling and leftover removal (HKLM, Program Files) need admin rights: Windows asks (UAC) at start, like BCU.  -->

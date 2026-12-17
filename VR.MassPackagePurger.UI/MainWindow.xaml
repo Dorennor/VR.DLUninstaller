@@ -18,7 +18,7 @@
     Background="{DynamicResource AppBackgroundBrush}"
     ExtendsContentIntoTitleBar="True"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-    Icon="pack://application:,,,/Assets/AppIcon.ico"
+    Icon="pack://application:,,,/Assets/AppIcon.Dark.ico"
     WindowBackdropType="None"
     WindowCornerPreference="Round"
     WindowStartupLocation="CenterScreen"
@@ -339,10 +339,11 @@
 
         <ui:TitleBar Title="{Binding ApplicationTitle}" Grid.Row="0">
             <ui:TitleBar.Icon>
+                <!--  Source set by ThemedAppIcon (light / dark variant).  -->
                 <ui:ImageIcon
+                    x:Name="TitleBarIcon"
                     Width="16"
-                    Height="16"
-                    Source="pack://application:,,,/Assets/AppIcon.png" />
+                    Height="16" />
             </ui:TitleBar.Icon>
         </ui:TitleBar>
 
