@@ -15,3 +15,6 @@ Backups/
 dist/
 Logs/
 InfoCache.xml
+
+# Local scan snapshots (the user's installed apps; never commit)
+.local/
